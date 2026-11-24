@@ -27,4 +27,10 @@ hide:
     <div class="card-title">Memory Hierarchy</div>
     <p class="card-desc">存储架构中的高级技术</p>
   </a>
+
+  <a class="note-card teal" href="instruction-level-parallelism/">
+    <span class="card-icon" aria-hidden="true">⚡</span>
+    <div class="card-title">Instruction-Level Parallelism</div>
+    <p class="card-desc">指令级并行技术</p>
+  </a>
 </div>
