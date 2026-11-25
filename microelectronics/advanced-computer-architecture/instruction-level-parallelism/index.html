@@ -53,7 +53,7 @@
       
     
     
-      <link rel="stylesheet" href="../../../stylesheets/extra.css?v=20261025-1">
+      <link rel="stylesheet" href="../../../stylesheets/extra.css?v=20261125-2">
     
       <link rel="stylesheet" href="https://unpkg.com/katex@0/dist/katex.min.css">
     
@@ -13410,14 +13410,16 @@
 
 <h1 id="instruction-level-parallelism-ilp-and-its-exploration">Instruction-Level Parallelism (ILP) and Its Exploration<a class="headerlink" href="#instruction-level-parallelism-ilp-and-its-exploration" title="Permanent link">&para;</a></h1>
 <blockquote>
-<p>前序笔记参考：<br />
-- <a href="../../processors/processor/">RISC-V 处理器 Pipeline 设计 1</a><br />
-- <a href="../../processors/processor-p2/">RISC-V 处理器 Pipeline 设计 2</a> </p>
+<p>前序笔记参考：</p>
+<ul>
+<li><a href="../../processors/processor/">RISC-V 处理器 Pipeline 设计 1</a></li>
+<li><a href="../../processors/processor-p2/">RISC-V 处理器 Pipeline 设计 2</a> </li>
+</ul>
 </blockquote>
 <h2 id="i-basic-mips-pipelining">I. Basic MIPS pipelining<a class="headerlink" href="#i-basic-mips-pipelining" title="Permanent link">&para;</a></h2>
 <h3 id="11-pipeline-is-not-so-simple">1.1 Pipeline is not So Simple<a class="headerlink" href="#11-pipeline-is-not-so-simple" title="Permanent link">&para;</a></h3>
 <p>ILP 的目标是实现更低的 CPI，我们有 CPI 公式：</p>
-<div class="arithmatex">\[\rm{Pipeline CPI} = \rm{Ideal CPI}  + \rm{Structural/Data/control hazard stalls}\]</div>
+<div class="arithmatex">\[\rm{Pipeline CPI} = \rm{Ideal CPI}  + \text{Structural/Data/control hazard stalls}\]</div>
 <p>这里存在一个 <strong>Basic Block</strong> 的概念，Basic Block 指的是：<strong>一段线性代码序列，除了入口处外没有其他分支进入，除了出口处外也没有其他分支跳出</strong>。</p>
 <p>例如：</p>
 <p>原始 C 代码</p>
@@ -13507,9 +13509,11 @@ Name dependence: 因为<strong>重复使用了相同的寄存器名（或内存�
 <li>
 <p>Latency: 从数据产生（某个指令开始执行）到数据可用（可以被后续指令使用）之间的周期数。可以理解为：<strong>因为硬件计算单元的计算开销而导致的流水线需要 Stall 的周期数</strong></p>
 <blockquote>
-<p>当然，这种理解不准确，具体是否会 Stall 取决于指令间的举例以及 Fowarding 的实现。更准确的表述要加上约束：相邻两条指令，Fowarding 尽早转发。<br />
-- Initiation Interval: 同一个功能单元连续发射两条同类型指令之间需要等待的最少周期数。</p>
+<p>当然，这种理解不准确，具体是否会 Stall 取决于指令间的举例以及 Fowarding 的实现。更准确的表述要加上约束：相邻两条指令，Fowarding 尽早转发。</p>
 </blockquote>
+</li>
+<li>
+<p>Initiation Interval: 同一个功能单元连续发射两条同类型指令之间需要等待的最少周期数。</p>
 </li>
 </ul>
 <p>例如如下不同硬件单元的 Latency 和 Initiation Interval：</p>
@@ -13572,7 +13576,7 @@ Name dependence: 因为<strong>重复使用了相同的寄存器名（或内存�
 <li><strong>缺点</strong>：极其浪费，因为大部分时间端口是空闲的。并且增加寄存器的写端口意味着需要更多的译码逻辑、更宽的总线、成倍的晶体管。</li>
 </ul>
 </li>
-<li>T<strong>rack the use of the write port in ID stage</strong><ul>
+<li><strong>Track the use of the write port in ID stage</strong><ul>
 <li><strong>做法</strong>：既然我们知道各类指令的固定延迟（例如 MUL 是 8 个周期到 WB，ADD 是 5 个周期），那就在指令刚刚解码（ID 阶段）时，<strong>算一算它将在未来的第几个周期到达 WB</strong>。如果发现当前流水线里已经有一条指令预定了那个周期的写端口，就在 ID 阶段<strong>提前让这条指令 Stall，不让它发射</strong>。这叫<strong>静态调度/硬件互锁（Interlock）</strong>。</li>
 <li><strong>优点</strong>：逻辑集中，不需要改动后面的流水线。著名的<strong>记分牌（Scoreboard）算法</strong>早期就是类似思想，在发射前通盘考虑。</li>
 <li><strong>缺点</strong>：如果指令延迟不固定（比如访存指令遇到 Cache Miss，<strong>可能在 MEM 停很久</strong>），ID 阶段就算不准它什么时候到 WB 了，这套逻辑就会失效。</li>
@@ -13587,10 +13591,12 @@ Name dependence: 因为<strong>重复使用了相同的寄存器名（或内存�
 <blockquote>
 <p>这些是<strong>旧时代（静态调度，按序执行）的痛点</strong>。<br />
 如果不允许“乱序执行”，只要多个指令在 WB 撞车，要么在 ID 阶段硬等，要么在后面堵死。<br />
-<strong>后续高级架构的解法（引出下节课的核心）：</strong><br />
-1.  <strong>多端口寄存器堆</strong>。<br />
-2.  <strong>引入保留站（Reservation Station）和重排序缓冲（ROB）</strong>：也就是 Tomasulo 算法。让这些指令不要直接去抢 WB，而是先算完放到一个名为 CDB（公共数据总线）的通道里排队。<strong>写回阶段（Commit）</strong>再按照程序原本的顺序，一条一条慢慢写回寄存器堆。<br />
-3.  <strong>寄存器重命名（Register Renaming）</strong>：如果写端口不够，我们可以<strong>分配物理寄存器池</strong>，让它们先写到不同的物理寄存器里，打破这种单一命名空间的硬件结构竞争。</p>
+<strong>后续高级架构的解法（引出下节课的核心）：</strong></p>
+<ol>
+<li><strong>多端口寄存器堆</strong>。</li>
+<li><strong>引入保留站（Reservation Station）和重排序缓冲（ROB）</strong>：也就是 Tomasulo 算法。让这些指令不要直接去抢 WB，而是先算完放到一个名为 CDB（公共数据总线）的通道里排队。<strong>写回阶段（Commit）</strong>再按照程序原本的顺序，一条一条慢慢写回寄存器堆。</li>
+<li><strong>寄存器重命名（Register Renaming）</strong>：如果写端口不够，我们可以<strong>分配物理寄存器池</strong>，让它们先写到不同的物理寄存器里，打破这种单一命名空间的硬件结构竞争。</li>
+</ol>
 </blockquote>
 <h4 id="data-structural-hazards">Data Structural Hazards<a class="headerlink" href="#data-structural-hazards" title="Permanent link">&para;</a></h4>
 <h5 id="waw-but-no-war">WAW but no WAR<a class="headerlink" href="#waw-but-no-war" title="Permanent link">&para;</a></h5>
