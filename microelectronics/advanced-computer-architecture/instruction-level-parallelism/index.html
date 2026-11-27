@@ -13391,6 +13391,100 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#iii-branch-prediction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        III. Branch Prediction
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="III. Branch Prediction">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-branch-prediction-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Branch Prediction Overview
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-basic-dynamic-branch-prediction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Basic Dynamic Branch Prediction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-correlating-branch-predictor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Correlating Branch Predictor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-more-about-globallocal-predictor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 More about Global/Local Predictor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-hybrid-branch-predictors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Hybrid Branch Predictors
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-branch-target-prediction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6 Branch Target Prediction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37-callreturn-address-predictor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.7 Call/Return Address Predictor
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -13723,6 +13817,966 @@ Name dependence: 因为<strong>重复使用了相同的寄存器名（或内存�
 <p>与之前的简化例子（FP ADD / MULT 的 Initiation Interval 均为 1）不同，<strong>R4000 的实际浮点执行单元不能在每个周期启动同类运算</strong>，因为<strong>不同指令会复用内部的执行阶段</strong>。</p>
 <p>例如 P36 中，先发射一条 FP Multiply，再尝试连续发射 FP Add。某些发射时机下，Multiply 与 Add 会在相同周期争用 <code>A</code> 或 <code>R</code> 等阶段，因此即便两条指令<strong>没有 RAW 数据依赖</strong>，也必须推迟 Add 的发射。这是多周期流水线内部的 <strong>Structural Hazard</strong>。</p>
 <p><img alt="alt text" src="assets/image-7.webp" /></p>
+<h2 id="iii-branch-prediction">III. Branch Prediction<a class="headerlink" href="#iii-branch-prediction" title="Permanent link">&para;</a></h2>
+<h3 id="31-branch-prediction-overview">3.1 Branch Prediction Overview<a class="headerlink" href="#31-branch-prediction-overview" title="Permanent link">&para;</a></h3>
+<p>Branch Prediction 的<strong>必要性</strong>：</p>
+<ul>
+<li>Pipelines deeper</li>
+<li>Multiple instruction issue (later): 几乎每个周期都会发生分支跳转，清空流水线 &amp; 重新取更多指令</li>
+<li>Object-oriented programming: 更多难以预测的间接分支</li>
+<li>Dual of Amdahl’s Law: 其他形式的流水线停顿正在得到解决，因此分支延迟在CPI中所占的比例相对更大</li>
+</ul>
+<p><strong>为什么分支预测可以有效</strong>？</p>
+<ul>
+<li>底层算法具有规律性</li>
+<li>被处理的数据具有规律性</li>
+<li>指令序列中的冗余源于人类/编译器思考问题的方式</li>
+</ul>
+<p>Branch Prediction 的类型</p>
+<ul>
+<li><strong>Static Branch Prediction</strong>: 使用先前运行时收集的性能分析数据。分支行为通常呈双峰分布，也就是说，单个分支通常强烈倾向于跳转或不跳转。</li>
+<li><strong>Dynamic Branch Prediction</strong>: 通常比 Static 更有效</li>
+</ul>
+<p>分支预测要解决的两个独立问题：</p>
+<ol>
+<li>预测分支<strong>是否跳转</strong>；</li>
+<li><strong>如果跳转，下一条指令的地址是多少</strong>。</li>
+</ol>
+<h3 id="32-basic-dynamic-branch-prediction">3.2 Basic Dynamic Branch Prediction<a class="headerlink" href="#32-basic-dynamic-branch-prediction" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><strong>Problem: Direction Prediction</strong></p>
+</blockquote>
+<h4 id="321-branch-history-table-bht">3.2.1 Branch History Table (BHT)<a class="headerlink" href="#321-branch-history-table-bht" title="Permanent link">&para;</a></h4>
+<p>BHT:</p>
+<ul>
+<li>存储分支结果 (taken/not taken)</li>
+<li>以最近的分支指令地址为索引：使用分支地址的一部分以减少表项数量</li>
+</ul>
+<p>执行分支指令时</p>
+<ul>
+<li>查表，期望预测结果与上次相同</li>
+<li>从顺序后继地址或目标地址开始取指</li>
+<li>如果预测错误，清空流水线并反转 BHT 中的预测值</li>
+</ul>
+<h4 id="322-1-bit-bht">3.2.2 1-Bit BHT 的缺点<a class="headerlink" href="#322-1-bit-bht" title="Permanent link">&para;</a></h4>
+<p>在两层循环的边界处，会连续预测错误两次，例如：</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>L1:  for (i = 0; i &lt; N; i++) {
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>        for (j = 0; j &lt; M; j++) {
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>            // do something
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>        }
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    }
+</span></code></pre></div>
+<p>导致：</p>
+<p><img alt="alt text" src="assets/image-8.webp" /></p>
+<h4 id="323-2-bit-bht">3.2.3 2-Bit BHT<a class="headerlink" href="#323-2-bit-bht" title="Permanent link">&para;</a></h4>
+<p>仅在连续两次预测错误时才改变预测，本质上就是一个含有几个状态的有限状态机：</p>
+<p><span class="diagram-pair"><img alt="2-Bit BHT FSM" src="../../../assets/diagrams/e5166ccafbb5e4253c1bb967.light.svg" class="diagram-light" loading="lazy" decoding="async" width="760" height="129"><img alt="2-Bit BHT FSM" src="../../../assets/diagrams/226940f42f46c87b21f9c2eb.dark.svg" class="diagram-dark" loading="lazy" decoding="async" width="760" height="129"></span></p>
+<p><strong>仅会在 inner loop 最后一次迭代时预测错误</strong>，在外层循环边界处继续预测跳转（正确），因此在两层循环边界处只会失败一次。</p>
+<h4 id="324-limitation">3.2.4 Limitation<a class="headerlink" href="#324-limitation" title="Permanent link">&para;</a></h4>
+<p><img alt="alt text" src="assets/image-9.webp" /></p>
+<ul>
+<li><strong>X轴</strong>：误预测率，越往左越准。</li>
+<li><strong>Y轴</strong>：SPEC89 基准测试程序。</li>
+<li><strong>图例对比</strong>：<ul>
+<li><strong>深灰色柱子</strong>：4096 entries（4K 个表项），每个 2-bit。</li>
+<li><strong>浅灰色柱子</strong>：Infinite entries（无限个表项），每个 2-bit。</li>
+</ul>
+</li>
+</ul>
+<p><strong>观察结论</strong>：仔细对比深灰和浅灰柱子，会发现大部分程序（如 <code>doduc</code>, <code>spice</code>, <code>eqntott</code>）的误预测率<strong>几乎没有变化</strong>。只有极个别程序（如 <code>gcc</code>，误预测率从 12% 降到了 11%）在扩充表项容量后误预测率降低。<br />
+这就引出了一个结论：<strong>对于基本的 2-bit 预测器，盲目增加表项容量，对于提升准确率的帮助微乎其微</strong>。</p>
+<h5 id="_2">为什么会这样？<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h5>
+<p>既然无限大都没用，说明误差不是表不够存导致的，而是“存储方式”或“预测逻辑”有根本缺陷：</p>
+<ol>
+<li><strong>别名冲突</strong>：就算表无限大（假设有 <span class="arithmatex">\(2^{32}\)</span> 个表项），如果 PC 索引设计得不好，多个不同的分支指令还是会<strong>映射到同一个表项里</strong>。增大表项只能缓解冲突，不能从根本上消除复杂程序中的高频冲突。</li>
+<li>
+<p><strong>“局部历史”的局限性（最致命的原因）</strong>：2-bit 预测器只记录<strong>这条分支指令自己过去的行为</strong>。但很多分支的行为，是<strong>和前面其他分支的结果强相关</strong>的。例如</p>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">}</span><span class="w">  </span><span class="c1">// 分支 A</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">}</span><span class="w">  </span><span class="c1">// 分支 B</span>
+</span></code></pre></div>
+<p>如果 A 分支“跳转”了（说明 x==0），那么 B 分支大概率也会“跳转”。但 <strong>2-bit 局部预测器是瞎的，它看不到 A 发生了什么，它只能看 B 自己过去的表现</strong>。如果 B 刚刚连续几次都没跳，它就会预测 B 不跳，结果错误。</p>
+</li>
+</ol>
+<p>既然增加表项容量（硬件资源堆砌）遇到了瓶颈，架构师们就必须在<strong>算法</strong>上做文章。这就引出了后续更高级的预测器。</p>
+<hr />
+<h3 id="33-correlating-branch-predictor">3.3 Correlating Branch Predictor<a class="headerlink" href="#33-correlating-branch-predictor" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>Look at recent behavior of <strong>other branches (global)</strong> rather than just the branch (local) we are trying to predict.</p>
+</blockquote>
+<h4 id="331-correlation">3.3.1 Correlation 问题的提出<a class="headerlink" href="#331-correlation" title="Permanent link">&para;</a></h4>
+<p>示例：</p>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">aa</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="cm">/* b1 */</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="n">aa</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">bb</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="cm">/* b2 */</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">    </span><span class="n">bb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">aa</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">bb</span><span class="p">)</span><span class="w"> </span><span class="cm">/* b3 */</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">}</span>
+</span></code></pre></div>
+<p>假设 <code>aa</code> 和 <code>bb</code> 初始都不为 2，并且<strong>初始大概率非 0</strong>，且它们每次进入这段代码时，可能被设为 2，也可能保持不变。</p>
+<p><code>b3</code> 是否跳转的逻辑推演：</p>
+<ul>
+<li><strong>情况1</strong>：如果 <code>b1</code> 跳转了（<code>T</code>，<code>aa</code> 被改成0），并且 <code>b2</code> 也跳转了（<code>T</code>，<code>bb</code> 被改成0）。那么此时 <code>aa == bb == 0</code>，<code>b3</code> 的条件 <code>aa != bb</code> 必然为<strong>假</strong>，所以 <strong><code>b3</code> 不跳转 (NT)</strong>。</li>
+<li><strong>情况2</strong>：如果 <code>b1</code> 没跳（<code>aa !=2</code>），且 <code>b2</code> 跳了（<code>T</code>，<code>bb</code> 变成0）。那么 <code>aa != bb</code> 很大概率为<strong>真</strong>，所以 <strong><code>b3</code> 跳转 (T)</strong>。</li>
+<li><strong>情况3</strong>：如果 <code>b1</code> 跳了（<code>T</code>，<code>aa</code> 变0），且 <code>b2</code> 没跳（<code>bb!=2</code>）。同理，<strong><code>b3</code> 跳转 (T)</strong>。</li>
+<li><strong>情况4</strong>：如果 <code>b1</code> 和 <code>b2</code> 都没跳。那 <code>aa</code> 和 <code>bb</code> 还是原来的非 0 值，是否相等不好说，所以 <code>b3</code> 可能 <code>T</code> 也可能 <code>NT</code>。</li>
+</ul>
+<p><strong>痛点在哪里？</strong></p>
+<p>对于 <code>b3</code> 来说，它的行为<strong>完全是受 <code>b1</code> 和 <code>b2</code> 操控的</strong>。如果只用之前的 2-bit 局部预测器，它只看 <code>b3</code> 自己过去是不是跳了，它完全<strong>看不到</strong> <code>b1</code> 和 <code>b2</code> 刚才做了什么。这种因为<strong>其他分支的结果与当前分支强相关</strong>（Correlation）而导致的预测错误，就是引入相关预测器的根本原因。</p>
+<h4 id="332-mn-predictor">3.3.2 (m,n) Predictor<a class="headerlink" href="#332-mn-predictor" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>m</strong>：观察最近 <strong>m</strong> 个分支的历史行为（全局历史）。</li>
+<li><strong>n</strong>：使用 <strong>n-bit</strong> 的预测器（其实就是 n 个比特的饱和计数器，比如 2-bit）。</li>
+</ul>
+<p><strong>硬件组织</strong>方面，最重要的就<strong>两个核心结构</strong>：</p>
+<ul>
+<li><strong>GBHR (Global Branch History Register)</strong>：<strong>全局分支历史寄存器</strong>。<ul>
+<li>它是一个 <span class="arithmatex">\(m\)</span> 位的移位寄存器（Shift Register）。</li>
+<li>每次任何一条分支指令执行完毕（<strong>不管是哪条</strong>），如果跳转了，就在最右边塞入一个 <code>1</code>；如果没跳，塞入一个 <code>0</code>。同时最左边的位挤出去。</li>
+</ul>
+</li>
+<li><strong>PHT (Prediction History Table)</strong>：预测历史表。<ul>
+<li><strong>index 构成</strong>：<strong>“分支指令 PC 的低位（当然，要除去 offset）+ GBHR”</strong> 拼接。可以理解为，<strong>PHT 记录 <span class="arithmatex">\(2^{K}\)</span> 条分支指令，每个分支指令有一个子表</strong>，子表的大小就是 <span class="arithmatex">\(2^{m}\)</span>。</li>
+<li>每个 Entry 存放着一个 <span class="arithmatex">\(n\)</span>-bit 的饱和计数器。</li>
+</ul>
+</li>
+</ul>
+<p><strong>容量大小分析</strong>：考虑 GBHR 记录前 <span class="arithmatex">\(m\)</span> 个分支指令的历史，PHT 最多维护 <span class="arithmatex">\(2^{k}\)</span> 条分支指令的信息，那么整个 PHT 的大小通常是 <span class="arithmatex">\(n\times 2^{m+k}\)</span> 左右。</p>
+<p><strong>工作流程</strong>：</p>
+<ol>
+<li>Pipeline 遇到一条分支指令，提取当前 PC 和 GBHR。</li>
+<li>把 PC（的一部分，例如：<code>pc[2+k-1:2]</code>）和 GBHR <strong>拼接</strong>（或异或）作为<strong>索引（Index）</strong>，去查 PHT 表。</li>
+<li>查表拿到一个 <span class="arithmatex">\(n\)</span>-bit 的值。</li>
+<li>通过 decode 逻辑（比如最高位为 1 预测 Taken，0 预测 NT）输出预测结果。</li>
+<li>当这条分支实际执行后，更新 GBHR（移入新结果），并更新 PHT 对应表项的计数器。</li>
+</ol>
+<h4 id="333-mn-predictor">3.3.3 (m,n) Predictor 工作示例<a class="headerlink" href="#333-mn-predictor" title="Permanent link">&para;</a></h4>
+<p>依旧考虑如下这段代码:</p>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">aa</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="cm">/* b1 */</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">bb</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="cm">/* b2 */</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">aa</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">bb</span><span class="p">)</span><span class="w"> </span><span class="cm">/* b3 */</span>
+</span></code></pre></div>
+<p><strong>设定前提</strong>：</p>
+<ul>
+<li>m=2, n=2, k=2</li>
+<li>PHT 表项初始状态全为 <code>00</code></li>
+<li>GHBR 初始状态为 <code>00</code></li>
+<li><code>b1</code>, <code>b2</code>, <code>b3</code> 的 PC 对应低位区段分别是 <code>01</code>, <code>10</code>, <code>11</code></li>
+<li>
+<p><strong>查表规则（简化的 Index 计算）</strong>：索引 = <code>PC低位拼接GBHR</code>。</p>
+</li>
+<li>
+<p><strong>步骤 1：执行指令 b1</strong></p>
+<ul>
+<li><strong>当前状态</strong>：GBHR = <code>00</code></li>
+<li><strong>预测 b1</strong>：拿 <code>PC=01</code> 和 <code>GBHR=00</code> 拼接，索引为 <code>0100</code>，查表发现是 <code>00</code>，Decoder 预测 b1 <strong>不跳转</strong>。</li>
+<li><strong>实际结果</strong>：假设 b1 实际是 <strong>跳转</strong>。</li>
+<li><strong>更新硬件</strong>：<ol>
+<li>更新 PHT：把索引 <code>0100</code> 处的计数器从 <code>00</code> 加 1，变成 <code>01</code>（弱跳转）。</li>
+<li>更新 GBHR：将 <code>1</code> 移入，GBHR 变成 <strong><code>01</code></strong>。</li>
+</ol>
+</li>
+<li><strong>步骤 2：执行指令 b2</strong></li>
+<li><strong>当前状态</strong>：GBHR = <code>01</code></li>
+<li><strong>预测 b2</strong>：拿 <code>PC=10</code> 和 <code>GBHR=01</code> 拼接，索引为 <code>1001</code>，查表发现是 <code>00</code>，预测 b2 <strong>不跳转</strong>。</li>
+<li><strong>实际结果</strong>：假设 b2 实际也是 <strong>跳转</strong>。</li>
+<li><strong>更新硬件</strong>：<ol>
+<li>更新 PHT：把索引 <code>1001</code> 处的计数器加 1，变成 <code>01</code>。</li>
+<li>更新 GBHR：将 <code>1</code> 移入，GBHR 变成 <strong><code>11</code></strong>。</li>
+</ol>
+</li>
+<li><strong>步骤 3：执行指令 b3</strong></li>
+<li><strong>当前状态</strong>：GBHR = <code>11</code></li>
+<li><strong>预测 b3</strong>：拿 <code>PC=11</code> 和 <code>GBHR=11</code> 拼接，索引为 <code>1111</code>，查表发现是 <code>00</code>。Decoder 预测 b3 <strong>不跳转</strong>。</li>
+<li><strong>实际结果</strong>：根据 <code>aa=0, bb=0</code>，<code>aa != bb</code> 为假，b3 实际应该是 <strong>不跳转</strong>。</li>
+<li><strong>结果</strong>：预测成功。</li>
+<li><strong>更新硬件（吃一堑长一智）</strong>：</li>
+<li>更新 PHT：把索引 <code>1111</code> 处的计数器<strong>加 1</strong>，从 <code>00</code> 变成 <code>01</code>（开始<strong>倾向于跳转</strong>）。</li>
+<li>更新 GBHR：将 <code>0</code> 移入，GBHR 变成 <strong><code>10</code></strong>。</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p>上述示例只演示了一次分支指令的迭代，还没有体现记录“全局”分支指令历史的优势。<br />
+不过，通过上面的分析，我们可以发现，最终虽然 b3 指令修改了其饱和计数器，但是也只是修改了 <code>index=1111</code> 这一个<strong>局部</strong>表项，它还有其他三个表项 <code>1100</code>, <code>1101</code>, <code>1110</code> 的饱和计数器依旧保持着 <code>00</code>——这直接体现了，b3 <strong>在不同的全局历史下，未来可能有不同的预测结果</strong>。</p>
+</blockquote>
+<h4 id="334-correlating-predictor">3.3.4 Correlating Predictor 的缺陷<a class="headerlink" href="#334-correlating-predictor" title="Permanent link">&para;</a></h4>
+<p>PHT 总容量达到：<span class="arithmatex">\(n\times 2^{k+m}\)</span>！</p>
+<p>如果：</p>
+<ul>
+<li><span class="arithmatex">\(k=10\)</span>，记录 1024 条分支指令；</li>
+<li><span class="arithmatex">\(m=16\)</span>，记录最近 16 条分支指令的结果；</li>
+<li><span class="arithmatex">\(n=2\)</span>，每个表项 2-bit 饱和计数器。</li>
+</ul>
+<p>那么总容量就是：<span class="arithmatex">\(2 \times 2^{10+16} = 2 \times 2^{26} = 134,217,728\)</span> bits，约为 <strong>16MB</strong>。这在芯片上简直是灾难，会严重挤占 Cache 的面积，功耗也难以承受。</p>
+<blockquote>
+<p>Gshare Predictor 解决了这种功耗和面积爆炸的问题。</p>
+</blockquote>
+<h4 id="335-correlating-predictor">3.3.5 Correlating Predictor 的实际预测效果<a class="headerlink" href="#335-correlating-predictor" title="Permanent link">&para;</a></h4>
+<p><img alt="alt text" src="assets/image-10.webp" /></p>
+<ul>
+<li><strong>深灰色（4096 entries, 2-bit）</strong>：之前学的普通 2-bit 预测器，只记录自身历史。</li>
+<li><strong>中灰色（Unlimited entries, 2-bit）</strong>：无限大容量的普通预测器，不存在表项冲突。</li>
+<li><strong>浅灰色（1024 entries, (2,2)）</strong>：看 2 位全局历史、用 2-bit 计数器的预测器。<strong>它的总容量较小</strong>（大约只有 1KiB 级别）。</li>
+</ul>
+<p><strong>显著的结论</strong>：</p>
+<p>观察 <code>eqntott</code>（误预测率从 18% 降到了 6%）和 <code>li</code>（从 10% 降到了 5%）等程序。<strong>仅仅 1024 个表项的 (2,2) 预测器，准确率竟然吊打无限表项的普通 2-bit 预测器！</strong></p>
+<blockquote>
+<p><em>这证明了：利用全局上下文带来的收益，远大于单纯砸钱（增加 SRAM 容量）。</em></p>
+</blockquote>
+<h4 id="336-variants">3.3.6 Variants<a class="headerlink" href="#336-variants" title="Permanent link">&para;</a></h4>
+<p>通过之前的分析，我们实则看出 (m, n) Predictor 提出了一个通用框架：<strong>两级预测器（Two-Level Predictor）</strong>。</p>
+<ul>
+<li><strong>1st level (第一级)</strong>：负责产生“上下文”。是<strong>全局历史</strong>（Global History Register, GHR），还是<strong>局部历史</strong>（Local History Register, LHR）？</li>
+<li><strong>2nd level (第二级)</strong>：<strong>PHT 表</strong>，根据前面的“上下文”来查表预测。</li>
+</ul>
+<p>但我们要怎么把 <strong>分支指令的 PC</strong> 和 <strong>第一级产生的上下文（历史）</strong> 结合起来去查 PHT 呢？这就有了下面三种不同的硬件实现方案：</p>
+<p><img alt="alt text" src="assets/image-11.webp" /></p>
+<h5 id="1-gshare">(1) Gshare<a class="headerlink" href="#1-gshare" title="Permanent link">&para;</a></h5>
+<ul>
+<li><strong>结构</strong>：GR（全局历史寄存器）和 PC，两个信号进入一个 <strong>XOR</strong>，计算的结果作为 PHT 寻址的索引。</li>
+<li><strong>解决了什么痛点</strong>：如果我们用“拼接”，表的大小是 <span class="arithmatex">\(2^{m+n}\)</span>。而 Gshare 把 PC 和 GR 做按位异或，<strong>输出的地址位宽依然是 <span class="arithmatex">\(n\)</span> 位</strong>（<strong>假设 PC 是 n 位，GR 也是 n 位</strong>）。</li>
+<li><strong>优势</strong>：面积瞬间缩小，而且异或操作把 PC 和历史打散了，极大降低了不同 PC 之间发生“别名冲突”的概率。这是现代 CPU 非常常用的基础预测器。</li>
+</ul>
+<h5 id="2-gselect">(2) Gselect<a class="headerlink" href="#2-gselect" title="Permanent link">&para;</a></h5>
+<ul>
+<li><strong>结构</strong>：GR 和 PC 直接<strong>拼接</strong>在一起，形成 <span class="arithmatex">\(m+n\)</span> 位的地址去查 PHT。即我们之前推演的 (m,n) 预测器的标准硬件实现。</li>
+<li><strong>缺点</strong>：<strong>面积膨胀极快</strong>。而且这种直接拼接的寻址方式，会导致拥有相同历史后缀的不同 PC 很容易映射到 PHT 的同一块区域，冲突率较高。</li>
+</ul>
+<h5 id="3-local-pag">(3) Local, PAg<a class="headerlink" href="#3-local-pag" title="Permanent link">&para;</a></h5>
+<ul>
+<li><strong>结构</strong>：它由两部分组成，<ul>
+<li><code>Per-addr BHR table</code>：索引是分支指令的 PC 低位，表项是<strong>这条分支指令自己的局部历史（LHR），<span class="arithmatex">\(k\)</span> 位</strong>。</li>
+<li><code>Global PHT</code>：由全局共享的 PHT，索引是 <code>LHR</code> 的值，表项是一个 <span class="arithmatex">\(n\)</span>-bit 的饱和计数器。</li>
+</ul>
+</li>
+<li><strong>工作原理</strong>：<ol>
+<li>根据 <code>Addr(B)</code>（分支指令的 PC）去查 <code>Per-addr BHR table</code>。找到<strong>当前分支指令自己的局部历史</strong>。（比如 <code>b3</code> 自己过去几次跳没跳）。</li>
+<li>拿出这个局部历史（k 位），去查右边的 <code>Global PHT</code>，得到跳转预测结果。</li>
+</ol>
+</li>
+<li><strong>为什么叫 PAg？</strong> Per-address Global history。虽然名字里有 Global，但它的第一级实际上是用<strong>每条指令各自的局部历史</strong>。这在处理那些“只跟自己过去有关”的复杂循环时，效果极好。</li>
+</ul>
+<div class="admonition example">
+<p class="admonition-title">PAg 工作示例</p>
+<p>假设我们有两条分支指令，PC 地址分别是 <code>Addr_A</code> 和 <code>Addr_B</code>。<br />
+设定第一级历史长度 <span class="arithmatex">\(k=2\)</span>（记录最近 2 次的行为）。PHT 中每个表项是 2-bit 计数器（初始 <code>00</code> 强不跳转）。</p>
+<p><strong>场景：</strong><br />
+*   <code>Addr_A</code> 是一个 <code>for</code> 循环，模式非常规律：<strong>跳 → 跳 → 不跳</strong> 循环。<br />
+*   <code>Addr_B</code> 是一个 <code>if-else</code>，行为不规律。</p>
+<p><strong>步骤推演</strong>：</p>
+<ul>
+<li>
+<p><strong>Step 1. 预测 <code>Addr_A</code></strong>：</p>
+<ul>
+<li>查第一级表，发现 <code>Addr_A</code> 的历史模式是 <code>11</code>（上次和上上次都是跳转）。</li>
+<li>把这个 <code>11</code> 作为索引，去查第二级 Global PHT。</li>
+<li>假设 PHT 中 <code>11</code> 对应的计数器是 <code>10</code>，于是预测：<strong>跳转</strong>。</li>
+<li>实际执行：<code>Addr_A</code> 跳转了。</li>
+<li><strong>更新</strong>：<ol>
+<li><code>Addr_A</code> 的第一级历史寄存器左移一位，最右边补入 <code>1</code>，变成 <code>11</code>（或者按移位规则变成 <code>11</code>）。</li>
+<li>PHT 中索引 <code>11</code> 对应的计数器加一，变成 <code>11</code>。</li>
+</ol>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Step 2. 预测 <code>Addr_B</code></strong>：</p>
+<ul>
+<li>假设此时处理器正好执行到 <code>Addr_B</code>。查第一级表，发现 <code>Addr_B</code> 最近 2 次的历史也是 <code>11</code>。</li>
+<li>用 <code>11</code> 去查第二级 Global PHT。<strong>注意，这里 <code>Addr_A</code> 和 <code>Addr_B</code> 共享了 PHT 的同一个表项！</strong></li>
+<li>刚刚 <code>Addr_A</code> 让 PHT 中 <code>11</code> 变成了 <code>11</code>，所以预测 <code>Addr_B</code> 也跳转。</li>
+</ul>
+</li>
+<li>
+<p><strong>Step 3. 关键点（为什么叫 PAg）</strong>：</p>
+<ul>
+<li>如果 <code>Addr_B</code> 实际上没跳转，那么第一级 <code>Addr_B</code> 的<strong>局部历史会更新为 <code>10</code></strong>。</li>
+<li>下一次 <code>Addr_B</code> 再次执行时，查第一级得到 <code>10</code>，去查 PHT 的 <code>10</code> 索引，它就<strong>不会因为刚才“模式为 11”的错误而继续犯错了</strong>。</li>
+</ul>
+</li>
+</ul>
+</div>
+<hr />
+<h3 id="34-more-about-globallocal-predictor">3.4 More about Global/Local Predictor<a class="headerlink" href="#34-more-about-globallocal-predictor" title="Permanent link">&para;</a></h3>
+<p>Global Predictor 和 Local Predictor 各自擅长捕捉不同类型的规律，这也是 Tournament Predictor 将两者结合的主要动机。</p>
+<ul>
+<li>Global Predictor（如 Gshare）：更擅长<strong>利用不同分支之间的相关性</strong>（Inter-Branch Correlation）。</li>
+<li>Local Predictor（如采用 LHR + PHT 的两级预测器）：更擅长识别<strong>某条分支自身反复出现的执行模式</strong>（Per-Branch Pattern），即使其他分支的行为不规律。</li>
+</ul>
+<h4 id="341-global-predictor">3.4.1 Global Predictor: 捕捉不同分支之间的相关性<a class="headerlink" href="#341-global-predictor" title="Permanent link">&para;</a></h4>
+<p>考虑如下案例：</p>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">volatile</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="c1">// 假设 input[i] 是独立随机数，正数与非正数的概率各为 50%。</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">N</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">input</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w">       </span><span class="c1">// Branch B1</span>
+</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="w">        </span><span class="n">a</span><span class="o">++</span><span class="p">;</span>
+</span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>
+</span><span id="__span-12-10"><a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w">      </span><span class="c1">// Branch B2</span>
+</span><span id="__span-12-11"><a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a><span class="w">        </span><span class="n">b</span><span class="o">++</span><span class="p">;</span>
+</span><span id="__span-12-12"><a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>一眼便能看出：<strong>B1 和 B2 是互斥的</strong>，即：若 B1 跳转/不跳转，那么 B2 一定不跳转/跳转。</p>
+<ol>
+<li><strong>对于 Local Predictor</strong>: 假设我们使用最普通的 2-bit BHT，那么 <strong>B2 的预测只取决于其自身以往的 Taken / Not Taken 情况</strong>。但由于 input[i] 随机，因此 B2 的历史结果也是随机的：<code>B2: T NT NT T T NT T NT ...</code>，不存在稳定规律，预测准确率约为 50%。即使使用 PAp 也无济于事。</li>
+<li><strong>对于 Global Predictor</strong>: 我们以 <strong>(1, 2) Gselect Predictor</strong> 为例：<ul>
+<li>如果 B1 Taken，那么来到 B2 时，此时的 <code>GBHR = 1</code>，并且实际 B2 Not Taken，这一结果会<strong>反复写入 PHT 的 B2 子表的 <code>index = 1</code> 处</strong>；</li>
+<li>如果 B1 Not Taken，那么来到 B2 时，此时的 <code>GBHR = 0</code>，并且实际 B2 Taken，这一结果会<strong>反复写入 PHT 的 B2 子表的 <code>index = 0</code> 处</strong>；</li>
+<li>久而久之，B2 的 PHT 子表会形成一个稳定的模式：遇到 B2 分支时，<strong>只要 <code>GHBR = 1</code> 就预测 Not Taken，<code>GBHR = 0</code> 就预测 Taken，最终 B2 的预测准确率可以达到 100%</strong>。</li>
+</ul>
+</li>
+</ol>
+<p>这就是 Global Predictor 的强大之处：<strong>分支本身的历史可能毫无规律，但其他分支的执行结果能够提供强预测信息</strong>。</p>
+<h4 id="342-local-predictor">3.4.2 Local Predictor: 捕捉某条分支自身的周期性模式<a class="headerlink" href="#342-local-predictor" title="Permanent link">&para;</a></h4>
+<p>在给出 Local Predictor 的应用案例之前，我们先展开一下什么是 Local Predictor。</p>
+<p>我们回到 PAg：PAg 中的三个字符分别代表：</p>
+<ul>
+<li><strong>P (Per-address)</strong>: 第一级为每条静态分支维护独立的 Branch History Register（BHR / LHR）。</li>
+<li><strong>A (Adaptive)</strong>: 采用两级自适应预测机制。</li>
+<li><strong>g (Global)</strong>: 第二级 Pattern History Table（PHT）由所有分支共享。</li>
+</ul>
+<p>事实上，有如下不同的组合：</p>
+<table>
+<thead>
+<tr>
+<th>架构</th>
+<th>第一级 History</th>
+<th>第二级 PHT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GAg</td>
+<td>全局共享 GHR</td>
+<td>全局共享</td>
+</tr>
+<tr>
+<td>PAg</td>
+<td>每条分支独立 LHR</td>
+<td>全局共享</td>
+</tr>
+<tr>
+<td>PAp</td>
+<td>每条分支独立 LHR</td>
+<td>每条分支独立 PHT</td>
+</tr>
+</tbody>
+</table>
+<p>因此，PAg 的准确定位应该是：<strong>一种基于局部分支历史、但共享预测计数器资源的两级预测器</strong>。</p>
+<p>因此，虽然 PAg 仍被归于 Local Predictor，但是每条分支的最终预测结果还是会<strong>受到其他分支的影响</strong>。</p>
+<blockquote>
+<p>例如，在 PAg 中，假设两条分支指令 B0 和 B1，每次执行到这两条分支指令是，LHR 都是 <code>101</code>，那么它们都会去<strong>查 PHT 的同一个表项</strong>（索引为 <code>101</code>）。如果 B0 在 <code>LHR = 101</code> 时通常 Taken，而 B1 在相同历史下通常 Not Taken，那么：</p>
+<p>B0 执行时，会推动计数器向 Strongly Taken 变化；<br />
+B1 执行时，又可能推动同一个计数器向 Strongly Not Taken 变化；</p>
+<p><strong>两条分支反复更新同一表项，预测器就难以稳定学习 B0/B1 的规律</strong>。这就是 <strong>Destructive Aliasing（破坏性别名冲突）</strong>。</p>
+</blockquote>
+<p>而 PAp 不会存在这个问题：在 PAp 中，每条分支指令不仅有自己<strong>独立的历史寄存器（第一级）</strong>，而且还有自己<strong>独立的 PHT 子表（第二级）</strong>。这样，B0 和 B1 的预测结果就不会互相干扰。</p>
+<p>现在，我们再来看适合 Local Predictor 的一个应用场景实例：</p>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">volatile</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">sum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="c1">// 假设三个 noise 数组中的最低位相互独立，且均匀随机。</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">N</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">i</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w">    </span><span class="c1">// Branch B0</span>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="w">        </span><span class="n">sum</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>
+</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">noise1</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w">   </span><span class="c1">// Branch B1</span>
+</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="w">        </span><span class="n">sum</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+</span><span id="__span-13-10"><a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a>
+</span><span id="__span-13-11"><a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">noise2</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w">   </span><span class="c1">// Branch B2</span>
+</span><span id="__span-13-12"><a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a><span class="w">        </span><span class="n">sum</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+</span><span id="__span-13-13"><a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a>
+</span><span id="__span-13-14"><a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">noise3</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w">   </span><span class="c1">// Branch B3</span>
+</span><span id="__span-13-15"><a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a><span class="w">        </span><span class="n">sum</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">8</span><span class="p">;</span>
+</span><span id="__span-13-16"><a id="__codelineno-13-16" name="__codelineno-13-16" href="#__codelineno-13-16"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>对于 B0，它的执行结果具有严格的周期性：<code>T T T NT | T T T NT | ...</code>，因此<strong>只要 Local Predictor 能够学习到这个 Pattern</strong>，它就可以预测得非常准确。而 B1、B2、B3 则是随机的。</p>
+<ol>
+<li><strong>对于 Global Predictor</strong>：如果 GHR 长度比较短，例如只有 3 bit，那么<strong>每次执行到 B0 时，GHR 中记录的大多是上一轮 B1、B2、B3 的随机执行结果</strong>（具体取决于长度和循环分支）。因此，它无法有效识别 B0 自身的周期性。</li>
+<li><strong>对于 Local Predictor</strong>：<strong>以 PAp 为例</strong>，它只关心 B0 自身的历史结果，因此可以<strong>很快学习到 B0 的周期性模式</strong>。具体来说，我们同样假设 <code>LHR</code> 长度为 3：<ul>
+<li>每次遇到 <code>LHR = 111</code>，实际结果是 Not Taken，写入PHT B0 子表的表项：<code>PHT[B0][111]=0</code>；</li>
+<li>每次遇到 <code>LHR = 110</code>，实际结果是 Taken，写入PHT B0 子表的表项；<code>PHT[B0][110]=1</code>；</li>
+<li>每次遇到 <code>LHR = 101</code>，实际结果是 Taken，写入PHT B0 子表的表项：<code>PHT[B0][101]=1</code>；</li>
+<li>每次遇到 <code>LHR = 011</code>，实际结果是 Taken，写入PHT B0 子表的表项：<code>PHT[B0][011]=1</code>。</li>
+<li>久而久之，B0 预测的准确率就会达到 100%，整个期间没有受到 B1、B2、B3 的随机行为干扰。</li>
+</ul>
+</li>
+</ol>
+<p>上述的效果是在 PAp 中实现的，但对于 PAg 来说不一定能达到这样的效果——它需要一个无关分支指令更少、更加干净的环境，或者增大 LHR 长度。</p>
+<p>例如，如果我们采用 PAg 并且仍然固定 LHR 长度为 3，那么每次遇到 B0 指令时，LHR 中记录的历史虽然还是 B0 自身的历史，但是<strong>访问的 Global PHT 中的表项很可能已经受到了 B1-B3 的污染</strong>，也就是说：</p>
+<ul>
+<li><code>B0</code> 关心 Global PHT 中 <code>index = 111, 110, 101, 011</code> 的预测结果</li>
+<li><code>B1~B3</code> <strong>也可能修改这些索引的结果</strong>。</li>
+</ul>
+<p>这叫做 <strong>PHT Aliasing（表项别名冲突）</strong>。</p>
+<p>但是，这也<strong>不意味着 PAg 一定没有用，或者说一定会受到无关分支指令的干扰</strong>。这里最重要的不是 Global PHT 的全部表项，<strong>而是 Global PHT 中，符合目标分支指令历史 Pattern 的表项</strong>。</p>
+<blockquote>
+<p>例如，在上述案例中，如果 B1-B3 分支的实际跳转结果不是完全随机的，而是倾向于避开 B0 关心的那几个 Pattern: <code>111, 110, 101, 011</code>，这样，B1-B3 在修改 Global PHT 时就可能倾向于少去修改 B0 关心的表项，从而降低对 B0 预测效果的影响。</p>
+</blockquote>
+<div class="admonition question">
+<p class="admonition-title">PAg vs PAp</p>
+<p>如果 PAg 经常收到其他分支指令的影响，那么为什么不全部采用 PAp，还要用 PAg？</p>
+<p>根本原因是 <strong>Hardware Cost</strong>。</p>
+<p>假设有 <span class="arithmatex">\(2^{k}\)</span> 条静态分支，每条分支使用 <span class="arithmatex">\(m\)</span>-bit LHR，每个 PHT 表项采用 <span class="arithmatex">\(n\)</span>-bit 饱和计数器。忽略 Tag、替换逻辑和其他辅助存储，理论上：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>PAg</th>
+<th>PAp</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LHR</td>
+<td><span class="arithmatex">\(2^{k}m\)</span> bit</td>
+<td><span class="arithmatex">\(2^{k}m\)</span> bit</td>
+</tr>
+<tr>
+<td>PHT</td>
+<td><span class="arithmatex">\(2^{m}n\)</span>  bit</td>
+<td><span class="arithmatex">\(2^{k+m}n\)</span> bit</td>
+</tr>
+</tbody>
+</table>
+<p>PAp 的 PHT 开销会<strong>随分支指令索引位数指数增长</strong>，而 PAg 则只需要一个共享的 PHT。</p>
+<p>因此，<strong>PAg 是一种以更小硬件成本获得局部模式预测能力的折中方案</strong>。这也是它具有研究价值的原因。</p>
+</div>
+<h3 id="35-hybrid-branch-predictors">3.5 Hybrid Branch Predictors<a class="headerlink" href="#35-hybrid-branch-predictors" title="Permanent link">&para;</a></h3>
+<p>如果我们<strong>即想要获得 Global Predictor 捕捉分支指令间关系的能力，又想要获得 Local Predictor 捕捉单条分支指令自身 Pattern 的能力</strong>，又该如何做？</p>
+<p>我们很难直接实现一块有如此智能分辨能力的 Predictor，既然如此，我们直接在 CPU 里<strong>同时装下 Global Predictor 和 Local Predictor 不久完事了？！</strong></p>
+<p>这便是 Tournament Predictor，在芯片里同时放两个预测器，再加一个“裁判（Selector）”，<strong>动态决定当前该听谁的</strong>。</p>
+<h4 id="351-tournament-predictor">3.5.1 Tournament Predictor<a class="headerlink" href="#351-tournament-predictor" title="Permanent link">&para;</a></h4>
+<p>Tournament: <strong>用选择器组合多个预测器</strong>。</p>
+<ul>
+<li>为每一条分支指令准备一个“指标”，记录哪个预测器对它最准。（注意：这意味着选择器本身也是一张表）。</li>
+<li>通过一个 2-bit 饱和计数器选择当前使用的预测器。只有当当前<strong>最信任的预测器连续错两次，裁判才会“叛变”</strong>，去相信另一个预测器。</li>
+<li>希望在不同的上下文场景下，选出最合适的那个专家。</li>
+</ul>
+<p>示例：</p>
+<p><img alt="alt text" src="assets/image-12.webp" /></p>
+<p>这个“裁判”就是一个包含 4 个状态的有限状态机：</p>
+<ul>
+<li>椭圆代表状态，即当前选择相信哪个状态机以及相信程度</li>
+<li>箭头上的标签 <code>a/b</code> 代表上一轮预测的结果：a 是 Predictor 1 的结果，b 是 Predictor 2 的结果。<strong>1 代表预测正确，0 代表预测错误</strong>。那么很自然，状态转移路径就应该服从如下规则：<ul>
+<li><code>a/b = 1/0</code>: 沿着 Predictor 1 的方向转移状态</li>
+<li><code>a/b = 0/1</code>: 沿着 Predictor 2 的方向转移状态</li>
+<li><code>a/b = 1/1 或者 0/0</code>: 保持当前状态</li>
+</ul>
+</li>
+</ul>
+<p><strong>为什么要这样设计？</strong></p>
+<p><strong>假设场景</strong>：</p>
+<ul>
+<li>程序 A 里有一个 <code>for(i=0; i&lt;100; i++)</code> 循环。Local Predictor 靠着追踪自己的历史，预测得完美无缺，Global Predictor 因为被其他分支干扰，经常出错。<ul>
+<li>裁判行为：对于这条指令，选择器会<strong>很快倒向 Local Predictor，并把状态锁定在“强烈信任 Local”</strong>。</li>
+</ul>
+</li>
+<li>程序 B 里有一段复杂的 <code>if-else</code> 依赖。Global Predictor 如鱼得水，Local Predictor 完全找不到规律。<ul>
+<li>裁判行为：选择器会<strong>倒向 Global Predictor</strong>。</li>
+</ul>
+</li>
+</ul>
+<p><strong>代价就是极其昂贵</strong>。</p>
+<ul>
+<li>Area：不仅要维护 <strong>Local 的 BHR 表 + Local 的 PHT</strong>，还要维护 <strong>Global 的 GHR + Global 的 PHT</strong>，最后还要加上<strong>一张庞大的 Choice PHT</strong>。</li>
+<li>Power：每个周期，<strong>两个预测器同时在计算</strong>，Choice 表也在读。</li>
+<li>Latency：<strong>多了一级查表逻辑</strong>（先查裁判表，再选专家的结果，或者两个专家并行算，最后由裁判 MUX 选）。</li>
+</ul>
+<p>但是现代 CPU 仍然都在用，因为分支预测失败带来的流水线 Flush 代价实在太大了（动辄十几个甚至几十个周期），如果能把准确率从 90% 提升到 95%，用几百万个晶体管换回 5% 的性能提升，在架构师眼里是绝对划算的买卖。</p>
+<h4 id="352-example-alpha-21264">3.5.2 Example: Alpha 21264<a class="headerlink" href="#352-example-alpha-21264" title="Permanent link">&para;</a></h4>
+<p>Alpha 21264（诞生于 1998 年）是计算机体系结构教科书上绕不开的神U。它的分支预测器极其豪华且经典。下图其中的 Tournament Predictor：</p>
+<p><img alt="alt text" src="assets/image-13.webp" /></p>
+<blockquote>
+<p>引用自: R. E. Kessler, E. J. McLellan and D. A. Webb, "The Alpha 21264 microprocessor architecture," Proceedings International Conference on Computer Design. VLSI in Computers and Processors (Cat. No.98CB36273), Austin, TX, USA, 1998, pp. 90-95, </p>
+</blockquote>
+<p>我们逐一拆解：</p>
+<ol>
+<li><strong>选择器</strong><ul>
+<li><strong>硬件配置</strong>：4K（4096）个表项，每个是 <strong>2-bit 饱和计数器</strong>。</li>
+<li><strong>作用</strong>：用 PC 的低位（<strong>共 12 位</strong>）去索引。记录对于某条特定的分支指令，到底该听 Global 的还是 Local 的。</li>
+</ul>
+</li>
+<li><strong>Global predictor</strong><ul>
+<li><strong>第一级 GBHR</strong>：长度 12 位，记录最近 12 条分支的历史</li>
+<li><strong>第二级 PHT</strong>：4K 表项，每个 <strong>2-bit</strong> 计数器。这里的 4K 个表项的索引位数为 12，<strong>刚好对应分支指令 PC 的低 12 位</strong>。</li>
+<li><strong>特点</strong>：这就是我们之前学的Correlating Predictor（本质上是 Gselect/Gshare 的变体），极其擅长捕捉跨指令的复杂逻辑。</li>
+</ul>
+</li>
+<li><strong>Local predictor</strong><ul>
+<li><strong>第一级 LHR</strong>：1K 个表项，对应 1024 条分支指令槽位。每个表项存 10-bit。这 10-bit 记录了这条指令<strong>最近 10 次</strong>的跳转结果。</li>
+<li><strong>第二级 PHT</strong>：<strong>1K 表项（对应 LHR 中表记录 10 位历史），每个表项是 3-bit 饱和计数器</strong>。用上面那 10-bit 的历史当索引去查表，得出最终的局部预测结果。</li>
+<li><strong>细节</strong>：为什么这里是 <strong>3-bit</strong> 而不是 2-bit？因为引入 10 位历史后，状态空间极大，3-bit 计数器（有 8 个状态）能提供更强的“滞后性”和更高的置信度，避免偶尔的噪音导致预测翻转。</li>
+</ul>
+</li>
+</ol>
+<p>这一 Tournament Predictor 的硬件开销高达 29K bits:</p>
+<ul>
+<li>Chooser：<span class="arithmatex">\(4K \times 2 = 8K\)</span> bits</li>
+<li>Global Predictor：<span class="arithmatex">\(4K \times 2 = 8K\)</span> bits</li>
+<li>Local Predictor/LHR：<span class="arithmatex">\(1K \times 10 = 10K\)</span> bits</li>
+<li>Local Predictor/PHT：<span class="arithmatex">\(1K \times 3 = 3K\)</span> bits</li>
+<li><strong>总计 = 29K bits</strong>。通常 SRAM 的每 bit 大约是 6 个晶体管。<span class="arithmatex">\(29K \times 6 \approx 174,000\)</span>。因此开销大约是 <strong>180K 晶体管</strong>。在 1998 年的工艺下，这已经是一个<strong>相当可观的面积了</strong>，但就是如此多的资源开销换来了性能提升。</li>
+</ul>
+<h4 id="353-peformance">3.5.3 Peformance<a class="headerlink" href="#353-peformance" title="Permanent link">&para;</a></h4>
+<p><img alt="alt text" src="assets/image-14.webp" /></p>
+<ul>
+<li>Local 2-bit predictors：传统的局部预测器。无论怎么增加容量，错误率死死卡在 ~7%。这就是我们前面说的：<strong>算法不行，堆硬件没用</strong>。</li>
+<li>Correlating predictors：错误率降到了 ~3.5%，效果显著，但也很快遇到了瓶颈。</li>
+<li>Tournament predictors：错误率进一步降到了 ~2.5%，它<strong>比相关预测器又降低了近 30% 的绝对错误率</strong>！</li>
+</ul>
+<blockquote>
+<p>注：<strong>饱和效应（Saturation）</strong>：X轴在 32 到 128 之间时，所有预测器的错误率曲线都变得平缓了。这意味着单纯做大 PHT 表的收益递减极快。</p>
+</blockquote>
+<h4 id="354-tage-predictor">3.5.4 TAGE Predictor<a class="headerlink" href="#354-tage-predictor" title="Permanent link">&para;</a></h4>
+<p>结构示例：</p>
+<p><img alt="alt text" src="assets/image-15.webp" /></p>
+<p>几乎所有的高性能 CPU（如 Intel Core 系列、AMD Zen 系列、ARM Cortex-A/X 系列）都在使用它或它的变体。</p>
+<ol>
+<li><strong>GE：Geometric history</strong><ul>
+<li><strong>痛点</strong>：之前的预测器通常只用<strong>一个固定长度</strong>的全局历史（比如最近 12 次）。但程序的行为是复杂的，有些分支只受最近 2 次影响，有些分支可能受最近 50 次影响。如果统一用同一个长度，注定无法兼顾。</li>
+<li><strong>TAGE 的解法</strong>：同时使用<strong>多种不同长度</strong>的历史。Slide 里写了 <code>(1, 2, 4, 8, ...)</code>，这就是几何级数。<ul>
+<li><code>h[0:L(1)]</code> 代表长度 L1 的历史（比如 1 位）。</li>
+<li><code>h[0:L(2)]</code> 代表长度 L2 的历史（比如 2 位）。</li>
+<li>一直到 <code>h[0:L(4)]</code> 代表极长的历史（比如 64 位甚至几百位）。</li>
+</ul>
+</li>
+<li><strong>意义</strong>：使得 Predictor 同时拥有短期、中期、长期记忆。<strong>长历史表能捕捉极远距离的相关性（比如大循环），短历史表能适应局部的快速变化。</strong></li>
+</ul>
+</li>
+<li><strong>TA：Tag</strong><ul>
+<li><strong>痛点</strong>：Gshare 的 PHT, PAg 的 LHR / PHT 都是<strong>共享表</strong>，不同分支指令可能会<strong>映射到同一个表项，导致冲突</strong>。</li>
+<li><strong>TAGE 的解法</strong>：引入 <strong>Tag（标签）</strong>。看图里的每个表项，不再是只有 <code>pred</code>（2-bit 预测器），还多了一个 <code>tag</code> 字段。类似 Cache 中的 Tag，通过比较检查查出来的 Tag 和算出来的 Tag 是否一致。<ul>
+<li>如果一致，说明“命中”，这个表项才可用；</li>
+<li>不一致说明被别的分支挤占了，不能用。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>Usefulness counter</strong><ul>
+<li><strong>痛点</strong>：虽然我们有了长短不同的历史表，但当前这条分支<strong>到底该听长历史的还是短历史的</strong>？</li>
+<li><strong>TAGE 的解法</strong>：每个表项都有一个 <code>u</code> 计数器（通常是 2-bit 或 3-bit）。它不是用来预测跳转的，而是<strong>记录“这个表项提供正确预测的次数”</strong>。只有当预测准确时，<code>u</code> 值才会增加；如果预测错误，<code>u</code> 就会减小。</li>
+</ul>
+</li>
+</ol>
+<p><strong>硬件工作原理</strong></p>
+<p>看图底部，预测过程其实是一个 <strong>“从长到短、逐级兜底”</strong> 的级联过程：</p>
+<ol>
+<li><strong>T0 (Base Predictor)</strong>：最底层的保底预测器。通常就是一个普通的 2-bit BHT，只用 PC 索引。它的容量很大，保证哪怕上面的高级表全失效，也有个基础预测。</li>
+<li><strong>T1, T2, T3, T4 (Tagged Tables)</strong>：带有 Tag 的历史表。T1 看短历史，T4 看极长的历史。</li>
+<li><strong>预测时的级联逻辑（从图底部的 MUX 看）</strong>：<ul>
+<li>当一条指令进来，所有的表 T1-T4 <strong>同时并行查询</strong>。</li>
+<li>硬件会<strong>优先选择最长历史（T4）中 Tag 匹配且 <code>u</code> 计数器大于阈值的表项</strong>的结果作为最终输出。</li>
+<li>如果 T4 没有命中（Tag 对不上），或者 T4 的 <code>u</code> 很低（说明它最近一致预测出错，不可信），就退而求其次，看 T3 的结果。</li>
+<li>以此类推，如果 T1-T4 都没有命中，最后就用最底层的 T0 给出预测。</li>
+</ul>
+</li>
+</ol>
+<p>TAGE Predictor 优点在于用 Tag 精准过滤冲突，用“几何级数历史”覆盖各种场景，用“U 计数器”动态决定信任等级。缺点在于表项开销过多，硬件复杂度高，耗费功耗和面积。此外，PC 和历史需要经过复杂的 Hash 函数（通常由异或网络组成），然后并行查 5 张 SRAM 表，最后还要做 Tag 比较和多路选择，组合逻辑路径较长，延迟也高，因此通常需要被切成 2 个甚至 3 个流水线周期来完成预测。</p>
+<h3 id="36-branch-target-prediction">3.6 Branch Target Prediction<a class="headerlink" href="#36-branch-target-prediction" title="Permanent link">&para;</a></h3>
+<p>对于分支指令跳转“方向（Taken/NT）”的预测（比如 BHT、TAGE），<strong>通常在 IF 阶段并行进行</strong>。但是即便有了 Branch Predictor，即便其预测准确率是 100%，如果我们在 IF 阶段不知道下一条指令的地址，仍然会 Flush 一个周期。看如下示例：</p>
+<p>我们以 RISC-V 经典五级流水线为例，分支判定在 ID 阶段执行。</p>
+<ul>
+<li><strong>如果没有任何 Branch Prediction 单元</strong>，分支指令正确跳转结果和跳转地址要在 ID 阶段才能计算得出，那么一旦计算得出需要跳转，必须 Flush 掉在 IF 阶段已经取指好的指令。</li>
+<li>
+<p><strong>如果我们实现了 Branch Prediction</strong>：那么在 IF 阶段我们就可以拿到分支指令的地址，从而<strong>通过 Branch Predictor 预测出跳转结果</strong>。但是：</p>
+<ul>
+<li>此时拿到的，<strong>只有分支指令的 PC，而不是分支指令的具体内容</strong>。</li>
+<li>即便我们通过 I-Cache 或者 Memory 在当前周期获取了分支指令的内容，也<strong>没有时间在这里做一个 Decode 解码跳转地址——组合逻辑路径太长，因为时钟频率会暴跌</strong>。</li>
+<li>更何况，我们甚至都<strong>无法得知当前周期拿到的这个 PC 对应的指令是不是一条分支指令</strong>。</li>
+</ul>
+<p>因此，分支判定只能放在 ID 阶段来做，目的地址的跳转最早也只能在 ID 阶段获取。这样的话，一旦在分支指令的 ID 阶段判定是跳转，<strong>就会 Flush 掉 IF 阶段已经取指的指令</strong>，造成 1 个周期的浪费。</p>
+</li>
+</ul>
+<h4 id="361-branch-target-buffer-btb">3.6.1 Branch Target Buffer (BTB)<a class="headerlink" href="#361-branch-target-buffer-btb" title="Permanent link">&para;</a></h4>
+<p><strong>BTB 本质上就是一个目标地址的 Cache（Cache of target addresses）</strong>，由 IF 阶段的 <strong>PC</strong> 进行索引。</p>
+<p><img alt="alt text" src="assets/image-16.webp" /></p>
+<p>其硬件结构如下：</p>
+<ol>
+<li><strong>索引</strong>：PC 中除了对齐 offset 外的低位区段。（<em>现代 CPU 中，通常还会用 XOR Hash 等机制减少冲突</em>）</li>
+<li>
+<p><strong>表项内容</strong>：</p>
+<ul>
+<li><strong>Valid</strong>：当前表项是否有效</li>
+<li><strong>Tag</strong>：用来验证查到的这一行到底是不是属于当前的 PC。通常是 PC 的高位剩余部分。</li>
+<li><strong>Predicted PC（预测的目标地址）</strong>：如果跳，跳去哪里。</li>
+<li>其他可选</li>
+</ul>
+<blockquote>
+<p>以上只是一个直接映射的简单例子，实际 BTB 也可以采用 Set-Associative 或 Fully Associative 结构。</p>
+</blockquote>
+</li>
+<li>
+<p><strong>比较器</strong>：</p>
+<ul>
+<li>如果 <strong>Yes（Tag 匹配且命中）</strong>：输出 <code>Predicted PC</code>，下一个周期直接去那里取指。</li>
+<li>如果 <strong>No（未命中或 Tag 不匹配）</strong>：输出 <code>PC + 4</code>（正常顺序取指）。</li>
+</ul>
+</li>
+</ol>
+<h4 id="362-btb-workflow">3.6.2 BTB Workflow<a class="headerlink" href="#362-btb-workflow" title="Permanent link">&para;</a></h4>
+<h5 id="_3">冷启动与分支预测器训练<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h5>
+<p>假设复位后：<code>BTB[0...255].valid = 0</code>，所有表项都是无效的。Direction Predictor 也没有任何训练信息。</p>
+<p>当第一条分支指令：<code>beq x1, x2, TARGET</code> (<code>PC = 0x1000</code>) 进入 IF 阶段时：</p>
+<ul>
+<li>I-Cache 根据 <code>PC=0x1000</code> 取指；</li>
+<li>BTB 根据 <code>PC=0x1000</code> 查表，发现 Miss；</li>
+<li>Direction Predictor 可以给出一个预测位（可能也是随机的），但 BTB <strong>无法提供目标地址</strong>；</li>
+<li>因此，简化设计采用 <code>PC+4</code> 作为下一条取指地址。</li>
+</ul>
+<p><strong>此时 IF 阶段不知道当前指令究竟是不是分支</strong>。真正的分支身份需要在指令译码后才能确定。</p>
+<p><strong>问题是：ID 阶段如何告诉 BTB</strong>？</p>
+<p>假设指令在下一周期进入 ID：</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>IF/ID.instruction = beq x1, x2, TARGET
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>IF/ID.pc          = 0x1000
+</span></code></pre></div>
+<p>ID 阶段完成以下工作：</p>
+<ol>
+<li>Decoder 识别 opcode，发现这是 B-type 条件分支。</li>
+<li>Register File 读取 <code>x1</code> 和 <code>x2</code>。</li>
+<li>Branch Comparator 判断实际 Taken / Not Taken。</li>
+<li>Immediate Generator 产生 B-type 分支偏移量。</li>
+<li>Branch Target Adder 计算 <code>0x1000 + imm</code>。</li>
+</ol>
+<p>因此，ID 阶段能够产生的信息包含：</p>
+<ul>
+<li>当前指令是否是分支指令</li>
+<li>分支指令的类型</li>
+<li>实际是否跳转</li>
+<li>实际跳转的目的地址</li>
+</ul>
+<p>由此可以形成一个 <strong>Branch Resolution / Predictor Update Interface</strong>：</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>ID / Branch Resolution
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>    |
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>    +-- actual_taken
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>    +-- actual_target
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>    +-- branch_pc
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>    +-- branch_type
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>    |
+</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>    v
+</span><span id="__span-15-9"><a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a>BTB Update Logic
+</span><span id="__span-15-10"><a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a>    |
+</span><span id="__span-15-11"><a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a>    +-- write_enable
+</span><span id="__span-15-12"><a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a>    +-- write_index
+</span><span id="__span-15-13"><a id="__codelineno-15-13" name="__codelineno-15-13" href="#__codelineno-15-13"></a>    +-- write_tag
+</span><span id="__span-15-14"><a id="__codelineno-15-14" name="__codelineno-15-14" href="#__codelineno-15-14"></a>    +-- write_target
+</span><span id="__span-15-15"><a id="__codelineno-15-15" name="__codelineno-15-15" href="#__codelineno-15-15"></a>    +-- write_branch_type
+</span></code></pre></div>
+<p>如果 B 实际 Taken，且需要将它添加进 BTB，就可以根据 <code>branch_pc</code> 生成写索引、写 Tag，并将 <code>actual_target</code> 写入表项。</p>
+<p>另外，BTB <strong>不一定必须等到分支执行 Taken 才能分配表项。可以选择在首次识别分支时分配</strong>，也可以只为实际 Taken 的分支分配。这<strong>取决于具体设计策略</strong>。</p>
+<p>那么，问题又来了：</p>
+<p><strong>更新 BTB 是否要求存在一段 ID → IF 的超长组合路径？</strong></p>
+<p>事实上：<code>ID 阶段生成当前分支指令跳转信息 -&gt; BTB 更新</code> 并不需要在一个时钟周期内完成。</p>
+<p>这条路径完全可以通过寄存器切分。</p>
+<p>例如，ID 在某周期得到实际结果，<strong>周期末将更新信息锁存</strong>，<strong>后续周期</strong>通过 BTB 的写端口更新预测状态。</p>
+<p>这意味着我们可以实现 Read/Write Port 分开的 BTB SRAM：</p>
+<ul>
+<li>BTB Read Port 服务于当前 IF 的预测查询。</li>
+<li>BTB Write Port 接收先前已解析分支的训练信息。</li>
+</ul>
+<blockquote>
+<p>如果 BTB 使用单端口 SRAM，则还需要处理读写端口竞争、更新排队或旁路问题——这些属于额外的结构设计。</p>
+</blockquote>
+<h5 id="btb-miss">完整案例：一条分支从 BTB Miss 到成功预测<a class="headerlink" href="#btb-miss" title="Permanent link">&para;</a></h5>
+<p>考虑：</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>// PC = 0x1000
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>beq x1, x2, TARGET
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>// PC = 0x1004
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>add x3, x4, x5
+</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>
+</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a>...
+</span><span id="__span-16-8"><a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>
+</span><span id="__span-16-9"><a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a>// TARGET = 0x2000
+</span><span id="__span-16-10"><a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a>sub x6, x7, x8
+</span></code></pre></div>
+<p>假设 <code>x1 == x2</code>，实际应该跳转到 <code>0x2000</code>，且初始 BTB 没有这条分支的记录。</p>
+<p><strong>第一次执行：BTB Miss</strong></p>
+<table>
+<thead>
+<tr>
+<th>周期</th>
+<th>IF 阶段</th>
+<th>ID 阶段</th>
+<th>关键事件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CC1</td>
+<td><code>beq @ 0x1000</code></td>
+<td>前一条指令</td>
+<td>BTB Miss，Next PC 取 <code>0x1004</code></td>
+</tr>
+<tr>
+<td>CC2</td>
+<td><code>add @ 0x1004</code></td>
+<td><code>beq @ 0x1000</code></td>
+<td>ID 判定 Taken，计算 Target=<code>0x2000</code></td>
+</tr>
+<tr>
+<td>CC3</td>
+<td><code>sub @ 0x2000</code></td>
+<td>Bubble</td>
+<td>PC Redirect 生效，重新沿正确路径取指</td>
+</tr>
+<tr>
+<td>CC4</td>
+<td><code>0x2004</code> 的指令</td>
+<td><code>sub @ 0x2000</code></td>
+<td>正常流水线执行</td>
+</tr>
+</tbody>
+</table>
+<p>在 CC2 中：</p>
+<ul>
+<li><code>add @ 0x1004</code> 已经处于 IF 阶段。</li>
+<li>ID 发现应该跳转到 <code>0x2000</code>。</li>
+<li>因此 <code>add</code> 是错误路径指令，必须 Flush。</li>
+<li>周期末更新 PC，使 CC3 从 <code>0x2000</code> 取指。</li>
+</ul>
+<p>假设 ID 重定向能够在本周期末生效，则产生 <strong>1 个无效指令槽位</strong>。</p>
+<p>与此同时，CC3 周期，BTB 可以学习：</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>Index  = PC[9:2]
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>Tag    = PC[31:10]
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>Target = 0x2000
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>Valid  = 1
+</span></code></pre></div>
+<p>这就是 BTB 从冷启动开始学习分支的完整过程。</p>
+<p><strong>第二次执行：BTB Hit，预测正确</strong></p>
+<p>假设方向预测器预测 Taken，BTB 也已经记录正确目标。</p>
+<table>
+<thead>
+<tr>
+<th>周期</th>
+<th>IF 阶段</th>
+<th>ID 阶段</th>
+<th>关键事件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CC1</td>
+<td><code>beq @ 0x1000</code></td>
+<td>前一条指令</td>
+<td>BTB Hit，方向预测 Taken，Next PC=<code>0x2000</code></td>
+</tr>
+<tr>
+<td>CC2</td>
+<td><code>sub @ 0x2000</code></td>
+<td><code>beq @ 0x1000</code></td>
+<td>ID 判定 Taken，验证预测正确</td>
+</tr>
+<tr>
+<td>CC3</td>
+<td><code>0x2004</code> 的指令</td>
+<td><code>sub @ 0x2000</code></td>
+<td>正常执行</td>
+</tr>
+</tbody>
+</table>
+<p>对比前一个例子，关键差别在 CC2。</p>
+<p>第一次执行时，CC2 还在取错误路径的 <code>add</code>；第二次执行时，CC2 已经在取正确路径的 <code>sub</code>。</p>
+<p><strong>BTB 的价值就在于把目标地址的获取从 ID 提前到 IF，使下一周期能够直接沿正确路径取指。</strong></p>
+<h4 id="363-if-stage-workflow">3.6.3 IF Stage Workflow<a class="headerlink" href="#363-if-stage-workflow" title="Permanent link">&para;</a></h4>
+<p>本节探讨一个问题：在 IF 阶段，I-Cache、Branch Predictor 与 BTB 如何协同工作？</p>
+<p>事实上：</p>
+<p>IF 阶段，<strong>I-Cache 查询、Direction Predictor 查询、BTB 查询都可以使用当前 PC 作为起点，并行发起</strong>。</p>
+<p>因为 Direction Predictor 和 BTB 都是预测结构，它们不必等 I-Cache 返回指令，也不必等 Decoder 确定当前是不是分支。</p>
+<hr />
+<h5 id="a-i-cache">路径 A: I-Cache<a class="headerlink" href="#a-i-cache" title="Permanent link">&para;</a></h5>
+<p><span class="diagram-pair"><img alt="IF I-Cache Path" src="../../../assets/diagrams/8cd0415bd2d0b5ac5230890d.light.svg" class="diagram-light" loading="lazy" decoding="async" width="760" height="130"><img alt="IF I-Cache Path" src="../../../assets/diagrams/93444b4abd092fe84ea479b3.dark.svg" class="diagram-dark" loading="lazy" decoding="async" width="760" height="130"></span></p>
+<p>这是正常取指数据通路。假设 I-Cache Hit 且数据在本周期内返回，指令会在周期末写入 IF/ID 流水线寄存器。</p>
+<hr />
+<h5 id="b-direction-predictor">路径 B: Direction Predictor<a class="headerlink" href="#b-direction-predictor" title="Permanent link">&para;</a></h5>
+<p>这里我们以 Tournament Predictor 为例，假设它由一个 Global Predictor 和一个 Local Predictor 组成。</p>
+<p><span class="diagram-pair"><img alt="IF Direction Predictor Path" src="../../../assets/diagrams/a279231820efe40bbfe1d8ce.light.svg" class="diagram-light" loading="lazy" decoding="async" width="760" height="302"><img alt="IF Direction Predictor Path" src="../../../assets/diagrams/2ead1375cbfe5ab898592b5a.dark.svg" class="diagram-dark" loading="lazy" decoding="async" width="760" height="302"></span></p>
+<p>这里可以发现：</p>
+<ul>
+<li>Global Predictor 和 Local Predictor 的查询可以并行进行。</li>
+<li>Chooser 本身也可以并行查询。</li>
+<li>最后需要根据 Chooser 的输出选择其中一个预测结果。</li>
+</ul>
+<p>但 Local Predictor 内部可能需要先查 LHR，再用 LHR 查 PHT。对于 TAGE，也需要访问不同历史长度的预测表，再进行 Tag 匹配和候选选择。</p>
+<p>因此，Direction Predictor 的不同子模块不一定全部并行，<strong>最终预测方向也不一定能在一个时钟周期内产生</strong>。</p>
+<p>这就是复杂预测器可能需要多级流水化的原因。</p>
+<hr />
+<h5 id="c-btb">路径 C: BTB<a class="headerlink" href="#c-btb" title="Permanent link">&para;</a></h5>
+<p><span class="diagram-pair"><img alt="IF BTB Path" src="../../../assets/diagrams/3c0016cc7961110d1d23a313.light.svg" class="diagram-light" loading="lazy" decoding="async" width="646" height="132"><img alt="IF BTB Path" src="../../../assets/diagrams/67d2014622d16d102ff5b4dd.dark.svg" class="diagram-dark" loading="lazy" decoding="async" width="646" height="132"></span></p>
+<hr />
+<p>针对独立 Direction Predictor + BTB、BTB Miss 默认顺序取指的策略，上述 Branch Predictor + BTB 对不同情况的处理总结如下：</p>
+<table>
+<thead>
+<tr>
+<th>方向预测</th>
+<th>BTB</th>
+<th>实际跳转结果</th>
+<th>IF / ID 的处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NT</td>
+<td>Miss</td>
+<td>NT</td>
+<td>顺序取指正确，无须 Redirect</td>
+</tr>
+<tr>
+<td>NT</td>
+<td>Hit</td>
+<td>NT</td>
+<td>忽略 BTB Target，顺序取指</td>
+</tr>
+<tr>
+<td>NT</td>
+<td>Hit / Miss</td>
+<td>T</td>
+<td>预测方向错误；ID Redirect 到真实 Target，Flush 错误路径</td>
+</tr>
+<tr>
+<td>T</td>
+<td>Hit，目标正确</td>
+<td>T</td>
+<td>预测完全正确，不需要 Flush</td>
+</tr>
+<tr>
+<td>T</td>
+<td>Hit</td>
+<td>NT</td>
+<td>预测方向错误；ID Redirect 到顺序 PC，Flush</td>
+</tr>
+<tr>
+<td>T</td>
+<td>Miss</td>
+<td>T</td>
+<td>缺少目标地址；按默认策略先顺序取指，ID 再 Redirect</td>
+</tr>
+<tr>
+<td>T</td>
+<td>Miss</td>
+<td>NT</td>
+<td><strong>方向预测错误，但实际取指路径正确，无须 Flush</strong></td>
+</tr>
+<tr>
+<td>T</td>
+<td>Hit，目标错误</td>
+<td>T</td>
+<td>方向正确但目标错误；ID Redirect 并修正 BTB Target</td>
+</tr>
+</tbody>
+</table>
+<p>而 IF 中，Next PC 的选择来源至少包含如下三项：</p>
+<ul>
+<li>顺序递增</li>
+<li>Branch Predictor + BTB Target</li>
+<li>ID 阶段转发到的 Redirect Target（<strong>最高优先级</strong>）</li>
+</ul>
+<p>此外，上述表格中比较有意思的一项就是：</p>
+<ul>
+<li>方向预测：Taken</li>
+<li>实际跳转结果：Not Taken</li>
+<li>BTB: Miss</li>
+</ul>
+<p>虽然方向预测错了，但是 <strong>BTB 这家伙没有把准确的跳转地址吐出来</strong>，因此 IF 阶段默认顺序取指的结果<strong>恰好是正确</strong>的——这种情况下，也无需 Flush。<strong>这就是为什么 Direction Misprediction 不一定意味着 Fetch-Path Misprediction</strong>。</p>
+<blockquote>
+<p>注：要实现这一点，还需要在 IF 阶段增加一段比较逻辑，比较 ID 阶段转发过来的正确地址是否与上一个周期 IF 预测出的地址一致，<strong>如果不一致，就需要 Flush 并且继续取指</strong>。</p>
+</blockquote>
+<p>此外，在现代高性能 CPU 中，Tournament / TAGE 的逻辑越来越复杂，IF 阶段不一定能够在一个周期内同时完成 I-Cache、BTB 和 Predictor 的全部查询。</p>
+<p>设想上述 IF 阶段的关键路径：</p>
+<div class="arithmatex">\[PC.\text{Q 端} \rightarrow BTB/BP\rightarrow NextPC\ MUX \rightarrow PC.\text{D 端}\]</div>
+<p>如果方向预测器采用 TAGE，<strong>包含大量 SRAM 访问、Tag 比较和预测选择</strong>，那么这条路径可能很长。即使各个模块的初始查询并行进行，最终 Next-PC Selection 仍然需要等待预测器和 BTB 的结果。</p>
+<p>因此，实际 CPU <strong>可能采用多级前端流水线，或者将预测器分成两级</strong>。</p>
+<h4 id="364-branch-folding">3.6.4 Branch Folding<a class="headerlink" href="#364-branch-folding" title="Permanent link">&para;</a></h4>
+<p>通过之前的分析，我们有了 BTB，它能在 IF 阶段直接吐出目标地址。然后硬件还是得拿着这个 Target PC 去 I-Cache 里取指。<strong>哪怕 I-Cache 100% 命中，这个查表、拿数据的过程依然会消耗时间</strong>。在极高频的现代 CPU 里，这宝贵的零点几纳秒（比如 1 个周期）也是巨大的浪费。</p>
+<p>因此人们产生了一个疯狂想法就是：<strong>既然查 I-Cache 那么慢，那我为什么不直接把目标指令内容本身存进 BTB 呢</strong>？</p>
+<p>这就是 <strong>Branch Folding（分支折叠）</strong> 技术。</p>
+<blockquote>
+<p>为什么叫“折叠”：因为直接在 BTB 里拿到了目标指令，相当于把原本“算目标地址 → 去 I-Cache 取指”这两个步骤，“折叠”成了一个步骤。</p>
+</blockquote>
+<p>这样带来的<strong>好处</strong>有：</p>
+<ul>
+<li>Eliminate the target instruction fetch time：<strong>消除了目标指令的取指时间</strong>。因为指令直接从 BTB 的 SRAM 里拿出来了，绕过了 I-Cache。</li>
+<li>Enable larger branch-target buffer：因为把这部分逻辑和 I-Cache 剥离了（或者说利用了 I-Cache 的延迟），我们可以<strong>把 BTB 做得更大，而不会拖慢取指</strong>。</li>
+</ul>
+<p><strong>缺点</strong>也很明显：</p>
+<ul>
+<li><strong>面积和功耗膨胀</strong>：在 RISC-V/MIPS 中，一条指令至少是 32 bits。BTB 里存一个目标 PC 可能只需要 20-30 bits（高位不用存全）。如果每个 BTB 表项都塞一个 32-bit 的指令，BTB 的面积会迅速膨胀，查表的功耗也会剧增。</li>
+<li><strong>适用场景受限</strong>：<ul>
+<li><strong>无条件分支</strong>（如 RISC-V 的 <code>JAL</code>）：天生完美适用，因为只要查到了，绝对是要跳的，直接给出指令就行了。</li>
+<li><strong>容易测试的条件分支</strong>：比如 <code>if (x == 0)</code>，如果 <code>x</code> 的值刚好在寄存器里，硬件可以光速比对完，决定是否使用 BTB 里的指令。如果是复杂的条件（需要读内存、等前面长延迟指令），硬件就<strong>不能盲目执行 BTB 里的指令</strong>。 </li>
+</ul>
+</li>
+</ul>
+<h3 id="37-callreturn-address-predictor">3.7 Call/Return Address Predictor<a class="headerlink" href="#37-callreturn-address-predictor" title="Permanent link">&para;</a></h3>
+<h4 id="371">3.7.1 嵌套函数调用的软件处理手段<a class="headerlink" href="#371" title="Permanent link">&para;</a></h4>
+<p>以 RISC-V 为例，这里涉及到两个重要寄存器：</p>
+<ul>
+<li><strong>ra(Return Address)</strong>：返回地址寄存器<ul>
+<li>映射为 RISC-V 架构的 <code>x1</code> 寄存器。</li>
+<li><strong>使命</strong>：专门用来记录“当函数执行完后，该回到哪里去”。</li>
+<li><strong>工作原理</strong>：<ol>
+<li>当 CPU 执行一条 Call 指令（比如 <code>jal</code> 或者 <code>jalr</code>）去调用某个函数时，硬件会自动把<strong>当前指令的下一条指令的地址（PC+4）存入 <code>ra</code> 寄存器</strong>，然后再跳转到函数入口。</li>
+<li>当函数执行完毕，遇到 Ret 指令（在 RISC-V 中就是 <code>jalr x0, 0(ra)</code>）时，硬件就会<strong>读取 ra 寄存器的值，并跳回那个地址继续执行</strong>。</li>
+</ol>
+</li>
+</ul>
+</li>
+<li><strong>sp(Stack Pointer)</strong>：栈指针寄存器<ul>
+<li>映射为 RISC-V 架构的 <code>x2</code> 寄存器。</li>
+<li><strong>使命</strong>：栈指针。永远指向当前栈顶的位置。</li>
+<li><strong>工作原理</strong>：如果想在内存里开辟空间（比如存几个局部变量），你就要把 <code>sp</code> <strong>减去一个数值</strong>（因为 RISC-V 的栈是由高地址向低地址生长的）。用完后，再把 <code>sp</code> 加回去。</li>
+</ul>
+</li>
+</ul>
+<p>在进行函数调用（尤其是嵌套函数调用）时，关于这两个寄存器，最重要的行为是（例如我们要调用函数 A）：</p>
+<ol>
+<li><strong>将 <code>ra</code> 压入栈中</strong>，因为当前段很可能也在一个函数中， <code>ra</code> 很可能保存着上级函数的返回地址。<ul>
+<li>RISC-V 中通常体现为：<code>sw x1, n(sp)</code>，其中 n 是一个偏移量，表示在栈中开辟的空间大小。<strong>而且对 32 位指令来说，n 不一定刚好为 4</strong> ，因为开辟的这一部分栈还有可能需要保存一些“<strong>保存寄存器</strong>”用作函数参数。  </li>
+</ul>
+</li>
+<li>将函数 A 的返回地址（<code>pc+4</code>）保存进入 <code>ra</code> 中<ul>
+<li>RISC-V 中通常体现为：<code>jal x1, A</code>，这条指令会把当前指令的下一条指令地址（<code>pc+4</code>）写入 <code>x1</code>（即 <code>ra</code>），然后<strong>跳转到函数 A 的入口</strong>。</li>
+</ul>
+</li>
+</ol>
+<blockquote>
+<p>上述过程详细展开可参见体系结构基础课程笔记：<a href="../../processors/isa/#十一过程调用procedure-calling与函数栈">RISC-V ISA</a></p>
+</blockquote>
+<p>上面提到的 <code>ra</code> 寄存器和 <code>sp</code> 内存栈，是属于<strong>软件执行的绝对正确路径</strong>。它 100% 不会出错，但<strong>代价是：慢</strong>。去内存里读写，哪怕是 L1 Cache，都需要好几个时钟周期。如果在 IF 阶段碰到一个 <code>Ret</code> / <code>jalr x0, 0(x1)</code> 指令，硬件<strong>没法立刻知道到底要跳回哪里，只能停下来等 ID 阶段读 ra 或者等 EX 阶段读内存</strong>。</p>
+<p>分支指令是跳转，函数返回也是跳转！<strong>既然我们能够为分支指令创建 Branch Predictor 和 BTB 这样复杂的预测器，那么为什么我们不能也在 IF 对函数返回的目的地址做预测呢</strong>？</p>
+<p>但是，为函数返回做预测不如普通分支指令那样简单直接暴力，见下。</p>
+<h4 id="372">3.7.2 跳转指令的类型<a class="headerlink" href="#372" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>条件分支（beq/bne）</strong>：<strong>目标地址固定</strong>（PC+Offset），BTB 正常处理。</li>
+<li><strong>函数调用（Call/JAL）</strong>：虽然它是无条件跳转，但目标地址也是固定的（即<strong>要调用的那个函数在内存里的固定入口</strong>）。只要 PC 查 BTB 命中，直接正常输出目标地址。<ul>
+<li>例如：<code>jal x1, A</code></li>
+</ul>
+</li>
+<li><strong>函数返回（Return/JALR）</strong>: BTB 无法处理的情况！因为同一个函数会<strong>被多个地方调用</strong>，同样的<strong>返回指令在不同位置会用不同的返回地址</strong>。更直白的说：<code>ret</code> 在 RISC-V 中其实就是：<code>jalr x0, 0(x1)</code>，其中 <code>x1</code>（即 <code>ra</code>）的值是<strong>动态变化的</strong>。BTB 无法预测这个值，因为<strong>它不是固定的 PC+Offset，而是寄存器里的内容</strong>。</li>
+</ul>
+<p>对于“函数返回”这种跳转目的地址取决于指令/寄存器具体内容的情况，BTB 无法处理，我们必须在 IF 中实现一块专门的电路进行处理。</p>
+<p>这就是下面的 RAS。</p>
+<h4 id="373-return-address-stack-ras">3.7.3 Return Address Stack (RAS)<a class="headerlink" href="#373-return-address-stack-ras" title="Permanent link">&para;</a></h4>
+<p>既然函数调用的顺序天然符合“<strong>后进先出（LIFO）</strong>”，为什么不在硬件里造一个微型栈呢？这就是 <strong>RAS(Return Address Stack，返回地址栈)</strong>，同样位于 IF 阶段。</p>
+<p>而且，<strong>这个栈的工作原理极其简单</strong>：</p>
+<ul>
+<li>
+<p><strong>遇到 Call 指令</strong>：硬件计算 PC + 4（即 Call 指令<strong>下一条指令的地址</strong>），并把 <strong>Push</strong> 进入 RAS 的栈顶。</p>
+<blockquote>
+<p>同时，Call 指令本身需要跳转，它<strong>自己的目的地址依旧根据 BTB 预测出来</strong>。</p>
+</blockquote>
+</li>
+<li>
+<p><strong>遇到 Return 指令</strong>：硬件直接把 RAS <strong>栈顶的地址弹出</strong>（<strong>Pop</strong>），作为<strong>预测的跳转目标</strong>，继续去取指。</p>
+</li>
+</ul>
+<p>问题：</p>
+<ol>
+<li>如何兼顾软件的显示调用</li>
+<li>RAS 满了怎么办</li>
+<li>硬件怎么知道当前指令是不是 Call / Return，凭借什么依据 Push/Pop RAS </li>
+</ol>
 
 
 
