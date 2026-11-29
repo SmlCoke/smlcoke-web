@@ -13583,7 +13583,7 @@
 <li><code>threadIdx(x, y, z)</code>：<strong>当前 thread 在 block 内部的本地编号</strong></li>
 </ul>
 <h4 id="222-example">2.2.2 Example<a class="headerlink" href="#222-example" title="Permanent link">&para;</a></h4>
-<h5 id="example-1">Example 1: 数组元素按照线程分配<a class="headerlink" href="#example-1" title="Permanent link">&para;</a></h5>
+<h5 id="example-1-数组元素按照线程分配">Example 1: 数组元素按照线程分配<a class="headerlink" href="#example-1-数组元素按照线程分配" title="Permanent link">&para;</a></h5>
 <p>如果只看一维数组（即假设所有层次均是一维网格），最常用的全局下标计算方式是：</p>
 <div class="language-cpp highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">threadIdx</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">blockIdx</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">blockDim</span><span class="p">.</span><span class="n">x</span><span class="p">;</span>
 </span></code></pre></div>
@@ -13689,7 +13689,7 @@
 </span></code></pre></div>
 <p>这里 <code>(numCols + 31) / 32</code> 和 <code>(numRows + 127) / 128</code> 是向上取整。例如：如果 <code>numCols = 63</code>，应该划分为两列线程块，普通整数除法 <code>63 / 32 = 1</code> 会少算一块，但 <code>(63 + 31) / 32 = 2</code>，正好覆盖剩余列。</p>
 <h3 id="23-memory-model">2.3 Memory Model<a class="headerlink" href="#23-memory-model" title="Permanent link">&para;</a></h3>
-<h4 id="231-gpgpu-memory-hierarchy">2.3.1 GPGPU 中的 Memory Hierarchy<a class="headerlink" href="#231-gpgpu-memory-hierarchy" title="Permanent link">&para;</a></h4>
+<h4 id="231-gpgpu-中的-memory-hierarchy">2.3.1 GPGPU 中的 Memory Hierarchy<a class="headerlink" href="#231-gpgpu-中的-memory-hierarchy" title="Permanent link">&para;</a></h4>
 <p>Memory model 的基本思想是：根据数据的访问需求选择合适的存储层次，<strong>尽量减少对 global memory 的访问</strong>。</p>
 <p><img alt="CUDA memory model" src="assets/memory-model.webp" /></p>
 <p>当前 CUDA memory model 中常见的类型包括：</p>
@@ -13709,7 +13709,7 @@
 <li>它可以服务于同一个 block 内线程之间的数据复用和通信</li>
 <li>某些架构中，L1 cache 和 shared memory 会共享片上空间，可以动态调整划分；<strong>如果程序员愿意主动优化，就可以把更多片上资源作为 shared memory 使用，从而写出更高性能的 CUDA 程序</strong></li>
 </ul>
-<h4 id="232-tlp">2.3.2 TLP 和资源限制<a class="headerlink" href="#232-tlp" title="Permanent link">&para;</a></h4>
+<h4 id="232-tlp-和资源限制">2.3.2 TLP 和资源限制<a class="headerlink" href="#232-tlp-和资源限制" title="Permanent link">&para;</a></h4>
 <p>TLP（Thread-Level Parallelism）可以理解为：一个 SM 上能同时驻留、随时可被调度的 thread / warp / thread block 有多少。TLP 越高，SM 越容易在某些 warp 等待 memory 或长延迟指令时，<strong>切换去执行别的 warp</strong>，从而<strong>隐藏延迟</strong>。</p>
 <blockquote>
 <p><strong>注意</strong>：<strong>“驻留” 的含义是一个 thread block / thread 的运行上下文已经被分配到某个 SM 上，占用了这个 SM 的寄存器、shared memory、warp slot 等资源，等待或正在被调度执行。</strong><br />
@@ -13722,7 +13722,7 @@
 <li><code>Size of register file</code>：每个 thread 使用越多 register，可同时驻留的 thread 越少</li>
 <li><code>Size of shared memory</code>：每个 block 使用越多 shared memory，可同时驻留的 block 越少</li>
 </ul>
-<h5 id="example-1-v100">Example 1: V100 的资源限制<a class="headerlink" href="#example-1-v100" title="Permanent link">&para;</a></h5>
+<h5 id="example-1-v100-的资源限制">Example 1: V100 的资源限制<a class="headerlink" href="#example-1-v100-的资源限制" title="Permanent link">&para;</a></h5>
 <p>以课件中的 V100 / Volta GV100 为例：</p>
 <ul>
 <li>每个 SM 最多 <code>2048 threads</code></li>
@@ -13781,7 +13781,7 @@
 </ol>
 <h3 id="24-synchronization">2.4 Synchronization<a class="headerlink" href="#24-synchronization" title="Permanent link">&para;</a></h3>
 <p>并行程序需要同步，是因为多个 thread 之间经常存在数据依赖：<strong>一个 thread 先写入 shared memory，另一个 thread 后续要读取这个结果</strong>。如果没有同步，后读的 thread 可能在数据还没写完时就开始读取，得到旧值或未定义值。</p>
-<h4 id="241-thread-block">2.4.1 Thread block 内同步<a class="headerlink" href="#241-thread-block" title="Permanent link">&para;</a></h4>
+<h4 id="241-thread-block-内同步">2.4.1 Thread block 内同步<a class="headerlink" href="#241-thread-block-内同步" title="Permanent link">&para;</a></h4>
 <p>CUDA 中<strong>最基础的同步方式是 block scope 内的同步</strong>：</p>
 <div class="language-cpp highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="n">__syncthreads</span><span class="p">();</span>
 </span></code></pre></div>
@@ -13812,7 +13812,7 @@
 </span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="p">}</span>
 </span></code></pre></div>
 <p>它强调的是：当多个 thread 共享同一块 shared memory，并且后续迭代可能复用或覆盖这些 shared memory 数据时，<strong>需要通过同步保证所有 thread 的读取和写入阶段不会交错</strong>。更常见的 tiled matrix multiplication 写法通常是在完成整个 <code>j</code> 循环之后、进入下一轮 tile 加载之前同步一次，避免下一轮加载覆盖当前轮还没读完的数据。</p>
-<h4 id="242">2.4.2 其他作用域的同步<a class="headerlink" href="#242" title="Permanent link">&para;</a></h4>
+<h4 id="242-其他作用域的同步">2.4.2 其他作用域的同步<a class="headerlink" href="#242-其他作用域的同步" title="Permanent link">&para;</a></h4>
 <p>除了 block 内同步，CUDA 还提供 host 端看到的更大作用域同步：</p>
 <ul>
 <li><code>cudaDeviceSynchronize()</code>：等待当前 device 上前面提交的工作完成。它是 <strong>device 级别的 host-device 同步</strong>，常用于 <strong>kernel launch 之后</strong>检查错误、计时或确保结果已经完成。</li>
@@ -13825,7 +13825,7 @@
 <li>SIMD：one thread + parallel OPs</li>
 <li>SIMT：many threads + scalar OPs</li>
 </ul>
-<h4 id="simd">SIMD：一个线程，一条向量指令处理多个元素<a class="headerlink" href="#simd" title="Permanent link">&para;</a></h4>
+<h4 id="simd一个线程一条向量指令处理多个元素">SIMD：一个线程，一条向量指令处理多个元素<a class="headerlink" href="#simd一个线程一条向量指令处理多个元素" title="Permanent link">&para;</a></h4>
 <p>以 ARM NEON 的向量乘法为例：</p>
 <div class="language-cpp highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="w">    </span><span class="n">uint32x4_t</span><span class="w"> </span><span class="n">a4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">vld1q_u32</span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">i</span><span class="p">);</span>
@@ -13836,7 +13836,7 @@
 </span></code></pre></div>
 <p>从程序控制流上看，这仍然是<strong>一个 thread</strong> 在执行循环；只是每次循环使用 <code>uint32x4_t</code> 这样的向量类型，一次处理 4 个元素。因此 SIMD 的思路是：让一个线程发出一条“向量操作”，硬件的多个 lane 同时完成多个元素的计算。</p>
 <p>手写标注里的“一次操作 4 个元素；从程序上还是一个 thread，但是一次处理多个元素”就是这个意思。</p>
-<h4 id="simt">SIMT：多个线程，每个线程写标量代码<a class="headerlink" href="#simt" title="Permanent link">&para;</a></h4>
+<h4 id="simt多个线程每个线程写标量代码">SIMT：多个线程，每个线程写标量代码<a class="headerlink" href="#simt多个线程每个线程写标量代码" title="Permanent link">&para;</a></h4>
 <p>CUDA 的写法是：</p>
 <div class="language-cpp highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="c1">// host code</span>
 </span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="kt">int</span><span class="w"> </span><span class="n">nblocks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">511</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">512</span><span class="p">;</span><span class="w"> </span><span class="c1">// 512 threads per Thread Block</span>
@@ -13877,7 +13877,7 @@
 </tr>
 </tbody>
 </table>
-<h4 id="simt_1">SIMT 的几个重要特点<a class="headerlink" href="#simt_1" title="Permanent link">&para;</a></h4>
+<h4 id="simt-的几个重要特点">SIMT 的几个重要特点<a class="headerlink" href="#simt-的几个重要特点" title="Permanent link">&para;</a></h4>
 <p><strong>(1) Address scattering</strong></p>
 <p>SIMT 中每个 thread 都有自己的 <code>threadIdx</code> / <code>blockIdx</code>，因此可以算出不同地址。它们不一定非要访问连续地址，可以比较自然地支持分散地址访问。</p>
 <p>这就是 <code>Address scattering</code>：<strong>不同线程可以负责不同数据位置</strong>，甚至负责不同任务。相比要求固定向量宽度和规则连续访问的 SIMD，SIMT 在表达不规则并行任务时更灵活。</p>
@@ -13901,7 +13901,7 @@
 <p>后来的 Hopper 架构又引入了更高一级：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>Grid -&gt; Cluster -&gt; Thread block -&gt; Thread
 </span></code></pre></div>
-<h4 id="thread-block">为什么需要 Thread Block？<a class="headerlink" href="#thread-block" title="Permanent link">&para;</a></h4>
+<h4 id="为什么需要-thread-block">为什么需要 Thread Block？<a class="headerlink" href="#为什么需要-thread-block" title="Permanent link">&para;</a></h4>
 <p><strong>(1) 为了提供 shared memory 和 block 内协作</strong></p>
 <p>Thread block 是 shared memory 的作用域：<strong>同一个 thread block 内的 thread 可以通过 shared memory 交换数据，并通过 <code>__syncthreads()</code> 做 block 内同步</strong>。</p>
 <p>如果缺少 thread block 这一层，模型只有：</p>
@@ -13992,7 +13992,7 @@
 </span><span id="__span-35-3"><a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a>33,554,432 / 4,194,304 = 8
 </span></code></pre></div>
 <p>也就是说，store 侧请求数量膨胀到理想情况的 8 倍，有效利用率只有 <code>12.5%</code>。这个例子想说明：<strong>矩阵转置不是算得慢，而是访存模式拖慢了性能</strong>。</p>
-<h4 id="shared-memory-tile">优化思路：用 shared memory 做 tile<a class="headerlink" href="#shared-memory-tile" title="Permanent link">&para;</a></h4>
+<h4 id="优化思路用-shared-memory-做-tile">优化思路：用 shared memory 做 tile<a class="headerlink" href="#优化思路用-shared-memory-做-tile" title="Permanent link">&para;</a></h4>
 <p>Programming Model 给我们的优化工具是 thread block 和 shared memory。可以让一个 thread block 负责一个小 tile：</p>
 <ol>
 <li>先让 thread block 中的 thread 从 global memory 连续读取一个 tile</li>
@@ -14024,7 +14024,7 @@
 </span><span id="__span-40-2"><a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a>SGEMM with M, N, K = [20480, 4096, 4096]
 </span></code></pre></div>
 <p>这一节不是要深究每一版 kernel 的代码，而是看一个核心问题：<strong>怎样根据 GPGPU programming model，把同一个 GEMM 映射到不同层级的硬件资源上，从而逐步提升性能</strong>。</p>
-<h4 id="naive-gpu-kernel">从 naive 到 GPU kernel<a class="headerlink" href="#naive-gpu-kernel" title="Permanent link">&para;</a></h4>
+<h4 id="从-naive-到-gpu-kernel">从 naive 到 GPU kernel<a class="headerlink" href="#从-naive-到-gpu-kernel" title="Permanent link">&para;</a></h4>
 <p>最朴素的 CPU 版本就是三层循环：</p>
 <div class="language-cpp highlight"><pre><span></span><code><span id="__span-41-1"><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">M</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-41-2"><a id="__codelineno-41-2" name="__codelineno-41-2" href="#__codelineno-41-2"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">N</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -14037,7 +14037,7 @@
 </span><span id="__span-41-9"><a id="__codelineno-41-9" name="__codelineno-41-9" href="#__codelineno-41-9"></a><span class="p">}</span>
 </span></code></pre></div>
 <p>它直接表达了数学定义，但没有充分利用并行硬件。GPU naive 版本通常让一个 thread 负责一个 <code>C[row, col]</code>，thread 内沿 <code>K</code> 方向做 reduction。这样已经能把大量输出元素并行起来，但性能仍然离 A100 的峰值很远，因为每个 thread 都反复从 global memory 读 <code>A</code> 和 <code>B</code>，数据复用没有做好。</p>
-<h4 id="shared-memory-optimization-ddrhbm">Shared memory optimization：减少重复访问 DDR/HBM<a class="headerlink" href="#shared-memory-optimization-ddrhbm" title="Permanent link">&para;</a></h4>
+<h4 id="shared-memory-optimization减少重复访问-ddrhbm">Shared memory optimization：减少重复访问 DDR/HBM<a class="headerlink" href="#shared-memory-optimization减少重复访问-ddrhbm" title="Permanent link">&para;</a></h4>
 <p>矩阵乘法的关键在于复用：</p>
 <ul>
 <li>同一块 <code>A</code> tile 会被多个 <code>C</code> 元素使用</li>
@@ -14052,7 +14052,7 @@
 </ol>
 <p>没有 shared memory 优化时，<code>A</code> 和 <code>B</code> 会从 DDR 中被重复读多次；使用 shared memory 后，global memory 只负责把 tile 搬进来一次，后续复用发生在 shared memory 中。</p>
 <p>这对应我们前面学过的 memory model：<strong>让高复用数据尽量停留在更靠近计算单元的存储层级里</strong>。</p>
-<h4 id="dataflow-optimization-stationary">Dataflow optimization：让谁 stationary<a class="headerlink" href="#dataflow-optimization-stationary" title="Permanent link">&para;</a></h4>
+<h4 id="dataflow-optimization让谁-stationary">Dataflow optimization：让谁 stationary<a class="headerlink" href="#dataflow-optimization让谁-stationary" title="Permanent link">&para;</a></h4>
 <p>dataflow optimization 关注的是：在计算 <code>C += A * B</code> 的过程中，应该让哪一类数据尽量停留在片上，减少搬运。</p>
 <p>课件列了几种思想：</p>
 <ul>
@@ -14063,7 +14063,7 @@
 <p><img alt="Dataflow optimization" src="assets/example2-gemm-dataflow.webp" /></p>
 <p>GEMM 中常见且自然的方式是 <strong>output stationary</strong>：每个 thread / warp 维护一小块 <code>C</code> 的 partial sum，把累加值留在 register file 中，直到 <code>K</code> 方向累加完成后再写回 global memory。这样可以减少对 <code>C</code> 的反复读写。</p>
 <p>这个思想和神经网络加速器里常讲的 dataflow 是同一类问题：<strong>不是只关心算多少次乘加，还要关心数据在哪一级存储里停留、什么时候移动、被复用多少次</strong>。</p>
-<h4 id="tiling-gemm-memory-hierarchy">Tiling：把 GEMM 映射到 memory hierarchy<a class="headerlink" href="#tiling-gemm-memory-hierarchy" title="Permanent link">&para;</a></h4>
+<h4 id="tiling把-gemm-映射到-memory-hierarchy">Tiling：把 GEMM 映射到 memory hierarchy<a class="headerlink" href="#tiling把-gemm-映射到-memory-hierarchy" title="Permanent link">&para;</a></h4>
 <p>GEMM 调优的核心形态是多级 tiling：</p>
 <p><img alt="GEMM tiling hierarchy" src="assets/example2-gemm-tiling.webp" /></p>
 <p>可以按硬件层级来理解：</p>
@@ -14082,7 +14082,7 @@
 <li>每个 thread 在 register 中维护多少个 partial sums</li>
 <li>数据搬运和计算能不能重叠</li>
 </ul>
-<h4 id="tensor-core-software-pipeline">Tensor Core 和 software pipeline<a class="headerlink" href="#tensor-core-software-pipeline" title="Permanent link">&para;</a></h4>
+<h4 id="tensor-core-和-software-pipeline">Tensor Core 和 software pipeline<a class="headerlink" href="#tensor-core-和-software-pipeline" title="Permanent link">&para;</a></h4>
 <p>当使用 Tensor Core 时，单次矩阵乘加的算力会大幅提高。课件中 half-float 的 Tensor Core 版本性能远高于普通 CUDA Core 版本。</p>
 <p>但是算得越快，越容易暴露 memory access time：<strong>如果数据搬运跟不上，Tensor Core 就会等待数据，产生 stall</strong>。因此后面需要 software pipeline 这类技术，<strong>让不同阶段重叠</strong>：</p>
 <ul>

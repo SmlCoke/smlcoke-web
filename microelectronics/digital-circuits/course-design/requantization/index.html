@@ -89,7 +89,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#_1" class="md-skip">
+        <a href="#详解重量化操作" class="md-skip">
           跳转至
         </a>
       
@@ -13292,7 +13292,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#详解重量化操作" class="md-nav__link">
     <span class="md-ellipsis">
       
         详解“重量化”操作
@@ -13304,7 +13304,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#1" class="md-nav__link">
+  <a href="#1-为什么需要重量化背景与动机" class="md-nav__link">
     <span class="md-ellipsis">
       
         1. 为什么需要“重量化”？（背景与动机）
@@ -13315,7 +13315,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#2" class="md-nav__link">
+  <a href="#2-数学原理与硬件设计的妥协" class="md-nav__link">
     <span class="md-ellipsis">
       
         2. 数学原理与硬件设计的妥协
@@ -13326,7 +13326,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#3" class="md-nav__link">
+  <a href="#3-详细举例说明" class="md-nav__link">
     <span class="md-ellipsis">
       
         3. 详细举例说明
@@ -13337,7 +13337,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#4-ic-verilog" class="md-nav__link">
+  <a href="#4-总结作为数字-ic-工程师你在写-verilog-时需要注意什么" class="md-nav__link">
     <span class="md-ellipsis">
       
         4. 总结：作为数字 IC 工程师，你在写 Verilog 时需要注意什么？
@@ -13371,8 +13371,8 @@
 
   <h1>Index</h1>
 
-<h2 id="_1">详解“重量化”操作<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
-<h3 id="1">1. 为什么需要“重量化”？（背景与动机）<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
+<h2 id="详解重量化操作">详解“重量化”操作<a class="headerlink" href="#详解重量化操作" title="Permanent link">&para;</a></h2>
+<h3 id="1-为什么需要重量化背景与动机">1. 为什么需要“重量化”？（背景与动机）<a class="headerlink" href="#1-为什么需要重量化背景与动机" title="Permanent link">&para;</a></h3>
 <p>在你的设计中，卷积层和全连接层的输入、权重都是 <strong>INT8（8位整型）</strong>。<br />
 - 当你执行一次乘法时：<code>INT8 × INT8 = INT16</code>。<br />
 - 卷积操作包含了大量的乘加运算（MAC）。比如在你的 Conv1 中，一个输出点需要进行 <span class="arithmatex">\(1 \times 11 \times 7 = 77\)</span> 次乘加。多个 INT16 累加在一起，如果还用 INT16 存，必然会<strong>溢出（Overflow）</strong>。<br />
@@ -13380,7 +13380,7 @@
 <p><strong>问题来了</strong>：如果当前层的输出是 INT32，那喂给下一层的输入就变成 INT32 了。下一层如果做 <code>INT32 × INT8</code> 的乘法，硬件乘加器（MAC）的面积和功耗将呈指数级爆炸，完全违背了课程要求的 PPA（功耗、性能、面积）指标。</p>
 <p><strong>解决办法</strong>：在把结果传给下一层（或存入SRAM）之前，必须把 <strong>INT32 重新缩放（映射）回 INT8</strong>。这个过程就叫 <strong>重量化（Re-quantization）</strong>。</p>
 <hr />
-<h3 id="2">2. 数学原理与硬件设计的妥协<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
+<h3 id="2-数学原理与硬件设计的妥协">2. 数学原理与硬件设计的妥协<a class="headerlink" href="#2-数学原理与硬件设计的妥协" title="Permanent link">&para;</a></h3>
 <p>在算法端（比如 TensorFlow/PyTorch），重量化通常是一个简单的浮点数乘法：</p>
 <div class="arithmatex">\[O_{INT8} = M \times I_{INT32}\]</div>
 <p>这里的 <span class="arithmatex">\(M\)</span> 是一个浮点数（通常是介于 0 到 1 之间的小数，比如 <code>0.00345</code>），由算法训练和量化过程决定。</p>
@@ -13392,15 +13392,15 @@
 <p>所以最终在硬件中实际执行的公式是：</p>
 <div class="arithmatex">\[O_{INT8} = (I_{INT32} \times M_0) \gg n\]</div>
 <hr />
-<h3 id="3">3. 详细举例说明<a class="headerlink" href="#3" title="Permanent link">&para;</a></h3>
+<h3 id="3-详细举例说明">3. 详细举例说明<a class="headerlink" href="#3-详细举例说明" title="Permanent link">&para;</a></h3>
 <p>假设算法工程师告诉你，当前卷积层算完后，要把 INT32 压回 INT8，给出的浮点比例系数是 <strong><span class="arithmatex">\(M = 0.0054321\)</span></strong>。</p>
-<h4 id="step-1">Step 1: 助教/算法端的参数转换（软件提前做好的事）<a class="headerlink" href="#step-1" title="Permanent link">&para;</a></h4>
+<h4 id="step-1-助教算法端的参数转换软件提前做好的事">Step 1: 助教/算法端的参数转换（软件提前做好的事）<a class="headerlink" href="#step-1-助教算法端的参数转换软件提前做好的事" title="Permanent link">&para;</a></h4>
 <p>助教会帮你把 <span class="arithmatex">\(M = 0.0054321\)</span> 转换成硬件友好的 <span class="arithmatex">\(M_0\)</span> 和 <span class="arithmatex">\(n\)</span>。<br />
 假设选择右移 <span class="arithmatex">\(n = 16\)</span> 位（即除以 <span class="arithmatex">\(2^{16} = 65536\)</span>）：</p>
 <div class="arithmatex">\[M_0 = M \times 2^{16} = 0.0054321 \times 65536 \approx 356\]</div>
 <p>所以，助教提供给你的参数就是：<strong><span class="arithmatex">\(M_0 = 356\)</span> (INT16), <span class="arithmatex">\(n = 16\)</span></strong>。<br />
 <em>(注意：<span class="arithmatex">\(356 \div 65536 = 0.005432128\)</span>，这与原始浮点数极为接近，产生的误差在神经网络中完全可接受。)</em></p>
-<h4 id="step-2-verilog">Step 2: 硬件执行重量化（你在Verilog里要做的事）<a class="headerlink" href="#step-2-verilog" title="Permanent link">&para;</a></h4>
+<h4 id="step-2-硬件执行重量化你在verilog里要做的事">Step 2: 硬件执行重量化（你在Verilog里要做的事）<a class="headerlink" href="#step-2-硬件执行重量化你在verilog里要做的事" title="Permanent link">&para;</a></h4>
 <p>假设你的 MAC 算完之后，某个通道输出的累加结果是：<strong><span class="arithmatex">\(I_{INT32} = 15000\)</span></strong>。</p>
 <ol>
 <li><strong>整数乘法（Multiplier）</strong>：</li>
@@ -13421,7 +13421,7 @@
 </li>
 </ol>
 <hr />
-<h3 id="4-ic-verilog">4. 总结：作为数字 IC 工程师，你在写 Verilog 时需要注意什么？<a class="headerlink" href="#4-ic-verilog" title="Permanent link">&para;</a></h3>
+<h3 id="4-总结作为数字-ic-工程师你在写-verilog-时需要注意什么">4. 总结：作为数字 IC 工程师，你在写 Verilog 时需要注意什么？<a class="headerlink" href="#4-总结作为数字-ic-工程师你在写-verilog-时需要注意什么" title="Permanent link">&para;</a></h3>
 <p>如果你在写 Verilog RTL 代码，对于重量化模块，你需要实现以下逻辑：</p>
 <ol>
 <li><strong>乘法器</strong>：例化一个 <code>32-bit × 16-bit</code> 的有符号乘法器（<code>$signed(I_INT32) * $signed(M0)</code>）。</li>

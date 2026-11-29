@@ -89,7 +89,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#_1" class="md-skip">
+        <a href="#文件系统目录" class="md-skip">
           跳转至
         </a>
       
@@ -13292,7 +13292,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#i" class="md-nav__link">
+  <a href="#i-系统级目录" class="md-nav__link">
     <span class="md-ellipsis">
       
         I. 系统级目录
@@ -13303,7 +13303,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#ii" class="md-nav__link">
+  <a href="#ii-用户级目录" class="md-nav__link">
     <span class="md-ellipsis">
       
         II. 用户级目录
@@ -13314,7 +13314,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#iii-usrlocalbin-usrbin" class="md-nav__link">
+  <a href="#iii-usrlocalbin-与-usrbin" class="md-nav__link">
     <span class="md-ellipsis">
       
         III. usr/local/bin 与 /usr/bin
@@ -13326,7 +13326,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#31-usrloaclbin" class="md-nav__link">
+  <a href="#31-系统级可执行程序目录usrloaclbin" class="md-nav__link">
     <span class="md-ellipsis">
       
         3.1 系统级可执行程序目录usr/loacl/bin
@@ -13348,7 +13348,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#33-bashrc" class="md-nav__link">
+  <a href="#33-bashrc与环境变量" class="md-nav__link">
     <span class="md-ellipsis">
       
         3.3 ~/.bashrc与环境变量
@@ -13380,8 +13380,8 @@
 
 
 
-<h1 id="_1">文件系统目录<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
-<h2 id="i">I. 系统级目录<a class="headerlink" href="#i" title="Permanent link">&para;</a></h2>
+<h1 id="文件系统目录">文件系统目录<a class="headerlink" href="#文件系统目录" title="Permanent link">&para;</a></h1>
+<h2 id="i-系统级目录">I. 系统级目录<a class="headerlink" href="#i-系统级目录" title="Permanent link">&para;</a></h2>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>g++<span class="w"> </span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>make<span class="w"> </span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>clang<span class="w"> </span>
@@ -13391,12 +13391,12 @@
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>git
 </span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>vim
 </span></code></pre></div>
-<h2 id="ii">II. 用户级目录<a class="headerlink" href="#ii" title="Permanent link">&para;</a></h2>
+<h2 id="ii-用户级目录">II. 用户级目录<a class="headerlink" href="#ii-用户级目录" title="Permanent link">&para;</a></h2>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>miniconda3<span class="w"> </span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>python3.11.4
 </span></code></pre></div>
-<h2 id="iii-usrlocalbin-usrbin">III. <code>usr/local/bin</code> 与 <code>/usr/bin</code><a class="headerlink" href="#iii-usrlocalbin-usrbin" title="Permanent link">&para;</a></h2>
-<h3 id="31-usrloaclbin">3.1 系统级可执行程序目录<code>usr/loacl/bin</code><a class="headerlink" href="#31-usrloaclbin" title="Permanent link">&para;</a></h3>
+<h2 id="iii-usrlocalbin-与-usrbin">III. <code>usr/local/bin</code> 与 <code>/usr/bin</code><a class="headerlink" href="#iii-usrlocalbin-与-usrbin" title="Permanent link">&para;</a></h2>
+<h3 id="31-系统级可执行程序目录usrloaclbin">3.1 系统级可执行程序目录<code>usr/loacl/bin</code><a class="headerlink" href="#31-系统级可执行程序目录usrloaclbin" title="Permanent link">&para;</a></h3>
 <ul>
 <li>存放 <strong>系统管理员安装的可执行文件或脚本</strong>，不属于系统自带软件包</li>
 <li><strong>所有用户</strong>都可以直接在 shell 中调用这些程序</li>
@@ -13409,7 +13409,7 @@
 <li><code>/usr/bin</code>：系统自带或由包管理器安装的程序</li>
 <li><code>/usr/local/bin</code>：管理员/用户手动安装的软件，优先级高于 <code>/usr/bin</code>（PATH 顺序中靠前）</li>
 </ul>
-<h3 id="33-bashrc">3.3 <code>~/.bashrc</code>与环境变量<a class="headerlink" href="#33-bashrc" title="Permanent link">&para;</a></h3>
+<h3 id="33-bashrc与环境变量">3.3 <code>~/.bashrc</code>与环境变量<a class="headerlink" href="#33-bashrc与环境变量" title="Permanent link">&para;</a></h3>
 <h4 id="1-bashrc">1️⃣ <code>~/.bashrc</code><a class="headerlink" href="#1-bashrc" title="Permanent link">&para;</a></h4>
 <p><strong>全称</strong>：Bourne Again Shell Resource Configuration<br />
 <strong>位置</strong>：每个用户家目录下都有一个隐藏文件：<code>~/.bashrc</code>，例子：<code>/home/fj/.bashrc</code><br />
@@ -13424,7 +13424,7 @@
 <blockquote>
 <p>每个用户都有自己的 <code>.bashrc</code>，用户之间互相独立。root 用户有自己的 <code>/root/.bashrc</code>。</p>
 </blockquote>
-<h4 id="2-source">2️⃣ <code>source</code> 命令<a class="headerlink" href="#2-source" title="Permanent link">&para;</a></h4>
+<h4 id="2-source-命令">2️⃣ <code>source</code> 命令<a class="headerlink" href="#2-source-命令" title="Permanent link">&para;</a></h4>
 <p><strong>作用</strong>：让当前 shell 执行指定文件里的命令，而不是新开一个子 shell。</p>
 <p>例子：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">source</span><span class="w"> </span>~/.bashrc
@@ -13435,7 +13435,7 @@
 <blockquote>
 <p>注意：直接运行 <code>.bashrc</code> 文件 <code>bash ~/.bashrc</code> 会开一个子 shell，环境变量不会影响当前 shell。</p>
 </blockquote>
-<h4 id="3">3️⃣ 环境变量<a class="headerlink" href="#3" title="Permanent link">&para;</a></h4>
+<h4 id="3-环境变量">3️⃣ 环境变量<a class="headerlink" href="#3-环境变量" title="Permanent link">&para;</a></h4>
 <p><strong>概念</strong>：存储在内存中的一组键值对，用来影响程序的行为。<br />
 <strong>常见用途</strong>：<br />
   * <code>PATH</code>：系统查找可执行程序的路径<br />

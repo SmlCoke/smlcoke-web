@@ -13315,7 +13315,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#11" class="md-nav__link">
+  <a href="#11-之前网络的缺陷" class="md-nav__link">
     <span class="md-ellipsis">
       
         1.1 之前网络的缺陷
@@ -13326,7 +13326,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#12" class="md-nav__link">
+  <a href="#12-不同网络的特性在梯度链式法则中的体现" class="md-nav__link">
     <span class="md-ellipsis">
       
         1.2 不同网络的特性在梯度链式法则中的体现
@@ -13354,7 +13354,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#21" class="md-nav__link">
+  <a href="#21-几种当时新的架构的关系以及对比" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.1 几种当时新的架构的关系以及对比
@@ -13404,7 +13404,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#31" class="md-nav__link">
+  <a href="#31-符号定义" class="md-nav__link">
     <span class="md-ellipsis">
       
         3.1 符号定义
@@ -13415,7 +13415,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#32-resnet" class="md-nav__link">
+  <a href="#32-resnet的缺陷" class="md-nav__link">
     <span class="md-ellipsis">
       
         3.2 ResNet的缺陷
@@ -13531,7 +13531,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#41-sgd" class="md-nav__link">
+  <a href="#41-有关sgd" class="md-nav__link">
     <span class="md-ellipsis">
       
         4.1 有关SGD
@@ -13581,7 +13581,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#51-classifier" class="md-nav__link">
+  <a href="#51-classifier对前面所有层的直接监督" class="md-nav__link">
     <span class="md-ellipsis">
       
         5.1 classifier对前面所有层的直接监督
@@ -13626,7 +13626,7 @@ Layer <span class="arithmatex">\(\ell\)</span>看到Layer<span class="arithmatex
 <p>ReLook:<br />
 feature map: 卷积层或池化层输出的多通道张量</p>
 <h2 id="i-introduction">I. Introduction<a class="headerlink" href="#i-introduction" title="Permanent link">&para;</a></h2>
-<h3 id="11">1.1 之前网络的缺陷<a class="headerlink" href="#11" title="Permanent link">&para;</a></h3>
+<h3 id="11-之前网络的缺陷">1.1 之前网络的缺陷<a class="headerlink" href="#11-之前网络的缺陷" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>Traditional feed-forward architectures can be viewed as algorithms with a state, which is passed on from layer to layer. Each layer reads the state from its preceding layer and writes to the subsequent layer. It changes the state but also passes on information that needs to be preserved. ResNets [11] make this information preservation explicit through additive identity transformations. Recent variations of ResNets [13] show that many layers contribute very little and can in fact be randomly dropped during training. This makes the state of ResNets similar to (unrolled) recurrent neural networks [21], but the number of parameters of ResNets is substantially larger because each layer has its own weights.</p>
 <p>传统前馈网络可视为具有状态传递的算法，其状态在层间逐层传递。每一层从前驱层读取状态并写入后续层，既改变状态又传递需要保留的信息。ResNet通过加性恒等变换显式实现了这种信息保留机制[11]。ResNet的最新变体[13]表明，许多层贡献甚微，实际上可在训练过程中随机丢弃。这使得ResNet的状态类似于（展开的）循环神经网络[21]，但由于每层拥有独立权重，其参数量显著更大</p>
@@ -13643,7 +13643,7 @@ feature map: 卷积层或池化层输出的多通道张量</p>
   这就是为什么 Stochastic Depth 随机丢掉残差块时，性能还能保持甚至提升。<br />
   ResNet的深度，实际上可能并不是有效的深度</li>
 </ul>
-<h3 id="12">1.2 不同网络的特性在梯度链式法则中的体现<a class="headerlink" href="#12" title="Permanent link">&para;</a></h3>
+<h3 id="12-不同网络的特性在梯度链式法则中的体现">1.2 不同网络的特性在梯度链式法则中的体现<a class="headerlink" href="#12-不同网络的特性在梯度链式法则中的体现" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>Besides better parameter efficiency, one big advantage of DenseNets is their improved flow of information and gradients throughout the network, which makes them easy to train. <strong>Each layer has direct access to the gradients from the loss function and the original input signal, leading to an implicit deep supervision [20].</strong> This helps training of deeper network architectures. Further, we also observe that dense connections have a regularizing effect, which reduces overfitting on tasks with smaller training set sizes</p>
 <p>除了参数效率更高之外，DenseNet（密集连接网络）的另一大优势在于其改善了信息与梯度在整个网络中的流动，这使得网络更易于训练。<strong>每一层都能直接获取来自损失函数的梯度以及原始输入信号，从而形成了一种隐式的深度监督机制[20]</strong>。这种特性有助于更深层网络架构的训练。此外，我们还观察到密集连接具有正则化效应，能够在训练集规模较小的任务上减少过拟合现象。</p>
@@ -13709,7 +13709,7 @@ feature map: 卷积层或池化层输出的多通道张量</p>
   在 DenseNet 中，每一层都好像直接受到了“<strong>来自损失函数的监督</strong>”，就像把 loss 的梯度直接连接到了每一层上。</li>
 </ul>
 <h2 id="ii-related-work">II. Related Work<a class="headerlink" href="#ii-related-work" title="Permanent link">&para;</a></h2>
-<h3 id="21">2.1 几种当时新的架构的关系以及对比<a class="headerlink" href="#21" title="Permanent link">&para;</a></h3>
+<h3 id="21-几种当时新的架构的关系以及对比">2.1 几种当时新的架构的关系以及对比<a class="headerlink" href="#21-几种当时新的架构的关系以及对比" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>Highway Networks [33] were amongst the first architectures that provided a means to effectively train end-to-end networks with more than 100 layers. Using bypassing paths along with gating units, Highway Networks with hundreds of layers can be optimized without difficulty. The bypassing paths are presumed to be the key factor that eases the training of these very deep networks. This point is further supported by ResNets [11], in which pure identity mappings are used as bypassing paths. ResNets have achieved impressive, record breaking performance on many challenging image recognition, localization, and detection tasks, such as ImageNet and COCO object detection [11]. Recently, stochastic depth was proposed as a way to successfully train a 1202-layer ResNet [13]. Stochastic depth improves the training of deep residual networks by dropping layers randomly during training. This shows that not all layers may be needed and highlights that there is a great amount of redundancy in deep (residual) networks. Our paper was partly inspired by that observation. ResNets with pre-activation also facilitate the training of state-of-the-art networks with &gt; 1000 layers [12].</p>
 <p>高速公路网络（Highway Networks）[33]是最早实现超百层端到端网络有效训练的架构之一。该网络通过引入旁路路径与门控单元，使数百层深度的网络能够轻松完成优化。研究表明，旁路路径是缓解超深度网络训练难度的关键因素，这一观点在残差网络（ResNets）[11]中得到了进一步验证——后者采用纯恒等映射作为旁路路径。残差网络在ImageNet和COCO物体检测[11]等极具挑战性的图像识别、定位与检测任务中创造了多项突破性性能记录。近期提出的随机深度方法[13]成功实现了1202层残差网络的训练，该方法通过在训练过程中随机丢弃层来改善深度残差网络的训练效果，这不仅表明网络并非需要所有层参与计算，更揭示了深度（残差）网络中存在着大量冗余结构，我们的研究正是部分受此现象启发。采用预激活结构的残差网络还可支持超过1000层的尖端网络训练[12]。</p>
@@ -13746,14 +13746,14 @@ feature map: 卷积层或池化层输出的多通道张量</p>
 <p>稠密网络（DenseNets）并非通过极深的架构或极宽的架构来获取表征能力，而是通过 <strong>"feature resue"(特征复用)</strong> 来挖掘网络潜力，从而构建出易于训练且<strong>参数效率高度集约</strong>的紧凑模型。</p>
 </blockquote>
 <h2 id="iii-densenets">III. DenseNets<a class="headerlink" href="#iii-densenets" title="Permanent link">&para;</a></h2>
-<h3 id="31">3.1 符号定义<a class="headerlink" href="#31" title="Permanent link">&para;</a></h3>
+<h3 id="31-符号定义">3.1 符号定义<a class="headerlink" href="#31-符号定义" title="Permanent link">&para;</a></h3>
 <p><span class="arithmatex">\(H_{\ell}\)</span>: 第l层非线性变换，几种不同运算的复合，例如BN, ReLU, Conv或者Pooling<br />
 <span class="arithmatex">\(\mathbf{x}_\ell\)</span>: 第<span class="arithmatex">\(\ell\)</span>层的输出feature map</p>
 <ul>
 <li>Traditional: <span class="arithmatex">\(\mathbf{x}_\ell = H_\ell(\mathbf{x}_{\ell-1})\)</span></li>
 <li>ResNet: <span class="arithmatex">\(\mathbf{x}_\ell = H_l(\mathbf{x}_{\ell-1}) + \mathbf{x}_{\ell-1}\)</span></li>
 </ul>
-<h3 id="32-resnet">3.2 ResNet的缺陷<a class="headerlink" href="#32-resnet" title="Permanent link">&para;</a></h3>
+<h3 id="32-resnet的缺陷">3.2 ResNet的缺陷<a class="headerlink" href="#32-resnet的缺陷" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>However, the identity function and the output of Hℓ are combined by summation, which may impede the information flow in the network.</p>
 <p>残差网络（ResNet）的一个优势在于梯度能够通过恒等映射直接从后续层流向浅层。然而，恒等函数与<span class="arithmatex">\(H_{\ell}\)</span>的输出通过求和相结合，这种操作可能会阻碍网络中的信息流动。</p>
@@ -13953,13 +13953,13 @@ feature map: 卷积层或池化层输出的多通道张量</p>
 <li>DenseBlock内部：结构只有：<strong>BN-ReLU-<span class="arithmatex">\(3\times 3\)</span> Conv</strong>，没有用前缀的<strong>BN-ReLU-<span class="arithmatex">\(1\times 1\)</span> Conv</strong>提前降低计算复杂度。</li>
 <li>Transition Layer：不进行通道压缩（<strong>即：<span class="arithmatex">\(\lfloor \theta m \rfloor\)</span>-Compression</strong>）</li>
 </ol>
-<h4 id="2-densenet-bc">2. DenseNet-BC (优化版)<a class="headerlink" href="#2-densenet-bc" title="Permanent link">&para;</a></h4>
+<h4 id="2-densenet-bc-优化版">2. DenseNet-BC (优化版)<a class="headerlink" href="#2-densenet-bc-优化版" title="Permanent link">&para;</a></h4>
 <p>结合了 <strong>B</strong>ottleneck layers 和 <strong>C</strong>ompression。<br />
 1. <strong>B (Bottleneck)：</strong> 在 <span class="arithmatex">\(3\times3\)</span> 卷积前加入 <span class="arithmatex">\(1\times1\)</span> 卷积（即 <code>BN-ReLU-Conv(1x1) - BN-ReLU-Conv(3x3)</code>）来<strong>减少输入 feature maps 的数量（准确来说是channels数），降低计算量</strong>。<br />
 2. <strong>C (Compression)：</strong> 在 Transition Layer 使用 <span class="arithmatex">\(\theta &lt; 1\)</span>（实验中通常设为 0.5 ），即用 <span class="arithmatex">\(1\times1\)</span> 卷积将<strong>通道数减半</strong> [cite: 162, 164]。<br />
 3. <strong>初始卷积层：</strong> 根据这一段描述，初始卷积层输出 <strong>2倍增长率 (<span class="arithmatex">\(2 \times k\)</span>)</strong> 的通道数。</p>
 <h2 id="iv-experiments">IV. Experiments<a class="headerlink" href="#iv-experiments" title="Permanent link">&para;</a></h2>
-<h3 id="41-sgd">4.1 有关SGD<a class="headerlink" href="#41-sgd" title="Permanent link">&para;</a></h3>
+<h3 id="41-有关sgd">4.1 有关SGD<a class="headerlink" href="#41-有关sgd" title="Permanent link">&para;</a></h3>
 <p>十万个数据，每一个数据都能计算出Loss函数值，并且反推梯度。也就是说如果采Full-batch GD算法：</p>
 <blockquote>
 <p>算一个Loss值，算一次梯度，更新参数<br />
@@ -13985,7 +13985,7 @@ feature map: 卷积层或池化层输出的多通道张量</p>
 过拟合问题。参数利用效率提升带来的一个积极副作用是，DenseNet往往更不容易出现过拟合现象。我们观察到，在没有数据增强的数据集上，DenseNet架构相较于先前工作的改进尤为显著。在C10数据集上，错误率从7.33%降至5.19%，相对降幅达29%；在C100数据集上，错误率从28.20%降至19.64%，降幅约为30%。实验中仅在一个配置下观察到潜在的过拟合现象：当将增长率<span class="arithmatex">\(k=12\)</span>提升至<span class="arithmatex">\(k=24\)</span>导致参数量增长4倍时，C10数据集的错误率从5.77%小幅上升至5.83%。DenseNet-BC采用的瓶颈层与压缩层结构被证明是有效抑制这种趋势的方法。</p>
 </blockquote>
 <h2 id="v-dicussion">V. Dicussion<a class="headerlink" href="#v-dicussion" title="Permanent link">&para;</a></h2>
-<h3 id="51-classifier">5.1 classifier对前面所有层的直接监督<a class="headerlink" href="#51-classifier" title="Permanent link">&para;</a></h3>
+<h3 id="51-classifier对前面所有层的直接监督">5.1 classifier对前面所有层的直接监督<a class="headerlink" href="#51-classifier对前面所有层的直接监督" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>a single classifier on top of the network provides direct supervision to all layers through at most two or three transition layers<br />
 <div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Loss

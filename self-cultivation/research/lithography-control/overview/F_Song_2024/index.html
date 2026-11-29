@@ -13940,7 +13940,7 @@ T_s
 <div class="arithmatex">\[G(s)=\frac{\omega_n^2}{s^2+2\zeta\omega_n s+\omega_n^2}\]</div>
 <p>其中：<span class="arithmatex">\(\omega_n\)</span> 是自然频率，<span class="arithmatex">\(\zeta\)</span> 是 damping ratio。如果 <span class="arithmatex">\(\zeta\)</span> 很小，它的冲激响应就是<strong>一串衰减很慢的振荡</strong>。</p>
 <hr />
-<h4 id="p1-input-output">P1 那么这个二阶系统的 input / output 到底是什么？<a class="headerlink" href="#p1-input-output" title="Permanent link">&para;</a></h4>
+<h4 id="p1-那么这个二阶系统的-input-output-到底是什么">P1 那么这个二阶系统的 input / output 到底是什么？<a class="headerlink" href="#p1-那么这个二阶系统的-input-output-到底是什么" title="Permanent link">&para;</a></h4>
 <p>这是论文特别容易让人困惑的地方。在经典 input shaping 表述里，可以把它理解成：</p>
 <div class="arithmatex">\[\boxed{r(t)\rightarrow G(s)\rightarrow y(t)}\]</div>
 <p>其中：<br />
@@ -13960,7 +13960,7 @@ Input <span class="arithmatex">\(r(t)\)</span> 是准备<strong>发给 motion sy
 </ul>
 <p>最终会反映到 tracking error 中的 vibration。</p>
 <hr />
-<h4 id="p2-input-shaping">P2 那么 Input Shaping 到底是什么？<a class="headerlink" href="#p2-input-shaping" title="Permanent link">&para;</a></h4>
+<h4 id="p2-那么-input-shaping-到底是什么">P2 那么 Input Shaping 到底是什么？<a class="headerlink" href="#p2-那么-input-shaping-到底是什么" title="Permanent link">&para;</a></h4>
 <p>假设 trajectory planner 原本生成：<span class="arithmatex">\(r(t)\)</span></p>
 <p>现在在它后面插入一个 prefilter：<span class="arithmatex">\(S(t)\)</span><br />
 于是：<span class="arithmatex">\(r_s(t)=S(t)*r(t)\)</span> 才是真正送给后面 servo system 的，即 shaped trajectory。</p>
@@ -13997,7 +13997,7 @@ Input <span class="arithmatex">\(r(t)\)</span> 是准备<strong>发给 motion sy
 <p>对普通机械臂，这可能无所谓。但对光刻机：<strong>throughput 是核心指标</strong>，所以这个问题非常严重。<br />
 公开的 precision-motion 文献指出 input shaper 会<strong>延长 motion duration</strong>；在 point-to-point wafer-scanner motion 中，这<strong>直接对应 throughput penalty</strong>。</p>
 <hr />
-<h4 id="p4">P4 现在，我们的问题转移到，如何求解最优参数<a class="headerlink" href="#p4" title="Permanent link">&para;</a></h4>
+<h4 id="p4-现在我们的问题转移到如何求解最优参数">P4 现在，我们的问题转移到，如何求解最优参数<a class="headerlink" href="#p4-现在我们的问题转移到如何求解最优参数" title="Permanent link">&para;</a></h4>
 <p>即：</p>
 <div class="arithmatex">\[\sum_{i=1}^{N}A_i\delta(t-\tau_i)\]</div>
 <p>中的：<span class="arithmatex">\(A_i\)</span> 和 <span class="arithmatex">\(\tau_i\)</span></p>
@@ -14116,7 +14116,7 @@ V\left(w_{o}, \xi\right)=0 \\
 <p>除了ZVD和ZVDD之外，robust input shaping 还有其它解决方案，例如 Extra Insensitivity(EI), Specified Insensitivity(SI), multiimpulse robust(MIR)等，<strong>这里是一个可探索的算法优化点</strong>。</p>
 </div>
 <hr />
-<h4 id="p5-input-shaper-control-loop">P5 Input Shaper 与 Control Loop 的连接关系<a class="headerlink" href="#p5-input-shaper-control-loop" title="Permanent link">&para;</a></h4>
+<h4 id="p5-input-shaper-与-control-loop-的连接关系">P5 Input Shaper 与 Control Loop 的连接关系<a class="headerlink" href="#p5-input-shaper-与-control-loop-的连接关系" title="Permanent link">&para;</a></h4>
 <p><img alt="alt text" src="assets/image-8.webp" /></p>
 <p>最常见的是方式 (a)，也就是我们上述讨论的部分，即将 Input shaper 放在 Control Loop 的外面，<strong>它只修改 reference</strong>，一个很大的优点是：<strong>它不会影响 closed-loop stability</strong>。</p>
 <p>而目前有研究将 Input Shaper 放进 Control Loop 内部，外部 shaper 只能处理：<strong>由参考轨迹引起的振动</strong>，如果 vibration 是 disturbance 引起的，比如机械扰动，那么外部 reference shaper 无能为力。所以有人尝试把它放进 feedback loop，让它也参与 disturbance-induced flexible mode suppression：</p>
@@ -14230,7 +14230,7 @@ V\left(w_{o}, \xi\right)=0 \\
 <h3 id="b-static-decoupling-control">B. Static Decoupling Control<a class="headerlink" href="#b-static-decoupling-control" title="Permanent link">&para;</a></h3>
 <hr />
 <h4 id="gain-scheduling">Gain Scheduling<a class="headerlink" href="#gain-scheduling" title="Permanent link">&para;</a></h4>
-<h5 id="decounpling">为什么需要 decounpling ?<a class="headerlink" href="#decounpling" title="Permanent link">&para;</a></h5>
+<h5 id="为什么需要-decounpling">为什么需要 decounpling ?<a class="headerlink" href="#为什么需要-decounpling" title="Permanent link">&para;</a></h5>
 <p>我们考虑一段物理位移（movement），如下图中的黑色箭头：</p>
 <p><img alt="alt text" src="assets/image-9.webp" /></p>
 <p>这段物理位移可以<strong>理解为 Wafer Stage / SCOG-CS 在准备曝光某个 die 前需要进行的一段位移</strong>。</p>
@@ -14276,7 +14276,7 @@ L-CS 中的“纯 x motion”，在 SCOG-CS 中已经不是纯 x motion。</p>
 </div>
 <p>根据案例，我们可以知道上述 <span class="arithmatex">\([x_s, y_s]\)</span>/<span class="arithmatex">\([x_l, y_l]\)</span> 转换公式想表达的就是，<strong>不同 DOF 之间存在耦合，后续的 force 需要解耦</strong>。</p>
 <hr />
-<h5 id="question-6-dof-step-scan-ws">Question 6 DOF 在实际 step-scan 过程中是如何影响 WS 的？<a class="headerlink" href="#question-6-dof-step-scan-ws" title="Permanent link">&para;</a></h5>
+<h5 id="question-6-dof-在实际-step-scan-过程中是如何影响-ws-的">Question 6 DOF 在实际 step-scan 过程中是如何影响 WS 的？<a class="headerlink" href="#question-6-dof-在实际-step-scan-过程中是如何影响-ws-的" title="Permanent link">&para;</a></h5>
 <p>我们依旧延续之前的定义：</p>
 <ul>
 <li><span class="arithmatex">\([x_l, y_l, z_l]\)</span>: 表示测量系统给出的，SCOG-CS 坐标系原点相对于 L-CS 坐标系的平移</li>
@@ -14382,7 +14382,7 @@ z=h(x,y),
 <li>真正明显随 wafer 位置变化的是 <span class="arithmatex">\(z,\theta_x,\theta_y\)</span>，因为<strong>它们负责追踪 wafer 3-D surface</strong>，而 Song 明确指出这些 <strong>vertical setpoints 来自 measurement 阶段生成的 3-D map</strong></li>
 </ul>
 <hr />
-<h5 id="gain-scheduling_1">完整的 Gain Scheduling 公式<a class="headerlink" href="#gain-scheduling_1" title="Permanent link">&para;</a></h5>
+<h5 id="完整的-gain-scheduling-公式">完整的 Gain Scheduling 公式<a class="headerlink" href="#完整的-gain-scheduling-公式" title="Permanent link">&para;</a></h5>
 <p>我们延续之前的定义：</p>
 <ul>
 <li><span class="arithmatex">\([x_l, y_l, z_l]\)</span>: 表示测量系统给出的，SCOG-CS 坐标系原点相对于 L-CS 坐标系的平移</li>
@@ -14546,7 +14546,7 @@ F_{xs} \\ F_{ys} \\ T_{zs} \\ F_{zs} \\ T_{xs} \\ T_{ys}
 <blockquote>
 <p>Static decoupling 只用一个瞬时的常数矩阵做 DOF 变换；Dynamic decoupling 则在 DOF 之间增加一组“带记忆的数字滤波器”，专门预测并抵消残余串扰。</p>
 </blockquote>
-<h4 id="p1-static-decoupling">P1 Static Decoupling 到底哪里不够？<a class="headerlink" href="#p1-static-decoupling" title="Permanent link">&para;</a></h4>
+<h4 id="p1-static-decoupling-到底哪里不够">P1 Static Decoupling 到底哪里不够？<a class="headerlink" href="#p1-static-decoupling-到底哪里不够" title="Permanent link">&para;</a></h4>
 <p>理想情况下，你做完 GS + GB，希望得到：</p>
 <div class="arithmatex">\[\begin{bmatrix}
 y_x\\
@@ -14604,7 +14604,7 @@ G_{21}(z)&amp;G_{22}(z)&amp;\cdots\\
 <p>看到这里应该已经能把它完全翻译成 DSP 语言：</p>
 <div class="arithmatex">\[\boxed{\text{dynamic decoupling = cross-channel filtering}}\]</div>
 <p>它之所以叫 dynamic，是因为：<strong>当前 compensation 不只依赖当前输入，还依赖历史 sample</strong>。</p>
-<h4 id="p2-c_d">P2 动态解耦矩阵 <span class="arithmatex">\(C_{D}\)</span><a class="headerlink" href="#p2-c_d" title="Permanent link">&para;</a></h4>
+<h4 id="p2-动态解耦矩阵-c_d">P2 动态解耦矩阵 <span class="arithmatex">\(C_{D}\)</span><a class="headerlink" href="#p2-动态解耦矩阵-c_d" title="Permanent link">&para;</a></h4>
 <p>论文定义 dynamic decoupling matrix <span class="arithmatex">\(C_D(z)\)</span> 通常具有如下形式：</p>
 <div class="arithmatex">\[C_D(z)=
 \begin{bmatrix}

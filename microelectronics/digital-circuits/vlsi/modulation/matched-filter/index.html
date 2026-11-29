@@ -89,7 +89,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#_1" class="md-skip">
+        <a href="#证明过程匹配滤波器输出最大信噪比" class="md-skip">
           跳转至
         </a>
       
@@ -13294,7 +13294,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#证明过程匹配滤波器输出最大信噪比" class="md-nav__link">
     <span class="md-ellipsis">
       
         证明过程：匹配滤波器输出最大信噪比
@@ -13326,15 +13326,15 @@
 <p>这是一个非常核心且经典的证明，它不仅是数字通信理论的基石，也是历年考试和面试的高频考点。这个证明的物理意义是：<strong>不论你发送什么形状的波形，只要接收端使用对应的“匹配滤波器”，你就能榨干这个波形里的每一滴能量，获得理论上能达到的最大信噪比。</strong></p>
 <p>根据课件第37-41页的内容，我们可以将这个证明拆解为<strong>5个清晰的步骤</strong>。</p>
 <hr />
-<h3 id="_1">证明过程：匹配滤波器输出最大信噪比<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
-<h4 id="_2">第一步：建立接收端信号模型<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h4>
+<h3 id="证明过程匹配滤波器输出最大信噪比">证明过程：匹配滤波器输出最大信噪比<a class="headerlink" href="#证明过程匹配滤波器输出最大信噪比" title="Permanent link">&para;</a></h3>
+<h4 id="第一步建立接收端信号模型">第一步：建立接收端信号模型<a class="headerlink" href="#第一步建立接收端信号模型" title="Permanent link">&para;</a></h4>
 <p>假设在持续时间 <span class="arithmatex">\(0 \le t \le T\)</span> 内，发送的基带信号为 <span class="arithmatex">\(s(t)\)</span>。<br />
 信号在信道中受到加性高斯白噪声（AWGN）<span class="arithmatex">\(n(t)\)</span> 的干扰，且噪声的双边功率谱密度为 <span class="arithmatex">\(G_n(f) = \frac{N_0}{2}\)</span>。</p>
 <p>接收端收到的信号为：<br />
 $$ r(t) = s(t) + n(t) $$</p>
 <p>假设接收滤波器的冲激响应为 <span class="arithmatex">\(h(t)\)</span>，接收信号通过该滤波器后，输出信号 <span class="arithmatex">\(y(t)\)</span> 可以表示为有用信号与噪声的卷积之和：<br />
 $$ y(t) = \int_0^t r(\tau)h(t-\tau)d\tau = \underbrace{\int_0^t s(\tau)h(t-\tau)d\tau}<em y_n_t_="y_n(t)">{y_s(t)} + \underbrace{\int_0^t n(\tau)h(t-\tau)d\tau}</em> $$</p>
-<h4 id="tt">第二步：写出 <span class="arithmatex">\(t=T\)</span> 抽样时刻的信噪比表达式<a class="headerlink" href="#tt" title="Permanent link">&para;</a></h4>
+<h4 id="第二步写出-tt-抽样时刻的信噪比表达式">第二步：写出 <span class="arithmatex">\(t=T\)</span> 抽样时刻的信噪比表达式<a class="headerlink" href="#第二步写出-tt-抽样时刻的信噪比表达式" title="Permanent link">&para;</a></h4>
 <p>在 <span class="arithmatex">\(t=T\)</span> 时刻进行抽样，输出的有用信号的瞬时值为：<br />
 $$ y_s(T) = \int_0^T s(\tau)h(T-\tau)d\tau $$</p>
 <p>输出的噪声平均功率（方差）为噪声平方的数学期望：<br />
@@ -13345,7 +13345,7 @@ $$ E[y_n^2(T)] = \int_0^T \int_0^T E[n(\tau)n(t)] h(T-\tau)h(T-t) dt d\tau $$</p
 $$ E[y_n^2(T)] = \frac{N_0}{2} \int_0^T \int_0^T \delta(t-\tau) h(T-\tau) h(T-t) dt d\tau = \frac{N_0}{2} \int_0^T h^2(T-t) dt $$</p>
 <p>所以，在 <span class="arithmatex">\(t=T\)</span> 时刻，输出信噪比 <span class="arithmatex">\(\left(\frac{S}{N}\right)_0\)</span> 可表示为：<br />
 $$ \left(\frac{S}{N}\right)_0 = \frac{y_s^2(T)}{E[y_n^2(T)]} = \frac{\left[ \int_0^T s(\tau)h(T-\tau)d\tau \right]^2}{\frac{N_0}{2} \int_0^T h^2(T-\tau) d\tau} $$</p>
-<h4 id="-">第三步：使用柯西-施瓦茨不等式求最大值（核心）<a class="headerlink" href="#-" title="Permanent link">&para;</a></h4>
+<h4 id="第三步使用柯西-施瓦茨不等式求最大值核心">第三步：使用柯西-施瓦茨不等式求最大值（核心）<a class="headerlink" href="#第三步使用柯西-施瓦茨不等式求最大值核心" title="Permanent link">&para;</a></h4>
 <p>根据柯西-施瓦茨（Cauchy-Schwartz）不等式，对于任意两个平方可积函数 <span class="arithmatex">\(g_1(\tau)\)</span> 和 <span class="arithmatex">\(g_2(\tau)\)</span>，必有：<br />
 $$ \left| \int_0^T g_1(\tau)g_2(\tau)d\tau \right|^2 \le \int_0^T g_1^2(\tau)d\tau \cdot \int_0^T g_2^2(\tau)d\tau $$</p>
 <p>我们令：<br />
@@ -13353,7 +13353,7 @@ $$ \left| \int_0^T g_1(\tau)g_2(\tau)d\tau \right|^2 \le \int_0^T g_1^2(\tau)d\t
 <span class="arithmatex">\(g_2(\tau) = h(T-\tau)\)</span></p>
 <p>将它们代入我们刚才求出的信噪比分子的括号中：<br />
 $$ \left[ \int_0^T s(\tau)h(T-\tau)d\tau \right]^2 \le \int_0^T s^2(\tau)d\tau \cdot \int_0^T h^2(T-\tau)d\tau $$</p>
-<h4 id="_3">第四步：得出最大信噪比结论<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h4>
+<h4 id="第四步得出最大信噪比结论">第四步：得出最大信噪比结论<a class="headerlink" href="#第四步得出最大信噪比结论" title="Permanent link">&para;</a></h4>
 <p>把不等式的右边代入到信噪比的公式中，会发现含有 <span class="arithmatex">\(h\)</span> 的积分项恰好被上下约掉了：</p>
 <div class="arithmatex">\[ \left(\frac{S}{N}\right)_0 \le \frac{\int_0^T s^2(\tau)d\tau \cdot \int_0^T h^2(T-\tau)d\tau}{\frac{N_0}{2} \int_0^T h^2(T-\tau)d\tau} \]</div>
 <div class="arithmatex">\[ \left(\frac{S}{N}\right)_0 \le \frac{\int_0^T s^2(\tau)d\tau}{N_0 / 2} \]</div>
@@ -13361,7 +13361,7 @@ $$ \left[ \int_0^T s(\tau)h(T-\tau)d\tau \right]^2 \le \int_0^T s^2(\tau)d\tau \
 <p>因此：<br />
 $$ \left(\frac{S}{N}\right)_0 \le \frac{E}{N_0 / 2} = \frac{2E}{N_0} $$<br />
 <strong>（这就证明了：输出信噪比的上限只由信号能量 <span class="arithmatex">\(E\)</span> 和噪声功率谱密度 <span class="arithmatex">\(N_0\)</span> 决定，与其波形长什么样子毫无关系！）</strong></p>
-<h4 id="_4">第五步：得出匹配滤波器的冲激响应条件<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h4>
+<h4 id="第五步得出匹配滤波器的冲激响应条件">第五步：得出匹配滤波器的冲激响应条件<a class="headerlink" href="#第五步得出匹配滤波器的冲激响应条件" title="Permanent link">&para;</a></h4>
 <p>什么时候不等式能取到“等号”（也就是达到最大信噪比）呢？</p>
 <p>柯西-施瓦茨不等式取等号的条件是：两个函数成比例。<br />
 即：<span class="arithmatex">\(g_2(\tau) = c \cdot g_1(\tau)\)</span> （<span class="arithmatex">\(c\)</span> 为任意常数，通常令 <span class="arithmatex">\(c=1\)</span> 或 <span class="arithmatex">\(k\)</span>）</p>

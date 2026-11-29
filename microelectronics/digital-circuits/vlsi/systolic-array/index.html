@@ -89,7 +89,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#systolic-array" class="md-skip">
+        <a href="#第八章脉动阵列-systolic-array" class="md-skip">
           跳转至
         </a>
       
@@ -13294,7 +13294,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#basic-concepts" class="md-nav__link">
+  <a href="#一脉动架构的基本概念-basic-concepts" class="md-nav__link">
     <span class="md-ellipsis">
       
         一、脉动架构的基本概念 (Basic Concepts)
@@ -13306,7 +13306,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#4" class="md-nav__link">
+  <a href="#4-脉动阵列的种类与应用" class="md-nav__link">
     <span class="md-ellipsis">
       
         4. 脉动阵列的种类与应用
@@ -13322,7 +13322,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#design-methodology" class="md-nav__link">
+  <a href="#二脉动架构的设计方法-design-methodology" class="md-nav__link">
     <span class="md-ellipsis">
       
         二、脉动架构的设计方法 (Design Methodology)
@@ -13334,7 +13334,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#21" class="md-nav__link">
+  <a href="#21-核心设计流程" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.1 核心设计流程
@@ -13345,7 +13345,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#22-dependence-graph-dg" class="md-nav__link">
+  <a href="#22-依赖图-dependence-graph-dg" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.2 依赖图 (Dependence Graph, DG)
@@ -13356,7 +13356,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#23" class="md-nav__link">
+  <a href="#23-线性映射中的矢量定义" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.3 线性映射中的矢量定义
@@ -13367,7 +13367,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#24-edge-mapping" class="md-nav__link">
+  <a href="#24-边缘映射-edge-mapping" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.4 边缘映射 (Edge Mapping)
@@ -13378,7 +13378,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#25-hue" class="md-nav__link">
+  <a href="#25-硬件利用效率-hue" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.5 硬件利用效率 (HUE)
@@ -13389,7 +13389,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#26-fir-b1" class="md-nav__link">
+  <a href="#26-案例fir-设计-b1-方案" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.6 案例：FIR 设计 \(B1\) 方案
@@ -13405,7 +13405,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#applications" class="md-nav__link">
+  <a href="#三典型应用案例分析-applications" class="md-nav__link">
     <span class="md-ellipsis">
       
         三、典型应用案例分析 (Applications)
@@ -13417,7 +13417,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#31-fir-fir-systolic-arrays" class="md-nav__link">
+  <a href="#31-fir-滤波器脉动阵列设计-fir-systolic-arrays" class="md-nav__link">
     <span class="md-ellipsis">
       
         3.1 FIR 滤波器脉动阵列设计 (FIR Systolic Arrays)
@@ -13428,7 +13428,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#32-cnn" class="md-nav__link">
+  <a href="#32-卷积神经网络-cnn-硬件设计" class="md-nav__link">
     <span class="md-ellipsis">
       
         3.2 卷积神经网络 (CNN) 硬件设计
@@ -13444,7 +13444,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#配套阅读" class="md-nav__link">
     <span class="md-ellipsis">
       
         配套阅读
@@ -13471,8 +13471,8 @@
 
 
 
-<h1 id="systolic-array">第八章：脉动阵列 (Systolic Array)<a class="headerlink" href="#systolic-array" title="Permanent link">&para;</a></h1>
-<h2 id="basic-concepts">一、脉动架构的基本概念 (Basic Concepts)<a class="headerlink" href="#basic-concepts" title="Permanent link">&para;</a></h2>
+<h1 id="第八章脉动阵列-systolic-array">第八章：脉动阵列 (Systolic Array)<a class="headerlink" href="#第八章脉动阵列-systolic-array" title="Permanent link">&para;</a></h1>
+<h2 id="一脉动架构的基本概念-basic-concepts">一、脉动架构的基本概念 (Basic Concepts)<a class="headerlink" href="#一脉动架构的基本概念-basic-concepts" title="Permanent link">&para;</a></h2>
 <p><strong>基本定义：</strong> 脉动架构是一个由处理单元（Processing Element, <strong>PE</strong>）构成的网络，能够<strong>有节奏地</strong>计算并传输数据。</p>
 <blockquote>
 <p>“脉动”（Systolic）一词类比于<strong>血液在心脏泵力下通过动脉血管的规则流动</strong>。在电路中，PE 就像心脏一样，规则地泵入和泵出数据，以维持规则的数据流,。</p>
@@ -13486,12 +13486,12 @@
 <img alt="alt text" src="assets/image.webp" /></li>
 </ol>
 <p><img alt="alt text" src="assets/image-3.webp" /></p>
-<h3 id="4">4. 脉动阵列的种类与应用<a class="headerlink" href="#4" title="Permanent link">&para;</a></h3>
+<h3 id="4-脉动阵列的种类与应用">4. 脉动阵列的种类与应用<a class="headerlink" href="#4-脉动阵列的种类与应用" title="Permanent link">&para;</a></h3>
 <p><img alt="alt text" src="assets/image-1.webp" /></p>
 <p>这是为您整理的《VLSI数字通信原理与设计》第八章——<strong>板块二：脉动架构的设计方法</strong>的学习笔记。</p>
-<h2 id="design-methodology">二、脉动架构的设计方法 (Design Methodology)<a class="headerlink" href="#design-methodology" title="Permanent link">&para;</a></h2>
+<h2 id="二脉动架构的设计方法-design-methodology">二、脉动架构的设计方法 (Design Methodology)<a class="headerlink" href="#二脉动架构的设计方法-design-methodology" title="Permanent link">&para;</a></h2>
 <p>脉动架构的设计核心在于将算法转化为规则的图形表示，再通过数学变换映射到硬件电路上。其核心技术被称为<strong>线性映射技术 (Linear Mapping)</strong>。</p>
-<h3 id="21">2.1 核心设计流程<a class="headerlink" href="#21" title="Permanent link">&para;</a></h3>
+<h3 id="21-核心设计流程">2.1 核心设计流程<a class="headerlink" href="#21-核心设计流程" title="Permanent link">&para;</a></h3>
 <p>脉动阵列的设计通常遵循以下四个标准化步骤：</p>
 <ol>
 <li><strong>绘制算法的规则依赖图 (Regular DG)</strong>。</li>
@@ -13499,7 +13499,7 @@
 <li><strong>进行边缘映射 (Edge Mapping)</strong>。</li>
 <li><strong>构造最终的脉动阵列电路</strong>。</li>
 </ol>
-<h3 id="22-dependence-graph-dg">2.2 依赖图 (Dependence Graph, DG)<a class="headerlink" href="#22-dependence-graph-dg" title="Permanent link">&para;</a></h3>
+<h3 id="22-依赖图-dependence-graph-dg">2.2 依赖图 (Dependence Graph, DG)<a class="headerlink" href="#22-依赖图-dependence-graph-dg" title="Permanent link">&para;</a></h3>
 <ol>
 <li><strong>定义：</strong> DG 是描述算法中运算关系的有向图，其中<strong>节点</strong>代表计算，<strong>边</strong>代表节点间的优先约束（执行顺序）。</li>
 <li><strong>规则 DG (Regular DG)：</strong> 若 DG 中任意节点沿某一方向的边，在所有其他节点处也沿相同方向存在，则称之为规则 DG。</li>
@@ -13524,7 +13524,7 @@
 </tbody>
 </table>
 <p><img alt="alt text" src="assets/image-2.webp" /></p>
-<h3 id="23">2.3 线性映射中的矢量定义<a class="headerlink" href="#23" title="Permanent link">&para;</a></h3>
+<h3 id="23-线性映射中的矢量定义">2.3 线性映射中的矢量定义<a class="headerlink" href="#23-线性映射中的矢量定义" title="Permanent link">&para;</a></h3>
 <p>为了将二维或多维的算法过程映射到一维或低维的 PE 阵列中，需要定义以下关键矢量:</p>
 <ol>
 <li><strong>节点标号矢量 <span class="arithmatex">\(I\)</span>：</strong> 描述 DG 中节点的位置，如 <span class="arithmatex">\(I^T = (i, j)\)</span>。</li>
@@ -13539,31 +13539,31 @@
 2.  <strong>时间约束 <span class="arithmatex">\(s^T d \neq 0\)</span>：</strong> 映射到同一个 PE 的两个不同节点不能在同一时间执行，即调度矢量 <span class="arithmatex">\(s\)</span> 与投影矢量 <span class="arithmatex">\(d\)</span> 不能正交。<br />
 3.  <strong>因果约束 <span class="arithmatex">\(s^T e \ge 0\)</span>：</strong> 映射后的电路中，任何边 <span class="arithmatex">\(e\)</span> 的延迟必须非负。如果延迟为 0，则该变量为<strong>广播变量</strong>。</p>
 </div>
-<h3 id="24-edge-mapping">2.4 边缘映射 (Edge Mapping)<a class="headerlink" href="#24-edge-mapping" title="Permanent link">&para;</a></h3>
+<h3 id="24-边缘映射-edge-mapping">2.4 边缘映射 (Edge Mapping)<a class="headerlink" href="#24-边缘映射-edge-mapping" title="Permanent link">&para;</a></h3>
 <p>这是从抽象图到具体电路的关键：</p>
 <ul>
 <li><strong>方向映射：</strong> DG 中的边 <span class="arithmatex">\(e\)</span> 映射到 PE 阵列后，其物理<strong>连接方向</strong>为 <span class="arithmatex">\(e^{\prime} = p^T e\)</span>。</li>
 <li><strong>延迟映射：</strong> 映射后的边所包含的寄存器（<strong>延时单元</strong>）数量为 <span class="arithmatex">\(D = s^T e\)</span>。</li>
 </ul>
 <p><img alt="alt text" src="assets/image-4.webp" /></p>
-<h3 id="25-hue">2.5 硬件利用效率 (HUE)<a class="headerlink" href="#25-hue" title="Permanent link">&para;</a></h3>
+<h3 id="25-硬件利用效率-hue">2.5 硬件利用效率 (HUE)<a class="headerlink" href="#25-硬件利用效率-hue" title="Permanent link">&para;</a></h3>
 <p>硬件利用效率衡量 PE 在时间轴上的忙碌程度。</p>
 <ul>
 <li><strong>公式：</strong> <span class="arithmatex">\(HUE = \frac{1}{|s^T d|}\)</span>。</li>
 <li><strong>物理意义：</strong> <span class="arithmatex">\(|s^T d|\)</span> 代表同一 PE 执行相邻两个任务之间的时间间隔。该值越大，表示 PE 空闲时间越多，利用率越低。在理想设计（如 <span class="arithmatex">\(B1\)</span> 设计）中，<span class="arithmatex">\(s^T d = 1\)</span>，此时 <span class="arithmatex">\(HUE = 100\%\)</span>。</li>
 </ul>
-<h3 id="26-fir-b1">2.6 案例：FIR 设计 <span class="arithmatex">\(B1\)</span> 方案<a class="headerlink" href="#26-fir-b1" title="Permanent link">&para;</a></h3>
+<h3 id="26-案例fir-设计-b1-方案">2.6 案例：FIR 设计 <span class="arithmatex">\(B1\)</span> 方案<a class="headerlink" href="#26-案例fir-设计-b1-方案" title="Permanent link">&para;</a></h3>
 <p>以 3 阶 FIR 滤波器：</p>
 <div class="arithmatex">\[y(n) = \omega_0 x(n) + \omega_1 x(n-1) + \omega_2 x(n-2)\]</div>
 <p>为例，选取 <span class="arithmatex">\(d^T=(1, 0), p^T=(0, 1), s^T=(1, 0)\)</span>：</p>
 <p><img alt="alt text" src="assets/image-5.webp" /></p>
 <p>这是为您整理的《VLSI数字通信原理与设计》第八章——<strong>板块三：典型应用案例分析</strong>的学习笔记。</p>
 <hr />
-<h2 id="applications">三、典型应用案例分析 (Applications)<a class="headerlink" href="#applications" title="Permanent link">&para;</a></h2>
+<h2 id="三典型应用案例分析-applications">三、典型应用案例分析 (Applications)<a class="headerlink" href="#三典型应用案例分析-applications" title="Permanent link">&para;</a></h2>
 <p>本部分通过 FIR 滤波器和卷积神经网络（CNN）两个典型案例，展示如何利用线性映射技术设计不同的脉动阵列架构。</p>
-<h3 id="31-fir-fir-systolic-arrays">3.1 FIR 滤波器脉动阵列设计 (FIR Systolic Arrays)<a class="headerlink" href="#31-fir-fir-systolic-arrays" title="Permanent link">&para;</a></h3>
+<h3 id="31-fir-滤波器脉动阵列设计-fir-systolic-arrays">3.1 FIR 滤波器脉动阵列设计 (FIR Systolic Arrays)<a class="headerlink" href="#31-fir-滤波器脉动阵列设计-fir-systolic-arrays" title="Permanent link">&para;</a></h3>
 <p>根据投影矢量 <span class="arithmatex">\(d\)</span>、处理器空间矢量 <span class="arithmatex">\(p\)</span> 和调度矢量 <span class="arithmatex">\(s\)</span> <strong>选取方案</strong>的不同，FIR 滤波器可以衍生出多种脉动架构设计：</p>
-<h4 id="311-b1-broadcast-inputs-move-results-weights-stay">3.1.1 B1 设计方案 (Broadcast Inputs, Move Results, Weights Stay)<a class="headerlink" href="#311-b1-broadcast-inputs-move-results-weights-stay" title="Permanent link">&para;</a></h4>
+<h4 id="311-b1-设计方案-broadcast-inputs-move-results-weights-stay">3.1.1 B1 设计方案 (Broadcast Inputs, Move Results, Weights Stay)<a class="headerlink" href="#311-b1-设计方案-broadcast-inputs-move-results-weights-stay" title="Permanent link">&para;</a></h4>
 <ul>
 <li><strong>矢量选择：</strong> <span class="arithmatex">\(d^T = (1, 0), p^T = (0, 1), s^T = (1, 0)\)</span>。</li>
 <li><strong>性能：</strong> 由于 <span class="arithmatex">\(|s^T d| = 1\)</span>，其 <strong>硬件利用效率 (HUE) 为 100%</strong>。</li>
@@ -13575,14 +13575,14 @@
 </li>
 </ul>
 <p><img alt="alt text" src="assets/image-6.webp" /></p>
-<h4 id="312-b2-broadcast-inputs-move-weights-results-stay">3.1.2 B2 设计方案 (Broadcast Inputs, Move Weights, Results Stay)<a class="headerlink" href="#312-b2-broadcast-inputs-move-weights-results-stay" title="Permanent link">&para;</a></h4>
+<h4 id="312-b2-设计方案-broadcast-inputs-move-weights-results-stay">3.1.2 B2 设计方案 (Broadcast Inputs, Move Weights, Results Stay)<a class="headerlink" href="#312-b2-设计方案-broadcast-inputs-move-weights-results-stay" title="Permanent link">&para;</a></h4>
 <ul>
 <li><strong>矢量选择：</strong> <span class="arithmatex">\(d^T = (1, -1), p^T = (1, 1), s^T = (1, 0)\)</span>。</li>
 <li><strong>性能：</strong> <span class="arithmatex">\(HUE = 100\%\)</span>。</li>
 <li><strong>边缘映射特性：</strong> 输入 <span class="arithmatex">\(x\)</span> 广播，权重 <span class="arithmatex">\(w\)</span> 移动，结果 <span class="arithmatex">\(y\)</span> 固定在 PE 内。</li>
 </ul>
 <p><img alt="alt text" src="assets/image-7.webp" /></p>
-<h4 id="313-f-r1">3.1.3 F 设计与 R1 设计<a class="headerlink" href="#313-f-r1" title="Permanent link">&para;</a></h4>
+<h4 id="313-f-设计与-r1-设计">3.1.3 F 设计与 R1 设计<a class="headerlink" href="#313-f-设计与-r1-设计" title="Permanent link">&para;</a></h4>
 <p><strong>F 设计 (Fan-In Results)：</strong> <strong>结果反向广播</strong>，输入移动，权重固定。<span class="arithmatex">\(s^T = (1, 1)\)</span>，输入和权重均带有延迟单元。</p>
 <p><img alt="alt text" src="assets/image-8.webp" /></p>
 <p><strong>R1 设计：</strong> 结果固定，输入与权重以<strong>相反方向</strong>移动。其特点是 <span class="arithmatex">\(s^T d = 2\)</span>，导致 <strong><span class="arithmatex">\(HUE = 50\%\)</span></strong>，即 PE 每两个时钟周期才执行一次有效计算。</p>
@@ -13590,9 +13590,9 @@
 <img alt="alt text" src="assets/image-10.webp" /></p>
 <p><strong>注：</strong> R1 设计可以通过对 B2 设计进行 2-slow 变换并<strong>重定时</strong>（Retiming）得到。</p>
 <hr />
-<h3 id="32-cnn">3.2 卷积神经网络 (CNN) 硬件设计<a class="headerlink" href="#32-cnn" title="Permanent link">&para;</a></h3>
+<h3 id="32-卷积神经网络-cnn-硬件设计">3.2 卷积神经网络 (CNN) 硬件设计<a class="headerlink" href="#32-卷积神经网络-cnn-硬件设计" title="Permanent link">&para;</a></h3>
 <p>在 CNN 加速器设计中，脉动阵列的核心目标是实现<strong>数据复用 (Data Reuse)</strong>，以减少对外部存储（DRAM）的访问带宽需求。</p>
-<h4 id="321-row-stationary-rs">3.2.1 行固定 (Row-Stationary, RS) 卷积设计<a class="headerlink" href="#321-row-stationary-rs" title="Permanent link">&para;</a></h4>
+<h4 id="321-行固定-row-stationary-rs-卷积设计">3.2.1 行固定 (Row-Stationary, RS) 卷积设计<a class="headerlink" href="#321-行固定-row-stationary-rs-卷积设计" title="Permanent link">&para;</a></h4>
 <p>这是 Eyeriss 等高效能加速器采用的核心策略，旨在最大化利用 PE 内部的寄存器堆 (Register File)。</p>
 <p><strong>数据复用策略：</strong></p>
 <ol>
@@ -13601,13 +13601,13 @@
 <li><strong>部分和累加 (Partial Sum Accumulation)：</strong> 计算出的部分和在<strong>垂直方向</strong>上进行移位累加。</li>
 </ol>
 <p><img alt="alt text" src="assets/image-11.webp" /></p>
-<h4 id="322">3.2.2 维度扩展<a class="headerlink" href="#322" title="Permanent link">&para;</a></h4>
+<h4 id="322-维度扩展">3.2.2 维度扩展<a class="headerlink" href="#322-维度扩展" title="Permanent link">&para;</a></h4>
 <ul>
 <li><strong>一维到二维：</strong> 通过将一维行固定设计进行排布，可以处理更大规模的卷积运算（如 <span class="arithmatex">\(3 \times 3\)</span> 卷积核处理 <span class="arithmatex">\(5 \times 5\)</span> 特征图）。</li>
 <li><strong>能效优化：</strong> 通过这种脉动阵列的数据流控制，相比于传统设计，能量效率可以得到显著提升。</li>
 </ul>
 <p>更详细的示意图见 <a href="cnn/">cnn.md</a></p>
-<h2 id="_1">配套阅读<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<h2 id="配套阅读">配套阅读<a class="headerlink" href="#配套阅读" title="Permanent link">&para;</a></h2>
 <div class="card-grid">
 
 <a class="note-card blue" href="cnn/">

@@ -13343,7 +13343,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#21-page-fault" class="md-nav__link">
+  <a href="#21-page-fault-是-如何产生的" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.1 Page Fault 是 如何产生的？
@@ -13354,7 +13354,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#22-pte-cache-hierarchy" class="md-nav__link">
+  <a href="#22-pte-本身可以被-cache-hierarchy-缓存吗" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.2 PTE 本身可以被 Cache Hierarchy 缓存吗？
@@ -13904,28 +13904,28 @@
 <hr />
 <h2 id="ii-virtual-memory">II. Virtual Memory<a class="headerlink" href="#ii-virtual-memory" title="Permanent link">&para;</a></h2>
 <p>相比于基础笔记 <a href="../../processors/memory/">Memory Hierarchy Fundamentals</a> 中 Vritual Memory 的介绍，这里我们补充一些零散的关于 Virtual Memory 分析和优化的内容。</p>
-<h3 id="21-page-fault">2.1 Page Fault 是 如何产生的？<a class="headerlink" href="#21-page-fault" title="Permanent link">&para;</a></h3>
+<h3 id="21-page-fault-是-如何产生的">2.1 Page Fault 是 如何产生的？<a class="headerlink" href="#21-page-fault-是-如何产生的" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>我们考虑 32 位地址系统，Page 大小 4 KiB，因此 VPN 和 PPN 的长度均为 <span class="arithmatex">\(32-12=20\)</span> 位。那么是不是说，Page Table 中一定会有：<span class="arithmatex">\(2^{20} = 1\rm{M}\)</span> 个 Page Table Entry？如果是这样的话，应该不可能出现 Page Fault 才对啊？因为每一个 Page 在 Page Table 中的 Page Table Entry 是根据 VPN 唯一确定的，一个 Page 有且仅有一个属于自己的位置，那么为什么还会发生 Page Fault, 乃至 Replace 呢？</p>
 </blockquote>
 <p>我们一步步来理清：</p>
-<h5 id="1-page-table">(1) Page Table 里到底有什么？<a class="headerlink" href="#1-page-table" title="Permanent link">&para;</a></h5>
+<h5 id="1-page-table-里到底有什么">(1) Page Table 里到底有什么？<a class="headerlink" href="#1-page-table-里到底有什么" title="Permanent link">&para;</a></h5>
 <p>在 32 位、4KB 页的系统中，如果一个进程使用了<strong>扁平页表（Flat Page Table）</strong>，确实会有 <span class="arithmatex">\(2^{20} = 1M\)</span> 个 PTE。<br />
 但是，PTE 的作用是<strong>记录映射关系</strong>，而不是<strong>存储数据本身</strong>。每个 PTE 里面有两个最关键的字段：<br />
 *   <strong>Valid (Present) 位</strong>：表示该虚拟页当前<strong>是否在物理内存中</strong>。<br />
 *   <strong>PPN (Physical Page Number)</strong>：如果 Valid = 1，这里存放数据在 DRAM 里的物理页框号；如果 Valid = 0，这里可能存放的是该页在硬盘（Swap 空间）上的<strong>磁盘扇区号</strong>。</p>
 <p><strong>发生 Page Fault 的根本原因：</strong> 当 CPU 拿着 VPN 去查 Page Table 时，找到了那个唯一的 PTE，发现它的 <strong>Valid = 0</strong>。这就意味着：这页数据虽然在逻辑上属于你的进程，但它<strong>目前不在 DRAM 里</strong>。</p>
-<h5 id="2-valid-0">(2) 为什么会有 Valid = 0？<a class="headerlink" href="#2-valid-0" title="Permanent link">&para;</a></h5>
+<h5 id="2-为什么会有-valid-0">(2) 为什么会有 Valid = 0？<a class="headerlink" href="#2-为什么会有-valid-0" title="Permanent link">&para;</a></h5>
 <p>这就涉及到了<strong>物理内存的局限性</strong>。</p>
 <p>32 位系统虚拟地址空间有 <strong>4GB</strong>（<span class="arithmatex">\(2^{32}\)</span> 字节）。</p>
 <p>如果物理内存（DRAM）只有 <strong>8GB</strong>，而系统里同时运行了 10 个进程，每个进程都觉得自己有完整的 4GB 空间，加起来需要 40GB。DRAM 根本装不下这么多数据。所以操作系统必须把大部分暂时不用的页，<strong>“踢”到硬盘的 Swap 分区（或者文件系统中）</strong>去。当一个页被踢到硬盘上时，OS 就会把它的 PTE 的 Valid 位置为 0，并把磁盘地址记录在 PTE 里。此时若 CPU 再次访问这个页，就会触发 Page Fault。</p>
-<h5 id="3">(3) 多级页表<a class="headerlink" href="#3" title="Permanent link">&para;</a></h5>
+<h5 id="3-多级页表">(3) 多级页表<a class="headerlink" href="#3-多级页表" title="Permanent link">&para;</a></h5>
 <p>“一定有 1M 个 PTE”其实是在扁平页表下才成立。实际上，<strong>绝大多数 32 位/64 位系统根本不会用扁平页表</strong>。</p>
 <p>如果每个进程都分配 1M 个 PTE（每个 4 字节），光页表就要占 <strong>4MB 连续的物理内存</strong>，这对于几十上百个进程来说，简直是灾难。</p>
 <p>现代架构使用<strong>多级页表（如两级、四级页表）</strong>。因为<strong>程序实际用到的虚拟地址往往是稀疏</strong>的（比如代码段在低地址，栈在高地址，<strong>中间大片空白</strong>）。多级页表允许未使用的地址空间<strong>不分配对应的页表</strong>。</p>
 <p>甚至，进程刚启动时，OS 采用 <strong>Demand Paging（按需调页）</strong>，很多页的 PTE 甚至根本不存在（多级页表的上一级表项 Valid=0），完全在硬盘上。</p>
 <hr />
-<h3 id="22-pte-cache-hierarchy">2.2 PTE 本身可以被 Cache Hierarchy 缓存吗？<a class="headerlink" href="#22-pte-cache-hierarchy" title="Permanent link">&para;</a></h3>
+<h3 id="22-pte-本身可以被-cache-hierarchy-缓存吗">2.2 PTE 本身可以被 Cache Hierarchy 缓存吗？<a class="headerlink" href="#22-pte-本身可以被-cache-hierarchy-缓存吗" title="Permanent link">&para;</a></h3>
 <p>可以，而且现代 CPU 本来就会把 PTE 放进 L1/L2/L3 普通数据 Cache（Data Cache）里。并且，这里的 Cache 就是普通 Cache，而不是 TLB。具体来说：</p>
 <ol>
 <li><strong>TLB：专门缓存「虚拟地址→物理地址」的转换结果</strong><ul>
@@ -13956,14 +13956,14 @@
 </span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>         tlbwr              # put EntryLo into TLB entry at Random
 </span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>         eret               # return from TLB miss exception
 </span></code></pre></div>
-<h5 id="context">核心概念：Context 寄存器<a class="headerlink" href="#context" title="Permanent link">&para;</a></h5>
+<h5 id="核心概念context-寄存器">核心概念：Context 寄存器<a class="headerlink" href="#核心概念context-寄存器" title="Permanent link">&para;</a></h5>
 <p>当发生 TLB Miss 时，MMU 不是两手一摊什么都不管，它会<strong>自动</strong>把两个关键信息打包塞进 <code>Context</code> 寄存器中：</p>
 <ol>
 <li><strong>页表基址（PTE Base）</strong>：当前进程页表在物理内存中的起始地址。</li>
 <li><strong>缺失页的 VPN（虚拟页号）</strong>：引发缺页的那个地址的高 20 位。</li>
 </ol>
 <p><strong>巧妙之处</strong>：硬件把这俩拼在一起后，<code>Context</code> 寄存器里存储的地址，正好就是<strong>这个缺失页对应的 PTE 在页表中的绝对物理地址</strong>。</p>
-<h5 id="fast-tlb-miss-handler">逐行拆解 "Fast TLB Miss Handler"<a class="headerlink" href="#fast-tlb-miss-handler" title="Permanent link">&para;</a></h5>
+<h5 id="逐行拆解-fast-tlb-miss-handler">逐行拆解 "Fast TLB Miss Handler"<a class="headerlink" href="#逐行拆解-fast-tlb-miss-handler" title="Permanent link">&para;</a></h5>
 <p>当 CPU 发现 TLB Miss 时，硬件会强行把 PC（程序计数器）指向一个特定地址 <code>0x8000 0000</code>（这是操作系统预留的专属异常入口），开始执行以下 5 条指令：</p>
 <ol>
 <li><code>mfc0 $k1, Context</code><ul>
@@ -13992,7 +13992,7 @@
 </ul>
 </li>
 </ol>
-<h5 id="valid">为什么不检查 Valid 位？<a class="headerlink" href="#valid" title="Permanent link">&para;</a></h5>
+<h5 id="为什么不检查-valid-位">为什么不检查 Valid 位？<a class="headerlink" href="#为什么不检查-valid-位" title="Permanent link">&para;</a></h5>
 <p><strong>The handler does not check if the page table entry is valid.</strong></p>
 <p><strong>正常逻辑下，我们取到了 PTE，应该检查一下这条 PTE 里的 <code>Valid</code> 位（Present 位）是不是 1</strong>，以确认这一页到底在不在物理内存（DRAM）里。如果不在，就需要触发极其复杂的 <strong>Page Fault Handler</strong>。</p>
 <p><strong>为什么 MIPS 这段快速代码直接无视 Valid 位，直接往 TLB 里塞？</strong></p>
@@ -14022,26 +14022,26 @@
 <p>为了理解多级页表是如何把那个 16 PB 的庞然大物缩减到现实的几 KB 或几 MB 的，我们需要引入一个关键概念：虚拟地址空间的<strong>稀疏性（Sparsity）</strong>。程序虽然拥有巨大的逻辑地址空间，但它实际活跃使用的地址（代码段、堆、栈）往往<strong>只集中在几个很小的区域，中间存在大片的“空洞”</strong>。</p>
 <p>我们依旧以 32 位地址系统为例，分析两级页表的工作原理。</p>
 <p>在 32 位系统中，虽然扁平页表需要 4 MB（1M 个 PTE，每个 PTE 4 B），但在两级页表下，这就被拆解成了类似“目录”和“正文”的关系。</p>
-<h5 id="_1">虚拟地址的拆分<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h5>
+<h5 id="虚拟地址的拆分">虚拟地址的拆分<a class="headerlink" href="#虚拟地址的拆分" title="Permanent link">&para;</a></h5>
 <ul>
 <li><strong>Offset（12位）</strong>：页内偏移，对应 4KB 的页大小（<span class="arithmatex">\(2^{12}\)</span>）。</li>
 <li><strong>p2（10位）</strong>：二级页表索引。</li>
 <li><strong>p1（10位）</strong>：一级页表索引。</li>
 </ul>
-<h5 id="_2">硬件寻址过程<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h5>
+<h5 id="硬件寻址过程">硬件寻址过程<a class="headerlink" href="#硬件寻址过程" title="Permanent link">&para;</a></h5>
 <ul>
 <li><strong>第一步</strong>：CPU 里的 <strong>PTR 寄存器</strong>（页表基址寄存器）保存着<strong>一级页表的物理基地址</strong>。用 <code>p1</code> 作为索引，在一级页表中找到一个 PTE（我们叫它 <strong>PDE, Page Directory Entry</strong>）。</li>
 <li><strong>第二步</strong>：这个 PDE 里存的不是最终物理地址，而是<strong>二级页表的物理基地址</strong>。</li>
 <li><strong>第三步</strong>：用 <code>p2</code> 作为索引，在这个二级页表里找到最终的 PTE。这个 PTE 里才真正存着指向 4KB 物理内存页框的 PPN。</li>
 <li><strong>第四步</strong>：PPN 加上 Offset，得到最终物理地址。</li>
 </ul>
-<h5 id="_3">为什么能省空间？<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h5>
+<h5 id="为什么能省空间">为什么能省空间？<a class="headerlink" href="#为什么能省空间" title="Permanent link">&para;</a></h5>
 <ul>
 <li><strong>进程启动时</strong>：OS 只分配一个 <strong>4 KB 的一级页表</strong>（含 1K 个条目）。把它的地址放进 PTR 寄存器。</li>
 <li><strong>按需分配（On-demand）</strong>：如果进程只使用了 1MB 的虚拟空间，OS 只需为这 1MB 分配<strong>一个</strong> 4 KB 的二级页表（4KB 二级页表有 1K 个 Entry，覆盖 1K × 4KiB = 4MB 地址空间，够用）。</li>
 <li><strong>惊天对比</strong>：扁平页表不管进程用不用，一上来就强行分配 4 MB 连续内存。而两级页表，只要程序没用到，对应的二级页表<strong>根本不分配</strong>（<strong>一级页表对应的 PDE 标记为无效即可</strong>）。这就极大地节省了内存。</li>
 </ul>
-<h4 id="243-example-64-amd-opteron-amd64">2.4.3 Example 拆解真实的 64 位系统（AMD Opteron / AMD64）<a class="headerlink" href="#243-example-64-amd-opteron-amd64" title="Permanent link">&para;</a></h4>
+<h4 id="243-example-拆解真实的-64-位系统amd-opteron-amd64">2.4.3 Example 拆解真实的 64 位系统（AMD Opteron / AMD64）<a class="headerlink" href="#243-example-拆解真实的-64-位系统amd-opteron-amd64" title="Permanent link">&para;</a></h4>
 <p>64 位系统把这种“套娃游戏”玩到了极致。现实中的 64 位系统不可能真的用满 64 位地址（否则又炸了），通常目前只用了 48 位（未来可能扩展到 57 位）。</p>
 <p><img alt="alt text" src="assets/image-5.webp" /></p>
 <p>这张图展示了经典的 <strong>四级页表</strong>（x86-64 和 ARM64 的基石）。</p>
@@ -14064,7 +14064,7 @@
 <li>PPN 拼接上 12 位 Offset，得到最终物理地址，去 Main memory 取数据。</li>
 </ol>
 <hr />
-<h4 id="244">2.4.4 多级页表的优缺点<a class="headerlink" href="#244" title="Permanent link">&para;</a></h4>
+<h4 id="244-多级页表的优缺点">2.4.4 多级页表的优缺点<a class="headerlink" href="#244-多级页表的优缺点" title="Permanent link">&para;</a></h4>
 <p><strong>优点</strong>：</p>
 <ol>
 <li><strong>内存极大节省</strong>：得益于稀疏空间不分配中间层页表，64 位系统下页表占用从天文数字降到了极其可观的程度。</li>

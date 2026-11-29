@@ -13307,7 +13307,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#ii" class="md-nav__link">
+  <a href="#ii-准确率" class="md-nav__link">
     <span class="md-ellipsis">
       
         II. 准确率
@@ -13318,7 +13318,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#iii" class="md-nav__link">
+  <a href="#iii-吞吐量和延迟" class="md-nav__link">
     <span class="md-ellipsis">
       
         III. 吞吐量和延迟
@@ -13422,25 +13422,25 @@
 <blockquote>
 <p>It is a well-known challenge to achieve <strong>energy-proportional</strong> computing</p>
 </blockquote>
-<h2 id="ii">II. 准确率<a class="headerlink" href="#ii" title="Permanent link">&para;</a></h2>
+<h2 id="ii-准确率">II. 准确率<a class="headerlink" href="#ii-准确率" title="Permanent link">&para;</a></h2>
 <p>准确率表示给定任务结果的质量。<br />
 要在困难的任务或数据集上实现高准确率，通常需要更复杂的DNN模型（例如，更多的MAC操作数和更多不同的权重、层形状的多样性增加等），这可能会影响 硬件处理DNN模型的效率。</p>
 <p>MLPerf 是一套由行业联盟 MLCommons 主导的标准化 AI 基准测试套件，旨在<strong>公平地衡量和比较不同硬件、软件及云平台在机器学习任务上的性能</strong>。它常被类比为 AI 领域的“SPEC”（标准性能评估公司）基准。</p>
-<h2 id="iii">III. 吞吐量和延迟<a class="headerlink" href="#iii" title="Permanent link">&para;</a></h2>
+<h2 id="iii-吞吐量和延迟">III. 吞吐量和延迟<a class="headerlink" href="#iii-吞吐量和延迟" title="Permanent link">&para;</a></h2>
 <p>Throughput is used to indicate the <strong>amount of data</strong> that can be processed or the <strong>number of executions of a task</strong> that can be completed in a <strong>given time period</strong>.</p>
 <blockquote>
 <p>吞吐量用于表示在给定时间段内可处理的数据量或可完成的任务执行次数 </p>
 </blockquote>
 <p>吞吐量通常笼统地表示为<strong>每秒操作数</strong>。在推理的情况下，吞吐量表示为<strong>每秒推理次数</strong></p>
 <p>延迟衡量的是输入数据到达系统与结果生成之间的时间。同时实现低延迟和高吞吐量有时会因方法不同而产生矛盾，这两个指标都应予以报告。</p>
-<h4 id="_1">平均吞吐量<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h4>
+<h4 id="平均吞吐量">平均吞吐量<a class="headerlink" href="#平均吞吐量" title="Permanent link">&para;</a></h4>
 <p>平均吞吐量和平均延迟通过平均<strong>在途</strong>（<strong>in flight</strong>）任务数相关联，定义如下：</p>
 <div class="arithmatex">\[\overline{\text{throughput}}=\frac{\overline{\text{tasks-in-flight}}}{\overline{\text{latency}}}\]</div>
 <p><strong>吞吐量以每秒推理次数衡量</strong>，<strong>延迟以秒衡量</strong>，而在<strong>途推理数（作为在途任务的等价物）以同时处理的批处理中图像数量来衡量</strong></p>
 <blockquote>
 <p>inferences in flight (as the <strong>tasks-in-flight</strong> equivalent) measured in terms of the <strong>number of images in a batch</strong> being processed simultaneously</p>
 </blockquote>
-<h4 id="_2">每秒推理次数<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h4>
+<h4 id="每秒推理次数">每秒推理次数<a class="headerlink" href="#每秒推理次数" title="Permanent link">&para;</a></h4>
 <div class="arithmatex">\[\frac{\text { inferences }}{\text { second }}= \frac{\text { operations }}{\text { second }} 
 \times \frac{1}{\frac{\text { operations }}{\text { inference }}}\]</div>
 <p>每秒钟推理次数 = 每秒执行的操作数 <span class="arithmatex">\(\times\)</span> <strong>每次推理所需的操作数的倒数</strong>。</p>
@@ -13455,7 +13455,7 @@
 \times \text { utilization of PEs. }\]</div>
 <p>第一项可以理解为：<strong>单个 PE 每秒钟执行的操作数</strong>，第二项可以理解为 PE 个数，<strong>反映了并行度</strong>，最后一项反映了由于<strong>架构无法有效利用 PE 而导致的性能下降</strong>。由于处理DNN的主要操作是 MAC 操作，我们互换使用术语“操作数”和“MAC操作数”</p>
 <p>减少每个PE的面积也可以通过<strong>减少与向MAC传递操作数相关的逻辑来实现(reducing the logic associated with delivering operands to a MAC)</strong>。这可以通过用<strong>单块逻辑控制多个 MAC 运算</strong>来实现。这类似于基于指令的系统（如 CPU 和图形处理单元 GPU）中的情况，这些系统通过使用大型聚合指令（例如，单指令多数据 SIMD0、向量指令、单指令多线程 SIMT 或张量指令）来减少指令管理开销，其中一条指令可用于启动多个操作。</p>
-<h4 id="pe">PE 利用率<a class="headerlink" href="#pe" title="Permanent link">&para;</a></h4>
+<h4 id="pe-利用率">PE 利用率<a class="headerlink" href="#pe-利用率" title="Permanent link">&para;</a></h4>
 <p>PE 的利用率可以进一步分解为：</p>
 <div class="arithmatex">\[\text { utilization of PEs } =\frac{\text { number of active PEs }}{\text { number of PEs }}\times \text { utilization of active PEs. }\]</div>
 <p>第一项反映了将工作负载分配给 PE 的能力，而第二项反映了这些活跃的 PE 处理工作的效率</p>
@@ -13486,7 +13486,7 @@
 <p>中间的交界处：<span class="arithmatex">\(BW \times OI_{\text{critical}}=P_{\text{peak}}\)</span>，即：</p>
 <div class="arithmatex">\[OI_{\text{critical}}=\frac{P_{\text{peak}}}{BW}\]</div>
 <p>它表达的是：<strong>对于这台硬件而言，至少需要达到这么高的 OI，才能充分利用它的峰值算力</strong>。可以理解为：<strong>把计算阵列喂满所要求的最低计算强度。</strong></p>
-<h4 id="eyexam">Eyexam 分析方法<a class="headerlink" href="#eyexam" title="Permanent link">&para;</a></h4>
+<h4 id="eyexam-分析方法">Eyexam 分析方法<a class="headerlink" href="#eyexam-分析方法" title="Permanent link">&para;</a></h4>
 <p><img alt="alt text" src="assets/image-2.webp" /></p>
 <table>
 <thead>
@@ -13816,9 +13816,9 @@ Loss：Insufficient instant BW to active PEs。</p>
 <blockquote>
 <p>2026.09.17 理解：正如同参数规模之于模型架构？当参数量和数据量扩大时，Transformer 架构的表现会比 Resnet 等 CNN 架构提升得更大，这就是“可扩展性”更好？</p>
 </blockquote>
-<h4 id="_3">处理单元数量<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h4>
+<h4 id="处理单元数量">处理单元数量<a class="headerlink" href="#处理单元数量" title="Permanent link">&para;</a></h4>
 <p>理想情况下，性能会随处理单元数量的增加而线性、成比例地扩展。当<strong>问题规模（例如批大小）保持不变</strong>时，这被称为<strong>强扩展</strong>，也是更具挑战性的扩展类型。另一方面，在允<strong>许问题规模增大的同时扩展性能（例如通过增大批大小）</strong>，被称为<strong>弱扩展</strong>，在某些情况下也是一个重要目标。</p>
-<h4 id="_4">片上存储<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h4>
+<h4 id="片上存储">片上存储<a class="headerlink" href="#片上存储" title="Permanent link">&para;</a></h4>
 <p>同样，能效也会随着片上存储的增加而提高，这可能是非线性的。</p>
 <p>例如，增加<strong>片上存储使得整个DNN模型能够放在芯片上</strong>，将导致能效的突然提升</p>
 <h2 id="viii-interplay-among-different-metrics">VIII. Interplay Among Different Metrics<a class="headerlink" href="#viii-interplay-among-different-metrics" title="Permanent link">&para;</a></h2>

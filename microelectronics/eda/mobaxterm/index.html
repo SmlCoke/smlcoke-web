@@ -89,7 +89,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#mobaxterm-linux" class="md-skip">
+        <a href="#mobaxterm-连接-linux-虚拟机服务器" class="md-skip">
           跳转至
         </a>
       
@@ -13303,7 +13303,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#i-mobaxterm-ssh" class="md-nav__link">
+  <a href="#i-使用-mobaxterm-和-ssh-远程连接虚拟机" class="md-nav__link">
     <span class="md-ellipsis">
       
         I. 使用 MobaXterm 和 SSH 远程连接虚拟机
@@ -13315,7 +13315,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#11-terminal" class="md-nav__link">
+  <a href="#11-第一阶段暴力获取临时网络在-虚拟机-terminal-中操作" class="md-nav__link">
     <span class="md-ellipsis">
       
         1.1 第一阶段：暴力获取临时网络（在 虚拟机 Terminal 中操作）
@@ -13326,7 +13326,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#12-mobaxterm" class="md-nav__link">
+  <a href="#12-第二阶段使用-mobaxterm-远程连接" class="md-nav__link">
     <span class="md-ellipsis">
       
         1.2 第二阶段：使用 MobaXterm 远程连接
@@ -13337,7 +13337,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#13-mobaxterm" class="md-nav__link">
+  <a href="#13-第三阶段一键根治脚本在-mobaxterm-里复制粘贴运行" class="md-nav__link">
     <span class="md-ellipsis">
       
         1.3 第三阶段：一键根治脚本（在 MobaXterm 里复制粘贴运行）
@@ -13348,7 +13348,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#14" class="md-nav__link">
+  <a href="#14-第四阶段重启并见证奇迹" class="md-nav__link">
     <span class="md-ellipsis">
       
         1.4 第四阶段：重启并见证奇迹
@@ -13359,7 +13359,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#15-x11" class="md-nav__link">
+  <a href="#15-测试x11-神技图形界面转发" class="md-nav__link">
     <span class="md-ellipsis">
       
         1.5 测试：X11 神技（图形界面转发）
@@ -13375,7 +13375,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#ii" class="md-nav__link">
+  <a href="#ii-影响评估" class="md-nav__link">
     <span class="md-ellipsis">
       
         II. 影响评估
@@ -13402,7 +13402,7 @@
 
 
 
-<h1 id="mobaxterm-linux">MobaXterm 连接 Linux 虚拟机/服务器<a class="headerlink" href="#mobaxterm-linux" title="Permanent link">&para;</a></h1>
+<h1 id="mobaxterm-连接-linux-虚拟机服务器">MobaXterm 连接 Linux 虚拟机/服务器<a class="headerlink" href="#mobaxterm-连接-linux-虚拟机服务器" title="Permanent link">&para;</a></h1>
 <h2 id="quick-start">Quick Start<a class="headerlink" href="#quick-start" title="Permanent link">&para;</a></h2>
 <p>如果一切配置没问题，只需要打开虚拟机/服务器后，获取：</p>
 <ol>
@@ -13419,8 +13419,8 @@
 <blockquote>
 <p>目前只针对《2026 MST4307 设计自动化引论》虚拟机，其他 Linux 发行版可能会有不同的解决方案。</p>
 </blockquote>
-<h2 id="i-mobaxterm-ssh">I. 使用 MobaXterm 和 SSH 远程连接虚拟机<a class="headerlink" href="#i-mobaxterm-ssh" title="Permanent link">&para;</a></h2>
-<h3 id="11-terminal">1.1 第一阶段：暴力获取临时网络（在 虚拟机 Terminal 中操作）<a class="headerlink" href="#11-terminal" title="Permanent link">&para;</a></h3>
+<h2 id="i-使用-mobaxterm-和-ssh-远程连接虚拟机">I. 使用 MobaXterm 和 SSH 远程连接虚拟机<a class="headerlink" href="#i-使用-mobaxterm-和-ssh-远程连接虚拟机" title="Permanent link">&para;</a></h2>
+<h3 id="11-第一阶段暴力获取临时网络在-虚拟机-terminal-中操作">1.1 第一阶段：暴力获取临时网络（在 虚拟机 Terminal 中操作）<a class="headerlink" href="#11-第一阶段暴力获取临时网络在-虚拟机-terminal-中操作" title="Permanent link">&para;</a></h3>
 <p>打开 VMware 虚拟机，进入桌面后右键打开终端，输入：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>sudo<span class="w"> </span>dhclient<span class="w"> </span>eth0
 </span></code></pre></div>
@@ -13451,14 +13451,14 @@
 </span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="w">    </span>link/ether<span class="w"> </span><span class="m">52</span>:54:00:d7:84:7b<span class="w"> </span>brd<span class="w"> </span>ff:ff:ff:ff:ff:ff
 </span><span id="__span-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="o">[</span>rfic@rfic<span class="w"> </span>~<span class="o">]</span>$<span class="w"> </span>
 </span></code></pre></div>
-<h3 id="12-mobaxterm">1.2 第二阶段：使用 MobaXterm 远程连接<a class="headerlink" href="#12-mobaxterm" title="Permanent link">&para;</a></h3>
+<h3 id="12-第二阶段使用-mobaxterm-远程连接">1.2 第二阶段：使用 MobaXterm 远程连接<a class="headerlink" href="#12-第二阶段使用-mobaxterm-远程连接" title="Permanent link">&para;</a></h3>
 <ol>
 <li>回到 Windows，打开 MobaXterm，点击左上角 <strong>Session -&gt; SSH</strong>。</li>
 <li><strong>Remote host</strong> 输入刚才查到的 IP（如 <code>192.168.127.130</code>）。</li>
 <li>勾选 <strong>Specify username</strong>，输入 <code>rfic</code>（本机的一个用户名），点击 OK。</li>
 <li>输入密码连入 Linux 黑框。</li>
 </ol>
-<h3 id="13-mobaxterm">1.3 第三阶段：一键根治脚本（在 MobaXterm 里复制粘贴运行）<a class="headerlink" href="#13-mobaxterm" title="Permanent link">&para;</a></h3>
+<h3 id="13-第三阶段一键根治脚本在-mobaxterm-里复制粘贴运行">1.3 第三阶段：一键根治脚本（在 MobaXterm 里复制粘贴运行）<a class="headerlink" href="#13-第三阶段一键根治脚本在-mobaxterm-里复制粘贴运行" title="Permanent link">&para;</a></h3>
 <p>连上 MobaXterm 后，直接依次复制并运行以下 6 行命令，彻底解决克隆虚拟机的“网卡失忆症”：</p>
 <p><strong>1. 停用并禁用固执的 NetworkManager</strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>stop<span class="w"> </span>NetworkManager
@@ -13478,7 +13478,7 @@
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>network
 </span></code></pre></div>
 <p><em>(注：如果看到 redirecting to /sbin/chkconfig 的提示，属于正常成功提示，无视即可)</em></p>
-<h3 id="14">1.4 第四阶段：重启并见证奇迹<a class="headerlink" href="#14" title="Permanent link">&para;</a></h3>
+<h3 id="14-第四阶段重启并见证奇迹">1.4 第四阶段：重启并见证奇迹<a class="headerlink" href="#14-第四阶段重启并见证奇迹" title="Permanent link">&para;</a></h3>
 <p>在 MobaXterm 里输入：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>sudo<span class="w"> </span>reboot
 </span></code></pre></div>
@@ -13488,14 +13488,14 @@
 <li>在 MobaXterm 里右键你刚才的 Session，修改成这个最新的 IP。</li>
 <li>以后每次开机，这个网络都会自动连上，<strong>再也不需要敲任何命令了！</strong></li>
 </ol>
-<h3 id="15-x11">1.5 测试：X11 神技（图形界面转发）<a class="headerlink" href="#15-x11" title="Permanent link">&para;</a></h3>
+<h3 id="15-测试x11-神技图形界面转发">1.5 测试：X11 神技（图形界面转发）<a class="headerlink" href="#15-测试x11-神技图形界面转发" title="Permanent link">&para;</a></h3>
 <p>连接成功后，在 MobaXterm 里直接敲 <code>design_vision</code>。你会发现 Design Compiler 的图形界面直接像 Windows 软件一样弹出来了，极其丝滑！<br />
 如图：</p>
 <p><img alt="alt text" src="assets/image.webp" /></p>
 <p>唯一美中不足的是这并不是 Windows 真正的软件界面，而是从虚拟机中转发的，所以清晰度会稍微差一点，但完全不影响使用。</p>
 <p>此外，MobaXterm 内置 Windows 友好的侧边资源管理器（如上图左侧）以及文本编辑器（MobaTextEditor，双击文件资源管理器中的文件即可打开），完全可以在 MobaXterm 文本编辑框中直接编辑虚拟机里的文件</p>
 <hr />
-<h2 id="ii">II. 影响评估<a class="headerlink" href="#ii" title="Permanent link">&para;</a></h2>
+<h2 id="ii-影响评估">II. 影响评估<a class="headerlink" href="#ii-影响评估" title="Permanent link">&para;</a></h2>
 <div class="admonition question">
 <p class="admonition-title">这些配置会不会产生负面影响（Bug、掉帧、性能下降）？</p>
 <p>答案是：不仅不会，反而会让你的虚拟机更稳定、性能更好。</p>

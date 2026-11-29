@@ -13307,7 +13307,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#ii-toeplitz" class="md-nav__link">
+  <a href="#ii-第一阶段从卷积到-toeplitz-卷积矩阵" class="md-nav__link">
     <span class="md-ellipsis">
       
         II. 第一阶段：从卷积到 Toeplitz 卷积矩阵
@@ -13330,7 +13330,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#22-toeplitz" class="md-nav__link">
+  <a href="#22-toeplitz-矩阵" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.2 Toeplitz 矩阵
@@ -13341,7 +13341,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#23-conv2d-toeplitz" class="md-nav__link">
+  <a href="#23-conv2d-的-toeplitz-矩阵" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.3 Conv2D 的 Toeplitz 矩阵
@@ -13352,7 +13352,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#24-toeplitz" class="md-nav__link">
+  <a href="#24-由-toeplitz-矩阵分析卷积层特性" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.4 由 Toeplitz 矩阵分析卷积层特性
@@ -13368,7 +13368,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#iii-toeplitz-im2col" class="md-nav__link">
+  <a href="#iii-第二阶段从-toeplitz-到-im2col" class="md-nav__link">
     <span class="md-ellipsis">
       
         III. 第二阶段：从 Toeplitz 到 im2col
@@ -13380,7 +13380,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#31-toeplitz" class="md-nav__link">
+  <a href="#31-toeplitz-展开的严重问题" class="md-nav__link">
     <span class="md-ellipsis">
       
         3.1 Toeplitz 展开的严重问题
@@ -13391,7 +13391,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#32-kernal-input" class="md-nav__link">
+  <a href="#32-关键思路从展开-kernal-到展开-input" class="md-nav__link">
     <span class="md-ellipsis">
       
         3.2 关键思路：从展开 Kernal 到展开 Input
@@ -13413,7 +13413,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#34-im2col-gemm" class="md-nav__link">
+  <a href="#34-im2col-与-gemm" class="md-nav__link">
     <span class="md-ellipsis">
       
         3.4 im2col 与 GEMM
@@ -13424,7 +13424,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#35-im2col" class="md-nav__link">
+  <a href="#35-im2col-的优缺点" class="md-nav__link">
     <span class="md-ellipsis">
       
         3.5 im2col 的优缺点
@@ -13435,7 +13435,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#352" class="md-nav__link">
+  <a href="#352-缺点" class="md-nav__link">
     <span class="md-ellipsis">
       
         3.5.2 缺点
@@ -13446,7 +13446,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#36" class="md-nav__link">
+  <a href="#36-总结" class="md-nav__link">
     <span class="md-ellipsis">
       
         3.6 总结
@@ -13462,7 +13462,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#iv-implicit-gemm" class="md-nav__link">
+  <a href="#iv-第三阶段implicit-gemm" class="md-nav__link">
     <span class="md-ellipsis">
       
         IV. 第三阶段：Implicit GEMM
@@ -13485,7 +13485,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#42-x_textcol" class="md-nav__link">
+  <a href="#42-x_textcol-地址解码方法" class="md-nav__link">
     <span class="md-ellipsis">
       
         4.2 \(X_{\text{col}}\) 地址解码方法
@@ -13496,7 +13496,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#43" class="md-nav__link">
+  <a href="#43-实际硬件实现的细节问题" class="md-nav__link">
     <span class="md-ellipsis">
       
         4.3 实际硬件实现的细节问题
@@ -13507,7 +13507,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#44" class="md-nav__link">
+  <a href="#44-总结" class="md-nav__link">
     <span class="md-ellipsis">
       
         4.4 总结
@@ -13559,7 +13559,7 @@
 }\]</div>
 <p>层层递进的关系，分析卷积层从数学映射到硬件实现流程的基础原理。</p>
 <hr />
-<h2 id="ii-toeplitz">II. 第一阶段：从卷积到 Toeplitz 卷积矩阵<a class="headerlink" href="#ii-toeplitz" title="Permanent link">&para;</a></h2>
+<h2 id="ii-第一阶段从卷积到-toeplitz-卷积矩阵">II. 第一阶段：从卷积到 Toeplitz 卷积矩阵<a class="headerlink" href="#ii-第一阶段从卷积到-toeplitz-卷积矩阵" title="Permanent link">&para;</a></h2>
 <h3 id="21-take-conv1d-as-an-example">2.1 Take Conv1D as an example<a class="headerlink" href="#21-take-conv1d-as-an-example" title="Permanent link">&para;</a></h3>
 <p>先考虑最简单的一维情况。</p>
 <p>输入</p>
@@ -13611,8 +13611,8 @@ w_0&amp;w_1&amp;w_2&amp;0&amp;0\\
 \end{bmatrix}}\]</div>
 <p>就是 <strong>Toeplitz</strong> 矩阵。其核心思想就是将<strong>输入张量和输出张量都展平为一维向量</strong>，将卷积操作转化为：</p>
 <div class="arithmatex">\[\mathbf{Y} = T(w) \cdot \mathbf{X}\]</div>
-<h3 id="22-toeplitz">2.2 Toeplitz 矩阵<a class="headerlink" href="#22-toeplitz" title="Permanent link">&para;</a></h3>
-<h4 id="221">2.2.1 定义与构造<a class="headerlink" href="#221" title="Permanent link">&para;</a></h4>
+<h3 id="22-toeplitz-矩阵">2.2 Toeplitz 矩阵<a class="headerlink" href="#22-toeplitz-矩阵" title="Permanent link">&para;</a></h3>
+<h4 id="221-定义与构造">2.2.1 定义与构造<a class="headerlink" href="#221-定义与构造" title="Permanent link">&para;</a></h4>
 <p>Toeplitz 矩阵的定义非常简单：<strong>它是一个主对角线及其平行线上的元素皆相等的矩阵</strong>。即满足：</p>
 <div class="arithmatex">\[A_{i,j}=A_{i-1,j-1}\]</div>
 <p>例如标准 Toeplitz：</p>
@@ -13640,7 +13640,7 @@ g&amp;f&amp;e&amp;a
 </ul>
 </li>
 </ol>
-<h4 id="22-conv1d-toeplitz">2.2 详解 Conv1D 的 Toeplitz 矩阵<a class="headerlink" href="#22-conv1d-toeplitz" title="Permanent link">&para;</a></h4>
+<h4 id="22-详解-conv1d-的-toeplitz-矩阵">2.2 详解 Conv1D 的 Toeplitz 矩阵<a class="headerlink" href="#22-详解-conv1d-的-toeplitz-矩阵" title="Permanent link">&para;</a></h4>
 <p>我们依然考虑：</p>
 <div class="arithmatex">\[w=\begin{bmatrix}w_0&amp;w_1&amp;w_2\end{bmatrix}, \qquad \begin{bmatrix}
 y_0\\
@@ -13731,8 +13731,8 @@ x_4
 <div class="arithmatex">\[
 \boxed{\text{dilation 相当于在 kernel tap 之间插入结构性的 0}}
 \]</div>
-<h3 id="23-conv2d-toeplitz">2.3 Conv2D 的 Toeplitz 矩阵<a class="headerlink" href="#23-conv2d-toeplitz" title="Permanent link">&para;</a></h3>
-<h4 id="231-conv2d-toeplitz">2.3.1 Conv2D 的 "Toeplitz" 矩阵的定义与构造<a class="headerlink" href="#231-conv2d-toeplitz" title="Permanent link">&para;</a></h4>
+<h3 id="23-conv2d-的-toeplitz-矩阵">2.3 Conv2D 的 Toeplitz 矩阵<a class="headerlink" href="#23-conv2d-的-toeplitz-矩阵" title="Permanent link">&para;</a></h3>
+<h4 id="231-conv2d-的-toeplitz-矩阵的定义与构造">2.3.1 Conv2D 的 "Toeplitz" 矩阵的定义与构造<a class="headerlink" href="#231-conv2d-的-toeplitz-矩阵的定义与构造" title="Permanent link">&para;</a></h4>
 <p>Conv2D 卷积中，Toeplitz 矩阵的构造方式仍然遵循上述原则，但<strong>此时需要考虑两个维度上的平移不变性</strong>，最终的 Toeplitz 矩阵也并非严格意义的 Toeplitz 矩阵。</p>
 <p>我们依旧从案例入手，考虑：</p>
 <p>输入：</p>
@@ -13861,7 +13861,7 @@ c&amp;d&amp;0\\
 \text{two-level Toeplitz structure}
 }
 \]</div>
-<h4 id="232-input-channel-bttb">2.3.2 考虑 Input Channel 后的 BTTB<a class="headerlink" href="#232-input-channel-bttb" title="Permanent link">&para;</a></h4>
+<h4 id="232-考虑-input-channel-后的-bttb">2.3.2 考虑 Input Channel 后的 BTTB<a class="headerlink" href="#232-考虑-input-channel-后的-bttb" title="Permanent link">&para;</a></h4>
 <p>真正 CNN 输入一般是：</p>
 <div class="arithmatex">\[X\in
 \mathbb R^{C_{in}\times H_{in}\times W_{in}}\]</div>
@@ -13909,7 +13909,7 @@ X_0*W_0
 X_1*W_1
 +\cdots\]</div>
 <p>输出的一个通道等于输入和卷积核每个通道的卷积结果累加和，所以矩阵形式就是把<strong>每个通道对应的卷积矩阵在水平方向上拼接</strong>，恰好对应<strong>输入特征图最后变动通道索引的展开顺序</strong>。</p>
-<h4 id="233-output-channel-bttb">2.3.3 考虑 Output Channel 后的 BTTB<a class="headerlink" href="#233-output-channel-bttb" title="Permanent link">&para;</a></h4>
+<h4 id="233-考虑-output-channel-后的-bttb">2.3.3 考虑 Output Channel 后的 BTTB<a class="headerlink" href="#233-考虑-output-channel-后的-bttb" title="Permanent link">&para;</a></h4>
 <p>现在：</p>
 <div class="arithmatex">\[W\in
 \mathbb R^{
@@ -13949,7 +13949,7 @@ T(W^{(C_{out}-1)}_0)&amp;T(W^{(C_{out}-1)}_1)&amp;\cdots&amp;T(W^{(C_{out}-1)}_{
 (C_{in}H_{in}W_{in})
 }\]</div>
 <p>这是一个超大规模的稀疏矩阵。</p>
-<h3 id="24-toeplitz">2.4 由 Toeplitz 矩阵分析卷积层特性<a class="headerlink" href="#24-toeplitz" title="Permanent link">&para;</a></h3>
+<h3 id="24-由-toeplitz-矩阵分析卷积层特性">2.4 由 Toeplitz 矩阵分析卷积层特性<a class="headerlink" href="#24-由-toeplitz-矩阵分析卷积层特性" title="Permanent link">&para;</a></h3>
 <p>仔细看 Toeplitz 卷积矩阵，会发现三个明显特征。</p>
 <p><strong>(1) 高度稀疏(sparse)</strong>。</p>
 <p>例如二维案例：</p>
@@ -14008,8 +14008,8 @@ y=T(w)x
 <p><strong>既然 Toeplitz 表示如此直接，为什么 CPU/GPU/NPU 不直接构造 <span class="arithmatex">\(T(W)\)</span>，然后拿矩阵乘法器算 <span class="arithmatex">\(T(W)x\)</span>？</strong></p>
 </blockquote>
 <p>这个问题会把我们从纯数学表示正式带入<strong>计算量、存储量、数据搬运和硬件利用率</strong>，也正是从 Toeplitz 走向 im2col 的关键一步。</p>
-<h2 id="iii-toeplitz-im2col">III. 第二阶段：从 Toeplitz 到 im2col<a class="headerlink" href="#iii-toeplitz-im2col" title="Permanent link">&para;</a></h2>
-<h3 id="31-toeplitz">3.1 Toeplitz 展开的严重问题<a class="headerlink" href="#31-toeplitz" title="Permanent link">&para;</a></h3>
+<h2 id="iii-第二阶段从-toeplitz-到-im2col">III. 第二阶段：从 Toeplitz 到 im2col<a class="headerlink" href="#iii-第二阶段从-toeplitz-到-im2col" title="Permanent link">&para;</a></h2>
+<h3 id="31-toeplitz-展开的严重问题">3.1 Toeplitz 展开的严重问题<a class="headerlink" href="#31-toeplitz-展开的严重问题" title="Permanent link">&para;</a></h3>
 <p>我们考虑单输入通道（<span class="arithmatex">\(C_{\text{in}}=1\)</span>）、单输出通道（<span class="arithmatex">\(C_{\text{out}}=1\)</span>），Conv2D的情况，并且依旧假设 Stride=1, Padding=0, Dilation=1, 此时 BTTB 矩阵的尺寸为：<span class="arithmatex">\(H_{\text{out}}W_{\text{out}} \times H_{\text{in}}W_{\text{in}}\)</span>。</p>
 <p>而非零权重个数等于<strong>输出像素个数乘以卷积核权重个数</strong>（因为每一个输出像素都是一个完整卷积窗口进行 MAC 计算得到的），即：</p>
 <div class="arithmatex">\[N_{\text{nz}} = H_{\text{out}}W_{\text{out}} \times K_{h}K_{w}\]</div>
@@ -14079,7 +14079,7 @@ X[c_i,h+k_h,w+k_w]\]</div>
 <li><strong>GEMV</strong>: 对于 <span class="arithmatex">\(N\times N\)</span> 矩阵与向量的乘法，其<strong>浮点 operations</strong> 约为 <span class="arithmatex">\(2N^2\)</span>，<strong>访存 operations</strong> 也约为 <span class="arithmatex">\(N^2\)</span>。<strong>计算强度恒为 <span class="arithmatex">\(\eta=O(1)\)</span>量级（约等于 2）</strong>。无论矩阵多大，<strong>每加载一个数据元素，仅能进行常数次计算</strong>。因此，<strong>GEMV 的性能完全受限于内存带宽</strong>，从 Cray-1 时代至今，其优化空间都非常有限。这也是为什么在深度学习中，倾向于将多个 GEMV 操作批处理，从而将其转化为一个更大规模的 GEMM 操作的原因。</li>
 </ul>
 </div>
-<h3 id="32-kernal-input">3.2 关键思路：从展开 Kernal 到展开 Input<a class="headerlink" href="#32-kernal-input" title="Permanent link">&para;</a></h3>
+<h3 id="32-关键思路从展开-kernal-到展开-input">3.2 关键思路：从展开 Kernal 到展开 Input<a class="headerlink" href="#32-关键思路从展开-kernal-到展开-input" title="Permanent link">&para;</a></h3>
 <p>Toeplitz 做的是：</p>
 <blockquote>
 <p>把同一个 kernel 在每个 spatial position 的作用全部展开。</p>
@@ -14145,7 +14145,7 @@ c&amp;d
 <p>两者是<strong>完全相同卷积</strong>的<strong>两种展开方法</strong>。</p>
 </div>
 <h3 id="33-x_textcol">3.3 <span class="arithmatex">\(X_{\text{col}}\)</span><a class="headerlink" href="#33-x_textcol" title="Permanent link">&para;</a></h3>
-<h4 id="331-x_textcol">3.3.1 <span class="arithmatex">\(X_{\text{col}}\)</span> 的定义与构造<a class="headerlink" href="#331-x_textcol" title="Permanent link">&para;</a></h4>
+<h4 id="331-x_textcol-的定义与构造">3.3.1 <span class="arithmatex">\(X_{\text{col}}\)</span> 的定义与构造<a class="headerlink" href="#331-x_textcol-的定义与构造" title="Permanent link">&para;</a></h4>
 <p>先考虑单输入通道，单输出通道的 Conv2D 操作：</p>
 <ol>
 <li><strong>确定维度</strong>：<ul>
@@ -14165,7 +14165,7 @@ c&amp;d
 <li><span class="arithmatex">\(W_{\text{mat}}\)</span> 仅包含原始权重，没有复制和零填充。</li>
 <li><span class="arithmatex">\(X_{\text{col}}\)</span> 也是<strong>几乎都是有用的输入数据</strong>，<strong>没有零填充</strong>（<strong>但是有复制</strong>）。</li>
 </ul>
-<h4 id="332-input-channel">3.3.2 考虑 Input Channel<a class="headerlink" href="#332-input-channel" title="Permanent link">&para;</a></h4>
+<h4 id="332-考虑-input-channel">3.3.2 考虑 Input Channel<a class="headerlink" href="#332-考虑-input-channel" title="Permanent link">&para;</a></h4>
 <p>当输入特征图包含多个输入通道时:</p>
 <p>卷积核权重向量变为卷积核权重矩阵，但是仍然保持元素独立无复制：</p>
 <div class="arithmatex">\[W_{\text{mat}} = \begin{bmatrix} W_0 &amp; W_1 &amp; \cdots &amp; W_{C_{\text{in}}-1} \end{bmatrix}\]</div>
@@ -14173,7 +14173,7 @@ c&amp;d
 <p>各通道输入图的 <span class="arithmatex">\(X_{\text{col}}\)</span> <strong>矩阵在竖直方向上堆叠</strong>，即：</p>
 <div class="arithmatex">\[X_{\text{col}} = \begin{bmatrix} X_{0,\text{col}} \\ X_{1,\text{col}} \\ \vdots \\ X_{C_{\text{in}-1},\text{col}} \end{bmatrix}\]</div>
 <p>维度为：<span class="arithmatex">\(C_{\text{in}}K_h K_w \times H_{\text{out}}W_{\text{out}}\)</span></p>
-<h4 id="333-output-channel">3.3.3 考虑 Output Channel<a class="headerlink" href="#333-output-channel" title="Permanent link">&para;</a></h4>
+<h4 id="333-考虑-output-channel">3.3.3 考虑 Output Channel<a class="headerlink" href="#333-考虑-output-channel" title="Permanent link">&para;</a></h4>
 <p>现在：</p>
 <div class="arithmatex">\[W\in
 \mathbb R^{
@@ -14201,8 +14201,8 @@ W^{(C_{\text{out}}-1)}: \begin{bmatrix} W^{(C_{\text{out}}-1)}_0 &amp; W^{(C_{\t
 <li><span class="arithmatex">\(X_{\text{col}} \in \mathbb{R}^{C_{\text{in}}K_hK_w \times H_{\text{out}}W_{\text{out}}}\)</span></li>
 </ul>
 <p>这就是<strong>标准的矩阵乘法，标准的 GEMM</strong>，<span class="arithmatex">\(W_{\text{mat}}\)</span>和<span class="arithmatex">\(X_{\text{col}}\)</span> 都是矩阵而非简单的一维向量。</p>
-<h3 id="34-im2col-gemm">3.4 im2col 与 GEMM<a class="headerlink" href="#34-im2col-gemm" title="Permanent link">&para;</a></h3>
-<h4 id="341-gemm-im2col">3.4.1 用 GEMM 规范化描述 im2col<a class="headerlink" href="#341-gemm-im2col" title="Permanent link">&para;</a></h4>
+<h3 id="34-im2col-与-gemm">3.4 im2col 与 GEMM<a class="headerlink" href="#34-im2col-与-gemm" title="Permanent link">&para;</a></h3>
+<h4 id="341-用-gemm-规范化描述-im2col">3.4.1 用 GEMM 规范化描述 im2col<a class="headerlink" href="#341-用-gemm-规范化描述-im2col" title="Permanent link">&para;</a></h4>
 <p>现在可以定义标准 GEMM 的 M、N、K</p>
 <p>AI Accelerator 领域中，GEMM 的标准定义是：</p>
 <div class="arithmatex">\[[M\times K][K\times N]\]</div>
@@ -14214,7 +14214,7 @@ W^{(C_{\text{out}}-1)}: \begin{bmatrix} W^{(C_{\text{out}}-1)}_0 &amp; W^{(C_{\t
 <div class="arithmatex">\[\boxed{[M\times K]\times[K\times N]=[M\times N]}\]</div>
 <p>也就是：</p>
 <div class="arithmatex">\[W_{\text{mat}}X_{\text{col}}=Y_{\text{mat}}\]</div>
-<h4 id="342-im2col">3.4.2 从循环角度看 im2col 为什么等价<a class="headerlink" href="#342-im2col" title="Permanent link">&para;</a></h4>
+<h4 id="342-从循环角度看-im2col-为什么等价">3.4.2 从循环角度看 im2col 为什么等价<a class="headerlink" href="#342-从循环角度看-im2col-为什么等价" title="Permanent link">&para;</a></h4>
 <p>普通卷积：</p>
 <div class="arithmatex">\[Y[c_o,h,w]=
 \sum_{c_i,k_h,k_w}
@@ -14232,8 +14232,8 @@ X[c_i,h+k_h,w+k_w]\]</div>
 <p>这就是标准矩阵乘法。</p>
 <p>所以本质上：<span class="arithmatex">\(\boxed{\text{Conv}\rightarrow\text{GEMM}}\)</span> 主要就是一次维度重组：</p>
 <div class="arithmatex">\[(c_o,c_i,k_h,k_w,h,w) \xrightarrow{\text{重解释为：}} (M,K,N)\]</div>
-<h3 id="35-im2col">3.5 im2col 的优缺点<a class="headerlink" href="#35-im2col" title="Permanent link">&para;</a></h3>
-<h4 id="351">3.5.1 优点<a class="headerlink" href="#351" title="Permanent link">&para;</a></h4>
+<h3 id="35-im2col-的优缺点">3.5 im2col 的优缺点<a class="headerlink" href="#35-im2col-的优缺点" title="Permanent link">&para;</a></h3>
+<h4 id="351-优点">3.5.1 优点<a class="headerlink" href="#351-优点" title="Permanent link">&para;</a></h4>
 <p><strong>（1）计算规则高度统一</strong></p>
 <p><span class="arithmatex">\(Y_{\text{row}}=W_{\text{mat}}X_{\text{col}}\)</span> 是真正的 dense GEMM，内部操作是大量的：<span class="arithmatex">\(c_{ij}+=a_{ik}b_{jk}\)</span>，即：MAC 运算。</p>
 <p><strong>（2）权重 reuse</strong></p>
@@ -14267,7 +14267,7 @@ X[c_i,h+k_h,w+k_w]\]</div>
 <p>而 im2col 强行将所有内存读取拉平成了完美的二维矩阵。根据线性代数中<strong>分块矩阵乘法</strong>的结合律与分配律：</p>
 <div class="arithmatex">\[C_{ij} = \sum_{k} A_{ik} B_{kj}\]</div>
 <p>我们只需要简单粗暴地将 <span class="arithmatex">\(W_{\text{mat}}\)</span> 和 <span class="arithmatex">\(X_{\text{col}}\)</span> 像切网格一样切开，计算核心只需要“按顺序、连续地”从内存中搬运这些二维数据块即可。<strong>这完美契合了硬件架构中以数据流驱动的 Systolic Array。</strong></p>
-<h3 id="352">3.5.2 缺点<a class="headerlink" href="#352" title="Permanent link">&para;</a></h3>
+<h3 id="352-缺点">3.5.2 缺点<a class="headerlink" href="#352-缺点" title="Permanent link">&para;</a></h3>
 <p>im2col 虽然解决了 Toeplitz 展开中高达：</p>
 <div class="arithmatex">\[N_{\text{rep}}=H_{\text{out}}W_{\text{out}}\]</div>
 <p>的卷积核权重复制次数，但是同时也带来了激活值的复制倍数：</p>
@@ -14296,7 +14296,7 @@ X[c_i,h+k_h,w+k_w]\]</div>
 <li>energy consumption。</li>
 </ul>
 <p>也就是说为了让计算看起来像漂亮的 GEMM，我们<strong>人为制造了一个巨大的中间矩阵</strong>。这在软件层面很方便，但硬件层面很不理想。</p>
-<h3 id="36">3.6 总结<a class="headerlink" href="#36" title="Permanent link">&para;</a></h3>
+<h3 id="36-总结">3.6 总结<a class="headerlink" href="#36-总结" title="Permanent link">&para;</a></h3>
 <p>可以把 Toeplitz 和 im2col 看成两个“极端”：</p>
 <table>
 <thead>
@@ -14330,7 +14330,7 @@ X[c_i,h+k_h,w+k_w]\]</div>
 </table>
 <p>下一阶段，我们将正式进入 <strong>explicit im2col → implicit GEMM</strong>。届时最重要的是把下面这个东西讲透：</p>
 <p><span class="arithmatex">\(X_{\text{col}}[k,n]\)</span> 到底如何直接映射回：<span class="arithmatex">\(X[c_i,h_{in},w_{in}]\)</span>。也就是硬件怎样根据 <span class="arithmatex">\(k,n\)</span> 实时算出原始 activation 地址，并把它送入 GEMM/MAC 阵列。这一步开始，就真正进入 AI 加速器实现层面了。</p>
-<h2 id="iv-implicit-gemm">IV. 第三阶段：Implicit GEMM<a class="headerlink" href="#iv-implicit-gemm" title="Permanent link">&para;</a></h2>
+<h2 id="iv-第三阶段implicit-gemm">IV. 第三阶段：Implicit GEMM<a class="headerlink" href="#iv-第三阶段implicit-gemm" title="Permanent link">&para;</a></h2>
 <h3 id="41-summary-of-explicit-im2col">4.1 Summary of Explicit im2col<a class="headerlink" href="#41-summary-of-explicit-im2col" title="Permanent link">&para;</a></h3>
 <p>普通卷积：</p>
 <div class="arithmatex">\[Y[c_o,h_o,w_o]=\sum_{c_i,k_h,k_w}W[c_o,c_i,k_h,k_w]X[c_i,h_i,w_i]\]</div>
@@ -14355,8 +14355,8 @@ N=H_{out}W_{out} &amp; \sim \text{单图输出像素个数}
 <p>Explicit im2col 真正做了从原始输入特征图生成中间矩阵<span class="arithmatex">\(X_{\text{col}}\)</span>，再读取中间矩阵 <span class="arithmatex">\(X_{\text{col}}\)</span> 进行计算。</p>
 <p>Implicit GEMM 则没有实际生成中间矩阵<span class="arithmatex">\(X_{\text{col}}\)</span>，而是直接根据 GEMM 的坐标实时计算出所需的输入数据，然后送入 MAC array。</p>
 <p>核心区别就是：<strong>不把这个中间矩阵真正“物化”出来</strong>。</p>
-<h3 id="42-x_textcol">4.2 <span class="arithmatex">\(X_{\text{col}}\)</span> 地址解码方法<a class="headerlink" href="#42-x_textcol" title="Permanent link">&para;</a></h3>
-<h4 id="421">4.2.1 解码思路<a class="headerlink" href="#421" title="Permanent link">&para;</a></h4>
+<h3 id="42-x_textcol-地址解码方法">4.2 <span class="arithmatex">\(X_{\text{col}}\)</span> 地址解码方法<a class="headerlink" href="#42-x_textcol-地址解码方法" title="Permanent link">&para;</a></h3>
+<h4 id="421-解码思路">4.2.1 解码思路<a class="headerlink" href="#421-解码思路" title="Permanent link">&para;</a></h4>
 <p>根据式：</p>
 <div class="arithmatex">\[Y_{\rm mat}[m,n]=\sum_kW_{\rm mat}[m,k]X_{\rm col}[k,n]\]</div>
 <p>我们如果需要计算坐标为：<span class="arithmatex">\((m, n)\)</span>（<strong>也即<span class="arithmatex">\((c_{o}, n)\)</span></strong>）的输出像素值，那么我们需要的数据有：</p>
@@ -14388,7 +14388,7 @@ w_i=w_oS_w-P_w+k_wD_w
 <li><strong>输出像素</strong>在<span class="arithmatex">\(Y\)</span>中的索引：<span class="arithmatex">\((c_o, h_o, w_o)\)</span></li>
 </ul>
 <p>此外，由于<span class="arithmatex">\(c_o\)</span>（通道维度）本身就已经处于 <strong>flatten</strong> 状态，也就是说我们在计算前就已经知道了 <span class="arithmatex">\(c_o\)</span> 的值（即<span class="arithmatex">\(m\)</span>）。</p>
-<h4 id="422">4.2.2 卷积核权重索引解码方法<a class="headerlink" href="#422" title="Permanent link">&para;</a></h4>
+<h4 id="422-卷积核权重索引解码方法">4.2.2 卷积核权重索引解码方法<a class="headerlink" href="#422-卷积核权重索引解码方法" title="Permanent link">&para;</a></h4>
 <p>我们之前把 <span class="arithmatex">\((c_i, k_h, k_w)\)</span> 展平成 <span class="arithmatex">\(k\)</span>，接下来我们需要解码出对应关系：</p>
 <div class="arithmatex">\[\boxed{k \rightarrow (c_i, k_h, k_w)}\]</div>
 <p>考虑到卷积核权重在存储器中的 <span class="arithmatex">\([C,H,W]\)</span> 布局，参考下图，我们有：</p>
@@ -14411,7 +14411,7 @@ w_i=w_oS_w-P_w+k_wD_w
 <div class="arithmatex">\[\boxed{\textcolor{red}{c_i} = \left\lfloor \frac{k}{K_h K_w} \right\rfloor, \quad
 \textcolor{red}{k_h} = \left\lfloor \frac{k \bmod (K_h K_w)}{K_w} \right\rfloor, \quad
 \textcolor{red}{k_w} = [k \bmod (K_h K_w)] \bmod K_w}\]</div>
-<h4 id="423">4.2.3 输出像素索引解码方法<a class="headerlink" href="#423" title="Permanent link">&para;</a></h4>
+<h4 id="423-输出像素索引解码方法">4.2.3 输出像素索引解码方法<a class="headerlink" href="#423-输出像素索引解码方法" title="Permanent link">&para;</a></h4>
 <p>我们之前把 <span class="arithmatex">\((h_o,w_o)\)</span> 展平成 <span class="arithmatex">\(n\)</span>，接下来我们需要解码出对应关系：</p>
 <div class="arithmatex">\[\boxed{n \rightarrow (h_o, w_o)}\]</div>
 <p>考虑到输出特征图在存储器中的 <span class="arithmatex">\([C,H,W]\)</span> 布局，参考下图，我们有：</p>
@@ -14431,7 +14431,7 @@ w_i=w_oS_w-P_w+k_wD_w
 <p>因此我们有：</p>
 <div class="arithmatex">\[\boxed{\textcolor{red}{h_o} = \left\lfloor \frac{n}{W_{out}} \right\rfloor, \quad
 \textcolor{red}{w_o} = n \bmod W_{out}}\]</div>
-<h4 id="424">4.2.4 根据卷积计算原始公式求解输入像素索引<a class="headerlink" href="#424" title="Permanent link">&para;</a></h4>
+<h4 id="424-根据卷积计算原始公式求解输入像素索引">4.2.4 根据卷积计算原始公式求解输入像素索引<a class="headerlink" href="#424-根据卷积计算原始公式求解输入像素索引" title="Permanent link">&para;</a></h4>
 <p>我们已经知道了：</p>
 <ul>
 <li><strong>卷积核权重</strong>索引：<span class="arithmatex">\((c_o, c_i, k_h, k_w)\)</span></li>
@@ -14446,7 +14446,7 @@ w_i=w_oS_w-P_w+k_wD_w
 <ul>
 <li><strong>输入像素</strong>索引：<span class="arithmatex">\((c_i, h_i, w_i)\)</span></li>
 </ul>
-<h4 id="425">4.2.5 案例分析<a class="headerlink" href="#425" title="Permanent link">&para;</a></h4>
+<h4 id="425-案例分析">4.2.5 案例分析<a class="headerlink" href="#425-案例分析" title="Permanent link">&para;</a></h4>
 <p>我们从一个例子来说明这个过程。</p>
 <p>考虑 <span class="arithmatex">\(C_{\text{in}}=2, H_{\text{in}}=W_{\text{in}}=4, K_h=K_w=3, S_h=S_w=1, P_h=P_w=1, D_h=D_w=1, C_{\text{out}}=1\)</span> 的卷积层。</p>
 <p>输入：</p>
@@ -14515,14 +14515,14 @@ w_i=w_oS_w-P_w+k_wD_w
 <p>来实现</p>
 <p><strong>（2）Padding 应该如何处理？</strong></p>
 <p>当计算出发现输入像素索引 <span class="arithmatex">\((h_i, w_i)\)</span> <strong>超出了输入特征图的边界时</strong>，说明这个输入像素是<strong>padding</strong>，此时我们直接返回 0 即可。</p>
-<h3 id="43">4.3 实际硬件实现的细节问题<a class="headerlink" href="#43" title="Permanent link">&para;</a></h3>
+<h3 id="43-实际硬件实现的细节问题">4.3 实际硬件实现的细节问题<a class="headerlink" href="#43-实际硬件实现的细节问题" title="Permanent link">&para;</a></h3>
 <p>上述地址解码器只是数学理论，真实硬件实现时还有很多问题需要考虑。</p>
 <h4 id="431-tiled-base-gemm">4.3.1 Tiled-Base GEMM<a class="headerlink" href="#431-tiled-base-gemm" title="Permanent link">&para;</a></h4>
 <p>前面为了辅助说明，我们说：“GEMM 要 <span class="arithmatex">\(X_{\rm col}[k,n]\)</span>，硬件现场算地址取一个数”，概念上完全正确。<br />
 但如果真实 GPU/NPU 真这么一个一个取：<strong>效率会非常低，并且容易触发 Cache miss</strong>，真实 GEMM 一般都是基于 Tiled-base 做的。</p>
 <p>关于划分与不划分 Tile 的矩阵乘法计算差异可见文档：<a href="gemm_tile/">Tiled-base GEMM</a></p>
 <hr />
-<h4 id="432-data-reuse">4.3.2 不保证一定最好 data reuse<a class="headerlink" href="#432-data-reuse" title="Permanent link">&para;</a></h4>
+<h4 id="432-不保证一定最好-data-reuse">4.3.2 不保证一定最好 data reuse<a class="headerlink" href="#432-不保证一定最好-data-reuse" title="Permanent link">&para;</a></h4>
 <p>即便我们采用了 impicit im2col，消除了 Toeplitz 展开的大规模复制以及 explicit im2col 庞大的中间矩阵<span class="arithmatex">\(X_{\text{col}}\)</span>，并且即便我们做好了 tiled-base GEMM，我们仍然无法保证<strong>数据重用率一定是最优的</strong>。</p>
 <p>例如对于特征图最中心的部分元素，在逻辑上，它被卷积核覆盖的次数：<span class="arithmatex">\(K_h \times K_w\)</span> 决定了它在 GEMM 中被访问的次数。<strong>我们不能保证“该元素第一次被 load 进入 Cache 后，后续每次访问它时它都还在 Cache 中”</strong>。想进一步减少重复 load，需要协同优化：</p>
 <ul>
@@ -14587,7 +14587,7 @@ w_i=w_oS_w+k_w
 </ul>
 <p>换句话说：<strong>没有一个能够充分复用的中间矩阵 <span class="arithmatex">\(X_{rm col}\)</span>，因为现在每一个输入通道被单独拆解成了独立的中间矩阵 <span class="arithmatex">\(X_{\rm col}^{(c)}\)</span>，并且与独立的卷积核向量进行乘法，没有很好的 reuse 空间</strong>。</p>
 <p>但是，无法 reuse 不代表没有很好的并行度，<strong>Depthwise Conv 仍然可以通过通道维度的并行来充分利用硬件资源</strong>。</p>
-<h3 id="44">4.4 总结<a class="headerlink" href="#44" title="Permanent link">&para;</a></h3>
+<h3 id="44-总结">4.4 总结<a class="headerlink" href="#44-总结" title="Permanent link">&para;</a></h3>
 <p>我们审视整条演化链：</p>
 <ol>
 <li><strong>第一阶段：<span class="arithmatex">\(y=T(W)x\)</span></strong>，Toeplitz 把 sliding kernel 全部展开。问题：<strong>巨大 + 稀疏 + weight duplication</strong>。</li>

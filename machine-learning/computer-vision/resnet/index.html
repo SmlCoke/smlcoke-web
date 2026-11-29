@@ -13348,7 +13348,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#12" class="md-nav__link">
+  <a href="#12-深度" class="md-nav__link">
     <span class="md-ellipsis">
       
         1.2 深度
@@ -13359,7 +13359,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#13" class="md-nav__link">
+  <a href="#13-归一化解决梯度消失梯度爆炸" class="md-nav__link">
     <span class="md-ellipsis">
       
         1.3 归一化解决梯度消失/梯度爆炸
@@ -13370,7 +13370,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#14-training-error" class="md-nav__link">
+  <a href="#14-深度增加导致training-error上升" class="md-nav__link">
     <span class="md-ellipsis">
       
         1.4 深度增加导致training error上升
@@ -13381,7 +13381,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#15-resnet" class="md-nav__link">
+  <a href="#15-引入resnet" class="md-nav__link">
     <span class="md-ellipsis">
       
         1.5 引入ResNet
@@ -13392,7 +13392,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#16-shortcut" class="md-nav__link">
+  <a href="#16-什么是shortcut" class="md-nav__link">
     <span class="md-ellipsis">
       
         1.6 什么是shortcut
@@ -13459,7 +13459,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#32-solver" class="md-nav__link">
+  <a href="#32-当solver面对恒等映射和零映射" class="md-nav__link">
     <span class="md-ellipsis">
       
         3.2 当solver面对恒等映射和零映射
@@ -13470,7 +13470,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#33" class="md-nav__link">
+  <a href="#33-写法的疑惑" class="md-nav__link">
     <span class="md-ellipsis">
       
         3.3 写法的疑惑
@@ -13481,7 +13481,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#34-fbn-relu" class="md-nav__link">
+  <a href="#34-f建立在多个卷积层以及bn-relu上" class="md-nav__link">
     <span class="md-ellipsis">
       
         3.4 F建立在多个卷积层以及BN, ReLU上
@@ -13492,7 +13492,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#35-plain-network" class="md-nav__link">
+  <a href="#35-测试的plain-network配置" class="md-nav__link">
     <span class="md-ellipsis">
       
         3.5 测试的plain network配置
@@ -13503,7 +13503,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#36-short-connectinputoutputdimension" class="md-nav__link">
+  <a href="#36-当short-connect的input和output的dimension不一致时" class="md-nav__link">
     <span class="md-ellipsis">
       
         3.6 当short connect的input和output的dimension不一致时
@@ -13514,7 +13514,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#37" class="md-nav__link">
+  <a href="#37-训练细节" class="md-nav__link">
     <span class="md-ellipsis">
       
         3.7 训练细节
@@ -13542,7 +13542,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#41-imagenet-classification" class="md-nav__link">
+  <a href="#41-imagenet-classification任务" class="md-nav__link">
     <span class="md-ellipsis">
       
         4.1 ImageNet Classification任务
@@ -13623,12 +13623,12 @@ hypothesize: 假设</p>
 classifier: 网络的最终层<br />
 end-to-end: 意味着整个网络从输入原始数据（如图像）到输出最终结果（如分类标签）是一个<strong>完整的、连续的系统</strong>，中间<strong>无需人工干预或分阶段处理</strong><br />
 随着网络深度的增加，​​特征的“层次”得到丰富​​：网络能够学习到更多样化、更复杂、更抽象的特征表示。<strong>每一层都可以在前一层的基础上提取更高级别的语义信息。</strong></p>
-<h3 id="12">1.2 深度<a class="headerlink" href="#12" title="Permanent link">&para;</a></h3>
+<h3 id="12-深度">1.2 深度<a class="headerlink" href="#12-深度" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>Recent evidence [41, 44] reveals that network depth is of crucial importance<br />
 <strong>深度很重要</strong></p>
 </blockquote>
-<h3 id="13">1.3 归一化解决梯度消失/梯度爆炸<a class="headerlink" href="#13" title="Permanent link">&para;</a></h3>
+<h3 id="13-归一化解决梯度消失梯度爆炸">1.3 归一化解决梯度消失/梯度爆炸<a class="headerlink" href="#13-归一化解决梯度消失梯度爆炸" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>An obstacle to answering this question was the notorious problem of vanishing/exploding gradients [1, 9] </p>
 <p>This problem, however, has been largely addressed by normalized initialization [23, 9, 37, 13] and intermediate normalization layers [16], which enable networks with tens of layers to start converging for stochastic gradient descent (SGD) with backpropagation [22]<br />
@@ -13638,7 +13638,7 @@ end-to-end: 意味着整个网络从输入原始数据（如图像）到输出�
 <p><strong>需要精心设置初始化权重，例如：如果权重初始值很大，对于sigmoid这种函数，很容易进入饱和区</strong></p>
 <p>Intermediate Normalization Layers（中间归一化层）：中间归一化层是指在神经网络的<strong>中间层中插入的特殊层</strong>，它们对该层的<strong>输入进行归一化处理</strong>。最著名的例子是<strong>​​Batch Normalization (BN)​</strong>​。<br />
 <img alt="alt text" src="assets/image.webp" /></p>
-<h3 id="14-training-error">1.4 深度增加导致training error上升<a class="headerlink" href="#14-training-error" title="Permanent link">&para;</a></h3>
+<h3 id="14-深度增加导致training-error上升">1.4 深度增加导致training error上升<a class="headerlink" href="#14-深度增加导致training-error上升" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>with the network depth increasing, accuracy gets saturated (which might be unsurprising) and then degrades rapidly<br />
 随着网络深度增加，准确率会达到饱和状态（这或许并不令人意外），<strong>随后迅速下降</strong>。</p>
@@ -13665,7 +13665,7 @@ end-to-end: 意味着整个网络从输入原始数据（如图像）到输出�
 </blockquote>
 </li>
 </ul>
-<h3 id="15-resnet">1.5 引入ResNet<a class="headerlink" href="#15-resnet" title="Permanent link">&para;</a></h3>
+<h3 id="15-引入resnet">1.5 引入ResNet<a class="headerlink" href="#15-引入resnet" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>Instead of hoping eachfew stacked layers directly fit a desired underlying mapping, we explicitly let these layers fit a residualmapping. Formally, denoting the desired underlying mapping as <span class="arithmatex">\(\mathcal{H}(x)\)</span>, we let the stacked nonlinearlayers fit another mapping of <span class="arithmatex">\(\mathcal{F}(x) := \mathcal{H}(x) − x\)</span>. The original mapping is recast into F(x)+x<br />
 我们不期望堆叠的若干层网络直接拟合目标底层映射<span class="arithmatex">\(H(x)\)</span>，而是显式地让这些层拟合残差映射<span class="arithmatex">\(F(x) := H(x) - x\)</span>。原映射可重新表述为<span class="arithmatex">\(F(x)+x\)</span>。</p>
@@ -13678,7 +13678,7 @@ end-to-end: 意味着整个网络从输入原始数据（如图像）到输出�
 <li><strong>plain 网络（如 VGG 那样）：要逼近 <span class="arithmatex">\(H(x)=x\)</span> 很难</strong>，这需要多层卷积 + BN + ReLU精确配合，这对参数非常苛刻，优化器很难自动找到这个解（这就是论文说的 degradation 发生的原因）。</li>
 <li><strong>ResNet：只需要让残差 <span class="arithmatex">\(F(x) \rightarrow 0\)</span></strong>，要实现 identity，只需要把残差的卷积层权重推向 0（梯度最容易做到的事情）</li>
 </ul>
-<h3 id="16-shortcut">1.6 什么是shortcut<a class="headerlink" href="#16-shortcut" title="Permanent link">&para;</a></h3>
+<h3 id="16-什么是shortcut">1.6 什么是shortcut<a class="headerlink" href="#16-什么是shortcut" title="Permanent link">&para;</a></h3>
 <p>这根飞线就是shortcut<br />
 <img alt="alt text" src="assets/image-1.webp" /><br />
 具有“shortcut connections(快捷链接)”的“feedforward neuron network(前馈神经网络)”，可以“skip one or more layers(跨越多层)”，本论文中仅执行恒等映射(identity mapping)，<strong>不会引入额外参数，也不会增加计算复杂度</strong></p>
@@ -13736,7 +13736,7 @@ FV：软分配（一个向量对应多个高斯模型的概率）
 <p>If one hypothesizes that multiple nonlinear layers can asymptotically approximate complicated functions2, then it is equivalent to hypothesize that they can asymptotically approximate the residual functions, i.e.,  <span class="arithmatex">\(\mathcal{H}(x) − x\)</span> (assuming that the input and output are of the same dimensions)</p>
 <p>如果假设多个非线性层可以渐进逼近复杂函数<span class="arithmatex">\(^2\)</span>，那么这等价于假设它们能够渐进逼近残差函数，即<span class="arithmatex">\(\mathcal{H}(x)-x\)</span>（假设输入与输出维度相同）。</p>
 </blockquote>
-<h3 id="32-solver">3.2 当solver面对恒等映射和零映射<a class="headerlink" href="#32-solver" title="Permanent link">&para;</a></h3>
+<h3 id="32-当solver面对恒等映射和零映射">3.2 当solver面对恒等映射和零映射<a class="headerlink" href="#32-当solver面对恒等映射和零映射" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>In real cases, it is unlikely that identity mappings are optimal, but our reformulation may help to precondition theproblem. If the optimal function is closer to an identity mapping than to a zero mapping, it should be easier for the solver to find the perturbations with reference to an identity mapping, than to learn the function as a new one. We showby experiments (Fig. 7) that the learned residual functions in general have small responses, suggesting that identity mappings provide reasonable preconditioning</p>
 <p>在实际应用中，恒等映射虽未必是最优解，但我们的重构方法有助于对问题进行<strong>预处理</strong>。当最优函数更接近恒等映射而非零映射时，相较于从头学习新函数，<strong>求解器以恒等映射为参照来寻找扰动会更为高效</strong>。通过实验数据（图7）我们发现，学习到的残差函数普遍具有较小的响应值，这表明恒等映射提供了有效的预处理条件。</p>
@@ -13757,7 +13757,7 @@ FV：软分配（一个向量对应多个高斯模型的概率）
   而不是“与 x 完全无关的新特征”（远离零）</p>
 </li>
 </ul>
-<h3 id="33">3.3 写法的疑惑<a class="headerlink" href="#33" title="Permanent link">&para;</a></h3>
+<h3 id="33-写法的疑惑">3.3 写法的疑惑<a class="headerlink" href="#33-写法的疑惑" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>We adopt residual learning to every few stacked layers. A building block is shown in Fig. 2. Formally, in this paper we consider a building block defined as:</p>
 <div class="arithmatex">\[y = F(x, {W_i}) + x\]</div>
@@ -13779,7 +13779,7 @@ FV：软分配（一个向量对应多个高斯模型的概率）
 <span class="arithmatex">\(\mathbf{y} = \mathcal{F}(\mathbf{x};\{W_i\})+W_s \mathbf{x}\)</span></p>
 </li>
 </ul>
-<h3 id="34-fbn-relu">3.4 F建立在多个卷积层以及BN, ReLU上<a class="headerlink" href="#34-fbn-relu" title="Permanent link">&para;</a></h3>
+<h3 id="34-f建立在多个卷积层以及bn-relu上">3.4 F建立在多个卷积层以及BN, ReLU上<a class="headerlink" href="#34-f建立在多个卷积层以及bn-relu上" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>The form of the residual function F is flexible. Experiments in this paper involve a function F that has two or three layers (Fig. 5), while more layers are possible</p>
 <p>残差函数F的形式具有灵活性。本文实验采用两层或三层的F函数结构（图5），但也可使用更多层数。</p>
@@ -13800,7 +13800,7 @@ FV：软分配（一个向量对应多个高斯模型的概率）
   即使有 ReLU，也太弱了。</p>
 </li>
 </ul>
-<h3 id="35-plain-network">3.5 测试的plain network配置<a class="headerlink" href="#35-plain-network" title="Permanent link">&para;</a></h3>
+<h3 id="35-测试的plain-network配置">3.5 测试的plain network配置<a class="headerlink" href="#35-测试的plain-network配置" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>Plain Network. Our plain baselines (Fig. 3, middle) are mainly inspired by the philosophy of VGG nets [41] (Fig. 3, left). The convolutional layers mostly have <strong>3×3 filters</strong> and follow two simple design rules: (i) for the same output feature map size, the layers have the <strong>same number of filters</strong>; and (ii) if the feature map size is <strong>halved</strong>, the number of filters is <strong>doubled</strong> so as to preserve the time complexity per layer. <strong>We perform downsampling directly by convolutional layers that have a stride of 2</strong>. The network ends with a global average pooling layer and a 1000-way fully-connected layer with softmax. The total number of weighted layers is 34 in Fig. 3 (middle).</p>
 <p>普通网络架构。我们的基础普通网络（图3中列）主要受到VGG网络[41]设计理念的启发（图3左列）。其卷积层<strong>大多采用3×3滤波器</strong>，并遵循两条简单设计准则：(i) 对于相同尺寸的输出特征图，各层滤波器数量保持一致；(ii) 当特征图尺寸减半时，滤波器数量加倍以确保单层时间复杂度不变。我们通过步长为2的卷积层直接实现下采样。网络末端由全局平均池化层和带softmax的1000维全连接层构成。图3（中列）所示网络总权重层数达34层。</p>
@@ -13817,7 +13817,7 @@ FV：软分配（一个向量对应多个高斯模型的概率）
 <li>stride = 2代表fiter每次移动2个pixel，因此 stride=2 卷积天然具有下采样效果。</li>
 <li>他们不使用池化，而使用 stride=2 的卷积直接做下采样。</li>
 </ul>
-<h3 id="36-short-connectinputoutputdimension">3.6 当short connect的input和output的dimension不一致时<a class="headerlink" href="#36-short-connectinputoutputdimension" title="Permanent link">&para;</a></h3>
+<h3 id="36-当short-connect的input和output的dimension不一致时">3.6 当short connect的input和output的dimension不一致时<a class="headerlink" href="#36-当short-connect的input和output的dimension不一致时" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>(B) The projection shortcut in Eqn.(2) is used to match dimensions (done by 1×1 convolutions). For both options, when the shortcuts go across feature maps of two sizes, they are performed with a stride of 2</p>
 <p>（B）采用公式(2)的投影快捷连接，通过1×1卷积实现维度匹配。对于这两种方案，当shortcuts跨越两种尺寸的特征图时，均采用步长为2的操作方式。</p>
@@ -13830,7 +13830,7 @@ FV：软分配（一个向量对应多个高斯模型的概率）
   说的其实就是上面对于<span class="arithmatex">\(\mathbf{x}\)</span>的变换，因为正常卷积层通路的H×W变化了，因此<span class="arithmatex">\(\mathbf{x}\)</span>的<span class="arithmatex">\(H\times W\)</span>也必须变化，例如downsampling<br />
   因为 F(x) 下采样了，shortcut 也必须下采样。</li>
 </ul>
-<h3 id="37">3.7 训练细节<a class="headerlink" href="#37" title="Permanent link">&para;</a></h3>
+<h3 id="37-训练细节">3.7 训练细节<a class="headerlink" href="#37-训练细节" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>Our implementation for ImageNet follows the practice in [21, 41]. The image is resized with its shorter side randomly sampled in [256; 480] for scale augmentation [41]. A 224×224 crop is randomly sampled from an image or its horizontal flip, with the per-pixel mean subtracted [21]. The standard color augmentation in [21] is used. We adopt batch normalization (BN) [16] right after each convolution and before activation, following [16]. We initialize the weights as in [13] and train all plain/residual nets from scratch. We use SGD with a mini-batch size of 256. The learning rate starts from 0.1 and is divided by 10 when the error plateaus, and the models are trained for up to 60 × 104 iterations. We use a weight decay of 0.0001 and a momentum of 0.9. We do not use dropout [14], following the practice in [16]. In testing, for comparison studies we adopt the standard 10-crop testing [21]. For best results, we adopt the fullyconvolutional form as in [41, 13], and average the scores at multiple scales (images are resized such that the shorter side is in f224; 256; 384; 480; 640g).</p>
 <p>我们在ImageNet上的实现遵循[21,41]中的方法。为进行尺度增强[41]，图像的较短边会随机缩放到[256,480]区间。从图像或其水平翻转版本中随机裁剪出224×224区域，并减去像素均值[21]。采用[21]中标准的色彩增强方法。按照[16]的做法，我们在每个卷积层后、激活函数前立即应用批量归一化(BN)[16]。权重初始化采用[13]的方法，所有普通/残差网络均从头开始训练。使用小批量大小为256的随机梯度下降法(SGD)，初始学习率为0.1，当误差停滞时除以10，模型训练最多达60×10^4次迭代。权重衰减设为0.0001，动量参数为0.9。根据[16]的实践，我们未使用dropout[14]。在测试阶段，对比研究采用标准的10-crop测试[21]；为获得最佳结果，我们采用[41,13]中的全卷积形式，并在多尺度下平均得分（图像缩放使较短边位于{224,256,384,480,640}集合中）。</p>
@@ -13914,7 +13914,7 @@ FV：软分配（一个向量对应多个高斯模型的概率）
 </li>
 </ul>
 <h2 id="iv-part4-experimets">IV. Part4. Experimets<a class="headerlink" href="#iv-part4-experimets" title="Permanent link">&para;</a></h2>
-<h3 id="41-imagenet-classification">4.1 ImageNet Classification任务<a class="headerlink" href="#41-imagenet-classification" title="Permanent link">&para;</a></h3>
+<h3 id="41-imagenet-classification任务">4.1 ImageNet Classification任务<a class="headerlink" href="#41-imagenet-classification任务" title="Permanent link">&para;</a></h3>
 <ol>
 <li>普通网络（18-layer and 34-layer<br />
 plain nets.）在training和validation时达到的效果率低于同深度Residual Network<br />

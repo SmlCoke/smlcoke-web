@@ -13453,7 +13453,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#preview" class="md-nav__link">
+  <a href="#preview-阅读这一章前需要明确的几个概念" class="md-nav__link">
     <span class="md-ellipsis">
       
         Preview: 阅读这一章前需要明确的几个概念
@@ -13497,7 +13497,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#horizontalveritical-gain-secheduling-workload" class="md-nav__link">
+  <a href="#horizontalveritical-gain-secheduling-的-workload-分析" class="md-nav__link">
     <span class="md-ellipsis">
       
         Horizontal/Veritical Gain Secheduling 的 workload 分析
@@ -13656,7 +13656,7 @@
 <p><strong>扫描式光刻机 Layout</strong>:</p>
 <p><img alt="alt text" src="assets/image-7.webp" /></p>
 <p>与步进式光刻机相比，扫描式光刻机的主要区别在于<strong>增加了可与晶圆同步运动的掩模台</strong>，并且将台体执行<strong>机构连接至基座框架而非石英台</strong>，从而将反作用力从镜头及测量系统等关键部件处导离</p>
-<h4 id="part-a">Part A. 如何理解这套机械系统？<a class="headerlink" href="#part-a" title="Permanent link">&para;</a></h4>
+<h4 id="part-a-如何理解这套机械系统">Part A. 如何理解这套机械系统？<a class="headerlink" href="#part-a-如何理解这套机械系统" title="Permanent link">&para;</a></h4>
 <p>Stage 加速时，电机给 stage 一个作用力，同时一定会给电机定子一个反作用力。Stepper 中，执行器和 stone / metrology 相关结构之间存在机械连接，所以这些数千牛级的反作用力会激起结构振动，最后污染 interferometer 和 projection lens 所构成的精密测量参考系。<br />
 而 scanner 不一样：<strong>曝光时 stage 本身就在高速运动</strong>，<strong>不能再等“完全停稳”之后曝光</strong>。因此这些反作用力<strong>造成的振动必须比 stepper 中隔离得更彻底</strong>。所以上图的关键变化就是：<strong>不要再把高速 stage actuator 的反作用力直接灌 metrology frame / stone 所在的精密世界</strong>。</p>
 <p>如果 actuator 安装在 base frame 上，那么 base frame 自己可能因为地板振动等原因移动。<strong>精密 wafer stage 如果被这种基座振动拖着走，就不行</strong>。</p>
@@ -13797,7 +13797,7 @@
 </span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    两者始终只差一点点
 </span></code></pre></div>
 <hr />
-<h4 id="part-b">Part B. 如何理解这套控制系统？<a class="headerlink" href="#part-b" title="Permanent link">&para;</a></h4>
+<h4 id="part-b-如何理解这套控制系统">Part B. 如何理解这套控制系统？<a class="headerlink" href="#part-b-如何理解这套控制系统" title="Permanent link">&para;</a></h4>
 <p>现在，我们<strong>正式看看</strong> Figure 18：</p>
 <p><img alt="alt text" src="assets/image-8.webp" /></p>
 <p>描述的控制系统，<strong>是如何对 Short Stroke Stage 和 Long Stroke Stage 进行闭环控制的</strong>。</p>
@@ -13840,7 +13840,7 @@ Short Stroke 需要：<span class="arithmatex">\(F_{\rm ss}=m_{\rm ss}a\)</span>
 \]</div>
 <p>至此，这张图基本上就解释完了。</p>
 <hr />
-<h4 id="part-c-beyond-figure-18">Part C. Beyond Figure 18 还有什么？<a class="headerlink" href="#part-c-beyond-figure-18" title="Permanent link">&para;</a></h4>
+<h4 id="part-c-beyond-figure-18-还有什么">Part C. Beyond Figure 18 还有什么？<a class="headerlink" href="#part-c-beyond-figure-18-还有什么" title="Permanent link">&para;</a></h4>
 <p>Figure 18 看起来像只有一个 <span class="arithmatex">\(x\)</span>，不是说 scanner 真只有一维。</p>
 <p>作者明确说，这里是在画一个 1DOF 示例；由于前面经过 force decoupling，每个 axis 可以先分别讨论。</p>
 <p>真实 stage 当然是：</p>
@@ -13884,7 +13884,7 @@ x,\ y,\ z,\ R_x,\ R_y,\ R_z
 <p><img alt="alt text" src="assets/image-12.webp" /></p>
 <p><strong>stage 位置由传感器测量，主要采用多路干涉仪进行测量</strong>。传感器<strong>软件模块会</strong>对光束长度进行环境条件与安装公差的修正。根据<strong>修正后的光束长度</strong>，<strong>可推算出 stage 在镜头坐标系下的位置</strong>，从而得到其在镜头<strong>中心下方焦平面内的位置</strong>，即<strong>曝光发生的区域</strong>。<br />
 <strong>stage 由 actuators 驱动</strong>，这些执行器同样需要针对电机常数的<strong>变化及安装公差进行校正</strong>。在<strong>镜头坐标系下</strong>施加的控制力需转换为 <strong>stage 坐标系</strong>下的控制力（称为 <strong>Gain Scheduling</strong>），进而进一步<strong>分解为各电机的单独控制力</strong>，这一过程称为 <strong>Gain Balancing</strong>。</p>
-<h3 id="preview">Preview: 阅读这一章前需要明确的几个概念<a class="headerlink" href="#preview" title="Permanent link">&para;</a></h3>
+<h3 id="preview-阅读这一章前需要明确的几个概念">Preview: 阅读这一章前需要明确的几个概念<a class="headerlink" href="#preview-阅读这一章前需要明确的几个概念" title="Permanent link">&para;</a></h3>
 <h4 id="concept-1-lens-coordinate-system-and-stage-coordinate-system">Concept 1: Lens Coordinate System and Stage Coordinate System<a class="headerlink" href="#concept-1-lens-coordinate-system-and-stage-coordinate-system" title="Permanent link">&para;</a></h4>
 <p><strong>lens coordinate system 的原点位于 lens center 下方的 focal plane</strong>。传感器的多个 interferometer beam 经过环境、安装误差和 mirror unflatness 修正之后，<strong>最终要解算成这个坐标系中的 stage 6DOF position</strong>。</p>
 <p>为什么选择这里作为控制坐标系？——因为光刻真正关心的根本不是：“stage 相对于自己在哪里？”，而是：“<strong>wafer 上正在曝光的点，相对于 projection lens 在哪里？</strong>”。</p>
@@ -13914,7 +13914,7 @@ x,\ y,\ z,\ R_x,\ R_y,\ R_z
 Stage coordinate 中的：<span class="arithmatex">\(F_{xs},F_{ys},F_{zs},T_{xs},T_{ys},T_{zs}\)</span>，还不是“<strong>某一个电机应该出多少力</strong>”。还需要变成：</p>
 <div class="arithmatex">\[F_{x1},F_{y1},F_{y2},F_{z1},F_{z2},F_{z3}\]</div>
 <p>这些 <strong>individual motor forces</strong>。论文把这一步叫：<strong>Gain Balancing</strong>，它<strong>由 actuator 的几何布局决定</strong>。</p>
-<h4 id="concept-2-6dof">Concept 2: 所谓 6DOF 到底是哪六个？<a class="headerlink" href="#concept-2-6dof" title="Permanent link">&para;</a></h4>
+<h4 id="concept-2-所谓-6dof-到底是哪六个">Concept 2: 所谓 6DOF 到底是哪六个？<a class="headerlink" href="#concept-2-所谓-6dof-到底是哪六个" title="Permanent link">&para;</a></h4>
 <p>任何自由刚体都有：<strong>3 translations + 3 rotations = 6 DOF</strong>:</p>
 <ul>
 <li>三个平移：<span class="arithmatex">\(x, \quad y, \quad z\)</span></li>
@@ -13950,7 +13950,7 @@ Stage coordinate 中的：<span class="arithmatex">\(F_{xs},F_{ys},F_{zs},T_{xs}
 <li>scan direction misalignment。</li>
 </ul>
 <p>因此 <span class="arithmatex">\(R_z\)</span> 同样必须控制。</p>
-<h4 id="concept-3-wafer-stage-reticle-stage">Concept 3: 这一章控制的是 wafer stage 还是 reticle stage？<a class="headerlink" href="#concept-3-wafer-stage-reticle-stage" title="Permanent link">&para;</a></h4>
+<h4 id="concept-3-这一章控制的是-wafer-stage-还是-reticle-stage">Concept 3: 这一章控制的是 wafer stage 还是 reticle stage？<a class="headerlink" href="#concept-3-这一章控制的是-wafer-stage-还是-reticle-stage" title="Permanent link">&para;</a></h4>
 <p><strong>这一章实际展开的具体机械模型和推导，主要就是 wafer-stage short-stroke system。</strong></p>
 <p>Reticle stage 当然也必须严格控制：Scanner 曝光要求：<br />
 <span class="arithmatex">\(\text{wafer stage}\leftrightarrow\text{reticle stage}\)</span>高度同步。</p>
@@ -13963,7 +13963,7 @@ Stage coordinate 中的：<span class="arithmatex">\(F_{xs},F_{ys},F_{zs},T_{xs}
 <blockquote>
 <p><strong>单个高精度 6DOF stage 内部</strong>，怎样完成 measurement → 6DOF control → force decoupling → actuator allocation。</p>
 </blockquote>
-<h4 id="concept-4">Concept 4: 这一章整体在讲什么？<a class="headerlink" href="#concept-4" title="Permanent link">&para;</a></h4>
+<h4 id="concept-4-这一章整体在讲什么">Concept 4: 这一章整体在讲什么？<a class="headerlink" href="#concept-4-这一章整体在讲什么" title="Permanent link">&para;</a></h4>
 <p>整章其实只有一个核心问题：</p>
 <blockquote>
 <p>要让 wafer 在 lens coordinate system 中按照 6 个相互独立的 DOF 被控制；但是物理 stage 是一个耦合刚体，执行器还安装在 stage 自己的坐标系中。我怎样通过数学变换，<strong>把这个 MIMO mechanical plant 尽可能解耦成 6 个 SISO systems</strong>？</p>
@@ -13988,7 +13988,7 @@ Stage coordinate 中的：<span class="arithmatex">\(F_{xs},F_{ys},F_{zs},T_{xs}
 <p>只不过不同阶段的：<span class="arithmatex">\(r(t),\dot r(t),\ddot r(t)\)</span><br />
 不同而已。</p>
 <p>所以 Figure 25 更像“<strong>每个 servo cycle 都会经过的实时控制 pipeline</strong>”，<strong>而不是某一次扫描中的一个时间步骤</strong>。</p>
-<h4 id="concept-5-lens-coordinate-system-and-stage-coordinate-system">Concept 5: 细化 Lens Coordinate System and Stage Coordinate System<a class="headerlink" href="#concept-5-lens-coordinate-system-and-stage-coordinate-system" title="Permanent link">&para;</a></h4>
+<h4 id="concept-5-细化-lens-coordinate-system-and-stage-coordinate-system">Concept 5: 细化 Lens Coordinate System and Stage Coordinate System<a class="headerlink" href="#concept-5-细化-lens-coordinate-system-and-stage-coordinate-system" title="Permanent link">&para;</a></h4>
 <p>Lens Coordinate System 和 Stage Coordinate System 一般既不共原点，也不共方向。<strong>Lens frame 固定在光学/测量基准上；Stage frame 固定在运动 stage 上</strong>。</p>
 <p>它们的空间关系：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>                    Reticle
@@ -14164,15 +14164,15 @@ x_l\\y_l
 <p>最后得到非常重要的近似式（<strong>公式19，20</strong>）：</p>
 <div class="arithmatex">\[\begin{cases}\boxed{\ddot x_s\approx\ddot x_l-\theta\ddot y_l-2\dot y_l\dot\theta-y_l\ddot\theta}\\
 \boxed{\ddot y_s\approx\ddot y_l+\theta\ddot x_l+2\dot x_l\dot\theta+x_l\ddot\theta}\end{cases}\]</div>
-<h4 id="ddot-x_s">逐项解释 <span class="arithmatex">\(\ddot x_s\)</span> 里的四项<a class="headerlink" href="#ddot-x_s" title="Permanent link">&para;</a></h4>
-<h5 id="1-ddot-x_l-x">① <span class="arithmatex">\(\ddot x_l\)</span>：正常的 x 运动<a class="headerlink" href="#1-ddot-x_l-x" title="Permanent link">&para;</a></h5>
+<h4 id="逐项解释-ddot-x_s-里的四项">逐项解释 <span class="arithmatex">\(\ddot x_s\)</span> 里的四项<a class="headerlink" href="#逐项解释-ddot-x_s-里的四项" title="Permanent link">&para;</a></h4>
+<h5 id="①-ddot-x_l正常的-x-运动">① <span class="arithmatex">\(\ddot x_l\)</span>：正常的 x 运动<a class="headerlink" href="#①-ddot-x_l正常的-x-运动" title="Permanent link">&para;</a></h5>
 <p>最简单：</p>
 <blockquote>
 <p>Lens controller 希望 wafer 在 lens 的 <span class="arithmatex">\(x\)</span> 方向具有 <span class="arithmatex">\(\ddot x_l\)</span>，stage 自然也需要相应 x acceleration。</p>
 </blockquote>
 <p>这是主项。</p>
 <hr />
-<h5 id="2-thetaddot-y_l">② <span class="arithmatex">\(-\theta\ddot y_l\)</span>：坐标轴没对齐<a class="headerlink" href="#2-thetaddot-y_l" title="Permanent link">&para;</a></h5>
+<h5 id="②-thetaddot-y_l坐标轴没对齐">② <span class="arithmatex">\(-\theta\ddot y_l\)</span>：坐标轴没对齐<a class="headerlink" href="#②-thetaddot-y_l坐标轴没对齐" title="Permanent link">&para;</a></h5>
 <p>如果 stage yaw 了一个小角度：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>x_l ─────────→
 </span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>
@@ -14182,7 +14182,7 @@ x_l\\y_l
 <p>那么 <strong>lens 的纯 <span class="arithmatex">\(y\)</span> acceleration</strong>，在 <strong>stage 自己看来会投影出一个小的 <span class="arithmatex">\(x_s\)</span> component</strong>。</p>
 <p>所以：<span class="arithmatex">\(\ddot y_l\)</span> 会通过当前：<span class="arithmatex">\(\theta\)</span> 串到 <span class="arithmatex">\(x_s\)</span>。</p>
 <hr />
-<h5 id="3-2dot-y_ldotthetacoriolis">③ <span class="arithmatex">\(-2\dot y_l\dot\theta\)</span>：Coriolis 项<a class="headerlink" href="#3-2dot-y_ldotthetacoriolis" title="Permanent link">&para;</a></h5>
+<h5 id="③-2dot-y_ldotthetacoriolis-项">③ <span class="arithmatex">\(-2\dot y_l\dot\theta\)</span>：Coriolis 项<a class="headerlink" href="#③-2dot-y_ldotthetacoriolis-项" title="Permanent link">&para;</a></h5>
 <p>这就是标准 rotating-frame dynamics 产生的 Coriolis-type term：</p>
 <div class="arithmatex">\[2v\omega\]</div>
 <p>它说明：</p>
@@ -14196,7 +14196,7 @@ x_l\\y_l
 </blockquote>
 <p>就是“旋转参考系运动学”的 Coriolis 项。</p>
 <hr />
-<h5 id="4-y_lddottheta-crosstalk">④ <span class="arithmatex">\(-y_l\ddot\theta\)</span>：整节最重要的 crosstalk 项<a class="headerlink" href="#4-y_lddottheta-crosstalk" title="Permanent link">&para;</a></h5>
+<h5 id="④-y_lddottheta整节最重要的-crosstalk-项">④ <span class="arithmatex">\(-y_l\ddot\theta\)</span>：整节最重要的 crosstalk 项<a class="headerlink" href="#④-y_lddottheta整节最重要的-crosstalk-项" title="Permanent link">&para;</a></h5>
 <p>这一项最值得掌握：<span class="arithmatex">\(-y_l\ddot\theta\)</span></p>
 <p>假设 stage CoM 距 lens center：<span class="arithmatex">\(y_l=100\text{ mm}.\)</span></p>
 <p>现在 <strong>controller 想产生 yaw angular acceleration</strong>：<span class="arithmatex">\(\ddot\theta\)</span></p>
@@ -14308,7 +14308,7 @@ F_y\chi
 </blockquote>
 <p>这和 horizontal 的 <span class="arithmatex">\(\frac{m}{J_z}y_lT_z\)</span> 是同一种物理机制，只是现在扩展到了三维。</p>
 <hr />
-<h4 id="horizontal-vertical">Horizontal + Vertical 合起来以后发生了什么？<a class="headerlink" href="#horizontal-vertical" title="Permanent link">&para;</a></h4>
+<h4 id="horizontal-vertical-合起来以后发生了什么">Horizontal + Vertical 合起来以后发生了什么？<a class="headerlink" href="#horizontal-vertical-合起来以后发生了什么" title="Permanent link">&para;</a></h4>
 <p>这时 six SISO controllers 给出：</p>
 <div class="arithmatex">\[[F_{xl},F_{yl},T_z,F_{zl},T_x,T_y]\]</div>
 <p><strong>Gain scheduling 综合 horizontal 和 vertical compensation</strong>，得到：</p>
@@ -14330,7 +14330,7 @@ F_y\chi
 </span></code></pre></div>
 <p>也就是：</p>
 <div class="arithmatex">\[\boxed{6\text{DOF coupled MIMO rigid body}\longrightarrow6\text{ approximately independent SISO axes}}\]</div>
-<h3 id="horizontalveritical-gain-secheduling-workload">Horizontal/Veritical Gain Secheduling 的 workload 分析<a class="headerlink" href="#horizontalveritical-gain-secheduling-workload" title="Permanent link">&para;</a></h3>
+<h3 id="horizontalveritical-gain-secheduling-的-workload-分析">Horizontal/Veritical Gain Secheduling 的 workload 分析<a class="headerlink" href="#horizontalveritical-gain-secheduling-的-workload-分析" title="Permanent link">&para;</a></h3>
 <p>在论文采用小角度近似以后，在线部分主要就是：</p>
 <ul>
 <li><strong>标量</strong>乘法和加减法</li>
@@ -14359,15 +14359,15 @@ F_y\chi
 </span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>machine constants ────────┘
 </span></code></pre></div>
 <h3 id="some-key-points">Some Key Points<a class="headerlink" href="#some-key-points" title="Permanent link">&para;</a></h3>
-<h4 id="p1-lens-coordinates-stage-coordinates">P1: 为什么“力”也要区分 Lens coordinates 和 Stage coordinates？<a class="headerlink" href="#p1-lens-coordinates-stage-coordinates" title="Permanent link">&para;</a></h4>
+<h4 id="p1-为什么力也要区分-lens-coordinates-和-stage-coordinates">P1: 为什么“力”也要区分 Lens coordinates 和 Stage coordinates？<a class="headerlink" href="#p1-为什么力也要区分-lens-coordinates-和-stage-coordinates" title="Permanent link">&para;</a></h4>
 <p>真实物理作用力只有一套。坐标系不同，只是我们描述这个力/力矩的方式不同。“Lens-coordinate force”和“Stage-coordinate force”并不是说机器里存在两份力，而是在说：<strong>我们用哪套坐标基、围绕哪个参考点，来表达希望 stage 获得的合力和合力矩</strong>。</p>
 <p>论文明确写道：6 个 SISO controller 得到的 control forces 位于 lens coordinates，而 short-stroke actuators 相对于 stage center of mass 有固定位置和方向；由于 stage CoM 与 lens-coordinate origin 不重合，因此必须把 lens-coordinate generalized forces 转换成 stage-coordinate generalized forces。</p>
-<h4 id="p2-f_ilt_il">P2: <span class="arithmatex">\(F_{il}\)</span>和<span class="arithmatex">\(T_{il}\)</span>到底是什么？<a class="headerlink" href="#p2-f_ilt_il" title="Permanent link">&para;</a></h4>
+<h4 id="p2-f_il和t_il到底是什么">P2: <span class="arithmatex">\(F_{il}\)</span>和<span class="arithmatex">\(T_{il}\)</span>到底是什么？<a class="headerlink" href="#p2-f_il和t_il到底是什么" title="Permanent link">&para;</a></h4>
 <p>论文定义：</p>
 <div class="arithmatex">\[\mathbf f_l^T=(F_{xl},F_{yl},T_{zl},F_{zl},T_{xl},T{yl})\]</div>
 <p>它们不是六个真实电机的力，而是：</p>
 <p><strong>站在 Lens Coordinate System 中，希望这个刚体获得的六个 generalized force / torque commands</strong>。</p>
-<h4 id="p3-f_ist_is">P3: 那 <span class="arithmatex">\(F_{is},T_{is}\)</span> 又是什么？<a class="headerlink" href="#p3-f_ist_is" title="Permanent link">&para;</a></h4>
+<h4 id="p3-那-f_ist_is-又是什么">P3: 那 <span class="arithmatex">\(F_{is},T_{is}\)</span> 又是什么？<a class="headerlink" href="#p3-那-f_ist_is-又是什么" title="Permanent link">&para;</a></h4>
 <p>经过 <strong>Horizontal + Vertical Gain Scheduling</strong> 后：</p>
 <div class="arithmatex">\[\mathbf f_s^T=(F_{xs},F_{ys},T_{zs},F_{zs},T_{xs},T{ys})\]</div>
 <p>这表示：<strong>为了实现刚才 lens-space 中想要的运动，真实 stage 刚体在自身坐标系/CoM 意义下应该获得怎样的合力和合力矩</strong>。</p>
@@ -14389,7 +14389,7 @@ F_y\chi
 \rightarrow
 \mathbf f_m
 }\]</div>
-<h4 id="p4-controller-f_xf_yf_zt_xt_yt_z">P4: controller 如何给出 <span class="arithmatex">\(F_x,F_y,F_z,T_x,T_y,T_z\)</span> ？<a class="headerlink" href="#p4-controller-f_xf_yf_zt_xt_yt_z" title="Permanent link">&para;</a></h4>
+<h4 id="p4-controller-如何给出-f_xf_yf_zt_xt_yt_z">P4: controller 如何给出 <span class="arithmatex">\(F_x,F_y,F_z,T_x,T_y,T_z\)</span> ？<a class="headerlink" href="#p4-controller-如何给出-f_xf_yf_zt_xt_yt_z" title="Permanent link">&para;</a></h4>
 <p>就是<strong>前面已经见过很多次的 servo controller</strong>（例如 Figure 18）。</p>
 <p>案例：</p>
 <div class="admonition example">
@@ -14407,7 +14407,7 @@ T_{xl}=C_{\chi}(s)E_{x}(s)\\
 T_{yl}=C_{\psi}(s)E_{y}(s)
 \end{cases}\]</div>
 </div>
-<h4 id="p5-x_ry_rz_rtheta_rchi_rpsi_r">P5: 那 <span class="arithmatex">\(x_r,y_r,z_r,\theta_r,\chi_r,\psi_r\)</span> 又是什么<a class="headerlink" href="#p5-x_ry_rz_rtheta_rchi_rpsi_r" title="Permanent link">&para;</a></h4>
+<h4 id="p5-那-x_ry_rz_rtheta_rchi_rpsi_r-又是什么">P5: 那 <span class="arithmatex">\(x_r,y_r,z_r,\theta_r,\chi_r,\psi_r\)</span> 又是什么<a class="headerlink" href="#p5-那-x_ry_rz_rtheta_rchi_rpsi_r-又是什么" title="Permanent link">&para;</a></h4>
 <p>这里下标：<span class="arithmatex">\(r\)</span>=reference<br />
 所以：<span class="arithmatex">\(x_r\)</span><br />
 就是此时此刻，<strong>希望 stage 在 lens x direction 应该位于哪里</strong>。</p>
@@ -14441,7 +14441,7 @@ z_l\\
 \end{bmatrix}\]</div>
 <p>两者做差：<span class="arithmatex">\(\mathbf e(t)=\mathbf r(t)-\mathbf q(t)\)</span></p>
 <p>然后每一个分量进入自己的 SISO controller。</p>
-<h4 id="p6-servo-cycle">P6: 现在，我们来大致看看完整的 servo cycle<a class="headerlink" href="#p6-servo-cycle" title="Permanent link">&para;</a></h4>
+<h4 id="p6-现在我们来大致看看完整的-servo-cycle">P6: 现在，我们来大致看看完整的 servo cycle<a class="headerlink" href="#p6-现在我们来大致看看完整的-servo-cycle" title="Permanent link">&para;</a></h4>
 <p>假设第 <span class="arithmatex">\(k\)</span> 个实时控制周期：</p>
 <ul>
 <li>Step 1. 上游给 reference: <span class="arithmatex">\(\mathbf r[k], \dot{\mathbf r}[k], \text{possibly }\ddot{\mathbf r}[k]\)</span></li>
@@ -14491,7 +14491,7 @@ z_l\\
 }\]</div>
 <p>而真正复杂的 flexible plant 被部分<strong>留给 robust feedback 去处理</strong>。</p>
 <h3 id="phase-4-other-critical-control-aspects">Phase 4: Other Critical Control Aspects<a class="headerlink" href="#phase-4-other-critical-control-aspects" title="Permanent link">&para;</a></h3>
-<h4 id="1-disturbance-rejection">1. Disturbance Rejection：除了跟踪轨迹，还要不断抵抗扰动<a class="headerlink" href="#1-disturbance-rejection" title="Permanent link">&para;</a></h4>
+<h4 id="1-disturbance-rejection除了跟踪轨迹还要不断抵抗扰动">1. Disturbance Rejection：除了跟踪轨迹，还要不断抵抗扰动<a class="headerlink" href="#1-disturbance-rejection除了跟踪轨迹还要不断抵抗扰动" title="Permanent link">&para;</a></h4>
 <p>前面我们主要讨论的是：</p>
 <div class="arithmatex">\[r(t)\rightarrow \text{stage accurately tracks }r(t)\]</div>
 <p>但即使 reference 完全正确，stage 仍然会被各种外部因素“推离”理想位置。</p>
@@ -14503,7 +14503,7 @@ z_l\\
 <p>作者强调工程上的第一原则是先从机械/物理源头尽量减小这些扰动，然后再让 controller 做剩余的 disturbance rejection。由于很多扰动集中在特定频率，作者特别强调 frequency-domain controller design。</p>
 <p>需要建立这个控制系统概念：<strong>tracking control 不是只纠正 trajectory error</strong>，而是：<strong>reference tracking + disturbance rejection</strong></p>
 <hr />
-<h4 id="2-setpoint-design">2. Setpoint Design：轨迹本身也是控制系统设计的一部分<a class="headerlink" href="#2-setpoint-design" title="Permanent link">&para;</a></h4>
+<h4 id="2-setpoint-design轨迹本身也是控制系统设计的一部分">2. Setpoint Design：轨迹本身也是控制系统设计的一部分<a class="headerlink" href="#2-setpoint-design轨迹本身也是控制系统设计的一部分" title="Permanent link">&para;</a></h4>
 <p>之前我们一直把</p>
 <div class="arithmatex">\[x_r(t),y_r(t),z_r(t),\theta_r(t),\ldots\]</div>
 <p>当成“上游已经给好的 reference”。</p>
@@ -14526,7 +14526,7 @@ z_l\\
 </ul>
 <p>从算法库角度，这就是后面应该单独建立的：<strong>Setpoint / Trajectory Generation 算法族</strong>。</p>
 <hr />
-<h4 id="3-setpoint-feedforward-feedback">3. Setpoint Feedforward：不要等产生误差之后才让 feedback 去救<a class="headerlink" href="#3-setpoint-feedforward-feedback" title="Permanent link">&para;</a></h4>
+<h4 id="3-setpoint-feedforward不要等产生误差之后才让-feedback-去救">3. Setpoint Feedforward：不要等产生误差之后才让 feedback 去救<a class="headerlink" href="#3-setpoint-feedforward不要等产生误差之后才让-feedback-去救" title="Permanent link">&para;</a></h4>
 <p>这一节其实很重要，因为它把前面一直出现的 acceleration feedforward 推进一步。</p>
 <p>如果我们已经知道 reference acceleration：<span class="arithmatex">\(\ddot x_r\)</span>，并且知道 stage mass：<span class="arithmatex">\(m\)</span>。那么理论上加速 stage 需要：<span class="arithmatex">\(F_{\rm ff}=m\ddot x_r\)</span></p>
 <p>也就是说，在 stage 还没有产生 tracking error 之前，就可以提前给出主要的驱动力。</p>
@@ -14539,7 +14539,7 @@ z_l\\
 </blockquote>
 <p>而且 feedforward 的 <strong>timing</strong> 和幅值一样重要。论文指出，<strong>由于 D/A conversion 和 controller computation 等产生系统 delay，feedforward 与 position reference 之间必须做 timing compensation</strong>；文中 10 kHz sampled system 的例子中，微秒量级 timing mismatch 已可对应约 1 nm 的残余误差，<strong>所以 feedforward magnitude 和 timing 都会针对每台 stage 自动校准</strong>。</p>
 <hr />
-<h4 id="4-jerk-snap-crackle-pop">4. 为什么又出现 jerk / snap / crackle / pop？<a class="headerlink" href="#4-jerk-snap-crackle-pop" title="Permanent link">&para;</a></h4>
+<h4 id="4-为什么又出现-jerk-snap-crackle-pop">4. 为什么又出现 jerk / snap / crackle / pop？<a class="headerlink" href="#4-为什么又出现-jerk-snap-crackle-pop" title="Permanent link">&para;</a></h4>
 <p>简单 acceleration feedforward：<span class="arithmatex">\(F_{\rm ff}=ma_r\)</span></p>
 <p>隐含假设 stage 就是理想刚体：<span class="arithmatex">\(P(s)\approx \frac{1}{ms^2}\)</span></p>
 <p>但我们刚刚已经知道，真实 stage 有 flexible modes。</p>
@@ -14556,7 +14556,7 @@ z_l\\
 <div class="arithmatex">\[\text{reference derivatives}\rightarrow\text{gain/filter}\rightarrow\text{weighted sum}\]</div>
 <p>不一定算力巨大，但同样要求 hard real-time。</p>
 <hr />
-<h4 id="5-other-feedforwardsfeedforward-setpoint">5. Other Feedforwards：Feedforward 不一定来自自己的 setpoint<a class="headerlink" href="#5-other-feedforwardsfeedforward-setpoint" title="Permanent link">&para;</a></h4>
+<h4 id="5-other-feedforwardsfeedforward-不一定来自自己的-setpoint">5. Other Feedforwards：Feedforward 不一定来自自己的 setpoint<a class="headerlink" href="#5-other-feedforwardsfeedforward-不一定来自自己的-setpoint" title="Permanent link">&para;</a></h4>
 <p>之前：<span class="arithmatex">\(\text{reference}\rightarrow\text{feedforward}\)</span></p>
 <p>作者指出，如果 projection lens 的 acceleration 可以测量，那么 <strong>lens vibration 本来会作为 stage 的 disturbance，但现在既然已经提前知道 lens 怎么动，就可以把这个 measurement 直接转换成一个 additional feedforward，使 stage 主动跟随 lens</strong>，而不是等 position error 出现以后再用 feedback 修正。</p>
 <p>这里应该形成一个更一般的定义：</p>
@@ -14574,7 +14574,7 @@ z_l\\
 <p>实际上可能存在：<strong>controller-to-controller / stage-to-stage data dependency</strong></p>
 <p>因此 interconnect latency 和 deterministic communication 也可能进入 critical path。</p>
 <hr />
-<h4 id="6-calibrations">6. Calibrations：为什么不能一套参数烧进去所有机器通用？<a class="headerlink" href="#6-calibrations" title="Permanent link">&para;</a></h4>
+<h4 id="6-calibrations为什么不能一套参数烧进去所有机器通用">6. Calibrations：为什么不能一套参数烧进去所有机器通用？<a class="headerlink" href="#6-calibrations为什么不能一套参数烧进去所有机器通用" title="Permanent link">&para;</a></h4>
 <p>理论设计里，两台同型号 stage 应该完全一样。</p>
 <p>现实制造里不是。</p>
 <p>作者列出的生产偏差包括 actuator force direction、motor constant、dynamic behavior 等。因此每台机器都需要自动 calibration，让实际机器重新符合设计模型。</p>

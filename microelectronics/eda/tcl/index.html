@@ -89,7 +89,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#tcl" class="md-skip">
+        <a href="#tcl-脚本使用指南" class="md-skip">
           跳转至
         </a>
       
@@ -13292,7 +13292,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#i-tcl" class="md-nav__link">
+  <a href="#i-tcl-基础语法" class="md-nav__link">
     <span class="md-ellipsis">
       
         I. Tcl 基础语法
@@ -13304,7 +13304,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#11" class="md-nav__link">
+  <a href="#11-变量与输出" class="md-nav__link">
     <span class="md-ellipsis">
       
         1.1 变量与输出
@@ -13315,7 +13315,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#12" class="md-nav__link">
+  <a href="#12-三大核心符号-和" class="md-nav__link">
     <span class="md-ellipsis">
       
         1.2 三大核心符号：$、[] 和 {}
@@ -13326,7 +13326,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#13-list" class="md-nav__link">
+  <a href="#13-列表-list" class="md-nav__link">
     <span class="md-ellipsis">
       
         1.3 列表 (List)
@@ -13337,7 +13337,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#14-if-for-foreach" class="md-nav__link">
+  <a href="#14-控制流-if-for-foreach" class="md-nav__link">
     <span class="md-ellipsis">
       
         1.4 控制流 (If, For, Foreach)
@@ -13348,7 +13348,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#15" class="md-nav__link">
+  <a href="#15-函数-过程" class="md-nav__link">
     <span class="md-ellipsis">
       
         1.5 函数 / 过程
@@ -13359,7 +13359,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#16" class="md-nav__link">
+  <a href="#16-文件读写" class="md-nav__link">
     <span class="md-ellipsis">
       
         1.6 文件读写
@@ -13375,7 +13375,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#ii" class="md-nav__link">
+  <a href="#ii-其余命令" class="md-nav__link">
     <span class="md-ellipsis">
       
         II. 其余命令
@@ -13413,20 +13413,20 @@
 
 
 
-<h1 id="tcl">Tcl 脚本使用指南<a class="headerlink" href="#tcl" title="Permanent link">&para;</a></h1>
-<h2 id="i-tcl">I. Tcl 基础语法<a class="headerlink" href="#i-tcl" title="Permanent link">&para;</a></h2>
+<h1 id="tcl-脚本使用指南">Tcl 脚本使用指南<a class="headerlink" href="#tcl-脚本使用指南" title="Permanent link">&para;</a></h1>
+<h2 id="i-tcl-基础语法">I. Tcl 基础语法<a class="headerlink" href="#i-tcl-基础语法" title="Permanent link">&para;</a></h2>
 <p>Tcl(Tool Command Language) 是一种脚本语言，广泛应用于 EDA 工具中进行自动化操作。<br />
 Tcl 脚本就是一系列命令的集合。每条命令由<strong>命令名 + 多个参数</strong>组成，用空格或制表符分隔，<strong>换行或分号</strong>结束。<br />
 Tcl 的核心哲学是：<strong>一切皆字符串，一切皆命令</strong>。<br />
 一条 Tcl 语句的基本结构永远是：<code>命令 参数1 参数2 ...</code> (以空格分隔)</p>
-<h3 id="11">1.1 变量与输出<a class="headerlink" href="#11" title="Permanent link">&para;</a></h3>
+<h3 id="11-变量与输出">1.1 变量与输出<a class="headerlink" href="#11-变量与输出" title="Permanent link">&para;</a></h3>
 <p>在 Tcl 中，不需要声明变量类型，赋值用 <code>set</code>，取值用 <code>$</code>。</p>
 <ol>
 <li>变量赋值 (用空格分隔命令和参数): <code>set my_clk_period 10.0</code></li>
 <li>读取变量的值 (使用 <code>$</code>): <code>puts "T: $my_clk_period"</code> , <code>puts</code> 相当于 Python 中的 <code>print</code> ，<code>;</code>用来分隔同行命令</li>
 <li>释放变量: <code>unset my_clk_period</code></li>
 </ol>
-<h3 id="12">1.2 三大核心符号：<code>$</code>、<code>[]</code> 和 <code>{}</code><a class="headerlink" href="#12" title="Permanent link">&para;</a></h3>
+<h3 id="12-三大核心符号-和">1.2 三大核心符号：<code>$</code>、<code>[]</code> 和 <code>{}</code><a class="headerlink" href="#12-三大核心符号-和" title="Permanent link">&para;</a></h3>
 <ol>
 <li><strong><code>$</code> (变量替换)</strong>：提取变量的值。</li>
 <li>
@@ -13453,7 +13453,7 @@ Tcl 的核心哲学是：<strong>一切皆字符串，一切皆命令</strong>�
 </span></code></pre></div>
 </li>
 </ol>
-<h3 id="13-list">1.3 列表 (List)<a class="headerlink" href="#13-list" title="Permanent link">&para;</a></h3>
+<h3 id="13-列表-list">1.3 列表 (List)<a class="headerlink" href="#13-列表-list" title="Permanent link">&para;</a></h3>
 <p>EDA 脚本中充斥着大量的列表操作（比如一组 pin、一组 path、一系列 cell）。</p>
 <ol>
 <li>创建列表: <code>set my_pins [list "clk" "rst_n" "enable"]</code></li>
@@ -13461,10 +13461,10 @@ Tcl 的核心哲学是：<strong>一切皆字符串，一切皆命令</strong>�
 <li>获取列表元素 (list index，<strong>索引从0开始</strong>): <code>set first_pin [lindex $my_pins 0]</code></li>
 <li>追加元素 (list append): <code>lappend my_pins "data_in"</code></li>
 </ol>
-<h3 id="14-if-for-foreach">1.4 控制流 (If, For, Foreach)<a class="headerlink" href="#14-if-for-foreach" title="Permanent link">&para;</a></h3>
+<h3 id="14-控制流-if-for-foreach">1.4 控制流 (If, For, Foreach)<a class="headerlink" href="#14-控制流-if-for-foreach" title="Permanent link">&para;</a></h3>
 <p><strong>⚠️ Tcl 的一个大坑（C++/Rust 程序员极易踩中）：</strong><br />
 Tcl 强制要求左大括号 <code>{</code> 必须与上一行代码在<strong>同一行</strong>！因为 Tcl 是一行行解析命令的，如果 <code>{</code> 换行，Tcl 会认为上一行命令已经结束。</p>
-<h4 id="141-if">1.4.1 If 条件判断<a class="headerlink" href="#141-if" title="Permanent link">&para;</a></h4>
+<h4 id="141-if-条件判断">1.4.1 If 条件判断<a class="headerlink" href="#141-if-条件判断" title="Permanent link">&para;</a></h4>
 <div class="language-tcl highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">set</span><span class="w"> </span>delay<span class="w"> </span><span class="mf">2.5</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">if</span><span class="w"> </span><span class="k">{</span><span class="nv">$delay</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="nv">3.0</span><span class="k">}</span><span class="w"> </span><span class="k">{</span>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="nb">puts</span><span class="w"> </span><span class="s2">&quot;Timing Violation!&quot;</span>
@@ -13474,7 +13474,7 @@ Tcl 强制要求左大括号 <code>{</code> 必须与上一行代码在<strong>�
 </span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">    </span><span class="nb">puts</span><span class="w"> </span><span class="s2">&quot;Timing Met.&quot;</span>
 </span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="k">}</span>
 </span></code></pre></div>
-<h4 id="142-foreach">1.4.2 Foreach 循环<a class="headerlink" href="#142-foreach" title="Permanent link">&para;</a></h4>
+<h4 id="142-foreach-循环">1.4.2 Foreach 循环<a class="headerlink" href="#142-foreach-循环" title="Permanent link">&para;</a></h4>
 <p>用于遍历集合（Collection）或列表。</p>
 <div class="language-tcl highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">set</span><span class="w"> </span>port_list<span class="w"> </span><span class="k">[</span><span class="nb">list</span><span class="w"> </span><span class="s2">&quot;portA&quot;</span><span class="w"> </span><span class="s2">&quot;portB&quot;</span><span class="w"> </span><span class="s2">&quot;portC&quot;</span><span class="k">]</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
@@ -13484,14 +13484,14 @@ Tcl 强制要求左大括号 <code>{</code> 必须与上一行代码在<strong>�
 </span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">    </span><span class="c"># set_input_delay 2.0 -clock clk $port</span>
 </span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="k">}</span>
 </span></code></pre></div>
-<h4 id="143-for">1.4.3 For 循环<a class="headerlink" href="#143-for" title="Permanent link">&para;</a></h4>
+<h4 id="143-for-循环">1.4.3 For 循环<a class="headerlink" href="#143-for-循环" title="Permanent link">&para;</a></h4>
 <p>格式：<code>for {初始化} {条件} {步进} {操作}</code></p>
 <div class="language-tcl highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">for</span><span class="w"> </span><span class="k">{set</span><span class="w"> </span>i<span class="w"> </span><span class="mi">0</span><span class="k">}</span><span class="w"> </span><span class="k">{</span><span class="nv">$i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nv">5</span><span class="k">}</span><span class="w"> </span><span class="k">{</span><span class="nb">incr</span><span class="w"> </span>i<span class="k">}</span><span class="w"> </span><span class="k">{</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="nb">puts</span><span class="w"> </span><span class="s2">&quot;Current index: $i&quot;</span>
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="k">}</span>
 </span></code></pre></div>
 <p>注：<code>incr</code> 是 Tcl 中专门用来给<strong>数字加 1</strong> 的命令</p>
-<h3 id="15">1.5 函数 / 过程<a class="headerlink" href="#15" title="Permanent link">&para;</a></h3>
+<h3 id="15-函数-过程">1.5 函数 / 过程<a class="headerlink" href="#15-函数-过程" title="Permanent link">&para;</a></h3>
 <p>在 Tcl 中定义函数使用 <code>proc</code> 命令。</p>
 <div class="language-tcl highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c"># 定义一个名字叫 setup_my_clock 的函数，接收两个参数</span>
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="k">proc</span><span class="w"> </span>setup_my_clock<span class="w"> </span><span class="k">{</span><span class="nv">clk_name</span><span class="w"> </span>period<span class="k">}</span><span class="w"> </span><span class="k">{</span>
@@ -13506,7 +13506,7 @@ Tcl 强制要求左大括号 <code>{</code> 必须与上一行代码在<strong>�
 </span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="c"># 调用函数</span>
 </span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="k">set</span><span class="w"> </span>result<span class="w"> </span><span class="k">[</span><span class="nv">setup_my_clock</span><span class="w"> </span><span class="s2">&quot;core_clk&quot;</span><span class="w"> </span><span class="mf">5.0</span><span class="k">]</span>
 </span></code></pre></div>
-<h3 id="16">1.6 文件读写<a class="headerlink" href="#16" title="Permanent link">&para;</a></h3>
+<h3 id="16-文件读写">1.6 文件读写<a class="headerlink" href="#16-文件读写" title="Permanent link">&para;</a></h3>
 <ol>
 <li><strong>打开文件</strong>：<code>set 句柄 [open "文件名" 模式]</code> （模式包括 <code>r</code> 读, <code>w</code> 写, <code>a</code> 追加）。</li>
 <li><strong>按行读取</strong>：<code>gets $句柄 变量名</code> （成功读取返回字符数，读到末尾返回 -1）。</li>
@@ -13530,7 +13530,7 @@ Tcl 强制要求左大括号 <code>{</code> 必须与上一行代码在<strong>�
 </span></code></pre></div>
 </li>
 </ol>
-<h2 id="ii">II. 其余命令<a class="headerlink" href="#ii" title="Permanent link">&para;</a></h2>
+<h2 id="ii-其余命令">II. 其余命令<a class="headerlink" href="#ii-其余命令" title="Permanent link">&para;</a></h2>
 <p><em>暂时存放，后续分类</em></p>
 <p>(1) <code>search_path</code>: 搜索路径，返回符合条件的路径列表。例如：</p>
 <div class="language-tcl highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nb">lappend</span><span class="w"> </span>search_path<span class="w"> </span><span class="o">~/</span>Desktop<span class="o">/</span>Workspace<span class="o">/</span>SMIC18<span class="o">/</span>db<span class="w"> </span>..<span class="o">/</span>scripts<span class="w"> </span>..<span class="o">/</span>design
@@ -13594,7 +13594,7 @@ Tcl 强制要求左大括号 <code>{</code> 必须与上一行代码在<strong>�
 <blockquote>
 <p><strong>注意</strong>：DesignWare 不是物理库，而是<strong>结构化的 RTL 模板或软宏</strong>，综合后仍需映射到 <code>target_library</code> 中的标准单元。</p>
 </blockquote>
-<h4 id="5-db">(5) db 库<a class="headerlink" href="#5-db" title="Permanent link">&para;</a></h4>
+<h4 id="5-db-库">(5) db 库<a class="headerlink" href="#5-db-库" title="Permanent link">&para;</a></h4>
 <p><strong>db 库</strong>（<code>.db</code> 文件）是 Synopsys 工具使用的<strong>二进制数据库文件</strong>，用于存储一个逻辑库或设计模块的完整信息，包括：</p>
 <ul>
 <li>时序模型（延迟、约束、检查）</li>

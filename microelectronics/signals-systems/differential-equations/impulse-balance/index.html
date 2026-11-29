@@ -89,7 +89,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#_1" class="md-skip">
+        <a href="#常系数线性微分方程的冲激函数系数平衡法" class="md-skip">
           跳转至
         </a>
       
@@ -13294,7 +13294,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#一-导言" class="md-nav__link">
     <span class="md-ellipsis">
       
         一. 导言
@@ -13305,7 +13305,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#二-冲激函数系数平衡法" class="md-nav__link">
     <span class="md-ellipsis">
       
         二. 冲激函数系数平衡法
@@ -13317,7 +13317,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#21" class="md-nav__link">
+  <a href="#21-齐次解" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.1 齐次解
@@ -13328,7 +13328,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#22" class="md-nav__link">
+  <a href="#22-特解" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.2 特解
@@ -13339,7 +13339,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#23" class="md-nav__link">
+  <a href="#23-为什么需要冲激函数系数平衡法" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.3 为什么需要冲激函数系数平衡法？
@@ -13350,7 +13350,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#24" class="md-nav__link">
+  <a href="#24-冲激函数系数平衡法" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.4 冲激函数系数平衡法
@@ -13361,7 +13361,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#25" class="md-nav__link">
+  <a href="#25-求解方程" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.5 求解方程
@@ -13372,7 +13372,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#26" class="md-nav__link">
+  <a href="#26-验证" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.6* 验证
@@ -13388,7 +13388,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#三-例题" class="md-nav__link">
     <span class="md-ellipsis">
       
         三. 例题
@@ -13415,8 +13415,8 @@
 
 
 
-<h1 id="_1">常系数线性微分方程的冲激函数系数平衡法<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
-<h2 id="_2">一. 导言<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h1 id="常系数线性微分方程的冲激函数系数平衡法">常系数线性微分方程的冲激函数系数平衡法<a class="headerlink" href="#常系数线性微分方程的冲激函数系数平衡法" title="Permanent link">&para;</a></h1>
+<h2 id="一-导言">一. 导言<a class="headerlink" href="#一-导言" title="Permanent link">&para;</a></h2>
 <p>在连续信号与LTI的时域分析中，我们经常碰到这样一类常系数线性微分方程：</p>
 <div class="arithmatex">\[\frac{d^2}{dt^2}r(t)+4\frac{d}{dt}r(t)+3r(t)=\frac{d}{dt}e(t)+2e(t)\]</div>
 <p>其中<span class="arithmatex">\(e(t)\)</span>是系统激励，<span class="arithmatex">\(r(t)\)</span>是系统响应。<br />
@@ -13425,11 +13425,11 @@
 <p>但是当<span class="arithmatex">\(e(t)=\delta(t)\)</span>（冲激函数）时，如果我们不采用傅里叶变换或者拉普拉斯变化，只想用常系数线性微分方程的经典解法求解的话，情况就有所不同了。</p>
 <p>本章主要研究，如何<strong>应用常系数线性微分方程的经典解法，去求解非齐次项含有冲激项</strong>(指冲激函数及其各阶导数)的情况。<br />
 请注意，如果应用傅里叶变换去解决这个问题的话，情况将会变得很简单。这也是为什么傅里叶变换在信号与系统分析中很重要的原因之一。但在此处，我们不理会傅里叶变换如何解决方程非齐次项含有冲激项的情况，这里，我们关注的是，时域解法能否优雅地解决这个问题。</p>
-<h2 id="_3">二.  冲激函数系数平衡法<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h2 id="二-冲激函数系数平衡法">二.  冲激函数系数平衡法<a class="headerlink" href="#二-冲激函数系数平衡法" title="Permanent link">&para;</a></h2>
 <p>我们以这道例题为例，</p>
 <div class="arithmatex">\[\frac{d^2}{dt^2}r(t)+4\frac{d}{dt}r(t)+3r(t)=\frac{d}{dt}e(t)+2e(t),\quad e(t)=\delta(t)      \quad \quad(1)\]</div>
 <p>求零状态响应。</p>
-<h3 id="21">2.1  齐次解<a class="headerlink" href="#21" title="Permanent link">&para;</a></h3>
+<h3 id="21-齐次解">2.1  齐次解<a class="headerlink" href="#21-齐次解" title="Permanent link">&para;</a></h3>
 <p>该方程的特征方程为：</p>
 <div class="arithmatex">\[r^2+4r+3=0\]</div>
 <p>特征根为：</p>
@@ -13437,14 +13437,14 @@
 <p>故齐次解为：</p>
 <p>$<span class="arithmatex">\(c_1e^{-t}+c_2e^{-3t}\)</span>$<br />
 其中<span class="arithmatex">\(c_1,c_2\)</span>为待定系数</p>
-<h3 id="22">2.2  特解<a class="headerlink" href="#22" title="Permanent link">&para;</a></h3>
+<h3 id="22-特解">2.2  特解<a class="headerlink" href="#22-特解" title="Permanent link">&para;</a></h3>
 <p>注意到非齐次项只有在<span class="arithmatex">\(t=0\)</span>才有一个冲激，而在信号与系统分析中，我们关注的是<span class="arithmatex">\(t&gt;0\)</span>的情况，此时非齐次项已为0，故特解应该设为：</p>
 <div class="arithmatex">\[r(t)=B\]</div>
 <p>其中<span class="arithmatex">\(B\)</span>为常数，且代入方程得：</p>
 <div class="arithmatex">\[B=0\]</div>
 <p>故特解为：</p>
 <div class="arithmatex">\[r(t)=0\]</div>
-<h3 id="23">2.3  为什么需要冲激函数系数平衡法？<a class="headerlink" href="#23" title="Permanent link">&para;</a></h3>
+<h3 id="23-为什么需要冲激函数系数平衡法">2.3  为什么需要冲激函数系数平衡法？<a class="headerlink" href="#23-为什么需要冲激函数系数平衡法" title="Permanent link">&para;</a></h3>
 <p>在进行分析之前，先给大家回答一个问题：<strong>什么是起始条件？什么又是初始条件？</strong><br />
 <strong>初始条件</strong>就是，系统响应在零时刻的值。这么说其实不太准确，但是这个概念本身就没有严格的文字定义。大家只需要记住，如果系统的响应为<span class="arithmatex">\(r(t)\)</span>，那么：<br />
 <strong>初始条件</strong>就是：</p>
@@ -13463,7 +13463,7 @@
 <div class="arithmatex">\[r(0^+)=r(0^-),r'(0^+)=r'(0^-),...,r^{(n)}(0^+)=r^{(n)}(0^-) \]</div>
 <p>或者说，系统的响应<span class="arithmatex">\(r(t)\)</span>在0时刻有<strong>跳变</strong>！<br />
 因此，当常系数线性微分方程的非齐次项出现冲激函数<span class="arithmatex">\(\delta(t)\)</span>或者冲激函数的各阶导数项<span class="arithmatex">\(\delta^{(n)}(t)\)</span>时，我们需要有一种方法，来帮助我们基于<span class="arithmatex">\(r(0^{-}),r'(0^{-}),...,r^{(n)}(0^-)\)</span>，来确定：<span class="arithmatex">\(r(0^{+}),r'(0^{+}),...,r^{(n)}(0^+)\)</span>，这个方法就是————<strong>冲激函数系数平衡法</strong></p>
-<h3 id="24">2.4  冲激函数系数平衡法<a class="headerlink" href="#24" title="Permanent link">&para;</a></h3>
+<h3 id="24-冲激函数系数平衡法">2.4  冲激函数系数平衡法<a class="headerlink" href="#24-冲激函数系数平衡法" title="Permanent link">&para;</a></h3>
 <p>我们以方程(1):</p>
 <div class="arithmatex">\[\frac{d^2}{dt^2}r(t)+4\frac{d}{dt}r(t)+3r(t)=\frac{d}{dt}e(t)+2e(t),\quad e(t)=\delta(t)      \quad \quad(1)\]</div>
 <p>为例，带领大家学习如何根据方程的形式，并根据起始条件(<span class="arithmatex">\(r^{(n)}(0^-)\)</span>)，确定初始条件(<span class="arithmatex">\(r^{(n)}(0^+)\)</span>)，即求系统响应在0时刻的跳变量。<br />
@@ -13501,7 +13501,7 @@
 <p>故：</p>
 <p>$<span class="arithmatex">\(r'(0^+)=-2,r(0^+)=1\)</span>$<br />
 <strong>至此，我们就根据原微分方程得形式，求出了响应得跳变量。请读者回顾这一过程。</strong></p>
-<h3 id="25">2.5  求解方程<a class="headerlink" href="#25" title="Permanent link">&para;</a></h3>
+<h3 id="25-求解方程">2.5  求解方程<a class="headerlink" href="#25-求解方程" title="Permanent link">&para;</a></h3>
 <p>综上过程，我们已经获得了齐次解：</p>
 <div class="arithmatex">\[r(t)=c_1e^{-t}+c_2e^{-3t}\]</div>
 <p>特解：</p>
@@ -13514,7 +13514,7 @@
 <div class="arithmatex">\[c_1=\frac{1}{2},\quad c_2=\frac{1}{2}\]</div>
 <p><strong>故原方程解为：</strong></p>
 <div class="arithmatex">\[r(t)=\frac{1}{2}e^{-t}+\frac{1}{2}e^{-3t},t \geq 0^+\]</div>
-<h3 id="26">2.6* 验证<a class="headerlink" href="#26" title="Permanent link">&para;</a></h3>
+<h3 id="26-验证">2.6* 验证<a class="headerlink" href="#26-验证" title="Permanent link">&para;</a></h3>
 <p>注：本节内容是利用后续课程中更便捷的工具——傅里叶变换，来验证我们的求解结果。如果读者尚未学过傅里叶变换，可直接忽略本节。<br />
 本质上，我们是在求该系统的<strong>单位冲激响应</strong>，所以我们只需要对该系统的<strong>频率响应</strong>进行傅里叶反变换即可求出方程的解。<br />
 <strong>根据常系数线性微分方程(1)的方程形式，可以直接写出该LTI的频率响应为：</strong></p>
@@ -13522,7 +13522,7 @@
 <p>进行傅里叶反变换，得到：</p>
 <div class="arithmatex">\[h(t)=\mathcal{F}^{-1}\{H(j\omega)\}=(\frac{1}{2}e^{-t}+\frac{1}{2}e^{-3t})u(t)\]</div>
 <p>与我们在之前得到的结果完全相同！<strong>这验证了我们冲激函数系数平衡法的正确性</strong>（同时也让我们了解到了频域分析方法在某种程度上强大的便捷性）</p>
-<h2 id="_4">三.  例题<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h2 id="三-例题">三.  例题<a class="headerlink" href="#三-例题" title="Permanent link">&para;</a></h2>
 <p>读者经过上述分析，相信已经学会了如何利用这种方法求得初始条件，下面再来看一道例题：</p>
 <div class="arithmatex">\[\frac{d^3}{dt^3}r(t)+2\frac{d^2}{d^2}r(t)+3\frac{d}{dt}r(t)+4r(t)=\delta''(t)+5\delta(t)\]</div>
 <p>求跳变量：<span class="arithmatex">\(r^{(k)}(0^+)-r^{(k)}(0^-)\)</span><br />

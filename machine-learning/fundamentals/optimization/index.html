@@ -13337,7 +13337,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#14-small-gradient-saddle-point" class="md-nav__link">
+  <a href="#14-small-gradient-与-saddle-point的解决办法" class="md-nav__link">
     <span class="md-ellipsis">
       
         1.4 Small gradient 与 Saddle point的解决办法
@@ -13387,7 +13387,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#22-local-minimummomentum" class="md-nav__link">
+  <a href="#22-另一种破解local-minimum的技术momentum" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.2 另一种破解Local minimum的技术——momentum
@@ -13452,7 +13452,7 @@ H: Hessian矩阵：</p>
 <strong>维度越高，Local minima就越少呢?</strong><br />
 实践：<br />
 <img alt="alt text" src="assets/image-7.webp" /></p>
-<h3 id="14-small-gradient-saddle-point">1.4 Small gradient 与 Saddle point的解决办法<a class="headerlink" href="#14-small-gradient-saddle-point" title="Permanent link">&para;</a></h3>
+<h3 id="14-small-gradient-与-saddle-point的解决办法">1.4 Small gradient 与 Saddle point的解决办法<a class="headerlink" href="#14-small-gradient-与-saddle-point的解决办法" title="Permanent link">&para;</a></h3>
 <h3 id="15-if-not-a-critical-point">1.5 If not a critical point<a class="headerlink" href="#15-if-not-a-critical-point" title="Permanent link">&para;</a></h3>
 <p>当Loss不再下降时，gradient真的一定变得很小吗啊？<br />
 并非！<br />
@@ -13460,7 +13460,7 @@ H: Hessian矩阵：</p>
 Error Surface：<strong>来回振荡</strong>！</p>
 <p>原因：Gradient Descend做不好，即便是连简单的训练集：<br />
 <img alt="alt text" src="assets/image-15.webp" /></p>
-<h4 id="1learnig-rate">突破点1：及时修改Learnig rate<a class="headerlink" href="#1learnig-rate" title="Permanent link">&para;</a></h4>
+<h4 id="突破点1及时修改learnig-rate">突破点1：及时修改Learnig rate<a class="headerlink" href="#突破点1及时修改learnig-rate" title="Permanent link">&para;</a></h4>
 <p>如上图，Learning rate代表每次梯度下降需要走的步长，Learning rate越大代表步长越大，反之越小。</p>
 <p>该方法中，将此前一直相同的Learning rate动态变化：<br />
 <img alt="alt text" src="assets/image-16.webp" /><br />
@@ -13470,7 +13470,7 @@ Error Surface：<strong>来回振荡</strong>！</p>
 <img alt="alt text" src="assets/image-18.webp" /></p>
 <p>但是，有个问题！<strong>即便是同一个参数，同一个梯度方向，我们也希望Learning rate也可以动态调整！</strong><br />
 <img alt="alt text" src="assets/image-19.webp" /></p>
-<h4 id="2-rmsprop">突破点2. RMSProp<a class="headerlink" href="#2-rmsprop" title="Permanent link">&para;</a></h4>
+<h4 id="突破点2-rmsprop">突破点2. RMSProp<a class="headerlink" href="#突破点2-rmsprop" title="Permanent link">&para;</a></h4>
 <p><img alt="alt text" src="assets/image-20.webp" /><br />
 以下图中间的大坡为例：<br />
 大的gradient需要小的步长，即大的这个时候我们希望<span class="arithmatex">\(\sigma_{i}^{t}\)</span>也尽可能大一点，这<strong>就需要我们刚刚得到的大gradient权值更重一点！</strong>，因此，我们就可以把<span class="arithmatex">\(\alpha\)</span>调小一点来解决这个问题。</p>
@@ -13486,7 +13486,7 @@ Adam : RMSProp + momentum<br />
 <p>越快要靠近终点，<strong>Learning的调整导致的！</strong><br />
 快要靠近终点的时候，纵轴方向连续出现的梯度都很小，导致在这个方向累积了很小的<span class="arithmatex">\(\sigma\)</span>，使得纵轴方向的步长变得相对较大。</p>
 <p>解决这个问题的方法：</p>
-<h4 id="3learning-rate-decay-or-warm-up">突破点3：Learning rate decay or Warm up<a class="headerlink" href="#3learning-rate-decay-or-warm-up" title="Permanent link">&para;</a></h4>
+<h4 id="突破点3learning-rate-decay-or-warm-up">突破点3：Learning rate decay or Warm up<a class="headerlink" href="#突破点3learning-rate-decay-or-warm-up" title="Permanent link">&para;</a></h4>
 <p><img alt="alt text" src="assets/image-23.webp" /><br />
 Learning rate 随着全局时间演进而逐渐衰减。</p>
 <h2 id="ii-batch">II. Batch<a class="headerlink" href="#ii-batch" title="Permanent link">&para;</a></h2>
@@ -13496,7 +13496,7 @@ Learning rate 随着全局时间演进而逐渐衰减。</p>
 <img alt="alt text" src="assets/image-8.webp" /></p>
 <p>Batch size 也是一个需要自己设定的<strong>超参数</strong><br />
 <img alt="alt text" src="assets/image-9.webp" /></p>
-<h3 id="22-local-minimummomentum">2.2 另一种破解Local minimum的技术——momentum<a class="headerlink" href="#22-local-minimummomentum" title="Permanent link">&para;</a></h3>
+<h3 id="22-另一种破解local-minimum的技术momentum">2.2 另一种破解Local minimum的技术——momentum<a class="headerlink" href="#22-另一种破解local-minimum的技术momentum" title="Permanent link">&para;</a></h3>
 <p><img alt="alt text" src="assets/image-10.webp" /></p>
 <h4 id="gradient-descend">Gradient Descend<a class="headerlink" href="#gradient-descend" title="Permanent link">&para;</a></h4>
 <p><img alt="alt text" src="assets/image-11.webp" /></p>

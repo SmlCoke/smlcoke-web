@@ -13328,7 +13328,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#31-base-feature-extractor" class="md-nav__link">
+  <a href="#31-base-feature-extractor-在网络的哪个部分为什么还要加几个卷积层" class="md-nav__link">
     <span class="md-ellipsis">
       
         3.1 “base feature extractor 在网络的哪个部分？为什么还要加几个卷积层？”
@@ -13339,7 +13339,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#32-scale-anchor-box" class="md-nav__link">
+  <a href="#32-scale-与-anchor-box" class="md-nav__link">
     <span class="md-ellipsis">
       
         3.2 scale 与 anchor box
@@ -13350,7 +13350,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#33-anchor-box" class="md-nav__link">
+  <a href="#33-anchor-box的尺寸" class="md-nav__link">
     <span class="md-ellipsis">
       
         3.3 anchor box的尺寸
@@ -13361,7 +13361,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#34-grid-cell-anchor-box" class="md-nav__link">
+  <a href="#34-grid-cell-中-如何使用这些-anchor-box" class="md-nav__link">
     <span class="md-ellipsis">
       
         3.4 grid cell 中， 如何使用这些 anchor box?
@@ -13521,7 +13521,7 @@ YOLOv3 改成：每个类别 <strong>一个 sigmoid</strong>，各类别 <strong
 <p><span class="arithmatex">\(z_c\)</span>是线性分类器的原始输出，范围是<span class="arithmatex">\((-\infty, +\infty)\)</span><br />
 意味着：一个 box 可以同时满足，<code>Person = 1</code>，<code>Woman = 1</code>，<code>Adult = 1</code></p>
 <h2 id="iii-predictions-across-scales">III. Predictions Across Scales<a class="headerlink" href="#iii-predictions-across-scales" title="Permanent link">&para;</a></h2>
-<h3 id="31-base-feature-extractor">3.1 “base feature extractor 在网络的哪个部分？为什么还要加几个卷积层？”<a class="headerlink" href="#31-base-feature-extractor" title="Permanent link">&para;</a></h3>
+<h3 id="31-base-feature-extractor-在网络的哪个部分为什么还要加几个卷积层">3.1 “base feature extractor 在网络的哪个部分？为什么还要加几个卷积层？”<a class="headerlink" href="#31-base-feature-extractor-在网络的哪个部分为什么还要加几个卷积层" title="Permanent link">&para;</a></h3>
 <p>base feature extractor = Darknet-53 主干网络（backbone），就是一些列卷积层和残差块<br />
 为什么还要多加几层卷积层？<br />
 <strong>把“分类特征”转成“检测特征”</strong></p>
@@ -13530,12 +13530,12 @@ YOLOv3 改成：每个类别 <strong>一个 sigmoid</strong>，各类别 <strong
 <li>检测需要的是：精确定位（回归）+objectness+类别判断<br />
 所以需要 <strong>专门的 detection head 卷积层</strong></li>
 </ul>
-<h3 id="32-scale-anchor-box">3.2 scale 与 anchor box<a class="headerlink" href="#32-scale-anchor-box" title="Permanent link">&para;</a></h3>
+<h3 id="32-scale-与-anchor-box">3.2 scale 与 anchor box<a class="headerlink" href="#32-scale-与-anchor-box" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>In our experiments with COCO [10] we predict 3 boxes at each scale so the tensor is N × N × [3 ∗ (4 + 1 + 80)] for the 4 bounding box offsets, 1 objectness prediction, and 80 class predictions.</p>
 </blockquote>
 <p>这里的每个scale对应3个boxes，就是说一个grid cell有3个anchor box，当然，来自不同的尺寸</p>
-<h3 id="33-anchor-box">3.3 anchor box的尺寸<a class="headerlink" href="#33-anchor-box" title="Permanent link">&para;</a></h3>
+<h3 id="33-anchor-box的尺寸">3.3 anchor box的尺寸<a class="headerlink" href="#33-anchor-box的尺寸" title="Permanent link">&para;</a></h3>
 <p><strong>在整个训练集的所有 ground truth box 上，仅用宽高 (w, h) 做 K-means 聚类得到了9个anchor box：</strong><br />
 COCO 上得到的就是：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>(10×13), (16×30), (33×23),
@@ -13572,7 +13572,7 @@ COCO 上得到的就是：</p>
 </tr>
 </tbody>
 </table>
-<h3 id="34-grid-cell-anchor-box">3.4 grid cell 中， 如何使用这些 anchor box?<a class="headerlink" href="#34-grid-cell-anchor-box" title="Permanent link">&para;</a></h3>
+<h3 id="34-grid-cell-中-如何使用这些-anchor-box">3.4 grid cell 中， 如何使用这些 anchor box?<a class="headerlink" href="#34-grid-cell-中-如何使用这些-anchor-box" title="Permanent link">&para;</a></h3>
 <p>训练时流程是：<br />
 1. 对一个 GT box<br />
 2. 找 <strong>IoU 最大的 anchor（在所有 scale 上）</strong><br />

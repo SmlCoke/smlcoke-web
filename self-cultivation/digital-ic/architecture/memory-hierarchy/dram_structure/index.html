@@ -13307,7 +13307,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#ii-dram" class="md-nav__link">
+  <a href="#ii-dram-的层次结构" class="md-nav__link">
     <span class="md-ellipsis">
       
         II. DRAM 的层次结构
@@ -13330,7 +13330,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#22-row-column" class="md-nav__link">
+  <a href="#22-按-row-和-column-的组织" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.2 按 Row 和 Column 的组织
@@ -13413,7 +13413,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#31" class="md-nav__link">
+  <a href="#31-物理地址解码" class="md-nav__link">
     <span class="md-ellipsis">
       
         3.1 物理地址解码
@@ -13424,7 +13424,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#32" class="md-nav__link">
+  <a href="#32-请求调度" class="md-nav__link">
     <span class="md-ellipsis">
       
         3.2 请求调度
@@ -13463,7 +13463,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#42-burst" class="md-nav__link">
+  <a href="#42-burst-传输" class="md-nav__link">
     <span class="md-ellipsis">
       
         4.2 Burst 传输
@@ -13474,7 +13474,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#43-cache-line-memory-hierarchy" class="md-nav__link">
+  <a href="#43-以-cache-line-为单位的-memory-hierarchy-设计" class="md-nav__link">
     <span class="md-ellipsis">
       
         4.3 以 Cache Line 为单位的 Memory Hierarchy 设计
@@ -13604,13 +13604,13 @@
 </span></code></pre></div>
 <p>所以软件空间地址与物理 DRAM 地址之间存在 Address Mapping。</p>
 <p>接下来，我们从最底层的 DRAM Cell 开始，逐步向上分析 DRAM 的层次结构。</p>
-<h2 id="ii-dram">II. DRAM 的层次结构<a class="headerlink" href="#ii-dram" title="Permanent link">&para;</a></h2>
+<h2 id="ii-dram-的层次结构">II. DRAM 的层次结构<a class="headerlink" href="#ii-dram-的层次结构" title="Permanent link">&para;</a></h2>
 <h3 id="21-dram-cell">2.1 DRAM Cell<a class="headerlink" href="#21-dram-cell" title="Permanent link">&para;</a></h3>
 <p>一个 DRAM bit 的经典结构是：1 Transistor + 1 Capacitor，如图：</p>
 <p><img alt="DRAM Bit Cell" src="assets/image-1.webp" /></p>
 <p>Capacitor 是否存储电荷表示 <code>1</code> 或 <code>0</code>。</p>
 <p>电容会漏电，因此<strong>需要定期 Refresh（刷新）</strong>——这就是 DRAM 名称中 <strong>Dynamic</strong> 的来源之一。</p>
-<h3 id="22-row-column">2.2 按 Row 和 Column 的组织<a class="headerlink" href="#22-row-column" title="Permanent link">&para;</a></h3>
+<h3 id="22-按-row-和-column-的组织">2.2 按 Row 和 Column 的组织<a class="headerlink" href="#22-按-row-和-column-的组织" title="Permanent link">&para;</a></h3>
 <p>假设有一大片 DRAM Cell: </p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>          Column
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>       0 1 2 3 4 ...
@@ -13628,14 +13628,14 @@
 </ol>
 <p>之所以会有这样的访问方式，是因为 DRAM Cell 的 Row &amp; Column 组织方式：</p>
 <p>DRAM Cell 的 <strong>Word Line (字线)</strong> 与 <strong>Row (行)</strong> 对应，<strong>Bit Line (位线)</strong> 与 <strong>Column (列)</strong> 对应。具体来说：</p>
-<h4 id="word-line-row">Word line 与 Row<a class="headerlink" href="#word-line-row" title="Permanent link">&para;</a></h4>
+<h4 id="word-line-与-row">Word line 与 Row<a class="headerlink" href="#word-line-与-row" title="Permanent link">&para;</a></h4>
 <p>Word Line 是横向贯穿存储阵列的控制线，<strong>每一根 Word Line 唯一对应一个 Row</strong>。</p>
 <ul>
 <li><strong>物理连接</strong>：同一个 Row 上所有 DRAM Cell 的 <strong>访问晶体管栅极（Gate）</strong> 都连接到同一根 Word Line。当这根 Word Line 被 <strong>激活（施加高电压）</strong> 时，该行上所有 Cell 的晶体管会同时导通。</li>
 <li><strong>操作粒度</strong>：DRAM 的激活操作是<strong>以 Row 为单位</strong>的。<strong>Row Decoder</strong> 根据行地址选中并驱动一根 Word Line，从而j激活整行。</li>
 </ul>
 <p>正因为一根 Word Line 能一次性激活一整行的所有存储单元，所以“共享同一根 Word Line 的 Cell 集合”就被定义为一个 <strong>DRAM Row</strong>。</p>
-<h4 id="bit-line-column">Bit Line 与 Column<a class="headerlink" href="#bit-line-column" title="Permanent link">&para;</a></h4>
+<h4 id="bit-line-与-column">Bit Line 与 Column<a class="headerlink" href="#bit-line-与-column" title="Permanent link">&para;</a></h4>
 <p>Bit Line 是纵向贯穿存储阵列的数据线，<strong>每一根（或每一对）Bit Line 唯一对应一个 Column</strong>。</p>
 <ul>
 <li><strong>物理连接</strong>：同一个 Column 上所有 DRAM Cell 的<strong>访问晶体管漏极（Drain）</strong>都连接到同一根 Bit Line。当某行的 Word Line 激活后，栅极处于高电平，晶体管导通，该行 Cell 内的电容电荷就会与各自所在列的 Bit Line 发生<strong>电荷共享</strong>，从而被读出。</li>
@@ -13828,7 +13828,7 @@ Access Row C → Waiting ...</p>
 <li><strong>多核仲裁</strong>：当多个 CPU 核心同时请求内存时，MC 中的<strong>仲裁器 (Arbiter)</strong> 负责在命令队列和刷新逻辑之间进行选择，公平且高效地分配内存带宽。</li>
 </ol>
 <p>这里我们着重介绍<strong>物理地址解码功能</strong>。</p>
-<h3 id="31">3.1 物理地址解码<a class="headerlink" href="#31" title="Permanent link">&para;</a></h3>
+<h3 id="31-物理地址解码">3.1 物理地址解码<a class="headerlink" href="#31-物理地址解码" title="Permanent link">&para;</a></h3>
 <p>物理地址解码是将一个 64 位的线性地址，按照<strong>从低位到高位</strong>的顺序，切分成若干段，每一段对应 DRAM 层次结构中的一个特定组件。</p>
 <p>一个典型的解码层次结构如下（从低位到高位）：</p>
 <p><strong>Byte Offset → Column → Bank (Group) → Rank → Row</strong></p>
@@ -13873,7 +13873,7 @@ Access Row C → Waiting ...</p>
 <p>那么连续数组：<code>A[0], A[1], A[2], A[3]...</code> 它们的 PA 的高位地址通常是相同的，因此 CPU 很可能长期只访问：Channel 0，<strong>这会浪费其他并行 Channel 的带宽</strong>。</p>
 <p>因此 Memory Controller 通常会做：<strong>Memory Interleaving</strong>，将连续的地址<strong>映射到不同的 Channel</strong> 上，从而<strong>充分利用多通道并行性</strong>。</p>
 </div>
-<h4 id="_1">地址映射的灵活性与交错策略<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h4>
+<h4 id="地址映射的灵活性与交错策略">地址映射的灵活性与交错策略<a class="headerlink" href="#地址映射的灵活性与交错策略" title="Permanent link">&para;</a></h4>
 <p>上面的例子展示的是一种<strong>物理布局</strong>。但在真实系统中，MC 的地址映射是<strong>高度可配置</strong>的，其核心目的是优化<strong>并行性</strong>。这通过<strong>交错 (Interleaving)</strong> 技术实现：</p>
 <ul>
 <li><strong>Channel Interleaving</strong>：例如上述例子。</li>
@@ -13881,7 +13881,7 @@ Access Row C → Waiting ...</p>
 <li><strong>Row Interleaving</strong>：将连续的地址映射到<strong>不同的 Bank 的相同 Row</strong> 中，这同样是为了并行化访问。</li>
 </ul>
 <p>此外，现代 MC 还会使用<strong>XOR 加密/散列</strong>的方式，将部分高位地址位（如 Row 位）与低位地址位（如 Bank 位）进行异或运算，来生成最终的 Bank 地址。这可以<strong>打散</strong>规律性的访问模式，避免“Bank 冲突”（多个请求同时命中同一个 Bank），是一种更高级的交错技术。</p>
-<h3 id="32">3.2 请求调度<a class="headerlink" href="#32" title="Permanent link">&para;</a></h3>
+<h3 id="32-请求调度">3.2 请求调度<a class="headerlink" href="#32-请求调度" title="Permanent link">&para;</a></h3>
 <p>MC 不会严格按照 Memory 访问请求的到来顺序进行处理，而是会考虑 Re-ordering。</p>
 <p>例如 CPU 依次发出如下访问请求：</p>
 <ul>
@@ -13955,20 +13955,20 @@ Access Row C → Waiting ...</p>
 </tr>
 </tbody>
 </table>
-<h4 id="_2">硬件支持：内部数据通路<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h4>
+<h4 id="硬件支持内部数据通路">硬件支持：内部数据通路<a class="headerlink" href="#硬件支持内部数据通路" title="Permanent link">&para;</a></h4>
 <p>以 "x8" 的 "8n prefetch" 为例，一颗 x8 芯片内部的数据流是这样的：</p>
 <p><span class="diagram-pair"><img alt="prefetch_datapath" _="," width="746" src="../../../../../assets/diagrams/cfdcc30170f391f3dcf91706.light.svg" class="diagram-light" loading="lazy" decoding="async" style="width:60%" height="1003"><img alt="prefetch_datapath" _="," width="746" src="../../../../../assets/diagrams/4928f09dcea666c538ff63b9.dark.svg" class="diagram-dark" loading="lazy" decoding="async" style="width:60%" height="1003"></span></p>
 <ul>
 <li><strong>暂存</strong>：8n 预取并行读出的宽数据（例如 64 位），会被送入位于 <strong>Sense Amplifier 和 Column Selector</strong> 之间的 Latch 或 Register阵列中。这个寄存器阵列<strong>有能力存储一次突发传输所需的全部数据</strong>。</li>
 <li><strong>输出过程</strong>：这个宽寄存器阵列的输出连接到一个多路复用器。MUX 在内部高速时钟的驱动下，逐拍从宽数据中<strong>切出 n 位</strong>，送往 DQ 引脚。这就完成了并行到串行的转换。</li>
 </ul>
-<h4 id="prefetch">设计动机：为什么要有 prefetch<a class="headerlink" href="#prefetch" title="Permanent link">&para;</a></h4>
+<h4 id="设计动机为什么要有-prefetch">设计动机：为什么要有 prefetch<a class="headerlink" href="#设计动机为什么要有-prefetch" title="Permanent link">&para;</a></h4>
 <p>——<strong>解决“核心慢、接口快”的速度鸿沟</strong>，这是 prefetch architecture 存在的根本原因。</p>
 <p>DRAM 的<strong>核心阵列</strong>（电容 + 灵敏放大器 + 位线）的物理操作速度是有上限的——灵敏放大器检测微小电压差、电荷共享、数据再生，这些<strong>模拟物理过程需要时间</strong>。而<strong>外部 I/O 接口</strong>的时钟频率<strong>却在每一代 DDR 中不断飙升</strong>。</p>
 <p>如果内部阵列和外部接口以同样的速率、同样的宽度工作，那么接口频率一提速，核心阵列就跟不上了。</p>
 <p><strong><span class="arithmatex">\(k\)</span>n prefetch</strong> 的精妙之处在于：<strong>让内部阵列以外部接口 <span class="arithmatex">\(1/k\)</span> 的频率工作，但每次多读 <span class="arithmatex">\(k\)</span> 倍的数据</strong>。</p>
 <p>核心阵列不必跑得和接口一样快，只要一次多读一点、<strong>把数据“囤”在 MUX 前面</strong>，就能跟上外部的高速串行输出。</p>
-<h3 id="42-burst">4.2 Burst 传输<a class="headerlink" href="#42-burst" title="Permanent link">&para;</a></h3>
+<h3 id="42-burst-传输">4.2 Burst 传输<a class="headerlink" href="#42-burst-传输" title="Permanent link">&para;</a></h3>
 <p>Burst 传输是一种 DRAM 操作模式：在<strong>接收到一个起始地址和读/写命令</strong>后，DRAM 芯片会<strong>自动地、连续地</strong>访问一系列<strong>相邻的列地址</strong>，并连续地输出或输入<strong>多个数据字</strong>，而无需 Memory Controller 为每个数据字都发送单独的列地址命令。</p>
 <p>Burst 传输的几个关键特性：</p>
 <ul>
@@ -14114,7 +14114,7 @@ Access Row C → Waiting ...</p>
 </tr>
 </tbody>
 </table>
-<h3 id="43-cache-line-memory-hierarchy">4.3 以 Cache Line 为单位的 Memory Hierarchy 设计<a class="headerlink" href="#43-cache-line-memory-hierarchy" title="Permanent link">&para;</a></h3>
+<h3 id="43-以-cache-line-为单位的-memory-hierarchy-设计">4.3 以 Cache Line 为单位的 Memory Hierarchy 设计<a class="headerlink" href="#43-以-cache-line-为单位的-memory-hierarchy-设计" title="Permanent link">&para;</a></h3>
 <p>CPU 与主存之间的数据交换通常是以 Cache Line 为基本单位的，这是一种设计范式，意味着所有<strong>对物理内存的请求</strong>，其最小操作单元都是一个完整的 Cache Line（通常是 64 B），而不是 CPU 当前明确指定的那一个字节或一个字。</p>
 <p>这种设计的哲学基础是自然还是 <strong>Spatial Locality</strong>——程序访问了某个地址，那么它很可能接下来会访问附近的地址。一次性取回整个块，<strong>就把未来可能用到的数据提前准备好了</strong>，虽然单次传输量变大，但<strong>摊薄到每次访问上的效率更高</strong>。</p>
 <p>而我们之前介绍的 <span class="arithmatex">\(k\)</span>n prefetech 和 Burst 传输机制，正式为了<strong>支持以 Cache Line 为单位的高效数据传输</strong>而设计的。</p>
@@ -14139,7 +14139,7 @@ Access Row C → Waiting ...</p>
 <li>MC 必须决定 <strong>Burst Length</strong> 并且<strong>通知 DRAM 传输</strong>。</li>
 </ul>
 <p>因此：</p>
-<h4 id="441">4.4.1 静态配置与动态训练<a class="headerlink" href="#441" title="Permanent link">&para;</a></h4>
+<h4 id="441-静态配置与动态训练">4.4.1 静态配置与动态训练<a class="headerlink" href="#441-静态配置与动态训练" title="Permanent link">&para;</a></h4>
 <p>Memory Controller（MC）需要知道<strong>插在 Channel 中的 DRAM 的具体架构</strong>，但这套知识<strong>并非在出厂时写入 MC 并且锁死只能搭配某种 DRAM 的</strong>，而是在系统启动时通过读取 <strong>SPD信息</strong>和执行<strong>硬件训练</strong>动态获取的。</p>
 <ul>
 <li>

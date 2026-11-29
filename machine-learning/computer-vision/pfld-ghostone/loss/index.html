@@ -89,7 +89,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#pfldloss" class="md-skip">
+        <a href="#pfld原文loss函数" class="md-skip">
           跳转至
         </a>
       
@@ -13292,7 +13292,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#pfldloss" class="md-nav__link">
+  <a href="#pfld原文loss函数" class="md-nav__link">
     <span class="md-ellipsis">
       
         PFLD原文Loss函数
@@ -13304,7 +13304,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#1" class="md-nav__link">
+  <a href="#1-代码输入参数详解" class="md-nav__link">
     <span class="md-ellipsis">
       
         (1) 代码输入参数详解
@@ -13315,7 +13315,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#2-omega_nc-theta_nk" class="md-nav__link">
+  <a href="#2-原文中符号-omega_nc-和-theta_nk-的深度解析" class="md-nav__link">
     <span class="md-ellipsis">
       
         (2) 原文中符号 \(\omega_{n}^{c}\) 和 \(\theta_{n}^{k}\) 的深度解析
@@ -13326,7 +13326,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#2" class="md-nav__link">
+  <a href="#总结公式-2-的物理意义" class="md-nav__link">
     <span class="md-ellipsis">
       
         总结公式 (2) 的物理意义
@@ -13337,7 +13337,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#loss-pytorch" class="md-nav__link">
+  <a href="#原版本-loss-函数的-pytorch-复现" class="md-nav__link">
     <span class="md-ellipsis">
       
         原版本 Loss 函数的 PyTorch 复现
@@ -13393,10 +13393,10 @@
 
   <h1>Index</h1>
 
-<h2 id="pfldloss">PFLD原文Loss函数<a class="headerlink" href="#pfldloss" title="Permanent link">&para;</a></h2>
+<h2 id="pfld原文loss函数">PFLD原文Loss函数<a class="headerlink" href="#pfld原文loss函数" title="Permanent link">&para;</a></h2>
 <div class="arithmatex">\[\mathcal{L}:=\frac{1}{M} \sum_{m=1}^{M} \sum_{n=1}^{N}\left(\sum_{c=1}^{C} \omega_{n}^{c} \sum_{k=1}^{K}\left(1-\cos \theta_{n}^{k}\right)\right)\left\|\mathbf{d}_{n}^{m}\right\|_{2}^{2} .\]</div>
 <p>没问题，我们把这两个问题拆解得非常细致，把代码里的变量名和论文里的数学符号一一对应起来。</p>
-<h3 id="1">(1) 代码输入参数详解<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
+<h3 id="1-代码输入参数详解">(1) 代码输入参数详解<a class="headerlink" href="#1-代码输入参数详解" title="Permanent link">&para;</a></h3>
 <p>所有这些参数都是 <strong>PyTorch Tensor (张量)</strong> 类型，通常在 GPU 上进行计算。</p>
 <table>
 <thead>
@@ -13453,9 +13453,9 @@
 </tbody>
 </table>
 <hr />
-<h3 id="2-omega_nc-theta_nk">(2) 原文中符号 <span class="arithmatex">\(\omega_{n}^{c}\)</span> 和 <span class="arithmatex">\(\theta_{n}^{k}\)</span> 的深度解析<a class="headerlink" href="#2-omega_nc-theta_nk" title="Permanent link">&para;</a></h3>
+<h3 id="2-原文中符号-omega_nc-和-theta_nk-的深度解析">(2) 原文中符号 <span class="arithmatex">\(\omega_{n}^{c}\)</span> 和 <span class="arithmatex">\(\theta_{n}^{k}\)</span> 的深度解析<a class="headerlink" href="#2-原文中符号-omega_nc-和-theta_nk-的深度解析" title="Permanent link">&para;</a></h3>
 <p>这部分是 PFLD Loss 设计的灵魂，理解了下标和上标就理解了它的运作机制。</p>
-<h4 id="1-omega_nc-omega">1. <span class="arithmatex">\(\omega_{n}^{c}\)</span> (Omega) —— 属性平衡权重<a class="headerlink" href="#1-omega_nc-omega" title="Permanent link">&para;</a></h4>
+<h4 id="1-omega_nc-omega-属性平衡权重">1. <span class="arithmatex">\(\omega_{n}^{c}\)</span> (Omega) —— 属性平衡权重<a class="headerlink" href="#1-omega_nc-omega-属性平衡权重" title="Permanent link">&para;</a></h4>
 <p>原文公式片段：<span class="arithmatex">\(\sum_{c=1}^{C} \omega_n^c\)</span></p>
 <ul>
 <li><strong>含义：</strong> 这是一个<strong>加权系数</strong>，用来解决<strong>数据不平衡 (Data Imbalance)</strong> 问题。如果某个样本属于“稀有样本”（比如大侧脸，训练集中很少），这个系数就会很大，让网络多关注它；如果是“常见样本”（比如正脸），系数就小。</li>
@@ -13472,7 +13472,7 @@
 </ul>
 </li>
 </ul>
-<h4 id="2-theta_nk-theta">2. <span class="arithmatex">\(\theta_{n}^{k}\)</span> (Theta) —— 几何约束权重<a class="headerlink" href="#2-theta_nk-theta" title="Permanent link">&para;</a></h4>
+<h4 id="2-theta_nk-theta-几何约束权重">2. <span class="arithmatex">\(\theta_{n}^{k}\)</span> (Theta) —— 几何约束权重<a class="headerlink" href="#2-theta_nk-theta-几何约束权重" title="Permanent link">&para;</a></h4>
 <p>原文公式片段：<span class="arithmatex">\(\sum_{k=1}^{K} (1 - \cos \theta_n^k)\)</span></p>
 <ul>
 <li><strong>含义：</strong> 这是一个<strong>几何惩罚项</strong>。它衡量的是<strong>预测姿态和真实姿态的偏差</strong>。偏差越大，Loss 越大，网络受到的惩罚越重。</li>
@@ -13497,13 +13497,13 @@
 </ul>
 </li>
 </ul>
-<h3 id="2">总结公式 (2) 的物理意义<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
+<h3 id="总结公式-2-的物理意义">总结公式 (2) 的物理意义<a class="headerlink" href="#总结公式-2-的物理意义" title="Permanent link">&para;</a></h3>
 <div class="arithmatex">\[\mathcal{L} := \dots \underbrace{\omega_n^c}_{\text{如果是稀有脸，放大Loss}} \times \underbrace{\sum (1-\cos \theta_n^k)}_{\text{如果姿态估不准，放大Loss}} \times \underbrace{\| \mathbf{d}_n^m \|_2^2}_{\text{关键点坐标本身的L2误差}}\]</div>
 <ul>
 <li><strong>代码对应：</strong> <code>return torch.mean(weight_angle * weight_attribute * l2_distant)</code></li>
 <li><strong>一句话总结：</strong> 如果一张脸是<strong>稀缺样本</strong>（<span class="arithmatex">\(\omega\)</span>大），且辅助网络觉得<strong>姿态很难预测</strong>（<span class="arithmatex">\(\theta\)</span>大），那么网络在回归这张脸的<strong>关键点坐标</strong>（<span class="arithmatex">\(d\)</span>）时，如果出错了，会受到<strong>超级加倍</strong>的惩罚。</li>
 </ul>
-<h3 id="loss-pytorch">原版本 Loss 函数的 PyTorch 复现<a class="headerlink" href="#loss-pytorch" title="Permanent link">&para;</a></h3>
+<h3 id="原版本-loss-函数的-pytorch-复现">原版本 Loss 函数的 PyTorch 复现<a class="headerlink" href="#原版本-loss-函数的-pytorch-复现" title="Permanent link">&para;</a></h3>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">PFLDLoss</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        <span class="nb">super</span><span class="p">(</span><span class="n">PFLDLoss</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>

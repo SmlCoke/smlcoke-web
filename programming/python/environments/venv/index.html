@@ -89,7 +89,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#python" class="md-skip">
+        <a href="#python-虚拟环境" class="md-skip">
           跳转至
         </a>
       
@@ -13294,7 +13294,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#i-venv" class="md-nav__link">
+  <a href="#i-使用-venv-隔离环境基础用法" class="md-nav__link">
     <span class="md-ellipsis">
       
         I. 使用 venv 隔离环境（基础用法）
@@ -13305,7 +13305,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#ii-conda-python" class="md-nav__link">
+  <a href="#ii-高级环境管理conda适合多版本-python" class="md-nav__link">
     <span class="md-ellipsis">
       
         II. 高级环境管理：conda（适合多版本 Python）
@@ -13317,7 +13317,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#21-conda" class="md-nav__link">
+  <a href="#21-conda-是什么" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.1 conda 是什么？
@@ -13328,7 +13328,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#22-wsl-conda-miniconda" class="md-nav__link">
+  <a href="#22-wsl-中安装-conda推荐-miniconda" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.2 WSL 中安装 conda（推荐 Miniconda）
@@ -13339,7 +13339,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#23-conda" class="md-nav__link">
+  <a href="#23-conda-的基本用法" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.3 conda 的基本用法
@@ -13350,7 +13350,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#24-conda" class="md-nav__link">
+  <a href="#24-conda-环境的位置" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.4 conda 环境的位置
@@ -13382,8 +13382,8 @@
 
 
 
-<h1 id="python">Python 虚拟环境<a class="headerlink" href="#python" title="Permanent link">&para;</a></h1>
-<h2 id="i-venv">I. 使用 venv 隔离环境（基础用法）<a class="headerlink" href="#i-venv" title="Permanent link">&para;</a></h2>
+<h1 id="python-虚拟环境">Python 虚拟环境<a class="headerlink" href="#python-虚拟环境" title="Permanent link">&para;</a></h1>
+<h2 id="i-使用-venv-隔离环境基础用法">I. 使用 venv 隔离环境（基础用法）<a class="headerlink" href="#i-使用-venv-隔离环境基础用法" title="Permanent link">&para;</a></h2>
 <p>Python 的内置 <code>venv</code> 模块可以帮你创建 <strong>项目独立的 Python 环境</strong>。</p>
 <p>假设在 <code>~/projects/demo</code> 里开发：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>~/projects/demo
@@ -13408,9 +13408,9 @@
 <div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>/home/你的用户名/projects/demo/venv/bin/python
 </span></code></pre></div>
 <p>这样不会影响系统的 <code>/usr/bin/python3</code>。</p>
-<h2 id="ii-conda-python">II. 高级环境管理：conda（适合多版本 Python）<a class="headerlink" href="#ii-conda-python" title="Permanent link">&para;</a></h2>
+<h2 id="ii-高级环境管理conda适合多版本-python">II. 高级环境管理：conda（适合多版本 Python）<a class="headerlink" href="#ii-高级环境管理conda适合多版本-python" title="Permanent link">&para;</a></h2>
 <p><strong>miniconda3 用户级目录安装</strong></p>
-<h3 id="21-conda">2.1 conda 是什么？<a class="headerlink" href="#21-conda" title="Permanent link">&para;</a></h3>
+<h3 id="21-conda-是什么">2.1 conda 是什么？<a class="headerlink" href="#21-conda-是什么" title="Permanent link">&para;</a></h3>
 <p><code>conda</code> 是一个 <strong>跨平台的包管理 + 环境管理工具</strong>，不仅能管理 Python，<strong>还能管理其他语言的工具包</strong>（C/C++、R、Java 等）。<br />
 它最大的特点是：</p>
 <ol>
@@ -13418,7 +13418,7 @@
 <li><strong>包安装不依赖系统 <code>apt</code>/<code>pip</code></strong>，而是从 <code>conda</code> 仓库下载预编译好的二进制包（安装速度快）。当然，在国内建议用 <code>pip</code> 安装，<code>conda</code> 源速度很慢</li>
 <li><strong>依赖管理更稳定</strong>，适合科学计算、大型项目</li>
 </ol>
-<h3 id="22-wsl-conda-miniconda">2.2 WSL 中安装 conda（推荐 Miniconda）<a class="headerlink" href="#22-wsl-conda-miniconda" title="Permanent link">&para;</a></h3>
+<h3 id="22-wsl-中安装-conda推荐-miniconda">2.2 WSL 中安装 conda（推荐 Miniconda）<a class="headerlink" href="#22-wsl-中安装-conda推荐-miniconda" title="Permanent link">&para;</a></h3>
 <p>在 WSL 里不建议装 Anaconda（太大），推荐安装 <strong>Miniconda</strong>（精简版，自己装需要的包）。</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># 下载 Miniconda 安装脚本（x86_64 版）</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>wget<span class="w"> </span>https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
@@ -13440,14 +13440,14 @@
 <p>验证：</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>conda<span class="w"> </span>--version
 </span></code></pre></div>
-<h3 id="23-conda">2.3 conda 的基本用法<a class="headerlink" href="#23-conda" title="Permanent link">&para;</a></h3>
+<h3 id="23-conda-的基本用法">2.3 conda 的基本用法<a class="headerlink" href="#23-conda-的基本用法" title="Permanent link">&para;</a></h3>
 <p><strong>(1) 激活conda</strong><br />
 每次使用conda前，需要手动执行：<br />
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nb">source</span><span class="w"> </span>~/miniconda3/etc/profile.d/conda.sh
 </span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>conda<span class="w"> </span>activate<span class="w"> </span>myenv
 </span></code></pre></div></p>
 <p>之后的用法（虚拟环境、安装包等）与 <code>Anaconda</code> 操作完全一致。详见：<a href="../conda/">conda 使用方法</a></p>
-<h3 id="24-conda">2.4 conda 环境的位置<a class="headerlink" href="#24-conda" title="Permanent link">&para;</a></h3>
+<h3 id="24-conda-环境的位置">2.4 conda 环境的位置<a class="headerlink" href="#24-conda-环境的位置" title="Permanent link">&para;</a></h3>
 <p>默认环境存放在：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>~/miniconda3/envs/
 </span></code></pre></div>

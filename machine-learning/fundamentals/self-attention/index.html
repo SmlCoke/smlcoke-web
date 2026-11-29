@@ -89,7 +89,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#_1" class="md-skip">
+        <a href="#自注意力机制" class="md-skip">
           跳转至
         </a>
       
@@ -13292,7 +13292,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#一-引入" class="md-nav__link">
     <span class="md-ellipsis">
       
         一. 引入
@@ -13303,7 +13303,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#sequence" class="md-nav__link">
+  <a href="#二-输入是sequence时输出是什么呢" class="md-nav__link">
     <span class="md-ellipsis">
       
         二. 输入是sequence时，输出是什么呢？
@@ -13314,7 +13314,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#sequence-labeling" class="md-nav__link">
+  <a href="#三-sequence-labeling第一种情况" class="md-nav__link">
     <span class="md-ellipsis">
       
         三. Sequence Labeling(第一种情况)
@@ -13326,7 +13326,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#31-self-attention" class="md-nav__link">
+  <a href="#31-self-attention层的工作机制" class="md-nav__link">
     <span class="md-ellipsis">
       
         3.1 self-attention层的工作机制
@@ -13337,7 +13337,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#32" class="md-nav__link">
+  <a href="#32-我们用矩阵来表示这种逻辑过程" class="md-nav__link">
     <span class="md-ellipsis">
       
         3.2 我们用矩阵来表示这种逻辑过程
@@ -13375,7 +13375,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#self-attention-for-image" class="md-nav__link">
+  <a href="#四-self-attention-for-image" class="md-nav__link">
     <span class="md-ellipsis">
       
         四. Self-Attention for image
@@ -13414,7 +13414,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#self-attention-rnn" class="md-nav__link">
+  <a href="#五-self-attention-与-rnn" class="md-nav__link">
     <span class="md-ellipsis">
       
         五. Self-attention 与 RNN
@@ -13441,8 +13441,8 @@
 
 
 
-<h1 id="_1">自注意力机制<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
-<h2 id="_2">一. 引入<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h1 id="自注意力机制">自注意力机制<a class="headerlink" href="#自注意力机制" title="Permanent link">&para;</a></h1>
+<h2 id="一-引入">一. 引入<a class="headerlink" href="#一-引入" title="Permanent link">&para;</a></h2>
 <p>到目前为止，classification和regression任务的输入都还只是一个向量。但是当输入是一堆向量(<strong>sequence</strong>)呢？</p>
 <p><strong>输入是a set of vector(sequence)的例子</strong></p>
 <ol>
@@ -13463,7 +13463,7 @@
    每个结点就是一个向量</p>
 </li>
 </ol>
-<h2 id="sequence">二. 输入是sequence时，输出是什么呢？<a class="headerlink" href="#sequence" title="Permanent link">&para;</a></h2>
+<h2 id="二-输入是sequence时输出是什么呢">二. 输入是sequence时，输出是什么呢？<a class="headerlink" href="#二-输入是sequence时输出是什么呢" title="Permanent link">&para;</a></h2>
 <ol>
 <li>
 <p>Each vector has a label<br />
@@ -13485,7 +13485,7 @@
    例如：翻译（输入输出是不同的语言，输入输出的词汇不一样），同理，语音辨识</p>
 </li>
 </ol>
-<h2 id="sequence-labeling">三. Sequence Labeling(第一种情况)<a class="headerlink" href="#sequence-labeling" title="Permanent link">&para;</a></h2>
+<h2 id="三-sequence-labeling第一种情况">三. Sequence Labeling(第一种情况)<a class="headerlink" href="#三-sequence-labeling第一种情况" title="Permanent link">&para;</a></h2>
 <p>一个有瑕疵的做法——直接用一个FC<br />
 <img alt="alt text" src="assets/image-6.webp" /><br />
 问题，所有相同的输入产生相同的输出，但是在序列中时，他们不一定对应着同一个label!</p>
@@ -13496,7 +13496,7 @@
 <img alt="alt text" src="assets/image-8.webp" /><br />
 即引入一个self-attention层，并且，我们可以像CNN中堆叠卷积层一样堆叠多个self-attention层：<br />
 <img alt="alt text" src="assets/image-9.webp" /></p>
-<h3 id="31-self-attention">3.1 self-attention层的工作机制<a class="headerlink" href="#31-self-attention" title="Permanent link">&para;</a></h3>
+<h3 id="31-self-attention层的工作机制">3.1 self-attention层的工作机制<a class="headerlink" href="#31-self-attention层的工作机制" title="Permanent link">&para;</a></h3>
 <p>例如self-attention层input <span class="arithmatex">\(\mathbf{a_1},\mathbf{a_2},\mathbf{a_3},\mathbf{a_4}\)</span> 四个向量，output <span class="arithmatex">\(\mathbf{b_1},\mathbf{b_2},\mathbf{b_3},\mathbf{b_4}\)</span> 四个向量。每一个<span class="arithmatex">\(\mathbf{b}\)</span>都需要考虑所有输入序列的向量</p>
 <p>举个例子，我们来看看如何产生<span class="arithmatex">\(\mathbf{b_1}\)</span>这个向量:<br />
 1. <strong>找出</strong><span class="arithmatex">\(\mathbf{a_1},\mathbf{a_2},\mathbf{a_3},\mathbf{a_4}\)</span>中跟<span class="arithmatex">\(\mathbf{a_1}\)</span>的<strong>相关性(relevant)程度</strong></p>
@@ -13543,7 +13543,7 @@
 </ol>
 <p><strong>核心思想：</strong><br />
 让序列中的每个元素（如词向量）能够“关注”序列中所有其他元素，动态计算它们之间的相关性权重，从而生成富含上下文信息的新表示。</p>
-<h3 id="32">3.2 我们用矩阵来表示这种逻辑过程<a class="headerlink" href="#32" title="Permanent link">&para;</a></h3>
+<h3 id="32-我们用矩阵来表示这种逻辑过程">3.2 我们用矩阵来表示这种逻辑过程<a class="headerlink" href="#32-我们用矩阵来表示这种逻辑过程" title="Permanent link">&para;</a></h3>
 <p>如下的向量默认是列向量<br />
 <strong>第一步：得到<span class="arithmatex">\(q_i\)</span>, <span class="arithmatex">\(k_i\)</span>, <span class="arithmatex">\(v_i\)</span></strong></p>
 <div class="arithmatex">\[\begin{aligned}
@@ -13618,7 +13618,7 @@
 <h3 id="34-position-encoding">3.4 Position Encoding<a class="headerlink" href="#34-position-encoding" title="Permanent link">&para;</a></h3>
 <p>Self-attention机制本身没有考虑序列中各个向量的顺序信息，因此我们需要引入<strong>位置编码(Position Encoding)</strong>，将位置信息注入到输入向量中。<br />
 <img alt="alt text" src="assets/image-16.webp" /></p>
-<h2 id="self-attention-for-image">四. Self-Attention for image<a class="headerlink" href="#self-attention-for-image" title="Permanent link">&para;</a></h2>
+<h2 id="四-self-attention-for-image">四. Self-Attention for image<a class="headerlink" href="#四-self-attention-for-image" title="Permanent link">&para;</a></h2>
 <h3 id="41">4.1<a class="headerlink" href="#41" title="Permanent link">&para;</a></h3>
 <p><img alt="alt text" src="assets/image-17.webp" /></p>
 <h3 id="42-self-attention-and-cnn">4.2 Self-Attention and CNN<a class="headerlink" href="#42-self-attention-and-cnn" title="Permanent link">&para;</a></h3>
@@ -13626,7 +13626,7 @@
 “CNN 是简化版的 Self-attention, Self-attention 是复杂化的 CNN”<br />
 <strong>CNN 中的 receptive field 的范围和大小是人为划定的，但是在 self-attention 中，vector 之间的关系是学习出来的。</strong><br />
 <img alt="alt text" src="assets/image-19.webp" /></p>
-<h2 id="self-attention-rnn">五. Self-attention 与 RNN<a class="headerlink" href="#self-attention-rnn" title="Permanent link">&para;</a></h2>
+<h2 id="五-self-attention-与-rnn">五. Self-attention 与 RNN<a class="headerlink" href="#五-self-attention-与-rnn" title="Permanent link">&para;</a></h2>
 <p>RNN的考虑是单向的，没有self-attention全面<br />
 <img alt="alt text" src="assets/image-20.webp" /></p>
 

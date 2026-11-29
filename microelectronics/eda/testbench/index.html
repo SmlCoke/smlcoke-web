@@ -89,7 +89,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#testbench" class="md-skip">
+        <a href="#testbench-学习使用笔记" class="md-skip">
           跳转至
         </a>
       
@@ -13292,7 +13292,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#i-testbench-systemverilog" class="md-nav__link">
+  <a href="#i-testbench-语法基础基于-systemverilog" class="md-nav__link">
     <span class="md-ellipsis">
       
         I. Testbench 语法基础：基于 SystemVerilog
@@ -13304,7 +13304,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#11" class="md-nav__link">
+  <a href="#11-数据类型" class="md-nav__link">
     <span class="md-ellipsis">
       
         1.1 数据类型
@@ -13315,7 +13315,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#12-timescale" class="md-nav__link">
+  <a href="#12-时间单位timescale" class="md-nav__link">
     <span class="md-ellipsis">
       
         1.2 时间单位（timescale）
@@ -13326,7 +13326,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#13" class="md-nav__link">
+  <a href="#13-文件读写" class="md-nav__link">
     <span class="md-ellipsis">
       
         1.3 文件读写
@@ -13337,7 +13337,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#14-task-function" class="md-nav__link">
+  <a href="#14-task-与-function" class="md-nav__link">
     <span class="md-ellipsis">
       
         1.4 task 与 function
@@ -13348,7 +13348,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#15" class="md-nav__link">
+  <a href="#15-命令行参数" class="md-nav__link">
     <span class="md-ellipsis">
       
         1.5 命令行参数
@@ -13359,7 +13359,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#16-forkjoin" class="md-nav__link">
+  <a href="#16-并发线程forkjoin" class="md-nav__link">
     <span class="md-ellipsis">
       
         1.6 并发线程——fork...join
@@ -13413,12 +13413,12 @@
 
 
 
-<h1 id="testbench">Testbench 学习使用笔记<a class="headerlink" href="#testbench" title="Permanent link">&para;</a></h1>
-<h2 id="i-testbench-systemverilog">I. Testbench 语法基础：基于 SystemVerilog<a class="headerlink" href="#i-testbench-systemverilog" title="Permanent link">&para;</a></h2>
+<h1 id="testbench-学习使用笔记">Testbench 学习使用笔记<a class="headerlink" href="#testbench-学习使用笔记" title="Permanent link">&para;</a></h1>
+<h2 id="i-testbench-语法基础基于-systemverilog">I. Testbench 语法基础：基于 SystemVerilog<a class="headerlink" href="#i-testbench-语法基础基于-systemverilog" title="Permanent link">&para;</a></h2>
 <blockquote>
 <p>注意，该板块介绍 testbench 验证中常用的语法，并且全部基于 SystemVerilog 而非 Verilog。</p>
 </blockquote>
-<h3 id="11">1.1 数据类型<a class="headerlink" href="#11" title="Permanent link">&para;</a></h3>
+<h3 id="11-数据类型">1.1 数据类型<a class="headerlink" href="#11-数据类型" title="Permanent link">&para;</a></h3>
 <h4 id="111-wirereg-rightarrow-logic">1.1.1 wire/reg <span class="arithmatex">\(\rightarrow\)</span> logic<a class="headerlink" href="#111-wirereg-rightarrow-logic" title="Permanent link">&para;</a></h4>
 <p>SystemVerilog 引入了 <strong><code>logic</code></strong> 类型。在绝大多数情况下，<code>logic</code> 可以完全替代 <code>wire</code> 和 <code>reg</code>，从而无需像 Verilog 一样担心如下两个问题：</p>
 <ul>
@@ -13426,7 +13426,7 @@
 <li>什么时候用 <code>reg</code>？（答：在 <code>always</code> 或 <code>initial</code> 块里赋值的时候）</li>
 </ul>
 <p><code>logic</code> 是一种改良型的数据类型。SystemVerilog 编译器会自动根据语境选择 <code>logic</code> 的语义：如果在 <code>initial</code> 或 <code>always</code> 块里给它赋值，它表现得像 <code>reg</code>（能存储状态）；如果你用 <code>assign</code> 给它赋值，或者把它连到被测模块（DUT）的输出端，它表现得像 <code>wire</code>。</p>
-<h4 id="112-string">1.1.2 字符串处理: <code>string</code> 类型<a class="headerlink" href="#112-string" title="Permanent link">&para;</a></h4>
+<h4 id="112-字符串处理-string-类型">1.1.2 字符串处理: <code>string</code> 类型<a class="headerlink" href="#112-字符串处理-string-类型" title="Permanent link">&para;</a></h4>
 <p>在 Verilog 中，如果想存一个字符串（比如文件名），需要定义一个位宽很长的 <code>reg</code> 数组（例如 <code>reg [8*20:1] file_name;</code>），非常僵硬，一旦名字变长就会截断报错。</p>
 <p><strong>SystemVerilog 的改进：</strong><br />
 引入了原生、动态分配内存的 <strong><code>string</code></strong> 类型。<br />
@@ -13438,7 +13438,7 @@
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">file_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">$</span><span class="n">sformatf</span><span class="p">(</span><span class="s">&quot;cpu_test_%0d.txt&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">test_id</span><span class="p">);</span><span class="w"> </span>
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="c1">// 此时 file_name 的内容动态变成了 &quot;cpu_test_5.txt&quot;</span>
 </span></code></pre></div>
-<h3 id="12-timescale">1.2 时间单位（<code>timescale</code>）<a class="headerlink" href="#12-timescale" title="Permanent link">&para;</a></h3>
+<h3 id="12-时间单位timescale">1.2 时间单位（<code>timescale</code>）<a class="headerlink" href="#12-时间单位timescale" title="Permanent link">&para;</a></h3>
 <p>在 testbench 中，我们需要用到延时语句，比如 <code>#5;</code>。这个 <code>5</code> 到底代表多少时间？这就取决于 <code>`timescale</code>。这也是工业界极其重视的规范，不写规范会导致多个模块联合仿真时时间错乱。</p>
 <p>语法格式：</p>
 <div class="language-systemverilog highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="no">`timescale</span><span class="w"> </span><span class="o">&lt;</span><span class="err">时间单位</span><span class="o">&gt;</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="o">&lt;</span><span class="err">时间精度</span><span class="o">&gt;</span>
@@ -13453,8 +13453,8 @@
 <li>当写 <code>#1.2345</code> 时，因为“时间精度”是 1ps (也就是 0.001ns)，仿真器会保留到小数点后三位，把延时处理为 <code>1.235ns</code> (四舍五入)。</li>
 </ul>
 <p>Testbench 中，通常将 <code>`timescale 1ns / 1ps</code> 写在所有的 TB 文件第一行顶格写上，这属于预编译指令，不受模块边界限制，必须写在 <code>module</code> 外面。</p>
-<h3 id="13">1.3 文件读写<a class="headerlink" href="#13" title="Permanent link">&para;</a></h3>
-<h4 id="131">1.3.1 文件读的系统任务<a class="headerlink" href="#131" title="Permanent link">&para;</a></h4>
+<h3 id="13-文件读写">1.3 文件读写<a class="headerlink" href="#13-文件读写" title="Permanent link">&para;</a></h3>
+<h4 id="131-文件读的系统任务">1.3.1 文件读的系统任务<a class="headerlink" href="#131-文件读的系统任务" title="Permanent link">&para;</a></h4>
 <p>文件读写非常像 C 语言。在 SystemVerilog 中，我们需要一个<strong>文件句柄（File Descriptor）</strong>来记录打开的文件。它的类型用标准的 <code>int</code> 即可。</p>
 <p><strong>相关的系统任务：</strong></p>
 <ul>
@@ -13473,14 +13473,14 @@
 <li>如果这行只有空格或换行，或者遇到奇怪的字符，它可能返回 <code>0</code> 或 <code>-1</code>。</li>
 </ul>
 <p><strong>工程规范：一定要判断返回值是否等于你期望的数量</strong>，这样可以过滤掉文件末尾的空行，防止读入未知的 <code>X</code> 态（不定态）。</p>
-<h4 id="132">1.3.2 特殊：内存读入<a class="headerlink" href="#132" title="Permanent link">&para;</a></h4>
+<h4 id="132-特殊内存读入">1.3.2 特殊：内存读入<a class="headerlink" href="#132-特殊内存读入" title="Permanent link">&para;</a></h4>
 <p>Verilog 还提供了一个专门给 Memory 一次性读入全部数据的系统任务：</p>
 <ul>
 <li><code>$readmemh("代码.txt", 存储器数组名)</code>：读取十六进制文件。</li>
 <li><code>$readmemb("代码.txt", 存储器数组名)</code>：读取二进制文件。</li>
 <li><strong>区别</strong>：<code>$fscanf</code> 主要用于 Testbench 控制端，带时间延迟一行行读入和校验数据；而 <code>$readmemh</code> 主要用于零时间开销直接把整个 <code>.txt</code> 的文件内容拷贝进 Memory 模块内部阵列中。这两个系统任务在验证使用了 Memory 的设计时会经常使用。</li>
 </ul>
-<h4 id="133">1.3.3 文件写的系统任务<a class="headerlink" href="#133" title="Permanent link">&para;</a></h4>
+<h4 id="133-文件写的系统任务">1.3.3 文件写的系统任务<a class="headerlink" href="#133-文件写的系统任务" title="Permanent link">&para;</a></h4>
 <p>与读取文件类似，写文件也需要获取一个文件句柄（File Descriptor），区别仅在于 <code>$fopen</code> 时传入的模式不同，以及使用专门的写入函数。</p>
 <p><code>$fopen</code> 函数有两个专用于写文件的模式：</p>
 <ul>
@@ -13502,7 +13502,7 @@
 </ul>
 </li>
 </ul>
-<h3 id="14-task-function">1.4 task 与 function<a class="headerlink" href="#14-task-function" title="Permanent link">&para;</a></h3>
+<h3 id="14-task-与-function">1.4 task 与 function<a class="headerlink" href="#14-task-与-function" title="Permanent link">&para;</a></h3>
 <p>之前我（们）往往把所有的激励（拉低复位、等几个时钟、给输入、等输出）全部写在一个几千行的 <code>initial</code> 块里。一旦要修改某个时序，就要到处找，极难维护，很不<strong>工程化</strong>。</p>
 <p>在 SystemVerilog 中，解法就是 <strong>“子程序封装”</strong>。SV 提供了两种子程序——<strong><code>task</code>（任务）</strong> 和 <strong><code>function</code>（函数）</strong>：</p>
 <ol>
@@ -13523,7 +13523,7 @@
 <p><strong>注：</strong> 这里涉及到 Verilog/SystemVerilog 中的逻辑层次划分：<br />
 <code>Module</code> &gt; <code>assign</code> = <code>always</code> = <code>initial</code> &gt; <code>task</code> &gt; <code>function</code>。</p>
 </blockquote>
-<h4 id="141-task">1.4.1 <code>task</code> 的标准写法<a class="headerlink" href="#141-task" title="Permanent link">&para;</a></h4>
+<h4 id="141-task-的标准写法">1.4.1 <code>task</code> 的标准写法<a class="headerlink" href="#141-task-的标准写法" title="Permanent link">&para;</a></h4>
 <p>在 SystemVerilog 中，写 <code>task</code> 的语法非常接近 C 语言。可以直接在括号里定义输入输出参数。</p>
 <div class="language-systemverilog highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">task</span><span class="w"> </span><span class="k">automatic</span><span class="w"> </span><span class="o">&lt;</span><span class="n">task_name</span><span class="o">&gt;</span><span class="p">()</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
@@ -13534,7 +13534,7 @@
 <p><code>automatic</code> 关键字很重要。Verilog <code>task</code> 是“静态分配内存”的。如果你在不同的地方（<strong>并发</strong>）两次调用同一个 task，它们的内部变量会互相覆盖，导致极其诡异的 Bug。</p>
 <p>加上 <code>automatic</code> 后，每次调用这个 task，仿真器都会为它在内存里<strong>动态分配独立的堆栈空间</strong>。这在现代验证中是 <strong>绝对的强制规范</strong>。</p>
 </div>
-<h4 id="142-function">1.4.2 <code>function</code> 的标准写法<a class="headerlink" href="#142-function" title="Permanent link">&para;</a></h4>
+<h4 id="142-function-的标准写法">1.4.2 <code>function</code> 的标准写法<a class="headerlink" href="#142-function-的标准写法" title="Permanent link">&para;</a></h4>
 <p><code>function</code> 的核心作用就是 <strong>“瞬时计算”或“瞬时操作”</strong>。<br />
 在传统的 Verilog 中，<code>function</code> 必须有一个返回值（且名字和 function 名字一样，很反人类）。<br />
 <strong>SystemVerilog 做了两点极大的优化：</strong></p>
@@ -13574,17 +13574,17 @@
 <blockquote>
 <p>按照我现在的理解：<code>task</code> 和 <code>function</code> 最大的作用就是封装子过程，简化 <code>initial</code> 块测试主流程的复杂程度，便于单独调试和复用。</p>
 </blockquote>
-<h3 id="15">1.5 命令行参数<a class="headerlink" href="#15" title="Permanent link">&para;</a></h3>
+<h3 id="15-命令行参数">1.5 命令行参数<a class="headerlink" href="#15-命令行参数" title="Permanent link">&para;</a></h3>
 <p><strong>Compile Once, Run Multiple（编译一次，运行多次）。</strong><br />
 把芯片硬件代码和测试平台编译成一个仿真可执行文件后，我们通过在运行命令后面加上不同的参数，来动态改变 Testbench 的行为。<br />
 SystemVerilog 原生提供了两个系统函数来实现这一点：<code>$test$plusargs</code> 和 <code>$value$plusargs</code>。</p>
-<h4 id="151-testplusargs">1.5.1 <code>$test$plusargs</code> —— 布尔型开关 (是否存在某个参数)<a class="headerlink" href="#151-testplusargs" title="Permanent link">&para;</a></h4>
+<h4 id="151-testplusargs-布尔型开关-是否存在某个参数">1.5.1 <code>$test$plusargs</code> —— 布尔型开关 (是否存在某个参数)<a class="headerlink" href="#151-testplusargs-布尔型开关-是否存在某个参数" title="Permanent link">&para;</a></h4>
 <p>这个函数主要用来做<strong>开关控制</strong>。它会去检查你在运行命令中是否敲了某个特定的参数。</p>
 <ul>
 <li><strong>返回类型</strong>：如果找到了这个参数，返回非 0 值（真）；没找到，返回 0（假）。</li>
 <li><strong>常见用途</strong>：控制<strong>是否打印详细调试信息</strong>、<strong>是否开启波形输出</strong>。因为打印和写波形会拖慢仿真速度，通常跑大批量回归测试时是关掉的，只有出错 debug 时才打开。</li>
 </ul>
-<h4 id="152-valueplusargs">1.5.2 <code>$value$plusargs</code> —— 键值对传参 (提取参数的具体值)<a class="headerlink" href="#152-valueplusargs" title="Permanent link">&para;</a></h4>
+<h4 id="152-valueplusargs-键值对传参-提取参数的具体值">1.5.2 <code>$value$plusargs</code> —— 键值对传参 (提取参数的具体值)<a class="headerlink" href="#152-valueplusargs-键值对传参-提取参数的具体值" title="Permanent link">&para;</a></h4>
 <p>这是我们<strong>最常用、最核心</strong>的函数！它可以从命令行不仅识别参数名，还能提取等号后面的具体数值或字符串。</p>
 <ul>
 <li><strong>语法格式</strong>：<code>$value$plusargs("变量名=%格式", 接收变量)</code><ul>
@@ -13593,7 +13593,7 @@ SystemVerilog 原生提供了两个系统函数来实现这一点：<code>$test$
 </li>
 <li><strong>返回类型</strong>：如果成功找到了这个参数并提取了值，返回 <code>1</code>；如果没有传入这个参数，返回 <code>0</code>。</li>
 </ul>
-<h4 id="153">1.5.3 命令行参数传递<a class="headerlink" href="#153" title="Permanent link">&para;</a></h4>
+<h4 id="153-命令行参数传递">1.5.3 命令行参数传递<a class="headerlink" href="#153-命令行参数传递" title="Permanent link">&para;</a></h4>
 <p>在主流仿真器的命令行模式中，只需要在仿真命令（<code>vsim, vcs, xsim</code>）后面加上参数即可，例如：</p>
 <div class="language-systemverilog highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">vsim</span><span class="w"> </span><span class="o">-</span><span class="n">c</span><span class="w"> </span><span class="n">tb_cmd_args</span><span class="w"> </span><span class="o">-</span><span class="k">do</span><span class="w"> </span><span class="s">&quot;run -all; quit&quot;</span><span class="w"> </span><span class="o">+</span><span class="n">TESTNAME</span><span class="o">=</span><span class="n">test</span><span class="p">.</span><span class="n">txt</span><span class="w"> </span><span class="o">+</span><span class="n">DUMP_WAVES</span>
 </span></code></pre></div>
@@ -13606,7 +13606,7 @@ SystemVerilog 原生提供了两个系统函数来实现这一点：<code>$test$
 <li>在里面填入：<code>+TESTNAME=add_test.txt +DUMP_WAVES</code>。</li>
 <li>然后点击 Run Simulation 即可生效。</li>
 </ol>
-<h3 id="16-forkjoin">1.6 并发线程——<code>fork...join</code><a class="headerlink" href="#16-forkjoin" title="Permanent link">&para;</a></h3>
+<h3 id="16-并发线程forkjoin">1.6 并发线程——<code>fork...join</code><a class="headerlink" href="#16-并发线程forkjoin" title="Permanent link">&para;</a></h3>
 <p>在写 RTL 时，我们知道所有的 <code>always</code>/<code>assign</code> 块都是天生并行的（或者说，它们本身是无时无刻不在工作的电路）。但是在写Testbench 的 <code>initial</code> 或 <code>task</code> 时，代码默认是<strong>串行（顺序）执行</strong>的。</p>
 <p>那么会出现一个问题：如果我们在 <code>initial</code> 块里写了一个 <code>wait</code> 语句，等待 DUT 输出 valid 信号，但 DUT 永远不输出 valid 了，这时仿真就会<strong>卡死（Hang）</strong>，无法继续往下执行。这个时候，我们就可以通过一个叫做“<strong>超时看门狗</strong>”的技术，来控制最长仿真时间，一旦超出这个时间立刻终止程序，避免卡死。</p>
 <p>这也就是说，我们需要在 <code>initial</code> 块里同时<strong>并行</strong>做两件事:</p>
@@ -13616,7 +13616,7 @@ SystemVerilog 原生提供了两个系统函数来实现这一点：<code>$test$
 </ul>
 <p>这两个任务就是两个<strong>线程</strong>(thread)，在本案例中，只要有一个线程先完成了，我们就可以<strong>跳出这个块</strong>。</p>
 <p>在 SystemVerilog 中，以上设想可以通过 <code>fork...join</code> 相关语法来实现。</p>
-<h4 id="161">1.6.1 基础心法<a class="headerlink" href="#161" title="Permanent link">&para;</a></h4>
+<h4 id="161-基础心法">1.6.1 基础心法<a class="headerlink" href="#161-基础心法" title="Permanent link">&para;</a></h4>
 <p>在 <code>fork</code> 和 <code>join</code> 之间，<strong>每一个独立的语句，或者每一个 <code>begin ... end</code> 块，都会变成一个独立的并行线程。</strong></p>
 <p><strong>【非常重要的防坑指南】</strong><br />
 初学者常犯的错是没加 <code>begin...end</code>：</p>
@@ -13627,7 +13627,7 @@ SystemVerilog 原生提供了两个系统函数来实现这一点：<code>$test$
 </span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="k">join</span>
 </span></code></pre></div>
 <p><strong>工程规范</strong>：在 <code>fork</code> 里面，一定要用 <code>begin : 线程名字</code> 和 <code>end</code> 把逻辑包起来。这样一个 <code>begin...end</code> 块才算作一个完整的线程。</p>
-<h4 id="162-sytemverilog">1.6.2 SytemVerilog 中的三大并行模式<a class="headerlink" href="#162-sytemverilog" title="Permanent link">&para;</a></h4>
+<h4 id="162-sytemverilog-中的三大并行模式">1.6.2 SytemVerilog 中的三大并行模式<a class="headerlink" href="#162-sytemverilog-中的三大并行模式" title="Permanent link">&para;</a></h4>
 <p>Verilog 只有一种 <code>fork...join</code>，而 SystemVerilog 扩展为了三种。</p>
 <ol>
 <li><code>fork ... join</code> (<strong>全员到齐才放行</strong>)<ul>

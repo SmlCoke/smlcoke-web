@@ -89,7 +89,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#transformer" class="md-skip">
+        <a href="#transformer-基础" class="md-skip">
           跳转至
         </a>
       
@@ -13304,7 +13304,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#11" class="md-nav__link">
+  <a href="#11-更多的例子" class="md-nav__link">
     <span class="md-ellipsis">
       
         1.1 更多的例子
@@ -13436,11 +13436,11 @@
 
 
 
-<h1 id="transformer">Transformer 基础<a class="headerlink" href="#transformer" title="Permanent link">&para;</a></h1>
+<h1 id="transformer-基础">Transformer 基础<a class="headerlink" href="#transformer-基础" title="Permanent link">&para;</a></h1>
 <h2 id="i-seq2seq-architecture">I. Seq2Seq architecture<a class="headerlink" href="#i-seq2seq-architecture" title="Permanent link">&para;</a></h2>
 <p>我们不知道输出sequence的长度是多少，因此不能简单地把输出sequence的每一个vector都对应到输入sequence的某一个vector上。<br />
 这样的任务案例有：机器翻译，语音辨识，对话系统</p>
-<h3 id="11">1.1 更多的例子<a class="headerlink" href="#11" title="Permanent link">&para;</a></h3>
+<h3 id="11-更多的例子">1.1 更多的例子<a class="headerlink" href="#11-更多的例子" title="Permanent link">&para;</a></h3>
 <h4 id="1-text-to-speech">1. Text-to-Speech<a class="headerlink" href="#1-text-to-speech" title="Permanent link">&para;</a></h4>
 <p><img alt="alt text" src="assets/image.webp" /></p>
 <h4 id="2-chatbot">2. Chatbot<a class="headerlink" href="#2-chatbot" title="Permanent link">&para;</a></h4>
@@ -13472,7 +13472,7 @@ Auto-regressive!</p>
 <p>Transformer 的整体架构<br />
 <img alt="alt text" src="assets/image-8.webp" /><br />
 Decoder 这里的 Self-Attention 是Masked Self-Attention，因为 Decoder 不能看到未来的信息。</p>
-<h4 id="masked-self-attention">Masked Self-Attention 工作机制详解<a class="headerlink" href="#masked-self-attention" title="Permanent link">&para;</a></h4>
+<h4 id="masked-self-attention-工作机制详解">Masked Self-Attention 工作机制详解<a class="headerlink" href="#masked-self-attention-工作机制详解" title="Permanent link">&para;</a></h4>
 <p>我们依旧以4个输入(<span class="arithmatex">\([\mathbf{a^1}, \mathbf{a^2}, \mathbf{a^3}, \mathbf{a^4}]\)</span>)的例子来说明 Masked Self-Attention 的工作机制。<br />
 <span class="arithmatex">\([\mathbf{q^1}, \mathbf{q^2}, \mathbf{q^3}, \mathbf{q^4}]=W^q [\mathbf{a^1}, \mathbf{a^2}, \mathbf{a^3}, \mathbf{a^4}]\)</span><br />
 第一个<span class="arithmatex">\(\mathbf{a^1}\)</span>只能看到自己，因此其计算出来的得分向量是：<span class="arithmatex">\(\mathbf{\alpha^{1,1}} = \mathbf{q^1}\mathbf{k^1}\)</span><br />

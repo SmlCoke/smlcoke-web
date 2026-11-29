@@ -89,7 +89,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#_1" class="md-skip">
+        <a href="#第五章重定时技术" class="md-skip">
           跳转至
         </a>
       
@@ -13294,7 +13294,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#一重定时技术基础" class="md-nav__link">
     <span class="md-ellipsis">
       
         一、重定时技术基础
@@ -13306,7 +13306,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#11" class="md-nav__link">
+  <a href="#11-核心定义" class="md-nav__link">
     <span class="md-ellipsis">
       
         1.1 核心定义
@@ -13317,7 +13317,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#12" class="md-nav__link">
+  <a href="#12-核心约束与不变性" class="md-nav__link">
     <span class="md-ellipsis">
       
         1.2 核心约束与不变性
@@ -13328,7 +13328,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#13" class="md-nav__link">
+  <a href="#13-割集重定时基础方法" class="md-nav__link">
     <span class="md-ellipsis">
       
         1.3 割集重定时（基础方法）
@@ -13339,7 +13339,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#14" class="md-nav__link">
+  <a href="#14-数学求解方法" class="md-nav__link">
     <span class="md-ellipsis">
       
         1.4 数学求解方法
@@ -13355,7 +13355,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#k-slow" class="md-nav__link">
+  <a href="#二k-slow-技术的核心原理" class="md-nav__link">
     <span class="md-ellipsis">
       
         二、\(k\)-slow 技术的核心原理
@@ -13367,7 +13367,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#21-k-slow" class="md-nav__link">
+  <a href="#21-第一步为什么需要-k-slow单纯的重定时为什么会失效" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.1 第一步：为什么需要 \(k\)-slow？（单纯的重定时为什么会失效？）
@@ -13378,7 +13378,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#22-k-slow" class="md-nav__link">
+  <a href="#22-第二步k-slow-是如何打破僵局的为什么能降低关键路径" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.2 第二步：\(k\)-slow 是如何打破僵局的？（为什么能降低关键路径？）
@@ -13389,7 +13389,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#23-d" class="md-nav__link">
+  <a href="#23-第三步凭什么强行加了-d功能却保持不变" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.3 第三步：凭什么强行加了 D，功能却保持不变？
@@ -13400,7 +13400,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#24-32" class="md-nav__link">
+  <a href="#24-进阶被浪费的奇数周期怎么办课件第-32-页的终极大招" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.4 进阶：被浪费的奇数周期怎么办？（课件第 32 页的终极大招）
@@ -13411,7 +13411,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#25" class="md-nav__link">
+  <a href="#25-方法论" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.5 方法论
@@ -13422,7 +13422,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#26" class="md-nav__link">
+  <a href="#26-效果" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.6 效果
@@ -13454,15 +13454,15 @@
 
 
 
-<h1 id="_1">第五章：重定时技术<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
-<h2 id="_2">一、重定时技术基础<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
-<h3 id="11">1.1 核心定义<a class="headerlink" href="#11" title="Permanent link">&para;</a></h3>
+<h1 id="第五章重定时技术">第五章：重定时技术<a class="headerlink" href="#第五章重定时技术" title="Permanent link">&para;</a></h1>
+<h2 id="一重定时技术基础">一、重定时技术基础<a class="headerlink" href="#一重定时技术基础" title="Permanent link">&para;</a></h2>
+<h3 id="11-核心定义">1.1 核心定义<a class="headerlink" href="#11-核心定义" title="Permanent link">&para;</a></h3>
 <p>重定时（Retiming）是一种电路架构变换技术，<strong>在不改变系统输入输出特性与功能的前提下，调整电路中延迟元件（寄存器/延时单元D）的数量与分布</strong>。</p>
 <ul>
 <li>核心目标1：<strong>缩短组合逻辑关键路径</strong>，提升电路工作频率；</li>
 <li>核心目标2：优化寄存器数量，减小芯片面积。</li>
 </ul>
-<h3 id="12">1.2 核心约束与不变性<a class="headerlink" href="#12" title="Permanent link">&para;</a></h3>
+<h3 id="12-核心约束与不变性">1.2 核心约束与不变性<a class="headerlink" href="#12-核心约束与不变性" title="Permanent link">&para;</a></h3>
 <p>重定时操作必须满足以下核心规则，否则会改变系统功能：</p>
 <ol>
 <li><strong>环路总延迟不变</strong>：任意环路内的延时单元总数，重定时前后保持不变；</li>
@@ -13470,13 +13470,13 @@
 <li><strong>非负延时约束</strong>：重定时后任意有向边的延时单元数量 <span class="arithmatex">\(W_r(e) \geq 0\)</span>，不能出现负延时。</li>
 <li><strong>重定时技术不一定能够缩短关键路径延迟，不一定能够减小芯片面积。</strong></li>
 </ol>
-<h3 id="13">1.3 割集重定时（基础方法）<a class="headerlink" href="#13" title="Permanent link">&para;</a></h3>
+<h3 id="13-割集重定时基础方法">1.3 割集重定时（基础方法）<a class="headerlink" href="#13-割集重定时基础方法" title="Permanent link">&para;</a></h3>
 <p><strong>操作规则</strong>：对电路的一个割集，<strong>在一个方向的所有边上增加k个延时，同时在反方向的所有边上减少k个延时</strong>；</p>
 <p>特例1：<strong>节点重定时</strong>——子图仅为单个节点的割集重定时；</p>
 <p>特例2：<strong>流水线技术</strong>——前馈割集（所有边同向）的割集重定时，仅需在<strong>同向边增加延时</strong>，无反向边需处理。</p>
 <p>所有节点重定时值<span class="arithmatex">\(r(V)\)</span>都增加常数值 <span class="arithmatex">\(j\)</span> ， 重定时映射 <span class="arithmatex">\(G \rightarrow G_r\)</span> 不变</p>
-<h3 id="14">1.4 数学求解方法<a class="headerlink" href="#14" title="Permanent link">&para;</a></h3>
-<h4 id="rv">重定时值 <span class="arithmatex">\(r(v)\)</span><a class="headerlink" href="#rv" title="Permanent link">&para;</a></h4>
+<h3 id="14-数学求解方法">1.4 数学求解方法<a class="headerlink" href="#14-数学求解方法" title="Permanent link">&para;</a></h3>
+<h4 id="重定时值-rv">重定时值 <span class="arithmatex">\(r(v)\)</span><a class="headerlink" href="#重定时值-rv" title="Permanent link">&para;</a></h4>
 <p>对于节点<span class="arithmatex">\(v\)</span>，定义它的重定时值：</p>
 <div class="arithmatex">\[\left\{
 \begin{array}{ll}
@@ -13487,11 +13487,11 @@ r(v) &lt; 0 &amp; \text{节点的每条输入边减少} r(v) \text{延时，同�
 &amp; \text{节点的每条输出边增加} r(v) \text{延时}
 \end{array}
 \right.\]</div>
-<h4 id="_3">重定时方程<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h4>
+<h4 id="重定时方程">重定时方程<a class="headerlink" href="#重定时方程" title="Permanent link">&para;</a></h4>
 <p>对边 <span class="arithmatex">\(u \rightarrow v\)</span>，重定时后的延时 <span class="arithmatex">\(w_r(e) = w(e) + r(v) - r(u)\)</span>，其中<span class="arithmatex">\(r(v)\)</span>为节点v的重定时值；</p>
-<h4 id="_4">约束<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h4>
+<h4 id="约束">约束<a class="headerlink" href="#约束" title="Permanent link">&para;</a></h4>
 <p>所有边满足 <span class="arithmatex">\(w_r(e) \geq 0\)</span>，通过求解约束方程得到最优重定时值，适合复杂电路。</p>
-<h4 id="_5">考虑环路<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h4>
+<h4 id="考虑环路">考虑环路<a class="headerlink" href="#考虑环路" title="Permanent link">&para;</a></h4>
 <p>对于重定时的路径</p>
 <div class="arithmatex">\[p = V_0 \rightarrow V_1 \rightarrow \cdots \rightarrow V_k\]</div>
 <p>重定时方程：<span class="arithmatex">\(W_r(p) = W(p) + r(V_k) - r(V_0)\)</span></p>
@@ -13503,8 +13503,8 @@ r(v) &lt; 0 &amp; \text{节点的每条输入边减少} r(v) \text{延时，同�
 <p>这表明<strong>环路的总延时在重定时前后保持不变</strong>。</p>
 <p>这也就是说，<strong>重定时操作不能改变任何环路的环路边界，也就无法改变DFG的迭代边界</strong>，这是重定时的核心约束之一，也是保证系统功能不变的关键。</p>
 <hr />
-<h2 id="k-slow">二、<span class="arithmatex">\(k\)</span>-slow 技术的核心原理<a class="headerlink" href="#k-slow" title="Permanent link">&para;</a></h2>
-<h3 id="21-k-slow">2.1 第一步：为什么需要 <span class="arithmatex">\(k\)</span>-slow？（单纯的重定时为什么会失效？）<a class="headerlink" href="#21-k-slow" title="Permanent link">&para;</a></h3>
+<h2 id="二k-slow-技术的核心原理">二、<span class="arithmatex">\(k\)</span>-slow 技术的核心原理<a class="headerlink" href="#二k-slow-技术的核心原理" title="Permanent link">&para;</a></h2>
+<h3 id="21-第一步为什么需要-k-slow单纯的重定时为什么会失效">2.1 第一步：为什么需要 <span class="arithmatex">\(k\)</span>-slow？（单纯的重定时为什么会失效？）<a class="headerlink" href="#21-第一步为什么需要-k-slow单纯的重定时为什么会失效" title="Permanent link">&para;</a></h3>
 <p>重定时的一个铁律：<strong>重定时绝对不能改变任何一个反馈环路（Loop）中的总延迟单元（D）的数量。</strong></p>
 <p>这会导致一个致命的死局：<br />
 如果一个反馈环路中，组合逻辑的运算量非常大，但<strong>环路里的 D 却非常少</strong>（比如只有 1 个 D），你就<strong>没有足够的 D 可以拿来切分长路径</strong>。<br />
@@ -13513,7 +13513,7 @@ r(v) &lt; 0 &amp; \text{节点的每条输入边减少} r(v) \text{延时，同�
 <p><img alt="alt text" src="assets/image-1.webp" /></p>
 <p><img alt="alt text" src="assets/image-2.webp" /><br />
 例如上面的例子，在这个 3 阶格型滤波器中，存在长长的反馈路径。我们试图用割集重定时去优化它，结果发现因为环路里的 D 太少，移动来移动去，反而把关键路径搞得更糟了（从 <span class="arithmatex">\(4T_A+4T_M\)</span> 变成了更长的路径）。这就是传统重定时的极限。</p>
-<h3 id="22-k-slow">2.2 第二步：<span class="arithmatex">\(k\)</span>-slow 是如何打破僵局的？（为什么能降低关键路径？）<a class="headerlink" href="#22-k-slow" title="Permanent link">&para;</a></h3>
+<h3 id="22-第二步k-slow-是如何打破僵局的为什么能降低关键路径">2.2 第二步：<span class="arithmatex">\(k\)</span>-slow 是如何打破僵局的？（为什么能降低关键路径？）<a class="headerlink" href="#22-第二步k-slow-是如何打破僵局的为什么能降低关键路径" title="Permanent link">&para;</a></h3>
 <p>既然手里路障（D）不够，那我们<strong>强行塞入更多的路障</strong>不就行了吗？<br />
 这就是 <span class="arithmatex">\(k\)</span>-slow 的核心操作：<strong>把电路中所有的 <span class="arithmatex">\(D\)</span> 直接替换成 <span class="arithmatex">\(k\)</span> 个 <span class="arithmatex">\(D\)</span>（即 <span class="arithmatex">\(kD\)</span>）。</strong></p>
 <p>我们以课件 <strong>第 31 页</strong> 和 <strong>第 32 页</strong> 的极简例子（<span class="arithmatex">\(k=2\)</span>）来看：</p>
@@ -13524,7 +13524,7 @@ r(v) &lt; 0 &amp; \text{节点的每条输入边减少} r(v) \text{延时，同�
 <li><strong>结果：</strong> 此时关键路径被完美切开，<strong>关键路径 <span class="arithmatex">\(T_c\)</span> 从 <span class="arithmatex">\(2\ u.t.\)</span> 降到了 <span class="arithmatex">\(1\ u.t.\)</span></strong>！你的时钟频率可以瞬间翻倍（跑得更快了）。</li>
 </ul>
 <p><strong>结论：</strong> <span class="arithmatex">\(k\)</span>-slow 的本质是向电路（尤其是反馈环路）中<strong>注入额外的寄存器</strong>，为你后续做重定时、打断关键路径提供充足的“子弹”。这就解释了它为什么能逼近迭代边界。</p>
-<h3 id="23-d">2.3 第三步：凭什么强行加了 D，功能却保持不变？<a class="headerlink" href="#23-d" title="Permanent link">&para;</a></h3>
+<h3 id="23-第三步凭什么强行加了-d功能却保持不变">2.3 第三步：凭什么强行加了 D，功能却保持不变？<a class="headerlink" href="#23-第三步凭什么强行加了-d功能却保持不变" title="Permanent link">&para;</a></h3>
 <p>你肯定会问：“凭什么原来打一拍，现在强行打两拍，结果还是对的？这不破坏算法逻辑吗？”</p>
 <p>答案是：<strong>它并没有改变数据相互之间的相对数学关系，它只是让整个世界的时间“被拉伸（放慢）”了。</strong></p>
 <p>举个例子，假设原始的 IIR 滤波器公式是：</p>
@@ -13549,7 +13549,7 @@ r(v) &lt; 0 &amp; \text{节点的每条输入边减少} r(v) \text{延时，同�
 <p><strong>理解功能等价的核心：</strong><br />
 2-slow 电路在偶数周期（0, 2, 4...）计算出的结果，和原始电路在（0, 1, 2...）周期计算出的结果<strong>完全一模一样</strong>。<br />
 这就好比一部原本以 1 倍速播放的电影，我们把它每一帧画面之间插入了一帧黑屏，以 2 倍的帧率播放（时钟加快）。你看到的故事内容（功能）完全没变，只是原本紧凑的数据被<strong>“稀释”</strong>了。</p>
-<h3 id="24-32">2.4 进阶：被浪费的奇数周期怎么办？（课件第 32 页的终极大招）<a class="headerlink" href="#24-32" title="Permanent link">&para;</a></h3>
+<h3 id="24-进阶被浪费的奇数周期怎么办课件第-32-页的终极大招">2.4 进阶：被浪费的奇数周期怎么办？（课件第 32 页的终极大招）<a class="headerlink" href="#24-进阶被浪费的奇数周期怎么办课件第-32-页的终极大招" title="Permanent link">&para;</a></h3>
 <p>你会发现一个问题：2-slow 虽然让时钟频率翻倍了（关键路径从 2 降到 1），<strong>但由于我们要塞入空操作</strong>（0），我们实际处理数据的<strong>吞吐量并没有提高</strong>。甚至硬件有 50% 的时间在处理垃圾数据。</p>
 <p><strong>这不就成了“为了主频好看而自欺欺人”吗？</strong></p>
 <p>并不是——“可交替进行奇偶两组独立的迭代，则硬件可以完全利用”。</p>
@@ -13568,14 +13568,14 @@ r(v) &lt; 0 &amp; \text{节点的每条输入边减少} r(v) \text{延时，同�
 <li>用一套硬件，同时全速跑了两路甚至多路算法（如果是 <span class="arithmatex">\(k\)</span>-slow，就能同时跑 <span class="arithmatex">\(k\)</span> 路独立数据）。</li>
 </ol>
 <p>这就是为什么在课件第 36~39 页，针对 100 阶那么可怕的格型滤波器，只要用 2-slow + 割集重定时，就能把庞大的关键路径从 <span class="arithmatex">\(101T_A+2T_M\)</span> 直接拍碎到 <span class="arithmatex">\(6 u.t.\)</span>（当然，如果我们只处理一个数据流，关键路径仍等效于<span class="arithmatex">\(12 u.t.\)</span>，<strong>因为输入采样周期翻倍，相当于时间被拉伸了</strong>）。当然，即便是这样，<strong>性能提升也是巨大的</strong>（从 100 多降到 12）。</p>
-<h3 id="25">2.5 方法论<a class="headerlink" href="#25" title="Permanent link">&para;</a></h3>
+<h3 id="25-方法论">2.5 方法论<a class="headerlink" href="#25-方法论" title="Permanent link">&para;</a></h3>
 <p><strong>总结一下 <span class="arithmatex">\(k\)</span>-slow 的方法论：</strong></p>
 <ol>
 <li><span class="arithmatex">\(k\)</span> 倍降速：把电路中所有的 D 替换成 kD，强行增加环路中的寄存器数量，为<strong>后续重定时提供足够的“子弹”</strong>。</li>
 <li><strong>割集重定时</strong>：在 <span class="arithmatex">\(k\)</span>-slow 变换后的电路上，使用<strong>割集重定时技术</strong>，合理调整寄存器位置，切断长路径，<strong>降低关键路径延迟</strong>。</li>
 <li><strong>性能评估</strong>：如果仍然只输入一串数据流，即采样周期变为<span class="arithmatex">\(k\)</span>倍，则<strong>等效关键路径会在割集重定时后的关键路径长度基础上拉伸<span class="arithmatex">\(k\)</span>倍</strong>。为了更高效地利用硬件，<strong>可以采用多路数据复用（Interleaving）</strong>，在不同周期处理不同数据流，达到<strong>同时处理多路数据</strong>的效果。</li>
 </ol>
-<h3 id="26">2.6 效果<a class="headerlink" href="#26" title="Permanent link">&para;</a></h3>
+<h3 id="26-效果">2.6 效果<a class="headerlink" href="#26-效果" title="Permanent link">&para;</a></h3>
 <p><img alt="alt text" src="assets/image-3.webp" /></p>
 
 

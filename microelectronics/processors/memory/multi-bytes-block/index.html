@@ -89,7 +89,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#1" class="md-skip">
+        <a href="#1-读操作我只要一杯水你却给我端来一整锅" class="md-skip">
           跳转至
         </a>
       
@@ -13292,7 +13292,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1" class="md-nav__link">
+  <a href="#1-读操作我只要一杯水你却给我端来一整锅" class="md-nav__link">
     <span class="md-ellipsis">
       
         1. 读操作：我只要一杯水，你却给我端来一整锅？
@@ -13303,7 +13303,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-read-modify-write" class="md-nav__link">
+  <a href="#2-写操作这才是真正的大坑-read-modify-write" class="md-nav__link">
     <span class="md-ellipsis">
       
         2. 写操作：这才是真正的“大坑” (Read-Modify-Write)
@@ -13332,7 +13332,7 @@
 
   <h1>Index</h1>
 
-<h3 id="1">1. 读操作：我只要一杯水，你却给我端来一整锅？<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
+<h3 id="1-读操作我只要一杯水你却给我端来一整锅">1. 读操作：我只要一杯水，你却给我端来一整锅？<a class="headerlink" href="#1-读操作我只要一杯水你却给我端来一整锅" title="Permanent link">&para;</a></h3>
 <p>假设一个 Cache Block 是 16 个字节（4 个 Word）。CPU 执行了一条指令：<code>LDR R1, [地址]</code>，只想读其中的第 2 个 Word。</p>
 <ul>
 <li><strong>如果 Hit（命中）</strong>：<br />
@@ -13343,7 +13343,7 @@
 <em>（顺带一提，PPT 第 12 页提到的 Critical-word-first 优化，就是主存先把 CPU 急需的那个 Word 传过来让 CPU 先跑，剩下 3 个 Word 随后再悄悄补齐。）</em></li>
 </ul>
 <hr />
-<h3 id="2-read-modify-write">2. 写操作：这才是真正的“大坑” (Read-Modify-Write)<a class="headerlink" href="#2-read-modify-write" title="Permanent link">&para;</a></h3>
+<h3 id="2-写操作这才是真正的大坑-read-modify-write">2. 写操作：这才是真正的“大坑” (Read-Modify-Write)<a class="headerlink" href="#2-写操作这才是真正的大坑-read-modify-write" title="Permanent link">&para;</a></h3>
 <p>读操作大不了就是浪费点取出来的数据，但写操作如果不小心，就会<strong>破坏数据</strong>。假设 CPU 执行 <code>STR R1, [地址]</code>，要把寄存器里的一个新 Word 写入 Cache，但只改这个 Block 里的第 2 个 Word。</p>
 <ul>
 <li>

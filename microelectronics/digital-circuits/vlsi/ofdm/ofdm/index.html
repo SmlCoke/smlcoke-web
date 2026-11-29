@@ -89,7 +89,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#ofdm" class="md-skip">
+        <a href="#设定我们的微型-ofdm-系统参数" class="md-skip">
           跳转至
         </a>
       
@@ -13294,7 +13294,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#ofdm" class="md-nav__link">
+  <a href="#设定我们的微型-ofdm-系统参数" class="md-nav__link">
     <span class="md-ellipsis">
       
         设定我们的微型 OFDM 系统参数：
@@ -13305,7 +13305,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#第一步串并转换与-星座映射-频域信号诞生" class="md-nav__link">
     <span class="md-ellipsis">
       
         第一步：串并转换与 星座映射 (频域信号诞生)
@@ -13316,7 +13316,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#ifft" class="md-nav__link">
+  <a href="#第二步核心魔法-ifft-变换-从频域变回时域" class="md-nav__link">
     <span class="md-ellipsis">
       
         第二步：核心魔法 —— IFFT 变换 (从频域变回时域)
@@ -13327,7 +13327,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#cp" class="md-nav__link">
+  <a href="#第三步插入循环前缀-cp-对抗多径的免死金牌" class="md-nav__link">
     <span class="md-ellipsis">
       
         第三步：插入循环前缀 (CP) (对抗多径的免死金牌)
@@ -13338,7 +13338,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#dac" class="md-nav__link">
+  <a href="#第四步并串转换与数模转换-dac-发射" class="md-nav__link">
     <span class="md-ellipsis">
       
         第四步：并串转换与数模转换 (DAC) 发射
@@ -13349,7 +13349,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#宏观复盘接收端如何逆向解调" class="md-nav__link">
     <span class="md-ellipsis">
       
         宏观复盘（接收端如何逆向解调？）
@@ -13378,7 +13378,7 @@
 
   <h1>Index</h1>
 
-<h3 id="ofdm">设定我们的微型 OFDM 系统参数：<a class="headerlink" href="#ofdm" title="Permanent link">&para;</a></h3>
+<h3 id="设定我们的微型-ofdm-系统参数">设定我们的微型 OFDM 系统参数：<a class="headerlink" href="#设定我们的微型-ofdm-系统参数" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>子载波数量 (<span class="arithmatex">\(N\)</span>)：</strong> 4 个（编号为 <span class="arithmatex">\(k = 0, 1, 2, 3\)</span>）</li>
 <li><strong>调制方式：</strong> QPSK（每个子载波携带 2 个比特）</li>
@@ -13386,7 +13386,7 @@
 <li><strong>你要发送的数据：</strong> 一串 8 比特的数据流 <code>11 01 00 10</code></li>
 </ul>
 <hr />
-<h3 id="_1">第一步：串并转换与 星座映射 (频域信号诞生)<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<h3 id="第一步串并转换与-星座映射-频域信号诞生">第一步：串并转换与 星座映射 (频域信号诞生)<a class="headerlink" href="#第一步串并转换与-星座映射-频域信号诞生" title="Permanent link">&para;</a></h3>
 <p>既然有 4 个子载波，且采用 QPSK（每路吞吐 2 bit），我们就把高速串行的 8 个比特，像发扑克牌一样分发给 4 个子信道。</p>
 <p><strong>1. 分发数据（串并转换）：</strong><br />
 *   子载波 0：拿到 <code>11</code><br />
@@ -13403,7 +13403,7 @@
 </ul>
 <p><strong>【物理意义】：</strong> 此时的 <span class="arithmatex">\(X[0]\)</span> 到 <span class="arithmatex">\(X[3]\)</span> 是<strong>频域信号</strong>。它告诉系统：“0号频率的余弦波振幅为1，正弦波振幅为1；1号频率的余弦波振幅为-1，正弦波振幅为1……”</p>
 <hr />
-<h3 id="ifft">第二步：核心魔法 —— IFFT 变换 (从频域变回时域)<a class="headerlink" href="#ifft" title="Permanent link">&para;</a></h3>
+<h3 id="第二步核心魔法-ifft-变换-从频域变回时域">第二步：核心魔法 —— IFFT 变换 (从频域变回时域)<a class="headerlink" href="#第二步核心魔法-ifft-变换-从频域变回时域" title="Permanent link">&para;</a></h3>
 <p>工程上，我们绝对不会用 4 个真实的振荡器去生成波形，而是把这 4 个复数直接扔进 DSP 芯片做 <strong>4点离散傅里叶反变换 (IFFT)</strong>。</p>
 <p>IFFT 的数学公式为：<br />
 $<span class="arithmatex">\(x[n] = \frac{1}{4} \sum_{k=0}^{3} X[k] \cdot e^{j \frac{2\pi}{4} n k}\)</span>$<br />
@@ -13436,7 +13436,7 @@ $<span class="arithmatex">\(x[n] = \frac{1}{4} \sum_{k=0}^{3} X[k] \cdot e^{j \f
 时域序列 <span class="arithmatex">\(x[n] = [\mathbf{0}, \quad \mathbf{-0.5+0.5j}, \quad \mathbf{0}, \quad \mathbf{2.5+1.5j}]\)</span></p>
 <p><em>(微电子硬件注：这里的复数怎么发射？实部对应 I 路电压，虚部对应 Q 路电压，送到正交调制器去控制真正的射频高频载波。)</em></p>
 <hr />
-<h3 id="cp">第三步：插入循环前缀 (CP) (对抗多径的免死金牌)<a class="headerlink" href="#cp" title="Permanent link">&para;</a></h3>
+<h3 id="第三步插入循环前缀-cp-对抗多径的免死金牌">第三步：插入循环前缀 (CP) (对抗多径的免死金牌)<a class="headerlink" href="#第三步插入循环前缀-cp-对抗多径的免死金牌" title="Permanent link">&para;</a></h3>
 <p>现在我们有了 4 个时域采样点组成的一个 OFDM 符号。<br />
 为了防止在空中飞行时撞到高楼产生多径干扰（ISI），我们需要加 CP。</p>
 <p>我们设定 CP 长度为 1（即复制最后 1 个采样点）。<br />
@@ -13445,12 +13445,12 @@ $<span class="arithmatex">\(x[n] = \frac{1}{4} \sum_{k=0}^{3} X[k] \cdot e^{j \f
     加上 CP 后的序列：<span class="arithmatex">\([\mathbf{2.5+1.5j}, \quad 0, \quad -0.5+0.5j, \quad 0, \quad \mathbf{2.5+1.5j}]\)</span></p>
 <p><strong>【物理意义】：</strong> 这个总长为 5 个点的序列，就是实际上要发往天线的数据！就算第一个点 <span class="arithmatex">\(2.5+1.5j\)</span> 被前面一个符号的多径尾巴污染了也没关系，因为接收端只会截取后面的 4 个点做 FFT 解调，被污染的 CP 直接扔进垃圾桶。</p>
 <hr />
-<h3 id="dac">第四步：并串转换与数模转换 (DAC) 发射<a class="headerlink" href="#dac" title="Permanent link">&para;</a></h3>
+<h3 id="第四步并串转换与数模转换-dac-发射">第四步：并串转换与数模转换 (DAC) 发射<a class="headerlink" href="#第四步并串转换与数模转换-dac-发射" title="Permanent link">&para;</a></h3>
 <p>这 5 个离散的采样点经过<strong>并串转换</strong>，变成一排整齐的队伍，以极快的时钟频率送入 DAC（数模转换器）。<br />
 *   DAC 会把这些离散的数字点连成连续的模拟电压波形。<br />
 *   基带模拟波形再经过混频器（乘以上百兆赫兹的射频载波 <span class="arithmatex">\(e^{j2\pi f_c t}\)</span>），被天线化作电磁波发射出去！</p>
 <hr />
-<h3 id="_2">宏观复盘（接收端如何逆向解调？）<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<h3 id="宏观复盘接收端如何逆向解调">宏观复盘（接收端如何逆向解调？）<a class="headerlink" href="#宏观复盘接收端如何逆向解调" title="Permanent link">&para;</a></h3>
 <p>想象一下电磁波飞到了你的手机天线：<br />
 1.  <strong>同步与去 CP：</strong> 手机识别出这一组数据，<strong>扔掉</strong>最前面的第 1 个点（CP），留下精确的 4 个点 <span class="arithmatex">\([0, \quad -0.5+0.5j, \quad 0, \quad 2.5+1.5j]\)</span>。<br />
 2.  <strong>FFT 变换：</strong> 手机里的 DSP 芯片对这 4 个点做 <strong>FFT（快速傅里叶变换）</strong>。就像是一台魔法榨汁机逆转了物理时间，这 4 个混合的时域点瞬间又变成了：<br />

@@ -89,7 +89,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#part-2" class="md-skip">
+        <a href="#第四章处理器架构与流水线设计-part-2" class="md-skip">
           跳转至
         </a>
       
@@ -13304,7 +13304,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#71-isa-isa-and-exception" class="md-nav__link">
+  <a href="#71-isa-与异常-isa-and-exception" class="md-nav__link">
     <span class="md-ellipsis">
       
         7.1 ISA 与异常 (ISA and Exception)
@@ -13315,7 +13315,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#72-handling-exceptions" class="md-nav__link">
+  <a href="#72-异常中断的处理机制-handling-exceptions" class="md-nav__link">
     <span class="md-ellipsis">
       
         7.2 异常/中断的处理机制 (Handling Exceptions)
@@ -13326,7 +13326,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#73-exception-in-pipeline" class="md-nav__link">
+  <a href="#73-流水线中的异常处理硬件实现-exception-in-pipeline" class="md-nav__link">
     <span class="md-ellipsis">
       
         7.3 流水线中的异常处理硬件实现 (Exception in Pipeline)
@@ -13342,7 +13342,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#viii-instruction-level-parallelism-ilp" class="md-nav__link">
+  <a href="#viii-指令级并行-instruction-level-parallelism-ilp" class="md-nav__link">
     <span class="md-ellipsis">
       
         VIII. 指令级并行 (Instruction-Level Parallelism, ILP)
@@ -13354,7 +13354,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#81-multiple-issue" class="md-nav__link">
+  <a href="#81-多发射技术-multiple-issue" class="md-nav__link">
     <span class="md-ellipsis">
       
         8.1 多发射技术 (Multiple Issue)
@@ -13365,7 +13365,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#82-risc-v-risc-v-static-dual-issue" class="md-nav__link">
+  <a href="#82-risc-v-静态双发射架构设计-risc-v-static-dual-issue" class="md-nav__link">
     <span class="md-ellipsis">
       
         8.2 RISC-V 静态双发射架构设计 (RISC-V Static Dual Issue)
@@ -13376,7 +13376,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#83-loop-unrolling" class="md-nav__link">
+  <a href="#83-循环展开-loop-unrolling-优化" class="md-nav__link">
     <span class="md-ellipsis">
       
         8.3 循环展开 (Loop Unrolling) 优化
@@ -13387,7 +13387,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#84-dynamic-multiple-issue" class="md-nav__link">
+  <a href="#84-动态多发射-dynamic-multiple-issue" class="md-nav__link">
     <span class="md-ellipsis">
       
         8.4 动态多发射 (Dynamic Multiple Issue)
@@ -13398,7 +13398,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#85" class="md-nav__link">
+  <a href="#85-指令级并行与功耗效率" class="md-nav__link">
     <span class="md-ellipsis">
       
         8.5 指令级并行与功耗效率
@@ -13414,7 +13414,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#ix" class="md-nav__link">
+  <a href="#ix-流水线设计的谬误与陷阱" class="md-nav__link">
     <span class="md-ellipsis">
       
         IX. 流水线设计的谬误与陷阱
@@ -13426,7 +13426,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#91" class="md-nav__link">
+  <a href="#91-常见谬误" class="md-nav__link">
     <span class="md-ellipsis">
       
         9.1 常见谬误
@@ -13437,7 +13437,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#92" class="md-nav__link">
+  <a href="#92-常见工程陷阱" class="md-nav__link">
     <span class="md-ellipsis">
       
         9.2 常见工程陷阱
@@ -13453,7 +13453,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#x" class="md-nav__link">
+  <a href="#x-本章总结" class="md-nav__link">
     <span class="md-ellipsis">
       
         X. 本章总结
@@ -13480,7 +13480,7 @@
 
 
 
-<h1 id="part-2">第四章：处理器架构与流水线设计 (Part 2)<a class="headerlink" href="#part-2" title="Permanent link">&para;</a></h1>
+<h1 id="第四章处理器架构与流水线设计-part-2">第四章：处理器架构与流水线设计 (Part 2)<a class="headerlink" href="#第四章处理器架构与流水线设计-part-2" title="Permanent link">&para;</a></h1>
 <h2 id="vii-exceptions-and-interrupts">VII. Exceptions and Interrupts<a class="headerlink" href="#vii-exceptions-and-interrupts" title="Permanent link">&para;</a></h2>
 <p>"Unexpected" events requiring change in flow of control. Different ISAs use the terms differently.</p>
 <p>最典型的有两种：</p>
@@ -13488,7 +13488,7 @@
 <li>Exception/Trap: 发生在 CPU 内部的事件，如除零错误、MEM 比特翻转等。</li>
 <li>Interrupt: 发生在外部设备，例如键盘输入、网络数据到达等。</li>
 </ol>
-<h3 id="71-isa-isa-and-exception">7.1 ISA 与异常 (ISA and Exception)<a class="headerlink" href="#71-isa-isa-and-exception" title="Permanent link">&para;</a></h3>
+<h3 id="71-isa-与异常-isa-and-exception">7.1 ISA 与异常 (ISA and Exception)<a class="headerlink" href="#71-isa-与异常-isa-and-exception" title="Permanent link">&para;</a></h3>
 <p>不同的高级语言对异常（如算术溢出）的处理方式不同：</p>
 <p><strong>(1) 忽略溢出的语言（如 C 语言）</strong>：RISC-V 默认的 <code>add</code>, <code>addi</code>, <code>sub</code> 等指令<strong>不会</strong>因为溢出而产生异常。<br />
 <strong>(2) 抛出异常的语言（如 Ada, Fortran）</strong>：如果需要检测溢出，RISC-V 并不提供专用的带溢出检测的加法指令，而是通过<strong>额外的分支指令（Branch）</strong>由软件来实现检测。</p>
@@ -13499,7 +13499,7 @@
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>slt t4, t0, t1  # t4 = (t1+t2&lt;t1)
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>bne t3, t4, overflow  # 如果 t2&lt;0 且 t1+t2&gt;=t1，或 t2&gt;=0 且 t1+t2&lt;t1，则发生溢出
 </span></code></pre></div>
-<h3 id="72-handling-exceptions">7.2 异常/中断的处理机制 (Handling Exceptions)<a class="headerlink" href="#72-handling-exceptions" title="Permanent link">&para;</a></h3>
+<h3 id="72-异常中断的处理机制-handling-exceptions">7.2 异常/中断的处理机制 (Handling Exceptions)<a class="headerlink" href="#72-异常中断的处理机制-handling-exceptions" title="Permanent link">&para;</a></h3>
 <p>为了让操作系统（OS）能够接管并处理异常，硬件必须自动完成以下操作：</p>
 <p><strong>(1) 保存现场</strong>：</p>
 <ul>
@@ -13517,7 +13517,7 @@
 (2) <strong>如果是可恢复的 (Restartable)</strong>：处理完毕后，利用 SEPC 寄存器的值返回原程序，重新取指（Refetch）并从头执行该指令。<br />
 (3) <strong>如果是不可恢复的 (Otherwise)</strong>：终止程序，并利用 SEPC 和 SCAUSE 报告错误（如常见的段错误 Segfault）。</p>
 </div>
-<h3 id="73-exception-in-pipeline">7.3 流水线中的异常处理硬件实现 (Exception in Pipeline)<a class="headerlink" href="#73-exception-in-pipeline" title="Permanent link">&para;</a></h3>
+<h3 id="73-流水线中的异常处理硬件实现-exception-in-pipeline">7.3 流水线中的异常处理硬件实现 (Exception in Pipeline)<a class="headerlink" href="#73-流水线中的异常处理硬件实现-exception-in-pipeline" title="Permanent link">&para;</a></h3>
 <p>假设在 EX 阶段的 <code>add</code> 指令发生了异常：</p>
 <ol>
 <li><strong>硬件冲刷 (Flush)</strong>：硬件会发出 <code>IF.Flush</code>, <code>ID.Flush</code>, <code>EX.Flush</code> 信号，将该指令以及正在 IF、ID 阶段跟随它的后续指令全部清空，替换为气泡（Bubble / nop）。同时将<strong>异常指令的 PC 值保存到 SEPC 寄存器中</strong>，将<strong>异常原因保存到 SCAUSE 寄存器中</strong>。</li>
@@ -13525,19 +13525,19 @@
 <li>之前已经进入 MEM 和 WB 阶段的指令（处于故障指令之前的指令）允许正常执行完毕，保证机器状态的精确性（Precise Exception）。</li>
 </ol>
 <p><img alt="" src="assets/image-42.webp" /></p>
-<h2 id="viii-instruction-level-parallelism-ilp">VIII. 指令级并行 (Instruction-Level Parallelism, ILP)<a class="headerlink" href="#viii-instruction-level-parallelism-ilp" title="Permanent link">&para;</a></h2>
+<h2 id="viii-指令级并行-instruction-level-parallelism-ilp">VIII. 指令级并行 (Instruction-Level Parallelism, ILP)<a class="headerlink" href="#viii-指令级并行-instruction-level-parallelism-ilp" title="Permanent link">&para;</a></h2>
 <p>为了进一步提升 CPU 性能（降低 CPI），必须挖掘指令级并行。</p>
 <ul>
 <li><strong>时间并行 (Temporal Parallelism)</strong>：<strong>加深流水线</strong>（Deeper pipeline）。每级流水线的工作量变少，时钟频率（Clock rate）可以更高。但<strong>代价</strong>是：<strong>控制冒险和异常带来的冲刷惩罚</strong>（Penalty）变得更大。</li>
 <li><strong>空间并行 (Spatial Parallelism)</strong>：增加多个功能单元（Multiple function units），例如设计多个 ALU。</li>
 </ul>
-<h3 id="81-multiple-issue">8.1 多发射技术 (Multiple Issue)<a class="headerlink" href="#81-multiple-issue" title="Permanent link">&para;</a></h3>
+<h3 id="81-多发射技术-multiple-issue">8.1 多发射技术 (Multiple Issue)<a class="headerlink" href="#81-多发射技术-multiple-issue" title="Permanent link">&para;</a></h3>
 <p>结合空间与时间并行，允许在<strong>同一个时钟周期内启动多条指令</strong>。<strong>此时 CPI &lt; 1</strong>，因此通常使用 <strong>IPC (Instructions Per Cycle)</strong> 来衡量性能。多发射面临严重的数据依赖挑战，主要分为两派：</p>
 <ol>
 <li><strong>静态多发射 (Static multiple issue)</strong>：依赖<strong>编译器 (Compiler)</strong>。编译器负责检测冒险，并将没有依赖关系的指令打包在一起（Issue packet）。这种架构常被称为 <strong>VLIW (Very Long Instruction Word，超长指令字)</strong>。</li>
 <li><strong>动态多发射 (Dynamic multiple issue)</strong>：依赖 <strong>CPU 硬件 (HW)</strong>。CPU 在运行时动态检查指令流，决定每个周期发射哪些指令。硬件利用<strong>乱序执行</strong>（Out-of-Order）、<strong>重命名</strong>等高级技术在运行时<strong>解决冒险</strong>（超标量 Superscalar 架构通常用此方法）。</li>
 </ol>
-<h3 id="82-risc-v-risc-v-static-dual-issue">8.2 RISC-V 静态双发射架构设计 (RISC-V Static Dual Issue)<a class="headerlink" href="#82-risc-v-risc-v-static-dual-issue" title="Permanent link">&para;</a></h3>
+<h3 id="82-risc-v-静态双发射架构设计-risc-v-static-dual-issue">8.2 RISC-V 静态双发射架构设计 (RISC-V Static Dual Issue)<a class="headerlink" href="#82-risc-v-静态双发射架构设计-risc-v-static-dual-issue" title="Permanent link">&para;</a></h3>
 <h4 id="821-architecture">8.2.1 Architecture<a class="headerlink" href="#821-architecture" title="Permanent link">&para;</a></h4>
 <p>以一种简单的 VLIW 思想实现的 RISC-V 双发射为例，该双发射为<strong>一条 <code>ALU/Branch</code> 指令和一条<code>Load/Store</code> 指令的组合</strong>。流水线架构图：</p>
 <p><img alt="" src="assets/image-43.webp" /></p>
@@ -13609,9 +13609,9 @@
 </tr>
 </tbody>
 </table>
-<h3 id="83-loop-unrolling">8.3 循环展开 (Loop Unrolling) 优化<a class="headerlink" href="#83-loop-unrolling" title="Permanent link">&para;</a></h3>
+<h3 id="83-循环展开-loop-unrolling-优化">8.3 循环展开 (Loop Unrolling) 优化<a class="headerlink" href="#83-循环展开-loop-unrolling-优化" title="Permanent link">&para;</a></h3>
 <p>循环展开是挖掘ILP的核心编译器优化手段，核心思想是<strong>复制循环体，减少循环控制指令的开销，暴露更多可并行的指令</strong>，配合多发射技术进一步提升IPC。</p>
-<h4 id="831">8.3.1 单发射架构下的循环展开<a class="headerlink" href="#831" title="Permanent link">&para;</a></h4>
+<h4 id="831-单发射架构下的循环展开">8.3.1 单发射架构下的循环展开<a class="headerlink" href="#831-单发射架构下的循环展开" title="Permanent link">&para;</a></h4>
 <p>以上述循环代码为例，4次循环展开后的基础代码如下：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Loop:
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>ld    x28, 0(x20)
@@ -13633,7 +13633,7 @@
 <li>优化收益：原本1次循环需要1条<code>addi</code>+1条<code>blt</code>，4次循环展开后，<strong>循环控制指令的开销</strong>降低为原来的1/4。</li>
 <li>代价：<strong>需要占用更多的通用寄存器</strong>（x28~x31），同时代码体积增大。</li>
 </ul>
-<h4 id="832">8.3.2 循环展开+流水线调度<a class="headerlink" href="#832" title="Permanent link">&para;</a></h4>
+<h4 id="832-循环展开流水线调度">8.3.2 循环展开+流水线调度<a class="headerlink" href="#832-循环展开流水线调度" title="Permanent link">&para;</a></h4>
 <p>在循环展开的基础上，编译器可<strong>通过指令重排，规避Load-use等数据冒险</strong>，进一步消除流水线气泡。优化后的指令序列如下：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Loop:
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>ld    x28, 0(x20)
@@ -13652,7 +13652,7 @@
 </span><span id="__span-4-15"><a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>blt   x22, x20, Loop
 </span></code></pre></div>
 <p>核心优化逻辑：将<strong>所有Load指令提前</strong>，利用<strong>Load的延迟间隙</strong>完成其他指令的执行，彻底消除Load-use冒险带来的流水线停顿。</p>
-<h4 id="833">8.3.3 多发射+循环展开的联合优化<a class="headerlink" href="#833" title="Permanent link">&para;</a></h4>
+<h4 id="833-多发射循环展开的联合优化">8.3.3 多发射+循环展开的联合优化<a class="headerlink" href="#833-多发射循环展开的联合优化" title="Permanent link">&para;</a></h4>
 <p>将静态双发射与4次循环展开结合，最终调度结果如下：</p>
 <table>
 <thead>
@@ -13720,15 +13720,15 @@
 </ul>
 <p><img alt="" src="assets/image-44.webp" /></p>
 <hr />
-<h3 id="84-dynamic-multiple-issue">8.4 动态多发射 (Dynamic Multiple Issue)<a class="headerlink" href="#84-dynamic-multiple-issue" title="Permanent link">&para;</a></h3>
-<h4 id="841">8.4.1 超标量处理器基础<a class="headerlink" href="#841" title="Permanent link">&para;</a></h4>
+<h3 id="84-动态多发射-dynamic-multiple-issue">8.4 动态多发射 (Dynamic Multiple Issue)<a class="headerlink" href="#84-动态多发射-dynamic-multiple-issue" title="Permanent link">&para;</a></h3>
+<h4 id="841-超标量处理器基础">8.4.1 超标量处理器基础<a class="headerlink" href="#841-超标量处理器基础" title="Permanent link">&para;</a></h4>
 <p>动态多发射架构也被称为<strong>超标量（Superscalar）处理器</strong>，核心特征是：</p>
 <ul>
 <li>由CPU硬件在运行时<strong>动态决定每个周期发射0、1、2条</strong>甚至更多指令，自动规避结构冒险和数据冒险。</li>
 <li>无需编译器提前做指令打包和调度，编译器的指令重排仅起辅助优化作用。</li>
 <li>由硬件保证代码语义的正确性，支持<strong>按序发射（In-order issue）</strong> 或<strong>乱序发射</strong>。</li>
 </ul>
-<h4 id="842-out-of-order-ooo">8.4.2 动态流水线调度与乱序执行 (Out-of-Order, OOO)<a class="headerlink" href="#842-out-of-order-ooo" title="Permanent link">&para;</a></h4>
+<h4 id="842-动态流水线调度与乱序执行-out-of-order-ooo">8.4.2 动态流水线调度与乱序执行 (Out-of-Order, OOO)<a class="headerlink" href="#842-动态流水线调度与乱序执行-out-of-order-ooo" title="Permanent link">&para;</a></h4>
 <p>动态调度的核心能力是<strong>允许CPU乱序执行指令，以规避流水线停顿，但最终按序提交结果到寄存器</strong>，保证程序执行的语义正确性。</p>
 <p><strong>示例</strong>：如下指令序列中，<code>add</code>指令依赖<code>ld</code>的结果，会产生Load-use停顿，但<code>sub</code>和<code>andi</code>指令与前后指令无依赖，可在<code>ld</code>的延迟间隙提前执行：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>ld    x31, 0(x21)   -&gt;  ld    x31, 0(x21)
@@ -13737,7 +13737,7 @@
 </span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>andi  x5, x23, 20   -&gt;  andi  x5, x23, 20
 </span></code></pre></div>
 <p>执行逻辑：CPU可在等待<code>ld</code>从内存读取数据的同时，先完成<code>sub</code>指令的执行，充分利用流水线资源，消除无效停顿。</p>
-<h4 id="843-cpu">8.4.3 动态调度CPU的核心结构<a class="headerlink" href="#843-cpu" title="Permanent link">&para;</a></h4>
+<h4 id="843-动态调度cpu的核心结构">8.4.3 动态调度CPU的核心结构<a class="headerlink" href="#843-动态调度cpu的核心结构" title="Permanent link">&para;</a></h4>
 <p>动态调度CPU的核心流水线结构分为三大阶段，严格遵循「<strong>按序取指发射、乱序执行、按序提交</strong>」的核心原则：</p>
 <p><img alt="" src="assets/image-45.webp" /></p>
 <ol>
@@ -13761,7 +13761,7 @@
 </ul>
 </li>
 </ol>
-<h4 id="844">8.4.4 动态调度的核心优势<a class="headerlink" href="#844" title="Permanent link">&para;</a></h4>
+<h4 id="844-动态调度的核心优势">8.4.4 动态调度的核心优势<a class="headerlink" href="#844-动态调度的核心优势" title="Permanent link">&para;</a></h4>
 <p>相比于编译器主导的静态调度，硬件动态调度的核心价值在于：</p>
 <ol>
 <li>可<strong>处理运行时才能确定的停顿</strong>，例如 <strong>Cache 缺失带来的访存延迟</strong>，这类停顿编译器无法提前预测。</li>
@@ -13769,15 +13769,15 @@
 <li><strong>兼容同一ISA的不同硬件实现</strong>，无需针对不同流水线深度、指令延迟重新编译代码，保证了二进制代码的兼容性。</li>
 </ol>
 <hr />
-<h3 id="85">8.5 指令级并行与功耗效率<a class="headerlink" href="#85" title="Permanent link">&para;</a></h3>
+<h3 id="85-指令级并行与功耗效率">8.5 指令级并行与功耗效率<a class="headerlink" href="#85-指令级并行与功耗效率" title="Permanent link">&para;</a></h3>
 <p>指令级并行的挖掘会带来显著的硬件复杂度提升，而复杂度的上升直接导致功耗的增长：</p>
 <ul>
 <li>动态调度、分支预测、乱序执行等高级ILP技术，需要大量的硬件缓存、比较电路和广播总线，带来了极高的静态和动态功耗。</li>
 <li>当硬件复杂度和功耗上升到一定阈值后，「<strong>多个简单的顺序执行核心</strong>」相比「单个复杂的超标量乱序核心」，往往能获得更好的能效比。</li>
 </ul>
 <hr />
-<h2 id="ix">IX. 流水线设计的谬误与陷阱<a class="headerlink" href="#ix" title="Permanent link">&para;</a></h2>
-<h3 id="91">9.1 常见谬误<a class="headerlink" href="#91" title="Permanent link">&para;</a></h3>
+<h2 id="ix-流水线设计的谬误与陷阱">IX. 流水线设计的谬误与陷阱<a class="headerlink" href="#ix-流水线设计的谬误与陷阱" title="Permanent link">&para;</a></h2>
+<h3 id="91-常见谬误">9.1 常见谬误<a class="headerlink" href="#91-常见谬误" title="Permanent link">&para;</a></h3>
 <ol>
 <li><strong>「流水线设计很简单」</strong><ul>
 <li>流水线的基础原理易于理解，但工程实现的难点在于细节：包括<strong>数据冒险的精准检测</strong>、转发逻辑的设计、精确异常的实现、<strong>多发射</strong>下的冒险规避等，都需要极复杂的硬件设计。</li>
@@ -13788,14 +13788,14 @@
 </ul>
 </li>
 </ol>
-<h3 id="92">9.2 常见工程陷阱<a class="headerlink" href="#92" title="Permanent link">&para;</a></h3>
+<h3 id="92-常见工程陷阱">9.2 常见工程陷阱<a class="headerlink" href="#92-常见工程陷阱" title="Permanent link">&para;</a></h3>
 <p>糟糕的ISA设计会大幅增加流水线实现的难度：</p>
 <ul>
 <li>复杂指令集（如VAX、IA-32）：变长指令、复杂寻址模式、指令带寄存器更新副作用等特性，会给流水线的译码、发射、冒险检测带来极大的开销，IA-32架构最终采用「宏指令转微操作（micro-op）」的方案来适配流水线设计。</li>
 <li>延迟分支：在深度流水线架构中，延迟槽的数量会随流水线深度增加，给编译器和硬件设计都带来额外负担。</li>
 </ul>
 <hr />
-<h2 id="x">X. 本章总结<a class="headerlink" href="#x" title="Permanent link">&para;</a></h2>
+<h2 id="x-本章总结">X. 本章总结<a class="headerlink" href="#x-本章总结" title="Permanent link">&para;</a></h2>
 <ol>
 <li>指令集架构（ISA）与处理器的数据通路、控制逻辑设计相互影响、相互制约。</li>
 <li>流水线技术通过时间并行提升指令吞吐量，让多个指令在同一时钟周期内处于不同的执行阶段，但<strong>单条指令的执行延迟并未降低</strong>。</li>

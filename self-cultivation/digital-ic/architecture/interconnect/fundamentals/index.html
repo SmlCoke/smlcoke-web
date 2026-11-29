@@ -13346,7 +13346,7 @@
 <h1 id="interconnect-fundamentals">Interconnect Fundamentals<a class="headerlink" href="#interconnect-fundamentals" title="Permanent link">&para;</a></h1>
 <h2 id="i-concepts">I. Concepts<a class="headerlink" href="#i-concepts" title="Permanent link">&para;</a></h2>
 <h3 id="11-flit">1.1 FLIT<a class="headerlink" href="#11-flit" title="Permanent link">&para;</a></h3>
-<h5 id="flit">FLIT 传输与普通传输<a class="headerlink" href="#flit" title="Permanent link">&para;</a></h5>
+<h5 id="flit-传输与普通传输">FLIT 传输与普通传输<a class="headerlink" href="#flit-传输与普通传输" title="Permanent link">&para;</a></h5>
 <p>FLIT 传输的核心，是将所有数据都打包进<strong>固定大小</strong>的“容器”里进行传输。</p>
 <p>在 PCIe 6.0 / CXL 3.0 中，一个 FLIT 的大小固定为 <strong>256 字节</strong>。可以把它想象成一列长度固定的“货运列车”，这趟列车<strong>必须满载出发</strong>，其标准编组大致如下：</p>
 <ul>
@@ -13357,7 +13357,7 @@
 </ul>
 <p>而“普通传输”指的是 PCIe 6.0 之前（Gen1-Gen5）采用的、基于<strong>可变长度数据包</strong>的传统模式。</p>
 <p>在这种模式下，数据以 TLP 为单位进行发送。TLP 的<strong>头部大小固定，但数据有效负载的长度是可变的</strong>。为了在物理链路上传输，每个 TLP 需要被额外的“帧定界符”（如 STP 和 END）包裹起来，并依赖 128b/130b 或 8b/10b 等编码方案来保证信号同步。整个结构是“包裹式”的，开销分散在每个数据包周围。</p>
-<h5 id="flit_1">FLIT 与传统传输的对比<a class="headerlink" href="#flit_1" title="Permanent link">&para;</a></h5>
+<h5 id="flit-与传统传输的对比">FLIT 与传统传输的对比<a class="headerlink" href="#flit-与传统传输的对比" title="Permanent link">&para;</a></h5>
 <table>
 <thead>
 <tr>
@@ -13399,7 +13399,7 @@
 </tr>
 </tbody>
 </table>
-<h5 id="flit_2">为什么需要 FLIT？<a class="headerlink" href="#flit_2" title="Permanent link">&para;</a></h5>
+<h5 id="为什么需要-flit">为什么需要 FLIT？<a class="headerlink" href="#为什么需要-flit" title="Permanent link">&para;</a></h5>
 <p>FLIT 传输的出现，根本上是为了应对 <strong>PAM4 信号调制</strong>带来的挑战。</p>
 <p>PCIe 6.0 为了达到 64 GT/s 的速率，从 NRZ 转向了 PAM4 信号。PAM4 的<strong>误码率（BER）远高于 NRZ</strong>（<span class="arithmatex">\(10^{-6}\)</span> 对 <span class="arithmatex">\(10^{-12}\)</span>）。<strong>传统“CRC 检错+重传”的方式效率太低</strong>，必须引入 <strong>FEC（前向纠错）</strong> 来主动纠错。而 FEC 算法<strong>只能在固定大小的数据块上高效工作</strong>。因此，将数据组织成固定大小的 FLIT，就成为了在高速率下保证数据完整性和传输效率的必然选择。本质上，FLIT 是用<strong>固定的结构开销和 FEC 计算</strong>，换取了<strong>确定性的延迟</strong>和<strong>在高速信号下可靠传输的能力</strong>。</p>
 <h3 id="12-nrz-pam4">1.2 NRZ &amp; PAM4<a class="headerlink" href="#12-nrz-pam4" title="Permanent link">&para;</a></h3>

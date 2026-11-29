@@ -85,7 +85,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#iii-endp-unit-microarchitecturethread" class="md-skip">
+        <a href="#一iii-endp-unit-microarchitectureµthread-最终落到什么硬件上执行" class="md-skip">
           跳转至
         </a>
       
@@ -13277,7 +13277,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-thread" class="md-nav__link">
+  <a href="#1-单个-µthread-怎么运行" class="md-nav__link">
     <span class="md-ellipsis">
       
         1. 单个 µthread 怎么运行？
@@ -13288,7 +13288,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-sub-core" class="md-nav__link">
+  <a href="#2-为什么要多个-sub-core" class="md-nav__link">
     <span class="md-ellipsis">
       
         2. 为什么要多个 sub-core？
@@ -13363,7 +13363,7 @@
 </span></code></pre></div>
 <p>III-E 到 III-H，实际上就是开始把这张图的下面半截填完整。</p>
 <hr />
-<h1 id="iii-endp-unit-microarchitecturethread">一、III-E：NDP Unit Microarchitecture——µthread 最终落到什么硬件上执行？<a class="headerlink" href="#iii-endp-unit-microarchitecturethread" title="Permanent link">&para;</a></h1>
+<h1 id="一iii-endp-unit-microarchitectureµthread-最终落到什么硬件上执行">一、III-E：NDP Unit Microarchitecture——µthread 最终落到什么硬件上执行？<a class="headerlink" href="#一iii-endp-unit-microarchitectureµthread-最终落到什么硬件上执行" title="Permanent link">&para;</a></h1>
 <p>前面 III-D 一直在讲：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>µthread
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>FGMT
@@ -13412,7 +13412,7 @@
 <p>另外每个 NDP Unit 配有 register file、instruction cache、128 KB 可在 scratchpad/L1D 间配置的存储，以及 I/D TLB。Low-Overhead_General-Purpose_Ne…</p>
 <p>注意这是论文实验采用的一个具体 configuration，不意味着 M²NDP 定义上必须恰好是 32 Unit × 4 Sub-core × 16 slot。</p>
 <hr />
-<h2 id="1-thread">1. 单个 µthread 怎么运行？<a class="headerlink" href="#1-thread" title="Permanent link">&para;</a></h2>
+<h2 id="1-单个-µthread-怎么运行">1. 单个 µthread 怎么运行？<a class="headerlink" href="#1-单个-µthread-怎么运行" title="Permanent link">&para;</a></h2>
 <p>假设：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>µthread 7
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>PC = kernel_body + 0x10
@@ -13452,7 +13452,7 @@
 </span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>shared execution units
 </span></code></pre></div>
 <hr />
-<h2 id="2-sub-core">2. 为什么要多个 sub-core？<a class="headerlink" href="#2-sub-core" title="Permanent link">&para;</a></h2>
+<h2 id="2-为什么要多个-sub-core">2. 为什么要多个 sub-core？<a class="headerlink" href="#2-为什么要多个-sub-core" title="Permanent link">&para;</a></h2>
 <p>论文的理由比较简单：</p>
 <blockquote>
 <p>与其设计一个很大的 monolithic core，不如分成多个较小 sub-core，使 dispatch 简化。</p>
@@ -13476,7 +13476,7 @@
 </span></code></pre></div>
 <p>那种 interleaving 的硬件原因。</p>
 <hr />
-<h1 id="scratchpad-memory">二、先把 Scratchpad Memory 彻底讲明白<a class="headerlink" href="#scratchpad-memory" title="Permanent link">&para;</a></h1>
+<h1 id="二先把-scratchpad-memory-彻底讲明白">二、先把 Scratchpad Memory 彻底讲明白<a class="headerlink" href="#二先把-scratchpad-memory-彻底讲明白" title="Permanent link">&para;</a></h1>
 <p>这是你第一个问题，而且确实应该在前面就解释。</p>
 <p>Scratchpad Memory，简称 SPM，可以理解成：</p>
 <blockquote>
@@ -13502,7 +13502,7 @@
 </span></code></pre></div>
 <p>论文明确说，同一个 NDP Unit 上执行的所有 µthreads 都可以共享这个 scratchpad，并且给它配有支持 atomic operation 的 load/store unit。Low-Overhead_General-Purpose_Ne…</p>
 <hr />
-<h2 id="3-scratchpad-cache">3. Scratchpad 和 Cache 最大区别是什么？<a class="headerlink" href="#3-scratchpad-cache" title="Permanent link">&para;</a></h2>
+<h2 id="3-scratchpad-和-cache-最大区别是什么">3. Scratchpad 和 Cache 最大区别是什么？<a class="headerlink" href="#3-scratchpad-和-cache-最大区别是什么" title="Permanent link">&para;</a></h2>
 <p>Cache 是：</p>
 <blockquote>
 <p>硬件自动管理。</p>
@@ -13536,7 +13536,7 @@
 </span></code></pre></div>
 <p>这是一个很重要的体系结构区别。</p>
 <hr />
-<h2 id="4-ndp-scratchpad">4. 为什么 NDP 需要 Scratchpad？<a class="headerlink" href="#4-ndp-scratchpad" title="Permanent link">&para;</a></h2>
+<h2 id="4-为什么-ndp-需要-scratchpad">4. 为什么 NDP 需要 Scratchpad？<a class="headerlink" href="#4-为什么-ndp-需要-scratchpad" title="Permanent link">&para;</a></h2>
 <p>主要有三个用途。</p>
 <p>第一，µthreads 之间共享临时数据。</p>
 <p>例如 reduction：</p>
@@ -13575,7 +13575,7 @@
 </span></code></pre></div>
 <p>论文还专门拿这个和 CUDA Shared Memory 比较：CUDA shared memory 的 scope 受 thread block 限制，而论文让同一个 NDP Unit 上所有 µthreads 都共享 scratchpad，因此可以减少 global/scratchpad traffic。Low-Overhead_General-Purpose_Ne…</p>
 <hr />
-<h2 id="5-scratchpad">5. Scratchpad 是作者发明的吗？<a class="headerlink" href="#5-scratchpad" title="Permanent link">&para;</a></h2>
+<h2 id="5-scratchpad-是作者发明的吗">5. Scratchpad 是作者发明的吗？<a class="headerlink" href="#5-scratchpad-是作者发明的吗" title="Permanent link">&para;</a></h2>
 <p>不是。</p>
 <p>Scratchpad memory 是成熟的计算机体系结构概念。</p>
 <p>GPU shared memory、本地 SRAM、很多 DSP/AI accelerator 的 local memory 都属于相似思想。</p>
@@ -13584,7 +13584,7 @@
 <p>把 scratchpad 的共享 scope 定义到整个 NDP Unit，而不是 CUDA Thread Block。</p>
 </blockquote>
 <hr />
-<h2 id="6-scratchpad-m2-func-region">6. Scratchpad 和 M² func region 千万不要混淆<a class="headerlink" href="#6-scratchpad-m2-func-region" title="Permanent link">&para;</a></h2>
+<h2 id="6-scratchpad-和-m²-func-region-千万不要混淆">6. Scratchpad 和 M² func region 千万不要混淆<a class="headerlink" href="#6-scratchpad-和-m²-func-region-千万不要混淆" title="Permanent link">&para;</a></h2>
 <p>这是本文两个非常容易混的“memory-mapped region”。</p>
 <p>M² func region：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>Host 看到的一段 CXL Memory address
@@ -13612,7 +13612,7 @@
 </span><span id="__span-25-5"><a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a>= NDP内部工作内存
 </span></code></pre></div>
 <hr />
-<h1 id="iii-fcache-hierarchyndp-unit-coherence">三、III-F：Cache Hierarchy——NDP Unit 怎么访问数据而又不把 coherence 搞复杂？<a class="headerlink" href="#iii-fcache-hierarchyndp-unit-coherence" title="Permanent link">&para;</a></h1>
+<h1 id="三iii-fcache-hierarchyndp-unit-怎么访问数据而又不把-coherence-搞复杂">三、III-F：Cache Hierarchy——NDP Unit 怎么访问数据而又不把 coherence 搞复杂？<a class="headerlink" href="#三iii-fcache-hierarchyndp-unit-怎么访问数据而又不把-coherence-搞复杂" title="Permanent link">&para;</a></h1>
 <p>这一节非常短，但对硬件设计很重要。</p>
 <p>作者的原则是：</p>
 <blockquote>
@@ -13653,7 +13653,7 @@
 </span></code></pre></div>
 <p>从而避免做 CPU 那种全功能 MESI coherence。</p>
 <hr />
-<h2 id="1-l1d-scratchpad">1. L1D 和 Scratchpad 的硬件关系<a class="headerlink" href="#1-l1d-scratchpad" title="Permanent link">&para;</a></h2>
+<h2 id="1-l1d-和-scratchpad-的硬件关系">1. L1D 和 Scratchpad 的硬件关系<a class="headerlink" href="#1-l1d-和-scratchpad-的硬件关系" title="Permanent link">&para;</a></h2>
 <p>论文有一个很有意思的设计：</p>
 <blockquote>
 <p>L1 Data Cache capacity 可以在普通 L1 cache 与 scratchpad 之间配置。</p>
@@ -13672,7 +13672,7 @@
 </span></code></pre></div>
 <p>具体 SRAM bank 如何切分，论文没有给 RTL 细节，但概念上就是可配置 partition。</p>
 <hr />
-<h2 id="2-instruction-cache">2. Instruction Cache 为什么很小？<a class="headerlink" href="#2-instruction-cache" title="Permanent link">&para;</a></h2>
+<h2 id="2-instruction-cache-为什么很小">2. Instruction Cache 为什么很小？<a class="headerlink" href="#2-instruction-cache-为什么很小" title="Permanent link">&para;</a></h2>
 <p>作者认为目标 workload：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>memory-bound
 </span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a>data-parallel
@@ -13695,7 +13695,7 @@
 <p>NDP kernel 不是某块固定组合逻辑；它真的是被取指、译码、执行的一段 RISC-V 程序。</p>
 </blockquote>
 <hr />
-<h1 id="iii-gprogramming-modelkernel">四、III-G：Programming Model——Kernel 究竟是什么？<a class="headerlink" href="#iii-gprogramming-modelkernel" title="Permanent link">&para;</a></h1>
+<h1 id="四iii-gprogramming-modelkernel-究竟是什么">四、III-G：Programming Model——Kernel 究竟是什么？<a class="headerlink" href="#四iii-gprogramming-modelkernel-究竟是什么" title="Permanent link">&para;</a></h1>
 <p>这一节实际上是作者终于正式回答：</p>
 <blockquote>
 <p>“如果我要给这颗 NDP processor 编程，一份 NDP program 长什么样？”</p>
@@ -13723,7 +13723,7 @@
 <p>组成。Low-Overhead_General-Purpose_Ne…</p>
 <p>这也是你觉得最莫名其妙的“multiple kernel bodies”。</p>
 <hr />
-<h1 id="kernel">五、Kernel 到底是硬件还是软件？<a class="headerlink" href="#kernel" title="Permanent link">&para;</a></h1>
+<h1 id="五kernel-到底是硬件还是软件">五、Kernel 到底是硬件还是软件？<a class="headerlink" href="#五kernel-到底是硬件还是软件" title="Permanent link">&para;</a></h1>
 <p>现在可以彻底定性：</p>
 <blockquote>
 <p><strong>Kernel 是软件。更具体地说，是要在 NDP Unit 上执行的一段 RISC-V/RVV machine code。</strong></p>
@@ -13760,7 +13760,7 @@
 </span><span id="__span-37-8"><a id="__codelineno-37-8" name="__codelineno-37-8" href="#__codelineno-37-8"></a>= one execution instance
 </span></code></pre></div>
 <hr />
-<h1 id="kernel_1">六、Kernel 在哪里存？<a class="headerlink" href="#kernel_1" title="Permanent link">&para;</a></h1>
+<h1 id="六kernel-在哪里存">六、Kernel 在哪里存？<a class="headerlink" href="#六kernel-在哪里存" title="Permanent link">&para;</a></h1>
 <p>这里我要明确区分“论文写明的”和“合理推断”。</p>
 <p>论文明确给了：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a>ndpRegisterKernel(
@@ -13801,7 +13801,7 @@
 </span></code></pre></div>
 <p>但“RegisterKernel 内部究竟 copy 代码还是只记 pointer”属于本文没有明确规定的实现细节，不能冒充原文结论。</p>
 <hr />
-<h1 id="initializer-body-finalizer">七、Initializer / Body / Finalizer 到底是什么意思？<a class="headerlink" href="#initializer-body-finalizer" title="Permanent link">&para;</a></h1>
+<h1 id="七initializer-body-finalizer-到底是什么意思">七、Initializer / Body / Finalizer 到底是什么意思？<a class="headerlink" href="#七initializer-body-finalizer-到底是什么意思" title="Permanent link">&para;</a></h1>
 <p>把它想成 GPU kernel 可能反而不容易。</p>
 <p>更好的类比是一个：</p>
 <blockquote>
@@ -13832,7 +13832,7 @@
 </span></code></pre></div>
 <p>原文也是这样定义的。Low-Overhead_General-Purpose_Ne…</p>
 <hr />
-<h1 id="multiple-kernel-bodies">八、“Multiple Kernel Bodies”到底是什么鬼？<a class="headerlink" href="#multiple-kernel-bodies" title="Permanent link">&para;</a></h1>
+<h1 id="八multiple-kernel-bodies到底是什么鬼">八、“Multiple Kernel Bodies”到底是什么鬼？<a class="headerlink" href="#八multiple-kernel-bodies到底是什么鬼" title="Permanent link">&para;</a></h1>
 <p>这个其实有合理的体系结构含义，只是论文说得太快。</p>
 <p>例如一个算法存在两个 phase：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-43-1"><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a>Phase 1：
@@ -13909,7 +13909,7 @@
 <p>kernel-wide phase synchronization mechanism。</p>
 </blockquote>
 <hr />
-<h1 id="fig-8">九、Fig. 8 到底在干什么？<a class="headerlink" href="#fig-8" title="Permanent link">&para;</a></h1>
+<h1 id="九fig-8-到底在干什么">九、Fig. 8 到底在干什么？<a class="headerlink" href="#九fig-8-到底在干什么" title="Permanent link">&para;</a></h1>
 <p>Fig. 8 是：</p>
 <blockquote>
 <p>对一个很大的数据集做 Reduction Sum。</p>
@@ -13944,7 +13944,7 @@
 </span></code></pre></div>
 <p>论文图注明确说明最终结果位置的地址被存放在 scratchpad <code>0x10000008</code>。Low-Overhead_General-Purpose_Ne…</p>
 <hr />
-<h1 id="fig-8_1">十、逐条拆 Fig. 8 指令<a class="headerlink" href="#fig-8_1" title="Permanent link">&para;</a></h1>
+<h1 id="十逐条拆-fig-8-指令">十、逐条拆 Fig. 8 指令<a class="headerlink" href="#十逐条拆-fig-8-指令" title="Permanent link">&para;</a></h1>
 <p>下面关于指令本身的部分是 RISC-V ISA 背景，不是本文自己定义的。我用官方 RISC-V ISA 解释。</p>
 <p>Fig. 8 一共有这些指令：</p>
 <table>
@@ -14206,7 +14206,7 @@
 <p>就会 race。</p>
 <p>Atomic add 保证不会丢失更新。</p>
 <hr />
-<h1 id="kernel-body">十一、所以 Kernel Body 整体做的事情非常简单<a class="headerlink" href="#kernel-body" title="Permanent link">&para;</a></h1>
+<h1 id="十一所以-kernel-body-整体做的事情非常简单">十一、所以 Kernel Body 整体做的事情非常简单<a class="headerlink" href="#十一所以-kernel-body-整体做的事情非常简单" title="Permanent link">&para;</a></h1>
 <p>把它翻译成伪代码：</p>
 <div class="language-c highlight"><pre><span></span><code><span id="__span-84-1"><a id="__codelineno-84-1" name="__codelineno-84-1" href="#__codelineno-84-1"></a><span class="kt">void</span><span class="w"> </span><span class="nf">body</span><span class="p">(</span><span class="n">mapped_address</span><span class="p">)</span>
 </span><span id="__span-84-2"><a id="__codelineno-84-2" name="__codelineno-84-2" href="#__codelineno-84-2"></a><span class="p">{</span>
@@ -14223,7 +14223,7 @@
 </span></code></pre></div>
 <p>这才是 Fig. 8(b)。</p>
 <hr />
-<h1 id="finalizer">十二、Finalizer 又在干什么？<a class="headerlink" href="#finalizer" title="Permanent link">&para;</a></h1>
+<h1 id="十二finalizer-又在干什么">十二、Finalizer 又在干什么？<a class="headerlink" href="#十二finalizer-又在干什么" title="Permanent link">&para;</a></h1>
 <p>Fig. 8(c)：</p>
 <div class="language-asm highlight"><pre><span></span><code><span id="__span-85-1"><a id="__codelineno-85-1" name="__codelineno-85-1" href="#__codelineno-85-1"></a><span class="nf">LI</span><span class="w"> </span><span class="no">x3</span><span class="p">,</span><span class="w"> </span><span class="no">SCRATCHPAD_BASE</span>
 </span><span id="__span-85-2"><a id="__codelineno-85-2" name="__codelineno-85-2" href="#__codelineno-85-2"></a>
@@ -14278,7 +14278,7 @@
 </span><span id="__span-88-15"><a id="__codelineno-88-15" name="__codelineno-88-15" href="#__codelineno-88-15"></a>                   Global Sum
 </span></code></pre></div>
 <hr />
-<h1 id="iii-h-virtual-memory">十三、III-H：为什么突然要 Virtual Memory？<a class="headerlink" href="#iii-h-virtual-memory" title="Permanent link">&para;</a></h1>
+<h1 id="十三iii-h为什么突然要-virtual-memory">十三、III-H：为什么突然要 Virtual Memory？<a class="headerlink" href="#十三iii-h为什么突然要-virtual-memory" title="Permanent link">&para;</a></h1>
 <p>你问到的是这一节最关键的问题。</p>
 <p>先看 passive CXL Memory：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-89-1"><a id="__codelineno-89-1" name="__codelineno-89-1" href="#__codelineno-89-1"></a>Process Virtual Address
@@ -14313,7 +14313,7 @@
 </blockquote>
 <p>的真正意思。Low-Overhead_General-Purpose_Ne…</p>
 <hr />
-<h1 id="ndp">十四、为什么有 NDP 后情况突然变了？<a class="headerlink" href="#ndp" title="Permanent link">&para;</a></h1>
+<h1 id="十四为什么有-ndp-后情况突然变了">十四、为什么有 NDP 后情况突然变了？<a class="headerlink" href="#十四为什么有-ndp-后情况突然变了" title="Permanent link">&para;</a></h1>
 <p>因为现在：</p>
 <blockquote>
 <p><strong>不是 Host CPU 在执行 load/store 了。</strong></p>
@@ -14346,7 +14346,7 @@
 <p>所以 NDP Unit 需要 TLB。</p>
 <p>论文直接规定，µthread pool region 和 kernel 的 load/store 使用 virtual addresses。Low-Overhead_General-Purpose_Ne…</p>
 <hr />
-<h1 id="processor-linux-vm">十五、“轻量 processor 又不跑 Linux，为什么还需要 VM？”<a class="headerlink" href="#processor-linux-vm" title="Permanent link">&para;</a></h1>
+<h1 id="十五轻量-processor-又不跑-linux为什么还需要-vm">十五、“轻量 processor 又不跑 Linux，为什么还需要 VM？”<a class="headerlink" href="#十五轻量-processor-又不跑-linux为什么还需要-vm" title="Permanent link">&para;</a></h1>
 <p>因为：</p>
 <blockquote>
 <p>Virtual Memory ≠ “这颗处理器自己必须跑 Linux”。</p>
@@ -14386,7 +14386,7 @@
 </span></code></pre></div>
 <p>这一点非常重要。</p>
 <hr />
-<h1 id="ndp-memory">十六、NDP 到底能访问多大的 Memory 范围？<a class="headerlink" href="#ndp-memory" title="Permanent link">&para;</a></h1>
+<h1 id="十六ndp-到底能访问多大的-memory-范围">十六、NDP 到底能访问多大的 Memory 范围？<a class="headerlink" href="#十六ndp-到底能访问多大的-memory-范围" title="Permanent link">&para;</a></h1>
 <p>论文这里说得其实很明确：</p>
 <blockquote>
 <p>NDP kernel 可以访问系统中任意 HDM memory，包括 peer CXL.mem device 中的 HDM。</p>
@@ -14421,7 +14421,7 @@
 </span></code></pre></div>
 <p>作者补充说，可以借鉴 GPU 的 PCIe + Host Driver/Runtime page-fault handling 等机制扩展 host-side memory 访问，但那不是本文 M²NDP 基础机制本身。Low-Overhead_General-Purpose_Ne…</p>
 <hr />
-<h1 id="on-chip-tlb">十七、为什么普通 on-chip TLB 不够？<a class="headerlink" href="#on-chip-tlb" title="Permanent link">&para;</a></h1>
+<h1 id="十七为什么普通-on-chip-tlb-不够">十七、为什么普通 on-chip TLB 不够？<a class="headerlink" href="#十七为什么普通-on-chip-tlb-不够" title="Permanent link">&para;</a></h1>
 <p>想一下 NDP 针对的数据：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-106-1"><a id="__codelineno-106-1" name="__codelineno-106-1" href="#__codelineno-106-1"></a>LLM weights
 </span><span id="__span-106-2"><a id="__codelineno-106-2" name="__codelineno-106-2" href="#__codelineno-106-2"></a>Embedding table
@@ -14467,7 +14467,7 @@
 <p>这就是：</p>
 <h1 id="dram-tlb">DRAM-TLB<a class="headerlink" href="#dram-tlb" title="Permanent link">&para;</a></h1>
 <hr />
-<h1 id="dram-tlb_1">十八、DRAM-TLB 到底是什么硬件？<a class="headerlink" href="#dram-tlb_1" title="Permanent link">&para;</a></h1>
+<h1 id="十八dram-tlb-到底是什么硬件">十八、DRAM-TLB 到底是什么硬件？<a class="headerlink" href="#十八dram-tlb-到底是什么硬件" title="Permanent link">&para;</a></h1>
 <p>这个名字确实很容易误导。</p>
 <p>传统 TLB：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-114-1"><a id="__codelineno-114-1" name="__codelineno-114-1" href="#__codelineno-114-1"></a>CPU MMU旁边
@@ -14512,7 +14512,7 @@
 </blockquote>
 <p>而不是传统片上 TLB SRAM。</p>
 <hr />
-<h1 id="virtual-address">十九、那访问一次 Virtual Address 的完整路径是什么？<a class="headerlink" href="#virtual-address" title="Permanent link">&para;</a></h1>
+<h1 id="十九那访问一次-virtual-address-的完整路径是什么">十九、那访问一次 Virtual Address 的完整路径是什么？<a class="headerlink" href="#十九那访问一次-virtual-address-的完整路径是什么" title="Permanent link">&para;</a></h1>
 <p>可以建立三级翻译系统：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-118-1"><a id="__codelineno-118-1" name="__codelineno-118-1" href="#__codelineno-118-1"></a>NDP kernel
 </span><span id="__span-118-2"><a id="__codelineno-118-2" name="__codelineno-118-2" href="#__codelineno-118-2"></a>   |
@@ -14557,7 +14557,7 @@
 </span></code></pre></div>
 <p>其中“L2-ish”是帮助你理解的类比，不是论文正式命名。</p>
 <hr />
-<h1 id="vpn-asid-hash-dram-tlb-entry">二十、“根据 VPN 和 ASID hash 算 DRAM-TLB entry 地址”是什么意思？<a class="headerlink" href="#vpn-asid-hash-dram-tlb-entry" title="Permanent link">&para;</a></h1>
+<h1 id="二十根据-vpn-和-asid-hash-算-dram-tlb-entry-地址是什么意思">二十、“根据 VPN 和 ASID hash 算 DRAM-TLB entry 地址”是什么意思？<a class="headerlink" href="#二十根据-vpn-和-asid-hash-算-dram-tlb-entry-地址是什么意思" title="Permanent link">&para;</a></h1>
 <p>传统 on-chip TLB 可以做：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-120-1"><a id="__codelineno-120-1" name="__codelineno-120-1" href="#__codelineno-120-1"></a>VPN
 </span><span id="__span-120-2"><a id="__codelineno-120-2" name="__codelineno-120-2" href="#__codelineno-120-2"></a> ↓
@@ -14609,7 +14609,7 @@
 <div class="language-text highlight"><pre><span></span><code><span id="__span-126-1"><a id="__codelineno-126-1" name="__codelineno-126-1" href="#__codelineno-126-1"></a>得到PPN
 </span></code></pre></div>
 <hr />
-<h1 id="ndp-unit-dram-tlb">二十一、为什么所有 NDP Unit 能共享同一个 DRAM-TLB？<a class="headerlink" href="#ndp-unit-dram-tlb" title="Permanent link">&para;</a></h1>
+<h1 id="二十一为什么所有-ndp-unit-能共享同一个-dram-tlb">二十一、为什么所有 NDP Unit 能共享同一个 DRAM-TLB？<a class="headerlink" href="#二十一为什么所有-ndp-unit-能共享同一个-dram-tlb" title="Permanent link">&para;</a></h1>
 <p>现在这句话就很好理解了。</p>
 <p>如果 NDP Unit 0 和 NDP Unit 17 都要翻译：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-127-1"><a id="__codelineno-127-1" name="__codelineno-127-1" href="#__codelineno-127-1"></a>ASID = 7
@@ -14637,7 +14637,7 @@
 </blockquote>
 <p>的意思。Low-Overhead_General-Purpose_Ne…</p>
 <hr />
-<h1 id="16-bpage-04">二十二、为什么 16 B/page 的开销只有 0.4%？<a class="headerlink" href="#16-bpage-04" title="Permanent link">&para;</a></h1>
+<h1 id="二十二为什么-16-bpage-的开销只有-04">二十二、为什么 16 B/page 的开销只有 0.4%？<a class="headerlink" href="#二十二为什么-16-bpage-的开销只有-04" title="Permanent link">&para;</a></h1>
 <p>如果：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-131-1"><a id="__codelineno-131-1" name="__codelineno-131-1" href="#__codelineno-131-1"></a>1 page = 4096 B
 </span><span id="__span-131-2"><a id="__codelineno-131-2" name="__codelineno-131-2" href="#__codelineno-131-2"></a>
@@ -14662,7 +14662,7 @@
 </span></code></pre></div>
 <p>来说，作者认为这个容量代价是可以接受的。</p>
 <hr />
-<h1 id="page-mapping">二十三、Page Mapping 变了怎么办？<a class="headerlink" href="#page-mapping" title="Permanent link">&para;</a></h1>
+<h1 id="二十三page-mapping-变了怎么办">二十三、Page Mapping 变了怎么办？<a class="headerlink" href="#二十三page-mapping-变了怎么办" title="Permanent link">&para;</a></h1>
 <p>这个问题也很重要。</p>
 <p>假设：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-136-1"><a id="__codelineno-136-1" name="__codelineno-136-1" href="#__codelineno-136-1"></a>VA page A
@@ -14687,7 +14687,7 @@
 <p>这个 privileged M² func。</p>
 <p>你现在终于可以把它和前面的 M² func 连起来了。</p>
 <hr />
-<h1 id="efgh">二十四、把 E/F/G/H 最终连在一起<a class="headerlink" href="#efgh" title="Permanent link">&para;</a></h1>
+<h1 id="二十四把-efgh-最终连在一起">二十四、把 E/F/G/H 最终连在一起<a class="headerlink" href="#二十四把-efgh-最终连在一起" title="Permanent link">&para;</a></h1>
 <p>到这里，这四节已经不是四堆孤立概念。</p>
 <p>整个过程是：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-139-1"><a id="__codelineno-139-1" name="__codelineno-139-1" href="#__codelineno-139-1"></a>Host:

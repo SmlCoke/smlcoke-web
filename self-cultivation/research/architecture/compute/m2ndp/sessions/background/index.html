@@ -85,7 +85,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#ii-aconsiderations-in-architecting-ndp-in-cxl-memory" class="md-skip">
+        <a href="#一ii-aconsiderations-in-architecting-ndp-in-cxl-memory" class="md-skip">
           跳转至
         </a>
       
@@ -13302,7 +13302,7 @@
 </span></code></pre></div>
 <p>所以第二章实际上就是整篇论文的“需求分析”。</p>
 <hr />
-<h1 id="ii-aconsiderations-in-architecting-ndp-in-cxl-memory">一、II-A：Considerations in Architecting NDP in CXL Memory<a class="headerlink" href="#ii-aconsiderations-in-architecting-ndp-in-cxl-memory" title="Permanent link">&para;</a></h1>
+<h1 id="一ii-aconsiderations-in-architecting-ndp-in-cxl-memory">一、II-A：Considerations in Architecting NDP in CXL Memory<a class="headerlink" href="#一ii-aconsiderations-in-architecting-ndp-in-cxl-memory" title="Permanent link">&para;</a></h1>
 <p>这一节回答的核心问题是：</p>
 <blockquote>
 <p>如果我们决定在 CXL Memory 里面加计算，那么这个计算硬件到底应该设计成什么样？</p>
@@ -13423,7 +13423,7 @@
 <p><strong>CXL NDP 面向的是“大数据、低计算强度”的 memory-bound workload，因此硬件重点应该是低成本地制造高访存并发，而不是堆 FLOPS；这为后面的轻量 M² µthread 架构提供了设计依据。</strong></p>
 </blockquote>
 <hr />
-<h1 id="ii-bcompute-express-link-interconnect">二、II-B：Compute Express Link Interconnect<a class="headerlink" href="#ii-bcompute-express-link-interconnect" title="Permanent link">&para;</a></h1>
+<h1 id="二ii-bcompute-express-link-interconnect">二、II-B：Compute Express Link Interconnect<a class="headerlink" href="#二ii-bcompute-express-link-interconnect" title="Permanent link">&para;</a></h1>
 <p>II-B 第一眼看上去最吓人，因为突然出现：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>CXL.io
 </span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>CXL.cache
@@ -13444,7 +13444,7 @@
 <p>所以你不要把它当成“完整学习 CXL 协议”。</p>
 <p>它只是挑了和这篇论文有关的部分。</p>
 <hr />
-<h2 id="21-cxl-protocol">2.1 先复习三个 CXL Protocol<a class="headerlink" href="#21-cxl-protocol" title="Permanent link">&para;</a></h2>
+<h2 id="21-先复习三个-cxl-protocol">2.1 先复习三个 CXL Protocol<a class="headerlink" href="#21-先复习三个-cxl-protocol" title="Permanent link">&para;</a></h2>
 <p>论文首先说，CXL 使用 PCIe PHY，并定义三类协议：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>CXL.io
 </span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>CXL.cache
@@ -13483,7 +13483,7 @@
 </span></code></pre></div>
 <p>访问 CXL memory。</p>
 <hr />
-<h1 id="cxlmem-cxlio">三、为什么论文一直强调 CXL.mem 比 CXL.io 快？<a class="headerlink" href="#cxlmem-cxlio" title="Permanent link">&para;</a></h1>
+<h1 id="三为什么论文一直强调-cxlmem-比-cxlio-快">三、为什么论文一直强调 CXL.mem 比 CXL.io 快？<a class="headerlink" href="#三为什么论文一直强调-cxlmem-比-cxlio-快" title="Permanent link">&para;</a></h1>
 <p>这是 II-B 中真正重要的性能背景。</p>
 <p>论文给出的一个典型数字：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>CXL Memory Load-to-Use latency
@@ -13528,7 +13528,7 @@
 </span></code></pre></div>
 <p>这个区分以后看实验部分会用到。</p>
 <hr />
-<h1 id="hdm">四、HDM 是什么？<a class="headerlink" href="#hdm" title="Permanent link">&para;</a></h1>
+<h1 id="四hdm-是什么">四、HDM 是什么？<a class="headerlink" href="#四hdm-是什么" title="Permanent link">&para;</a></h1>
 <p>接下来论文突然说：</p>
 <blockquote>
 <p>Host-managed Device Memory，HDM</p>
@@ -13559,7 +13559,7 @@
 <p>Low-Overhead_General-Purpose_Ne…</p>
 <p>这两个对你理解论文非常重要。</p>
 <hr />
-<h1 id="hdm-hpassive-cxl-memory">五、HDM-H：适合“Passive CXL Memory”<a class="headerlink" href="#hdm-hpassive-cxl-memory" title="Permanent link">&para;</a></h1>
+<h1 id="五hdm-h适合passive-cxl-memory">五、HDM-H：适合“Passive CXL Memory”<a class="headerlink" href="#五hdm-h适合passive-cxl-memory" title="Permanent link">&para;</a></h1>
 <p>Passive CXL Memory 就是：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>CXL Memory Expander
 </span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a>┌─────────────────┐
@@ -13583,7 +13583,7 @@
 <p>就可以。</p>
 <p>论文称其为 host-only coherent model，主要面向 passive memory expander。Low-Overhead_General-Purpose_Ne…</p>
 <hr />
-<h1 id="ndp">六、可是加了 NDP 后，情况发生了根本变化<a class="headerlink" href="#ndp" title="Permanent link">&para;</a></h1>
+<h1 id="六可是加了-ndp-后情况发生了根本变化">六、可是加了 NDP 后，情况发生了根本变化<a class="headerlink" href="#六可是加了-ndp-后情况发生了根本变化" title="Permanent link">&para;</a></h1>
 <p>现在：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a>             CPU
 </span><span id="__span-32-2"><a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a>              |
@@ -13618,7 +13618,7 @@
 </span></code></pre></div>
 <p>而不告诉 Host Cache。</p>
 <hr />
-<h1 id="hdm-db">七、所以论文选择 HDM-DB<a class="headerlink" href="#hdm-db" title="Permanent link">&para;</a></h1>
+<h1 id="七所以论文选择-hdm-db">七、所以论文选择 HDM-DB<a class="headerlink" href="#七所以论文选择-hdm-db" title="Permanent link">&para;</a></h1>
 <p>HDM-DB 支持：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a>DCOH
 </span><span id="__span-37-2"><a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a>Device Coherence Agent
@@ -13661,7 +13661,7 @@
 </blockquote>
 <p>产生连接了。</p>
 <hr />
-<h1 id="ats-atc">八、为什么论文还提 ATS / ATC？<a class="headerlink" href="#ats-atc" title="Permanent link">&para;</a></h1>
+<h1 id="八为什么论文还提-ats-atc">八、为什么论文还提 ATS / ATC？<a class="headerlink" href="#八为什么论文还提-ats-atc" title="Permanent link">&para;</a></h1>
 <p>这一段第一次读很容易完全迷路。</p>
 <p>其实作者只是在说一个限制：</p>
 <blockquote>
@@ -13708,7 +13708,7 @@
 <p><strong>知道这个意思就够了。</strong></p>
 <p>后面 Section III-H Virtual Memory Support 再回来详细看。</p>
 <hr />
-<h1 id="cxl-30-p2p">九、为什么又突然提 CXL 3.0 P2P？<a class="headerlink" href="#cxl-30-p2p" title="Permanent link">&para;</a></h1>
+<h1 id="九为什么又突然提-cxl-30-p2p">九、为什么又突然提 CXL 3.0 P2P？<a class="headerlink" href="#九为什么又突然提-cxl-30-p2p" title="Permanent link">&para;</a></h1>
 <p>论文还提到：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-48-1"><a id="__codelineno-48-1" name="__codelineno-48-1" href="#__codelineno-48-1"></a>CXL Device A
 </span><span id="__span-48-2"><a id="__codelineno-48-2" name="__codelineno-48-2" href="#__codelineno-48-2"></a>     |
@@ -13739,7 +13739,7 @@
 <p>铺垫。</p>
 <p>第一遍完全不用深究。</p>
 <hr />
-<h1 id="ii-b">十、所以 II-B 真正要你带走什么？<a class="headerlink" href="#ii-b" title="Permanent link">&para;</a></h1>
+<h1 id="十所以-ii-b-真正要你带走什么">十、所以 II-B 真正要你带走什么？<a class="headerlink" href="#十所以-ii-b-真正要你带走什么" title="Permanent link">&para;</a></h1>
 <p>不要记十个缩写。</p>
 <p>只需要记住下面这个结构：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-51-1"><a id="__codelineno-51-1" name="__codelineno-51-1" href="#__codelineno-51-1"></a>CXL.mem
@@ -13771,7 +13771,7 @@
 <p><strong>告诉你作者设计 M²NDP 时，手里有哪些 CXL 机制可以利用，以及 CXL 本身有哪些边界条件。</strong></p>
 </blockquote>
 <hr />
-<h1 id="ii-ccommunication-overhead-with-cxliopcie">十一、II-C：Communication Overhead with CXL.io/PCIe<a class="headerlink" href="#ii-ccommunication-overhead-with-cxliopcie" title="Permanent link">&para;</a></h1>
+<h1 id="十一ii-ccommunication-overhead-with-cxliopcie">十一、II-C：Communication Overhead with CXL.io/PCIe<a class="headerlink" href="#十一ii-ccommunication-overhead-with-cxliopcie" title="Permanent link">&para;</a></h1>
 <p>这一节是第二章最重要的一节之一。</p>
 <p>因为它是在正式证明：</p>
 <blockquote>
@@ -13785,7 +13785,7 @@
 </span><span id="__span-52-5"><a id="__codelineno-52-5" name="__codelineno-52-5" href="#__codelineno-52-5"></a>CPU怎么启动它？
 </span></code></pre></div>
 <hr />
-<h1 id="accelerator-launch-kernel">十二、传统 Accelerator 是怎么 launch kernel 的？<a class="headerlink" href="#accelerator-launch-kernel" title="Permanent link">&para;</a></h1>
+<h1 id="十二传统-accelerator-是怎么-launch-kernel-的">十二、传统 Accelerator 是怎么 launch kernel 的？<a class="headerlink" href="#十二传统-accelerator-是怎么-launch-kernel-的" title="Permanent link">&para;</a></h1>
 <p>你平时写 CUDA：</p>
 <div class="language-c highlight"><pre><span></span><code><span id="__span-53-1"><a id="__codelineno-53-1" name="__codelineno-53-1" href="#__codelineno-53-1"></a><span class="n">kernel</span><span class="o">&lt;&lt;&lt;</span><span class="n">grid</span><span class="p">,</span><span class="w"> </span><span class="n">block</span><span class="o">&gt;&gt;&gt;</span><span class="p">(</span><span class="n">args</span><span class="p">);</span>
 </span></code></pre></div>
@@ -13824,7 +13824,7 @@
 </span></code></pre></div>
 <p>这就是为什么“调用一次 accelerator”并不等于一次简单的 PCIe write。</p>
 <hr />
-<h1 id="ring-buffer-launch">十三、论文描述的 Ring Buffer Launch 到底发生了什么？<a class="headerlink" href="#ring-buffer-launch" title="Permanent link">&para;</a></h1>
+<h1 id="十三论文描述的-ring-buffer-launch-到底发生了什么">十三、论文描述的 Ring Buffer Launch 到底发生了什么？<a class="headerlink" href="#十三论文描述的-ring-buffer-launch-到底发生了什么" title="Permanent link">&para;</a></h1>
 <p>作者描述的是类似 GPU 的传统流程：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-59-1"><a id="__codelineno-59-1" name="__codelineno-59-1" href="#__codelineno-59-1"></a>User Program
 </span><span id="__span-59-2"><a id="__codelineno-59-2" name="__codelineno-59-2" href="#__codelineno-59-2"></a>    |
@@ -13878,7 +13878,7 @@
 </span></code></pre></div>
 <p>Low-Overhead_General-Purpose_Ne…</p>
 <hr />
-<h1 id="_1">十四、执行完之后还没结束<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<h1 id="十四执行完之后还没结束">十四、执行完之后还没结束<a class="headerlink" href="#十四执行完之后还没结束" title="Permanent link">&para;</a></h1>
 <p>Host 还得知道：</p>
 <blockquote>
 <p>Kernel 到底算完没有？</p>
@@ -13919,7 +13919,7 @@
 </span></code></pre></div>
 <p>那么 NDP 本身再快都没有意义。</p>
 <hr />
-<h1 id="fine-grained-ndp">十五、这就是 fine-grained NDP 最怕的问题<a class="headerlink" href="#fine-grained-ndp" title="Permanent link">&para;</a></h1>
+<h1 id="十五这就是-fine-grained-ndp-最怕的问题">十五、这就是 fine-grained NDP 最怕的问题<a class="headerlink" href="#十五这就是-fine-grained-ndp-最怕的问题" title="Permanent link">&para;</a></h1>
 <p>如果 kernel 很长：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-70-1"><a id="__codelineno-70-1" name="__codelineno-70-1" href="#__codelineno-70-1"></a>kernel = 100 ms
 </span><span id="__span-70-2"><a id="__codelineno-70-2" name="__codelineno-70-2" href="#__codelineno-70-2"></a>launch = 5 µs
@@ -13951,7 +13951,7 @@
 <p>这时 communication overhead 成了主导因素。</p>
 <p>这和你们光刻项目中的实时短周期任务，其实在“控制开销不能超过有效计算”这个抽象层面是很相似的——虽然具体工作负载并不相同。</p>
 <hr />
-<h1 id="ring-buffer-mmio-device-register">十六、那不用 Ring Buffer，直接 MMIO 写 Device Register 行不行？<a class="headerlink" href="#ring-buffer-mmio-device-register" title="Permanent link">&para;</a></h1>
+<h1 id="十六那不用-ring-buffer直接-mmio-写-device-register-行不行">十六、那不用 Ring Buffer，直接 MMIO 写 Device Register 行不行？<a class="headerlink" href="#十六那不用-ring-buffer直接-mmio-写-device-register-行不行" title="Permanent link">&para;</a></h1>
 <p>作者也讨论了这个办法。</p>
 <p>比如 Device 暴露：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-74-1"><a id="__codelineno-74-1" name="__codelineno-74-1" href="#__codelineno-74-1"></a>START_REGISTER
@@ -14013,7 +14013,7 @@
 </span></code></pre></div>
 <p>作者两个都不满意。</p>
 <hr />
-<h1 id="section-ii-c-m2-func">十七、于是 Section II-C 自然推出 M² func<a class="headerlink" href="#section-ii-c-m2-func" title="Permanent link">&para;</a></h1>
+<h1 id="十七于是-section-ii-c-自然推出-m²-func">十七、于是 Section II-C 自然推出 M² func<a class="headerlink" href="#十七于是-section-ii-c-自然推出-m²-func" title="Permanent link">&para;</a></h1>
 <p>现在再看作者的设计目标就非常清楚了。</p>
 <p>他们想要一种通信机制同时满足：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-83-1"><a id="__codelineno-83-1" name="__codelineno-83-1" href="#__codelineno-83-1"></a>Latency低
@@ -14051,7 +14051,7 @@
 <p>所以 M² func 不是作者凭空想出来的 clever trick。</p>
 <p>它是 II-C 逼出来的。</p>
 <hr />
-<h1 id="abc">十八、现在把 A、B、C 连成完整逻辑<a class="headerlink" href="#abc" title="Permanent link">&para;</a></h1>
+<h1 id="十八现在把-abc-连成完整逻辑">十八、现在把 A、B、C 连成完整逻辑<a class="headerlink" href="#十八现在把-abc-连成完整逻辑" title="Permanent link">&para;</a></h1>
 <p>第二章真正的论证链是：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-86-1"><a id="__codelineno-86-1" name="__codelineno-86-1" href="#__codelineno-86-1"></a>II-A
 </span><span id="__span-86-2"><a id="__codelineno-86-2" name="__codelineno-86-2" href="#__codelineno-86-2"></a>我们要做NDP
@@ -14113,7 +14113,7 @@
 </span></code></pre></div>
 <p>这三句话基本就是第二章的骨架。</p>
 <hr />
-<h1 id="table-i-fig-2">十九、Table I 和 Fig. 2 应该分别怎么看<a class="headerlink" href="#table-i-fig-2" title="Permanent link">&para;</a></h1>
+<h1 id="十九table-i-和-fig-2-应该分别怎么看">十九、Table I 和 Fig. 2 应该分别怎么看<a class="headerlink" href="#十九table-i-和-fig-2-应该分别怎么看" title="Permanent link">&para;</a></h1>
 <p>这两个图表很容易把注意力带偏，所以单独说一下。</p>
 <p>Table I 不是让你背参数。</p>
 <p>它在表达：</p>
@@ -14166,7 +14166,7 @@
 <p>用 CXL.mem 做 NDP communication。</p>
 </blockquote>
 <hr />
-<h1 id="ii-b_1">二十、你现在不需要完全掌握的 II-B 术语<a class="headerlink" href="#ii-b_1" title="Permanent link">&para;</a></h1>
+<h1 id="二十你现在不需要完全掌握的-ii-b-术语">二十、你现在不需要完全掌握的 II-B 术语<a class="headerlink" href="#二十你现在不需要完全掌握的-ii-b-术语" title="Permanent link">&para;</a></h1>
 <p>第一次阅读到这里，我建议你暂时只做到“看到词知道它大概负责什么”：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-91-1"><a id="__codelineno-91-1" name="__codelineno-91-1" href="#__codelineno-91-1"></a>HDM
 </span><span id="__span-91-2"><a id="__codelineno-91-2" name="__codelineno-91-2" href="#__codelineno-91-2"></a>= Host管理的CXL Device Memory
@@ -14204,7 +14204,7 @@
 </span></code></pre></div>
 <p>ATS/ATC/P2P 到论文后面出现时再深入，不会影响现在理解主线。</p>
 <hr />
-<h1 id="mental-model">二十一、第二章读完后，你应该形成的最终 mental model<a class="headerlink" href="#mental-model" title="Permanent link">&para;</a></h1>
+<h1 id="二十一第二章读完后你应该形成的最终-mental-model">二十一、第二章读完后，你应该形成的最终 mental model<a class="headerlink" href="#二十一第二章读完后你应该形成的最终-mental-model" title="Permanent link">&para;</a></h1>
 <p>你现在可以把整篇论文的系统先画成：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-93-1"><a id="__codelineno-93-1" name="__codelineno-93-1" href="#__codelineno-93-1"></a>                  Host CPU
 </span><span id="__span-93-2"><a id="__codelineno-93-2" name="__codelineno-93-2" href="#__codelineno-93-2"></a>              ┌─────────────┐

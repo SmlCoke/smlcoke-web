@@ -89,7 +89,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#miss-penalty-cpi" class="md-skip">
+        <a href="#多级缓存结构的-miss-penalty-和-cpi-计算方法" class="md-skip">
           跳转至
         </a>
       
@@ -13294,7 +13294,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#i" class="md-nav__link">
+  <a href="#i-核心定义" class="md-nav__link">
     <span class="md-ellipsis">
       
         I. 核心定义
@@ -13361,7 +13361,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#16-textcpi_text" class="md-nav__link">
+  <a href="#16-textcpi_text实际" class="md-nav__link">
     <span class="md-ellipsis">
       
         1.6 \(\text{CPI}_{\text{实际}}\)
@@ -13377,7 +13377,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#ii-cache" class="md-nav__link">
+  <a href="#ii-多级-cache-的性能计算模板" class="md-nav__link">
     <span class="md-ellipsis">
       
         II. 多级 Cache 的性能计算模板
@@ -13389,7 +13389,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#step-1-cpi" class="md-nav__link">
+  <a href="#step-1-总-cpi-模型" class="md-nav__link">
     <span class="md-ellipsis">
       
         Step 1. 总 CPI 模型
@@ -13400,7 +13400,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#step-2-cache-miss-penalty" class="md-nav__link">
+  <a href="#step-2-展开多级-cache-的-miss-penalty" class="md-nav__link">
     <span class="md-ellipsis">
       
         Step 2. 展开多级 Cache 的 Miss Penalty
@@ -13432,8 +13432,8 @@
 
 
 
-<h1 id="miss-penalty-cpi">多级缓存结构的 Miss Penalty 和 CPI 计算方法<a class="headerlink" href="#miss-penalty-cpi" title="Permanent link">&para;</a></h1>
-<h2 id="i">I. 核心定义<a class="headerlink" href="#i" title="Permanent link">&para;</a></h2>
+<h1 id="多级缓存结构的-miss-penalty-和-cpi-计算方法">多级缓存结构的 Miss Penalty 和 CPI 计算方法<a class="headerlink" href="#多级缓存结构的-miss-penalty-和-cpi-计算方法" title="Permanent link">&para;</a></h1>
+<h2 id="i-核心定义">I. 核心定义<a class="headerlink" href="#i-核心定义" title="Permanent link">&para;</a></h2>
 <h3 id="11-textcpi">1.1 <span class="arithmatex">\(\text{CPI}\)</span><a class="headerlink" href="#11-textcpi" title="Permanent link">&para;</a></h3>
 <p><span class="arithmatex">\(\text{CPI}\)</span>: Cycles per Instruction，每条指令平均需要多少个时钟周期完成。理想情况下 <span class="arithmatex">\(\text{CPI} = 1\)</span>，但实际中由于各种因素（如 Cache Miss）会增加 CPI。</p>
 <h3 id="12-miss-rate">1.2 Miss Rate<a class="headerlink" href="#12-miss-rate" title="Permanent link">&para;</a></h3>
@@ -13468,7 +13468,7 @@
 <div class="arithmatex">\[\text{AMAT} = \text{L1 Hit Time} + \text{L1 Miss Rate} \times \text{L1 Miss Penalty}\]</div>
 <p><span class="arithmatex">\(\text{Memory Stalls}\)</span> 就可以计算为：</p>
 <div class="arithmatex">\[\text{Memory Stalls} = \text{AMAT} - \text{L1 Hit Time}\]</div>
-<h3 id="16-textcpi_text">1.6 <span class="arithmatex">\(\text{CPI}_{\text{实际}}\)</span><a class="headerlink" href="#16-textcpi_text" title="Permanent link">&para;</a></h3>
+<h3 id="16-textcpi_text实际">1.6 <span class="arithmatex">\(\text{CPI}_{\text{实际}}\)</span><a class="headerlink" href="#16-textcpi_text实际" title="Permanent link">&para;</a></h3>
 <p>考虑一个 I-Cache 和 D-Cache 独立的处理器，实际 CPI 可以通过以下公式计算：</p>
 <div class="arithmatex">\[\begin{aligned}
 \text{CPI}_{\text{实际}} &amp;= \text{CPI}_{\text{理想}} + \text{Memory Stalls} \\
@@ -13477,15 +13477,15 @@
 &amp; = \text{CPI}_{\text{理想}} + \text{L1-I Miss Rate} \times \text{L1-I Miss Penalty} + \text{Memory Access Rate}\times \text{L1-D Miss Rate} \times \text{L1-D Miss Penalty} \\
 \end{aligned}\]</div>
 <p>其中，<span class="arithmatex">\(\text{Memory Access Rate}\)</span> 是指数据访存指令占总指令的比例。</p>
-<h2 id="ii-cache">II. 多级 Cache 的性能计算模板<a class="headerlink" href="#ii-cache" title="Permanent link">&para;</a></h2>
-<h3 id="step-1-cpi">Step 1. 总 CPI 模型<a class="headerlink" href="#step-1-cpi" title="Permanent link">&para;</a></h3>
+<h2 id="ii-多级-cache-的性能计算模板">II. 多级 Cache 的性能计算模板<a class="headerlink" href="#ii-多级-cache-的性能计算模板" title="Permanent link">&para;</a></h2>
+<h3 id="step-1-总-cpi-模型">Step 1. 总 CPI 模型<a class="headerlink" href="#step-1-总-cpi-模型" title="Permanent link">&para;</a></h3>
 <div class="arithmatex">\[\begin{aligned}
 \text{CPI}_{\text{实际}} &amp;= \text{CPI}_{\text{理想}} + \text{Memory Stalls} \\
 &amp; = \text{CPI}_{\text{理想}} + \text{I-Cache Stalls} + \text{D-Cache Stalls} \\
 &amp; = \text{CPI}_{\text{理想}} + (\text{AMAT} - \text{L1 Hit Time})_\text{I} + \text{Memory Access Rate}\times (\text{AMAT} - \text{L1 Hit Time})_\text{D} \\
 &amp; = \text{CPI}_{\text{理想}} + \text{L1-I Miss Rate} \times \text{L1-I Miss Penalty} + \text{Memory Access Rate}\times \text{L1-D Miss Rate} \times \text{L1-D Miss Penalty} \\
 \end{aligned}\]</div>
-<h3 id="step-2-cache-miss-penalty">Step 2. 展开多级 Cache 的 Miss Penalty<a class="headerlink" href="#step-2-cache-miss-penalty" title="Permanent link">&para;</a></h3>
+<h3 id="step-2-展开多级-cache-的-miss-penalty">Step 2. 展开多级 Cache 的 Miss Penalty<a class="headerlink" href="#step-2-展开多级-cache-的-miss-penalty" title="Permanent link">&para;</a></h3>
 <p>以 L1-L2-DRAM 为例</p>
 <h4 id="1-memory-penalty">(1) Memory Penalty<a class="headerlink" href="#1-memory-penalty" title="Permanent link">&para;</a></h4>
 <p><span class="arithmatex">\(\text{Memory Penalty} = \text{Memory Access Cycles}\)</span></p>
@@ -13499,10 +13499,10 @@
 \end{aligned}\]</div>
 <h4 id="4-amat">(4) AMAT<a class="headerlink" href="#4-amat" title="Permanent link">&para;</a></h4>
 <p><span class="arithmatex">\(\text{AMAT} = \text{L1 Hit Time} + \text{L1 Miss Rate} \times \text{L1 Miss Penalty}\)</span></p>
-<h4 id="step-3-i-cache-d-cache">Step 3. 考虑 I-Cache 和 D-Cache 的独立访问<a class="headerlink" href="#step-3-i-cache-d-cache" title="Permanent link">&para;</a></h4>
+<h4 id="step-3-考虑-i-cache-和-d-cache-的独立访问">Step 3. 考虑 I-Cache 和 D-Cache 的独立访问<a class="headerlink" href="#step-3-考虑-i-cache-和-d-cache-的独立访问" title="Permanent link">&para;</a></h4>
 <p><span class="arithmatex">\(\text{I-Cache Stalls} = (\text{AMAT} - \text{L1 Hit Time})_\text{I}= \text{L1-I Miss Rate} \times \text{L1-I Miss Penalty}\)</span></p>
 <p><span class="arithmatex">\(\text{D-Cache Stalls} = \text{Memory Access Rate}\times (\text{AMAT} - \text{L1 Hit Time})_\text{D} = \text{Memory Access Rate}\times \text{L1-D Miss Rate} \times \text{L1-D Miss Penalty}\)</span></p>
-<h4 id="step-4-textcpi_text">Step 4. 最终计算 <span class="arithmatex">\(\text{CPI}_{\text{实际}}\)</span><a class="headerlink" href="#step-4-textcpi_text" title="Permanent link">&para;</a></h4>
+<h4 id="step-4-最终计算-textcpi_text实际">Step 4. 最终计算 <span class="arithmatex">\(\text{CPI}_{\text{实际}}\)</span><a class="headerlink" href="#step-4-最终计算-textcpi_text实际" title="Permanent link">&para;</a></h4>
 <p><span class="arithmatex">\(\text{CPI}_{\text{实际}} = \text{CPI}_{\text{理想}} + \text{I-Cache Stalls} + \text{D-Cache Stalls}\)</span></p>
 
 

@@ -89,7 +89,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#linux" class="md-skip">
+        <a href="#linux-基础命令" class="md-skip">
           跳转至
         </a>
       
@@ -13292,7 +13292,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#i" class="md-nav__link">
+  <a href="#i-目录导航-定位与切换" class="md-nav__link">
     <span class="md-ellipsis">
       
         I. 目录导航 (定位与切换)
@@ -13342,7 +13342,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#ii-crud" class="md-nav__link">
+  <a href="#ii-文件的增删改查-crud" class="md-nav__link">
     <span class="md-ellipsis">
       
         II. 文件的增删改查 (CRUD)
@@ -13425,7 +13425,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#iii" class="md-nav__link">
+  <a href="#iii-文本查看-从头看从尾看翻页看" class="md-nav__link">
     <span class="md-ellipsis">
       
         III. 文本查看 (从头看、从尾看、翻页看)
@@ -13486,7 +13486,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#iv" class="md-nav__link">
+  <a href="#iv-文本过滤与统计-找报错看数量" class="md-nav__link">
     <span class="md-ellipsis">
       
         IV. 文本过滤与统计 (找报错、看数量)
@@ -13525,7 +13525,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#补充黄金搭档-管道符" class="md-nav__link">
     <span class="md-ellipsis">
       
         补充：黄金搭档 —— “管道符 |”
@@ -13552,8 +13552,8 @@
 
 
 
-<h1 id="linux">Linux 基础命令<a class="headerlink" href="#linux" title="Permanent link">&para;</a></h1>
-<h2 id="i">I. 目录导航 (定位与切换)<a class="headerlink" href="#i" title="Permanent link">&para;</a></h2>
+<h1 id="linux-基础命令">Linux 基础命令<a class="headerlink" href="#linux-基础命令" title="Permanent link">&para;</a></h1>
+<h2 id="i-目录导航-定位与切换">I. 目录导航 (定位与切换)<a class="headerlink" href="#i-目录导航-定位与切换" title="Permanent link">&para;</a></h2>
 <h3 id="11-pwd-print-working-directory">1.1 <code>pwd</code> (Print Working Directory)<a class="headerlink" href="#11-pwd-print-working-directory" title="Permanent link">&para;</a></h3>
 <p><em>作用：查看自己当前所在的位置。</em></p>
 <ul>
@@ -13580,7 +13580,7 @@
 <li><code>ls -ltr</code>：按修改时间<strong>升序</strong>排列（最近修改的文件排在最下面，看最新生成的日志时常用）。</li>
 </ul>
 <hr />
-<h2 id="ii-crud">II. 文件的增删改查 (CRUD)<a class="headerlink" href="#ii-crud" title="Permanent link">&para;</a></h2>
+<h2 id="ii-文件的增删改查-crud">II. 文件的增删改查 (CRUD)<a class="headerlink" href="#ii-文件的增删改查-crud" title="Permanent link">&para;</a></h2>
 <h3 id="21-mkdir-make-directory">2.1 <code>mkdir</code> (Make Directory)<a class="headerlink" href="#21-mkdir-make-directory" title="Permanent link">&para;</a></h3>
 <p><em>作用：创建新文件夹。</em></p>
 <ul>
@@ -13625,7 +13625,7 @@
 <li><code>find . -size +100M</code>：查找当前目录下所有大于 100MB 的文件（清理磁盘空间时很好用）。</li>
 </ul>
 <hr />
-<h2 id="iii">III. 文本查看 (从头看、从尾看、翻页看)<a class="headerlink" href="#iii" title="Permanent link">&para;</a></h2>
+<h2 id="iii-文本查看-从头看从尾看翻页看">III. 文本查看 (从头看、从尾看、翻页看)<a class="headerlink" href="#iii-文本查看-从头看从尾看翻页看" title="Permanent link">&para;</a></h2>
 <h3 id="31-cat-concatenate">3.1 <code>cat</code> (Concatenate)<a class="headerlink" href="#31-cat-concatenate" title="Permanent link">&para;</a></h3>
 <p><em>作用：直接把文件内容全部打印到终端屏幕上。（适合查看几十行以内的</em><em>小文件</em><em>）</em></p>
 <ul>
@@ -13665,7 +13665,7 @@
 <li><code>tail -f file.log</code>：<strong>王牌组合 (Follow)</strong>。实时滚动显示文件的最新追加内容。你跑在后台的程序只要一打印新日志，屏幕就会立刻刷新。（按 <code>Ctrl + C</code> 退出）。</li>
 </ul>
 <hr />
-<h2 id="iv">IV. 文本过滤与统计 (找报错、看数量)<a class="headerlink" href="#iv" title="Permanent link">&para;</a></h2>
+<h2 id="iv-文本过滤与统计-找报错看数量">IV. 文本过滤与统计 (找报错、看数量)<a class="headerlink" href="#iv-文本过滤与统计-找报错看数量" title="Permanent link">&para;</a></h2>
 <h3 id="41-grep-global-regular-expression-print">4.1 <code>grep</code> (Global Regular Expression Print)<a class="headerlink" href="#41-grep-global-regular-expression-print" title="Permanent link">&para;</a></h3>
 <p><em>作用：强大的文本搜索工具，能在文件里精准抓取包含某个关键词的</em><em>一整行内容</em><em>。</em></p>
 <ul>
@@ -13684,7 +13684,7 @@
 <li><code>wc -c file.txt</code>：统计字节数 (bytes)。</li>
 </ul>
 <hr />
-<h2 id="_1">补充：黄金搭档 —— “管道符 <code>|</code>”<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<h2 id="补充黄金搭档-管道符">补充：黄金搭档 —— “管道符 <code>|</code>”<a class="headerlink" href="#补充黄金搭档-管道符" title="Permanent link">&para;</a></h2>
 <p><em>在文本处理时，<code>|</code> (键盘回车键上方的竖线) 是必须理解的概念。它的作用是：</em><em>把左边命令的输出结果，直接当成右边命令的输入</em><em>。</em></p>
 <ul>
 <li><strong><code>cat run.log | grep "Error"</code></strong><ul>

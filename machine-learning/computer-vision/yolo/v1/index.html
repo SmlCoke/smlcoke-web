@@ -13328,7 +13328,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#11" class="md-nav__link">
+  <a href="#11-之前的检测系统是如何进行目标检测的" class="md-nav__link">
     <span class="md-ellipsis">
       
         1.1 之前的检测系统是如何进行目标检测的？
@@ -13339,7 +13339,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#12-r-cnn" class="md-nav__link">
+  <a href="#12-r-cnn-是怎么做的" class="md-nav__link">
     <span class="md-ellipsis">
       
         1.2. R-CNN 是怎么做的？
@@ -13350,7 +13350,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#13-yolo" class="md-nav__link">
+  <a href="#13-yolo-的优势与劣势" class="md-nav__link">
     <span class="md-ellipsis">
       
         1.3. YOLO 的优势与劣势
@@ -13378,7 +13378,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#21-grid-cell" class="md-nav__link">
+  <a href="#21-grid-cell中心点归属原则" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.1 grid cell——中心点归属原则
@@ -13439,7 +13439,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#31" class="md-nav__link">
+  <a href="#31-一些训练细节" class="md-nav__link">
     <span class="md-ellipsis">
       
         3.1 一些训练细节
@@ -13450,7 +13450,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#32-loss" class="md-nav__link">
+  <a href="#32-优化目标与loss函数" class="md-nav__link">
     <span class="md-ellipsis">
       
         3.2 优化目标与Loss函数
@@ -13478,7 +13478,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#41-inferencegrid-cell-large-object-ques" class="md-nav__link">
+  <a href="#41-inference时真的会出现多个grid-cell同时定位一个-large-object-的情况吗ques" class="md-nav__link">
     <span class="md-ellipsis">
       
         4.1 inference时，真的会出现多个grid cell同时定位一个 large object 的情况吗？（Ques）
@@ -13517,7 +13517,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#51-we-also-train-yolo-using-vgg-16" class="md-nav__link">
+  <a href="#51-什么叫做we-also-train-yolo-using-vgg-16" class="md-nav__link">
     <span class="md-ellipsis">
       
         5.1 什么叫做：“We also train YOLO using VGG-16.”？
@@ -13577,7 +13577,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#vi-yolo-v1" class="md-nav__link">
+  <a href="#vi-yolo-v1优势与潜在问题" class="md-nav__link">
     <span class="md-ellipsis">
       
         VI. YOLO v1优势与潜在问题
@@ -13589,7 +13589,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#61" class="md-nav__link">
+  <a href="#61-优势" class="md-nav__link">
     <span class="md-ellipsis">
       
         6.1 优势
@@ -13600,7 +13600,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#62" class="md-nav__link">
+  <a href="#62-潜在问题" class="md-nav__link">
     <span class="md-ellipsis">
       
         6.2 潜在问题
@@ -13643,7 +13643,7 @@
 <blockquote>
 <p>Current detection systems repurpose classifiers to perform detection. To detect an object, these systems take a classifier for that object and evaluate it at various locations and scales in a test image. Systems like deformable parts models (DPM) use a sliding window approach where the classifier is run at evenly spaced locations over the entire image [10].</p>
 </blockquote>
-<h3 id="11">1.1 之前的检测系统是如何进行目标检测的？<a class="headerlink" href="#11" title="Permanent link">&para;</a></h3>
+<h3 id="11-之前的检测系统是如何进行目标检测的">1.1 之前的检测系统是如何进行目标检测的？<a class="headerlink" href="#11-之前的检测系统是如何进行目标检测的" title="Permanent link">&para;</a></h3>
 <ul>
 <li>classifier：利用分类网络</li>
 <li>核心思想：检测 ≈ “局部分类”<ul>
@@ -13655,7 +13655,7 @@
 </li>
 <li>DP也是，<strong>滑窗+局部分类/打分</strong></li>
 </ul>
-<h3 id="12-r-cnn">1.2. R-CNN 是怎么做的？<a class="headerlink" href="#12-r-cnn" title="Permanent link">&para;</a></h3>
+<h3 id="12-r-cnn-是怎么做的">1.2. R-CNN 是怎么做的？<a class="headerlink" href="#12-r-cnn-是怎么做的" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Step1. Region Proposal（候选区域生成）<ul>
 <li>R-CNN 不直接滑窗，而是先用：Selective Search 来生成大约 2000 个候选框（region proposals），这一步是传统CV算法</li>
@@ -13701,18 +13701,18 @@
 </li>
 </ul>
 <p>R-CNN 本质上还是 classifier 过程，只是滑窗个数减少了，还是有多次“看”这张图。但是YOLO解决了这个问题，这就是为什么叫做：You Only Look Once.</p>
-<h3 id="13-yolo">1.3. YOLO 的优势与劣势<a class="headerlink" href="#13-yolo" title="Permanent link">&para;</a></h3>
-<h4 id="_1">优势<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h4>
+<h3 id="13-yolo-的优势与劣势">1.3. YOLO 的优势与劣势<a class="headerlink" href="#13-yolo-的优势与劣势" title="Permanent link">&para;</a></h3>
+<h4 id="优势">优势<a class="headerlink" href="#优势" title="Permanent link">&para;</a></h4>
 <ul>
 <li>速度快</li>
 <li>看整张图片，背景识别的错误较少</li>
 <li>可以学到物体的泛化特征</li>
 </ul>
-<h4 id="_2">劣势<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h4>
+<h4 id="劣势">劣势<a class="headerlink" href="#劣势" title="Permanent link">&para;</a></h4>
 <p>YOLO still lags behind state-of-the-art detection systems in accuracy. While it can quickly identify objects in images it struggles to precisely localize some objects, especially small ones. We examine these tradeoffs further in our experiments<br />
 定位的准确性不高，虽然能够快速识别图像中的物体</p>
 <h2 id="ii-network-design">II. Network Design<a class="headerlink" href="#ii-network-design" title="Permanent link">&para;</a></h2>
-<h3 id="21-grid-cell">2.1 grid cell——中心点归属原则<a class="headerlink" href="#21-grid-cell" title="Permanent link">&para;</a></h3>
+<h3 id="21-grid-cell中心点归属原则">2.1 grid cell——中心点归属原则<a class="headerlink" href="#21-grid-cell中心点归属原则" title="Permanent link">&para;</a></h3>
 <p>Our system divides the input image into an S × S grid. If the center of an object falls into a grid cell, that grid cell is responsible for detecting that object.</p>
 <blockquote>
 <p>我们的系统将输入图像划分为S×S的网格（grid）。若某个物体的中心落入某个网格单元（grid cell），则该网格单元负责检测该物体。</p>
@@ -13729,7 +13729,7 @@
 </ol>
 <h3 id="22-grid-cell-predictor-and-bounding-box">2.2 grid cell, predictor and bounding box<a class="headerlink" href="#22-grid-cell-predictor-and-bounding-box" title="Permanent link">&para;</a></h3>
 <p>Each grid cell predicts B bounding boxes and confidence scores for those boxes. These confidence scores reflect how confident the model is that the box contains an object and also how accurate it thinks the box is that it predicts. Formally we define confidence as <span class="arithmatex">\(Pr(\text{Object}) * IOU^{\text{truth}}_{\text{pred}}\)</span>. If no object exists in that cell, the confidence scores should be zero. Otherwise we want the confidence score to equal the intersection over union (IOU) between the predicted box and the ground truth</p>
-<h4 id="221-confidence">2.2.1 先理解什么是confidence<a class="headerlink" href="#221-confidence" title="Permanent link">&para;</a></h4>
+<h4 id="221-先理解什么是confidence">2.2.1 先理解什么是confidence<a class="headerlink" href="#221-先理解什么是confidence" title="Permanent link">&para;</a></h4>
 <div class="arithmatex">\[
 \text{confidence}=\underbrace{Pr(\text{Object})}_{\text{有没有物体}}
 \times
@@ -13812,7 +13812,7 @@
 <li>∈ [0, 1]</li>
 </ul>
 <hr />
-<h4 id="222-grid-cell-predictor-bounding-box">2.2.2 grid cell 与 predictor 与 bounding box<a class="headerlink" href="#222-grid-cell-predictor-bounding-box" title="Permanent link">&para;</a></h4>
+<h4 id="222-grid-cell-与-predictor-与-bounding-box">2.2.2 grid cell 与 predictor 与 bounding box<a class="headerlink" href="#222-grid-cell-与-predictor-与-bounding-box" title="Permanent link">&para;</a></h4>
 <ol>
 <li>一个grid cell 包含<span class="arithmatex">\(B\)</span>个predictor，或者说预测<span class="arithmatex">\(B\)</span>个bounding box，B 个 bounding box 没有固定形状和位置<span class="arithmatex">\((x,y,w,h)\)</span>，这些参数完全是由网络通过<strong>回归</strong>学习出来</li>
 <li>grid cell 只负责预测，不限制 bounding box 的空间范围。bounding box 可以跨越任意多个 grid cell，但在 YOLO v1 中，一个物体永远只由其中心点所在的那个 grid cell 负责预测。所以这就有个问题：<ul>
@@ -13895,14 +13895,14 @@ bounding box负责：<span class="arithmatex">\(\boxed{\text{Pr(Object)} \times 
 <li><strong>思考，那为什么Maxpool里面仍然保留了stride=2压缩H×W空间呢？</strong></li>
 </ol>
 <h2 id="iii-train">III. Train<a class="headerlink" href="#iii-train" title="Permanent link">&para;</a></h2>
-<h3 id="31">3.1 一些训练细节<a class="headerlink" href="#31" title="Permanent link">&para;</a></h3>
+<h3 id="31-一些训练细节">3.1 一些训练细节<a class="headerlink" href="#31-一些训练细节" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>Detection often requires fine-grained visual information so we increase the input resolution of the network from 224 × 224 to 448 × 448</p>
 <p>Our final layer predicts both class probabilities and bounding box coordinates. <br />
 W, H: 要除以图片的宽度和高度做归一化，使其值落在[0,1]。<br />
 x, y: 将其参数化为特定网格单元位置的偏移量，使其值落在[0,1]。</p>
 </blockquote>
-<h3 id="32-loss">3.2 优化目标与Loss函数<a class="headerlink" href="#32-loss" title="Permanent link">&para;</a></h3>
+<h3 id="32-优化目标与loss函数">3.2 优化目标与Loss函数<a class="headerlink" href="#32-优化目标与loss函数" title="Permanent link">&para;</a></h3>
 <h4 id="321-confidence-loss">3.2.1 Confidence Loss<a class="headerlink" href="#321-confidence-loss" title="Permanent link">&para;</a></h4>
 <blockquote>
 <p>We optimize for sum-squared error in the output of our model. We use sum-squared error because it is easy to optimize, however it does not perfectly align with our goal of maximizing average precision. <strong>It weights localization error equally with classification error which may not be ideal</strong>. Also, in every image many grid cells do not contain any object. This pushes the “confidence” scores of those cells towards zero, often overpowering the gradient from cells that do contain objects. This can lead to model instability, causing training to diverge early on.<br />
@@ -13936,22 +13936,22 @@ x, y: 将其参数化为特定网格单元位置的偏移量，使其值落在[0
 <blockquote>
 <p>之前误以为 <span class="arithmatex">\(x,y,w,h\)</span> 是直接被优化的自变量，但实际上真正被优化的是共享的卷积核和全连接层参数；<span class="arithmatex">\(x,y,w,h,c\)</span> 只是这些参数在不同 grid cell 和 predictor 上的输出。由于 no-object box 数量巨大，它们在 confidence loss 上产生的大量梯度会共同作用于同一套网络参数，从而主导参数更新方向，使得网络更倾向于压低整体 confidence，而不是优先提升 object box 的 confidence。</p>
 </blockquote>
-<h4 id="322">3.2.2 两个权重<a class="headerlink" href="#322" title="Permanent link">&para;</a></h4>
+<h4 id="322-两个权重">3.2.2 两个权重<a class="headerlink" href="#322-两个权重" title="Permanent link">&para;</a></h4>
 <blockquote>
 <p>To remedy this, we increase the loss from bounding box coordinate predictions and decrease the loss from confidence predictions for boxes that don’t contain objects. We use two parameters, <span class="arithmatex">\(λ_{coord}\)</span> and <span class="arithmatex">\(λ_{noobj}\)</span> to accomplish this. We set <span class="arithmatex">\(λ_{coord}\)</span> = 5 and <span class="arithmatex">\(λ_{noobj}\)</span> = .5.<br />
 对于不包含物体的预测框，增加其边界框坐标预测的损失权重，同时降低confidence预测的损失权重</p>
 </blockquote>
-<h4 id="323-loss">3.2.3 Loss函数的优化<a class="headerlink" href="#323-loss" title="Permanent link">&para;</a></h4>
+<h4 id="323-loss函数的优化">3.2.3 Loss函数的优化<a class="headerlink" href="#323-loss函数的优化" title="Permanent link">&para;</a></h4>
 <blockquote>
 <p>Our error metric should reflect that small deviations in large boxes matter less than in small boxes.To partially address this we predict the square root of the bounding box width and height instead of the width and height directly.</p>
 </blockquote>
 <p>因为<span class="arithmatex">\(y=\sqrt{w} \rightarrow dy = \frac{1}{2\sqrt{w}}dw\)</span>，当<span class="arithmatex">\(w\)</span>比较大时，<span class="arithmatex">\(\Delta w\)</span>对<span class="arithmatex">\(y\)</span>造成的影响小于同等程度的<span class="arithmatex">\(\Delta w\)</span>与小<span class="arithmatex">\(w\)</span></p>
-<h4 id="324-bounding-box">3.2.4 bounding box的责任分工<a class="headerlink" href="#324-bounding-box" title="Permanent link">&para;</a></h4>
+<h4 id="324-bounding-box的责任分工">3.2.4 bounding box的责任分工<a class="headerlink" href="#324-bounding-box的责任分工" title="Permanent link">&para;</a></h4>
 <blockquote>
 <p>We assign one predictor to be “responsible” for predicting an object based on which prediction has the highest current IOU with the ground truth. This leads to specialization between the bounding box predictors. Each predictor gets better at predicting certain sizes, aspect ratios, or classes of object, improving overall recall<br />
 我们指定一个预测器作为"主预测器"来预测目标物体，其选择标准是该预测器当前与真实标注框的交并比(IOU)最高。这种机制促使不同边界框预测器形成专业化分工：每个预测器会逐渐擅长预测特定尺寸、宽高比或类别的物体，从而整体提升召回率。</p>
 </blockquote>
-<h4 id="325-loss">3.2.5 完整的Loss函数<a class="headerlink" href="#325-loss" title="Permanent link">&para;</a></h4>
+<h4 id="325-完整的loss函数">3.2.5 完整的Loss函数<a class="headerlink" href="#325-完整的loss函数" title="Permanent link">&para;</a></h4>
 <p>loss function:</p>
 <p><span class="arithmatex">\(\lambda_{\text{coord}} \sum_{i=0}^{S^2} \sum_{j=0}^{B} \mathbb{1}_{ij}^{\text{obj}} \left[ (x_i - \hat{x}_i)^2 + (y_i - \hat{y}_i)^2 \right]\)</span></p>
 <p><span class="arithmatex">\(+ \lambda_{\text{coord}} \sum_{i=0}^{S^2} \sum_{j=0}^{B} \mathbb{1}_{ij}^{\text{obj}} \left[ (\sqrt{w_i} - \sqrt{\hat{w}_i})^2 + (\sqrt{h_i} - \sqrt{\hat{h}_i})^2 \right]\)</span></p>
@@ -14026,7 +14026,7 @@ x, y: 将其参数化为特定网格单元位置的偏移量，使其值落在[0
 </li>
 </ol>
 <h2 id="iv-inference">IV. Inference<a class="headerlink" href="#iv-inference" title="Permanent link">&para;</a></h2>
-<h3 id="41-inferencegrid-cell-large-object-ques">4.1 inference时，真的会出现多个grid cell同时定位一个 large object 的情况吗？（Ques）<a class="headerlink" href="#41-inferencegrid-cell-large-object-ques" title="Permanent link">&para;</a></h3>
+<h3 id="41-inference时真的会出现多个grid-cell同时定位一个-large-object-的情况吗ques">4.1 inference时，真的会出现多个grid cell同时定位一个 large object 的情况吗？（Ques）<a class="headerlink" href="#41-inference时真的会出现多个grid-cell同时定位一个-large-object-的情况吗ques" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>The grid design enforces spatial diversity in the bounding box predictions. Often it is clear which grid cell an object falls in to and the network only predicts one box for each object. However, some large objects or objects near the border of multiple cells can be well localized by multiple cells. Non-maximal suppression can be used to fix these multiple detections. <br />
 网格设计强制实现了边界框预测的空间多样性。通常情况下，物体落入哪个网格单元是明确的，网络仅会为每个物体预测一个边界框。<strong>然而，某些大型物体或位于多个网格单元边缘的物体可能被多个单元精确定位。此时可采用非极大值抑制（NMS）来消除这些重复检测。</strong></p>
@@ -14126,7 +14126,7 @@ x, y: 将其参数化为特定网格单元位置的偏移量，使其值落在[0
 <li>保留 C</li>
 </ul>
 <h2 id="v-experiments">V. Experiments<a class="headerlink" href="#v-experiments" title="Permanent link">&para;</a></h2>
-<h3 id="51-we-also-train-yolo-using-vgg-16">5.1 什么叫做：“We also train YOLO using VGG-16.”？<a class="headerlink" href="#51-we-also-train-yolo-using-vgg-16" title="Permanent link">&para;</a></h3>
+<h3 id="51-什么叫做we-also-train-yolo-using-vgg-16">5.1 什么叫做：“We also train YOLO using VGG-16.”？<a class="headerlink" href="#51-什么叫做we-also-train-yolo-using-vgg-16" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>核心思想：</strong><blockquote>
 <p><strong>“如果我用一个更强的分类网络来做特征提取，会不会检测更准？”</strong></p>
@@ -14193,8 +14193,8 @@ YOLO在VOC 2007数据集上表现出色，且在应用于艺术作品时其平�
 <p>YOLO is a fast, accurate object detector, making it ideal for computer vision applications. We connect YOLO to a webcam and verify that it maintains real-time performance including the time to fetch images from the camera and display the detections.<br />
 YOLO是一种快速、精准的目标检测算法，特别适合计算机视觉应用场景。我们将YOLO与网络摄像头连接，验证其从摄像头获取图像到显示检测结果的全流程仍能保持实时性能。</p>
 </blockquote>
-<h2 id="vi-yolo-v1">VI. YOLO v1优势与潜在问题<a class="headerlink" href="#vi-yolo-v1" title="Permanent link">&para;</a></h2>
-<h3 id="61">6.1 优势<a class="headerlink" href="#61" title="Permanent link">&para;</a></h3>
+<h2 id="vi-yolo-v1优势与潜在问题">VI. YOLO v1优势与潜在问题<a class="headerlink" href="#vi-yolo-v1优势与潜在问题" title="Permanent link">&para;</a></h2>
+<h3 id="61-优势">6.1 优势<a class="headerlink" href="#61-优势" title="Permanent link">&para;</a></h3>
 <ol>
 <li>端到端、单阶段检测、单网络。（不需要slide windows, 没有多阶段pipeline，不需要对各个模块进行单独训练）</li>
 <li>快，real-time</li>
@@ -14205,7 +14205,7 @@ YOLO是一种快速、精准的目标检测算法，特别适合计算机视觉�
 </ol>
 <p>每个预测基于图像上下文，更少将背景误判为目标<br />
 4. 泛化能力强：在测试artwork这种与经典数据集不同的图像时，也能保持很高的accuarcy</p>
-<h3 id="62">6.2 潜在问题<a class="headerlink" href="#62" title="Permanent link">&para;</a></h3>
+<h3 id="62-潜在问题">6.2 潜在问题<a class="headerlink" href="#62-潜在问题" title="Permanent link">&para;</a></h3>
 <ol>
 <li>定位精度问题。刚刚提到的，一个object仅仅由一个 grid cell 负责，可能存在问题，尤其是对于 Large object (一个grid cell负责一整个大物体) 和 小而密的物体（多个物体的中心出现在一个grid cell）</li>
 <li>downsample 层会不会压缩图像特征，降低预测效果？ <blockquote>

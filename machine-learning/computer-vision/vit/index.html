@@ -13335,7 +13335,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#scalability" class="md-nav__link">
+  <a href="#可扩展性-scalability" class="md-nav__link">
     <span class="md-ellipsis">
       
         可扩展性 Scalability
@@ -13545,7 +13545,7 @@
     适合数据稍多，想获得更高性能的情况</li>
 </ul>
 <p>迁移学习的好处：收敛速度快、训练时间大幅减少，不容易出现过拟合，效果往往比从零开始训练好。</p>
-<h3 id="scalability">可扩展性 Scalability<a class="headerlink" href="#scalability" title="Permanent link">&para;</a></h3>
+<h3 id="可扩展性-scalability">可扩展性 Scalability<a class="headerlink" href="#可扩展性-scalability" title="Permanent link">&para;</a></h3>
 <p>Transformer 架构的一个重要优点是其良好的可扩展性。</p>
 <p><strong>什么是scalability可扩展性？</strong><br />
 <mark>模型的性能上限是否随着资源投入的增加而持续提升</mark><br />
@@ -13574,7 +13574,7 @@
 <p>An overview of the model is depicted in Figure 1. The standard Transformer receives as input a 1D sequence of token embeddings. To handle 2D images, we reshape the image <span class="arithmatex">\(x \in R^{H\times W \times C}\)</span> into a sequence of flattened 2D patches <span class="arithmatex">\(x_p \in R^{N\times(P^2·C)}\)</span>, where <span class="arithmatex">\((H, W)\)</span> is the resolution of the original image, C is the number of channels, <span class="arithmatex">\((P, P)\)</span> is the resolution of each image patch, and <span class="arithmatex">\(N = HW/P^2\)</span> is the resulting number of patches, which also serves as the effective input sequence length for the Transformer. The Transformer uses <strong>constant latent vector size <span class="arithmatex">\(D\)</span> through all of its layers</strong>, so we <strong>flatten the patches and map to D dimensions with a trainable linear projection (Eq. 1)</strong>. We refer to the output of this projection as the patch embeddings.<br />
 模型概览如图1所示。标准Transformer的输入为一维的token嵌入序列。为处理二维图像，我们将图像<span class="arithmatex">\(x \in \mathbb{R}^{H\times W\times C}\)</span>重塑为扁平化的二维图像块序列<span class="arithmatex">\(x_p \in \mathbb{R}^{N\times (P^2\cdot C)}\)</span>，其中<span class="arithmatex">\((H, W)\)</span>为原始图像分辨率，<span class="arithmatex">\(C\)</span>为通道数，<span class="arithmatex">\((P, P)\)</span>为每个图像块的分辨率，<span class="arithmatex">\(N = HW/P^2\)</span>为处理后图像块的数量，该数值同时作为Transformer的有效输入序列长度。Transformer在所有层中均使用恒定潜向量维度<span class="arithmatex">\(D\)</span>，因此我们将<strong>图像块展平后通过可训练的线性投影（式1）映射至<span class="arithmatex">\(D\)</span>维空间</strong>。该投影输出结果称为图像块嵌入。</p>
 </blockquote>
-<h4 id="image-to-sequence">第一步：从图片到序列（Image to Sequence）<a class="headerlink" href="#image-to-sequence" title="Permanent link">&para;</a></h4>
+<h4 id="第一步从图片到序列image-to-sequence">第一步：从图片到序列（Image to Sequence）<a class="headerlink" href="#第一步从图片到序列image-to-sequence" title="Permanent link">&para;</a></h4>
 <p><strong>——对应论文中的“Patch Embedding”</strong></p>
 <p>Transformer最初是用来处理自然语言（文本）的，输入是一串单词（Token）。图片是二维的像素网格，怎么变成一串单词呢？</p>
 <p>作者采用了一种简单粗暴的 <strong>“切块法”</strong>：</p>
@@ -13606,7 +13606,7 @@
 </ul>
 </li>
 </ol>
-<h4 id="class-token-position-embeddings">第二步：添加身份信息（Class Token &amp; Position Embeddings）<a class="headerlink" href="#class-token-position-embeddings" title="Permanent link">&para;</a></h4>
+<h4 id="第二步添加身份信息class-token-position-embeddings">第二步：添加身份信息（Class Token &amp; Position Embeddings）<a class="headerlink" href="#第二步添加身份信息class-token-position-embeddings" title="Permanent link">&para;</a></h4>
 <p><strong>——对应公式 (1)</strong></p>
 <p>仅仅把图片切碎是不够的，还需要做两个关键操作，才能送入Transformer Encoder。</p>
 <ol>
@@ -13632,7 +13632,7 @@
 <div class="arithmatex">\[\mathbf{z}_0 = [\mathbf{x}_{\text{class}};\, \mathbf{x}_{p}^{1}\mathbf{E};\, \mathbf{x}_{p}^{2}\mathbf{E};\, \mathbf{x}_{p}^{3}\mathbf{E};\, \cdots \mathbf{x}_{p}^{N}\mathbf{E};\,] + \mathbf{E}_{\text{pos}}\]</div>
 <p>其中：</p>
 <div class="arithmatex">\[\mathbf{E} \in \mathbb{R}^{P^2 \cdot C} \times D, \mathbf{E}_{\text{pos}} \in \mathbb{R}^{(N+1) \times D}\]</div>
-<h4 id="encoder">第三步：Encoder 内部<a class="headerlink" href="#encoder" title="Permanent link">&para;</a></h4>
+<h4 id="第三步encoder-内部">第三步：Encoder 内部<a class="headerlink" href="#第三步encoder-内部" title="Permanent link">&para;</a></h4>
 <p>ViT 的 Encoder 内部与标准 Transformer 架构基本相同，只有如下细节需要注意：</p>
 <blockquote>
 <p>The Transformer encoder (Vaswani et al., 2017) consists of alternating layers of multiheaded selfattention (MSA, see Appendix A) and MLP blocks (Eq. 2, 3). Layernorm (LN) is applied before every block, and residual connections after every block (Wang et al., 2019; Baevski &amp; Auli, 2019) The MLP contains two layers with a GELU non linearity<br />
@@ -13641,7 +13641,7 @@ Transformer编码器（Vaswani等人，2017）由<strong>多头自注意力机�
 <p>运算：<br />
 第一段：<span class="arithmatex">\(\mathbf{z}_{\ell}^{\prime}  =\operatorname{MSA}\left(\operatorname{LN}\left(\mathbf{z}_{\ell-1}\right)\right)+\mathbf{z}_{\ell-1}, \quad  \ell=1 \ldots L\)</span><br />
 第二段：<span class="arithmatex">\(\mathbf{z}_{\ell}  =\operatorname{MLP}\left(\operatorname{LN}\left(\mathbf{z}_{\ell}^{\prime}\right)\right)+\mathbf{z}_{\ell}^{\prime}, \quad \ell=1 \ldots L\)</span></p>
-<h4 id="_1">第四步：架构末端如何完成分类？<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h4>
+<h4 id="第四步架构末端如何完成分类">第四步：架构末端如何完成分类？<a class="headerlink" href="#第四步架构末端如何完成分类" title="Permanent link">&para;</a></h4>
 <blockquote>
 <p>Similar to BERT’s [class] token, we prepend a learnable embedding to the sequence of embedded patches (<span class="arithmatex">\(\mathbf{z}_{0}^0 = \mathbf{x}_{\text{class}}\)</span>), <strong>whose state at the output of the Transformer encoder</strong> (<span class="arithmatex">\(\mathbf{z}_{L}^0\)</span>) serves as the image representation y (Eq. 4). <strong>Both during pre-training and fine-tuning</strong>, a classification head is attached to <span class="arithmatex">\(\mathbf{z}_{L}^0\)</span>. The classification head is implemented by a <strong>MLP</strong> with one hidden layer at pre-training time and by a <strong>single linear layer</strong> at fine-tuning time.</p>
 </blockquote>

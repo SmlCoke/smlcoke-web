@@ -13290,7 +13290,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#i-chocolatey" class="md-nav__link">
+  <a href="#i-chocolatey-介绍" class="md-nav__link">
     <span class="md-ellipsis">
       
         I. Chocolatey 介绍
@@ -13301,7 +13301,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#ii-chocolatey" class="md-nav__link">
+  <a href="#ii-chocolatey-安装流程" class="md-nav__link">
     <span class="md-ellipsis">
       
         II. Chocolatey 安装流程
@@ -13313,7 +13313,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#21-choco" class="md-nav__link">
+  <a href="#21-检查是否已经安装了-choco" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.1 检查是否已经安装了 choco
@@ -13324,7 +13324,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#22-choco" class="md-nav__link">
+  <a href="#22-安装-choco" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.2 安装 choco
@@ -13340,7 +13340,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#iii-chocolatey" class="md-nav__link">
+  <a href="#iii-利用-chocolatey-工具安装其他工具" class="md-nav__link">
     <span class="md-ellipsis">
       
         III. 利用 Chocolatey 工具安装其他工具
@@ -13388,13 +13388,13 @@
 <blockquote>
 <p>update: 2026-07-10</p>
 </blockquote>
-<h2 id="i-chocolatey">I. Chocolatey 介绍<a class="headerlink" href="#i-chocolatey" title="Permanent link">&para;</a></h2>
-<h2 id="ii-chocolatey">II. Chocolatey 安装流程<a class="headerlink" href="#ii-chocolatey" title="Permanent link">&para;</a></h2>
-<h3 id="21-choco">2.1 检查是否已经安装了 choco<a class="headerlink" href="#21-choco" title="Permanent link">&para;</a></h3>
+<h2 id="i-chocolatey-介绍">I. Chocolatey 介绍<a class="headerlink" href="#i-chocolatey-介绍" title="Permanent link">&para;</a></h2>
+<h2 id="ii-chocolatey-安装流程">II. Chocolatey 安装流程<a class="headerlink" href="#ii-chocolatey-安装流程" title="Permanent link">&para;</a></h2>
+<h3 id="21-检查是否已经安装了-choco">2.1 检查是否已经安装了 choco<a class="headerlink" href="#21-检查是否已经安装了-choco" title="Permanent link">&para;</a></h3>
 <div class="language-powershell highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">Get-Command</span> <span class="n">choco</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span>
 </span></code></pre></div>
 <p>如果没有任何输出，说明尚未安装，可以继续。</p>
-<h3 id="22-choco">2.2 安装 choco<a class="headerlink" href="#22-choco" title="Permanent link">&para;</a></h3>
+<h3 id="22-安装-choco">2.2 安装 choco<a class="headerlink" href="#22-安装-choco" title="Permanent link">&para;</a></h3>
 <p>在 powershell 管理员模式中，执行：</p>
 <div class="language-powershell highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">Set-ExecutionPolicy</span> <span class="n">Bypass</span> <span class="n">-Scope</span> <span class="k">Process</span> <span class="n">-Force</span><span class="p">;</span> <span class="no">[System.Net.ServicePointManager]</span><span class="p">::</span><span class="n">SecurityProtocol</span> <span class="p">=</span> <span class="no">[System.Net.ServicePointManager]</span><span class="p">::</span><span class="n">SecurityProtocol</span> <span class="o">-bor</span> <span class="n">3072</span><span class="p">;</span> <span class="nb">iex </span><span class="p">((</span><span class="nb">New-Object</span> <span class="n">System</span><span class="p">.</span><span class="n">Net</span><span class="p">.</span><span class="n">WebClient</span><span class="p">).</span><span class="n">DownloadString</span><span class="p">(</span><span class="s1">&#39;https://community.chocolatey.org/install.ps1&#39;</span><span class="p">))</span>
 </span></code></pre></div>
@@ -13408,7 +13408,7 @@
 </span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">Ensuring</span> <span class="n">chocolatey</span><span class="p">.</span><span class="n">nupkg</span> <span class="n">is</span> <span class="k">in</span> <span class="n">the</span> <span class="n">lib</span> <span class="n">folder</span>
 </span></code></pre></div>
 <p>可以重启 powershell 并且输入 <code>choco --version</code> 验证是否安装成功。正常情况下会输出版本号，例如 <code>2.x.x</code>。也可以通过 <code>where choco</code> 来查看实际路径。</p>
-<h2 id="iii-chocolatey">III. 利用 Chocolatey 工具安装其他工具<a class="headerlink" href="#iii-chocolatey" title="Permanent link">&para;</a></h2>
+<h2 id="iii-利用-chocolatey-工具安装其他工具">III. 利用 Chocolatey 工具安装其他工具<a class="headerlink" href="#iii-利用-chocolatey-工具安装其他工具" title="Permanent link">&para;</a></h2>
 <h3 id="31-make">3.1 make<a class="headerlink" href="#31-make" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>update date: 2026-07-10</p>

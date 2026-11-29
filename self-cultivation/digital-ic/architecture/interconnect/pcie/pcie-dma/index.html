@@ -89,7 +89,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#pcie-dma" class="md-skip">
+        <a href="#pcie-与-dma硬件设计与数据通路" class="md-skip">
           跳转至
         </a>
       
@@ -13321,7 +13321,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#step-1-cpu-fpga" class="md-nav__link">
+  <a href="#step-1-初始化cpu-先告诉-fpga描述符队列在哪里" class="md-nav__link">
     <span class="md-ellipsis">
       
         Step 1. 初始化：CPU 先告诉 FPGA“描述符队列在哪里”。
@@ -13332,7 +13332,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#step-2-cpu" class="md-nav__link">
+  <a href="#step-2-准备任务cpu-将输入数据和描述符发布到设备可读取的内存中" class="md-nav__link">
     <span class="md-ellipsis">
       
         Step 2. 准备任务：CPU 将输入数据和描述符发布到设备可读取的内存中。
@@ -13343,7 +13343,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#step-3-doorbellcpu-fpga-0" class="md-nav__link">
+  <a href="#step-3-doorbellcpu-通知-fpga第-0-项描述符已经准备好了" class="md-nav__link">
     <span class="md-ellipsis">
       
         Step 3. Doorbell：CPU 通知 FPGA“第 0 项描述符已经准备好了”。
@@ -13354,7 +13354,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#step-4-fpga-pcie" class="md-nav__link">
+  <a href="#step-4-获取描述符fpga-首先发出一个读取元数据的-pcie-请求" class="md-nav__link">
     <span class="md-ellipsis">
       
         Step 4. 获取描述符：FPGA 首先发出一个读取元数据的 PCIe 请求。
@@ -13365,7 +13365,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#step-5-dma-512-b" class="md-nav__link">
+  <a href="#step-5-执行任务dma-将-512-b-输入拆成两个读请求并保存各自上下文" class="md-nav__link">
     <span class="md-ellipsis">
       
         Step 5. 执行任务：DMA 将 512 B 输入拆成两个读请求，并保存各自上下文。
@@ -13376,7 +13376,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#step-6-pcie-controller-memrd" class="md-nav__link">
+  <a href="#step-6-pcie-controller-与主机完成两个-memrd-的传输和主存读取" class="md-nav__link">
     <span class="md-ellipsis">
       
         Step 6. PCIe Controller 与主机完成两个 MemRd 的传输和主存读取。
@@ -13387,7 +13387,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#step-7-tag-payload-bram" class="md-nav__link">
+  <a href="#step-7-处理返回数据根据-tag-和返回进度将-payload-写入正确的-bram-位置" class="md-nav__link">
     <span class="md-ellipsis">
       
         Step 7. 处理返回数据：根据 Tag 和返回进度，将 Payload 写入正确的 BRAM 位置。
@@ -13398,7 +13398,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#step-8-dma-npu" class="md-nav__link">
+  <a href="#step-8-判定-dma-成功并将输入缓冲区交给-npu" class="md-nav__link">
     <span class="md-ellipsis">
       
         Step 8. 判定 DMA 成功，并将输入缓冲区交给 NPU。
@@ -13409,7 +13409,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#step-9-msi-x-cpu" class="md-nav__link">
+  <a href="#step-9-msi-x-通知-cpu驱动读取这次任务的完成状态" class="md-nav__link">
     <span class="md-ellipsis">
       
         Step 9. MSI-X 通知 CPU，驱动读取这次任务的完成状态。
@@ -13437,7 +13437,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#appendix-a" class="md-nav__link">
+  <a href="#appendix-a-错误处理" class="md-nav__link">
     <span class="md-ellipsis">
       
         Appendix A: 错误处理
@@ -13448,7 +13448,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#appendix-b-more-about-msi-x" class="md-nav__link">
+  <a href="#appendix-b-more-about-msi-x-中断上送" class="md-nav__link">
     <span class="md-ellipsis">
       
         Appendix B: More about MSI-X 中断上送
@@ -13459,7 +13459,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#appendix-c-more-about-tlp" class="md-nav__link">
+  <a href="#appendix-c-more-about-tlp-传输" class="md-nav__link">
     <span class="md-ellipsis">
       
         Appendix C: More about TLP 传输
@@ -13491,7 +13491,7 @@
 
 
 
-<h1 id="pcie-dma">PCIe 与 DMA：硬件设计与数据通路<a class="headerlink" href="#pcie-dma" title="Permanent link">&para;</a></h1>
+<h1 id="pcie-与-dma硬件设计与数据通路">PCIe 与 DMA：硬件设计与数据通路<a class="headerlink" href="#pcie-与-dma硬件设计与数据通路" title="Permanent link">&para;</a></h1>
 <blockquote>
 <p>本文以 CPU-FPGA 系统为例，介绍 PCIe, DMA 相关模块的底层硬件设计与数据通路相关内容。</p>
 </blockquote>
@@ -13550,7 +13550,7 @@
 </span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>FPGA 本地数据通路宽度：256 bit，即每拍 32 B
 </span></code></pre></div>
 <p><strong>主机 DMA 地址和 FPGA 本地地址属于不同地址域。</strong> <code>0x8000</code> 是 FPGA 内的目标位置，不是主机 DRAM 地址。</p>
-<h3 id="step-1-cpu-fpga">Step 1. 初始化：CPU 先告诉 FPGA“描述符队列在哪里”。<a class="headerlink" href="#step-1-cpu-fpga" title="Permanent link">&para;</a></h3>
+<h3 id="step-1-初始化cpu-先告诉-fpga描述符队列在哪里">Step 1. 初始化：CPU 先告诉 FPGA“描述符队列在哪里”。<a class="headerlink" href="#step-1-初始化cpu-先告诉-fpga描述符队列在哪里" title="Permanent link">&para;</a></h3>
 <p>这是设备启动时进行的配置，不必每搬一块数据都重做。</p>
 <p>驱动完成设备枚举、BAR 映射、允许设备发起访存等准备，然后通过 MMIO 配置 <code>A: BAR Registers</code>：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Q_BASE   = 0x10000000
@@ -13583,7 +13583,7 @@
 <p>例如命中 <code>Q_BASE</code> 的写访问，会<strong>使对应寄存器在时钟沿装入新值</strong>。</p>
 <p><strong>这里的 MMIO 写与之后的 Doorbell 都存在，但它们不必携带每项任务的完整参数。</strong> 现在写的是队列配置；任务参数稍后放在主机内存中的描述符里。</p>
 <hr />
-<h3 id="step-2-cpu">Step 2. 准备任务：CPU 将输入数据和描述符发布到设备可读取的内存中。<a class="headerlink" href="#step-2-cpu" title="Permanent link">&para;</a></h3>
+<h3 id="step-2-准备任务cpu-将输入数据和描述符发布到设备可读取的内存中">Step 2. 准备任务：CPU 将输入数据和描述符发布到设备可读取的内存中。<a class="headerlink" href="#step-2-准备任务cpu-将输入数据和描述符发布到设备可读取的内存中" title="Permanent link">&para;</a></h3>
 <p>假设应用程序已经<strong>准备好 512 B 输入张量</strong>。<strong>驱动建立合法的 DMA 映射</strong>，并取得本例的设备可用地址 <code>0x20000000</code>。</p>
 <p>随后，CPU 在队列第 0 项写入一个描述符。本文规定其布局为：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>偏移       字段             本例值
@@ -13601,7 +13601,7 @@
 <p>这涉及 DMA 映射／同步和写入<strong>顺序保证</strong>。描述符队列常用 coherent DMA 内存；即便如此，仍可能需要<strong>内存屏障</strong>来保证发布顺序。</p>
 <p>此时 CPU 正在做的是准备任务，FPGA <strong>尚未取得任务内容</strong>。</p>
 <hr />
-<h3 id="step-3-doorbellcpu-fpga-0">Step 3. Doorbell：CPU 通知 FPGA“第 0 项描述符已经准备好了”。<a class="headerlink" href="#step-3-doorbellcpu-fpga-0" title="Permanent link">&para;</a></h3>
+<h3 id="step-3-doorbellcpu-通知-fpga第-0-项描述符已经准备好了">Step 3. Doorbell：CPU 通知 FPGA“第 0 项描述符已经准备好了”。<a class="headerlink" href="#step-3-doorbellcpu-通知-fpga第-0-项描述符已经准备好了" title="Permanent link">&para;</a></h3>
 <p><strong>驱动向 Doorbell 寄存器</strong>写入新的尾位置：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Q_TAIL_DOORBELL = 1
 </span></code></pre></div>
@@ -13626,7 +13626,7 @@
 <li>描述符方式：CPU 将任务参数写进<strong>主机内存</strong>，设备寄存器<strong>保存队列位置</strong>，<strong>Doorbell</strong> 通知设备获取新描述符。真实商用 FPGA DMA IP 很多采用这一种。<a href="https://docs.amd.com/r/4.1-English/pg195-pcie-dma/Example-H2C-Flow">AMD H2C 流程</a></li>
 </ul>
 <hr />
-<h3 id="step-4-fpga-pcie">Step 4. 获取描述符：FPGA 首先发出一个读取元数据的 PCIe 请求。<a class="headerlink" href="#step-4-fpga-pcie" title="Permanent link">&para;</a></h3>
+<h3 id="step-4-获取描述符fpga-首先发出一个读取元数据的-pcie-请求">Step 4. 获取描述符：FPGA 首先发出一个读取元数据的 PCIe 请求。<a class="headerlink" href="#step-4-获取描述符fpga-首先发出一个读取元数据的-pcie-请求" title="Permanent link">&para;</a></h3>
 <p>现在活动的是 </p>
 <ul>
 <li>A: BAR Registers / Queue Controll</li>
@@ -13688,7 +13688,7 @@
 <p>"<strong>DMA 地址与 DMA 地址翻译</strong>"中的细节详细展开见下文。</p>
 </blockquote>
 <hr />
-<h3 id="step-5-dma-512-b">Step 5. 执行任务：DMA 将 512 B 输入拆成两个读请求，并保存各自上下文。<a class="headerlink" href="#step-5-dma-512-b" title="Permanent link">&para;</a></h3>
+<h3 id="step-5-执行任务dma-将-512-b-输入拆成两个读请求并保存各自上下文">Step 5. 执行任务：DMA 将 512 B 输入拆成两个读请求，并保存各自上下文。<a class="headerlink" href="#step-5-执行任务dma-将-512-b-输入拆成两个读请求并保存各自上下文" title="Permanent link">&para;</a></h3>
 <p>这时任务参数来自 CPU 写入的描述符；具体请求由 <code>B</code> 自动计算。</p>
 <p>本例<strong>单次请求上限是 256 B</strong>，地址又没有跨越 4 KiB 边界，因此拆成：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>请求 R0：
@@ -13726,7 +13726,7 @@
 <p>它们是两种不同约束。<strong>DMA 还必须预留返回数据的缓冲能力</strong>，本例允许两个 256 B 读请求并发，<strong>就必须能妥善接收和处理</strong>它们的返回数据。</p>
 <p><strong>Credit 由 PCIe Controller 管理</strong>：它可能先缓存命令再等待发送，缓冲满后通过 <code>rd_req_ready=0</code> 反压 <code>B</code>。<a href="https://docs.amd.com/r/en-US/pg054-7series-pcie/Receiver-Flow-Control-Credits-Available">AMD PCIe Credit 说明</a></p>
 <hr />
-<h3 id="step-6-pcie-controller-memrd">Step 6. PCIe Controller 与主机完成两个 MemRd 的传输和主存读取。<a class="headerlink" href="#step-6-pcie-controller-memrd" title="Permanent link">&para;</a></h3>
+<h3 id="step-6-pcie-controller-与主机完成两个-memrd-的传输和主存读取">Step 6. PCIe Controller 与主机完成两个 MemRd 的传输和主存读取。<a class="headerlink" href="#step-6-pcie-controller-与主机完成两个-memrd-的传输和主存读取" title="Permanent link">&para;</a></h3>
 <p>两个数据请求<strong>在 PCIe 上</strong>分别包含：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>R0：MemRd，Address=0x20000000，Length=64 DW，Tag=0x10
 </span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>R1：MemRd，Address=0x20000100，Length=64 DW，Tag=0x11
@@ -13829,7 +13829,7 @@
 </ul>
 <p>链路 ACK 只确认这一跳的数据包接收，<strong>不会取代这些 CplD，也不会直接让 Job 7 完成。</strong></p>
 <hr />
-<h3 id="step-7-tag-payload-bram">Step 7. 处理返回数据：根据 Tag 和返回进度，将 Payload 写入正确的 BRAM 位置。<a class="headerlink" href="#step-7-tag-payload-bram" title="Permanent link">&para;</a></h3>
+<h3 id="step-7-处理返回数据根据-tag-和返回进度将-payload-写入正确的-bram-位置">Step 7. 处理返回数据：根据 Tag 和返回进度，将 Payload 写入正确的 BRAM 位置。<a class="headerlink" href="#step-7-处理返回数据根据-tag-和返回进度将-payload-写入正确的-bram-位置" title="Permanent link">&para;</a></h3>
 <p>现在主要活动的是 </p>
 <ul>
 <li>P: PCIe Controller</li>
@@ -13960,7 +13960,7 @@
 <p>有限请求大小还让硬件能够以<strong>有限的请求上下文、缓冲和错误处理粒度工作</strong>。假想一个持续返回数百万个片段的超大请求，会长时间占用同一个请求状态，并扩大超时、取消和恢复的处理范围。</p>
 </div>
 <hr />
-<h3 id="step-8-dma-npu">Step 8. 判定 DMA 成功，并将输入缓冲区交给 NPU。<a class="headerlink" href="#step-8-dma-npu" title="Permanent link">&para;</a></h3>
+<h3 id="step-8-判定-dma-成功并将输入缓冲区交给-npu">Step 8. 判定 DMA 成功，并将输入缓冲区交给 NPU。<a class="headerlink" href="#step-8-判定-dma-成功并将输入缓冲区交给-npu" title="Permanent link">&para;</a></h3>
 <p>这是 <code>B、C、D</code> 汇总进度，由 <code>E</code> 记录结果的阶段。</p>
 <p>本例不能只用“最后一个 CplD Head 到了”作为完成条件。至少需要同时满足：</p>
 <ul>
@@ -13985,7 +13985,7 @@
 </span><span id="__span-33-4"><a id="__codelineno-33-4" name="__codelineno-33-4" href="#__codelineno-33-4"></a>nn_job_id       = 7
 </span></code></pre></div>
 <p>当 NPU 的 <code>nn_input_ready</code> 允许接收时，它接收这项输入任务，并通过 BRAM 读端口取数据计算。</p>
-<h3 id="step-9-msi-x-cpu">Step 9. MSI-X 通知 CPU，驱动读取这次任务的完成状态。<a class="headerlink" href="#step-9-msi-x-cpu" title="Permanent link">&para;</a></h3>
+<h3 id="step-9-msi-x-通知-cpu驱动读取这次任务的完成状态">Step 9. MSI-X 通知 CPU，驱动读取这次任务的完成状态。<a class="headerlink" href="#step-9-msi-x-通知-cpu驱动读取这次任务的完成状态" title="Permanent link">&para;</a></h3>
 <p>本例描述符要求完成中断，因此 <code>E</code> 在任务结束后选择 MSI-X 表项 0。</p>
 <p>这张<strong>表位于 FPGA 中</strong>，通过 <strong>BAR 空间供系统软件配置</strong>。每项包含中断地址、消息数据和屏蔽信息。<code>E</code> 取得表项内容，经 <code>I4</code> 向 <code>P</code> 提出：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>irq_req_valid
@@ -14016,7 +14016,7 @@
 <p>如果 MSI-X 项被屏蔽，<strong>通知可以保持为 Pending</strong>。此外，驱动<strong>也可以通过轮询状态</strong>发现任务完成。</p>
 <hr />
 <h2 id="appendix">Appendix<a class="headerlink" href="#appendix" title="Permanent link">&para;</a></h2>
-<h3 id="appendix-a">Appendix A: 错误处理<a class="headerlink" href="#appendix-a" title="Permanent link">&para;</a></h3>
+<h3 id="appendix-a-错误处理">Appendix A: 错误处理<a class="headerlink" href="#appendix-a-错误处理" title="Permanent link">&para;</a></h3>
 <p>这个 baseline 的<strong>错误处理</strong>也应落实到同一套模块：</p>
 <table>
 <thead>
@@ -14076,7 +14076,7 @@
 <li>超时不表示已发出的请求已经被取消，<strong>必须按 IP 的请求终止、排空及复位规则处理迟到的 Completion</strong>，再安全回收上下文和复用 Tag。</li>
 </ul>
 <hr />
-<h3 id="appendix-b-more-about-msi-x">Appendix B: More about MSI-X 中断上送<a class="headerlink" href="#appendix-b-more-about-msi-x" title="Permanent link">&para;</a></h3>
+<h3 id="appendix-b-more-about-msi-x-中断上送">Appendix B: More about MSI-X 中断上送<a class="headerlink" href="#appendix-b-more-about-msi-x-中断上送" title="Permanent link">&para;</a></h3>
 <p>这一部分稍微详细展开 Step 9.，重点探讨：</p>
 <p><strong>MSI-X 的 Address、Payload 和表项具体是什么？CPU 收到以后为什么还要读设备？</strong></p>
 <p>下面明确选择一组条件：</p>
@@ -14089,7 +14089,7 @@
 <li>FPGA 使用的 <strong>MSI-X 表项</strong>：<strong>Entry 0</strong></li>
 </ul>
 <p>这里关闭的是<strong>中断重映射</strong>，与前面介绍的 DMA 地址翻译是不同功能。</p>
-<h4 id="1">1. 先区分“表在哪里”和“表里写着什么”<a class="headerlink" href="#1" title="Permanent link">&para;</a></h4>
+<h4 id="1-先区分表在哪里和表里写着什么">1. 先区分“表在哪里”和“表里写着什么”<a class="headerlink" href="#1-先区分表在哪里和表里写着什么" title="Permanent link">&para;</a></h4>
 <p><strong>MSI-X 表通常存放在 FPGA 内部，并且位于 BAR 空间内</strong>。<br />
 假设 FPGA 将 MSI-X 表放在 BAR0 窗口偏移 <code>0x1000</code> 的位置，而 BAR0 的 PCIe 基址是 <code>0xA0000000</code>。</p>
 <p>Entry 0 的内容可以是：</p>
@@ -14125,7 +14125,7 @@
 </tbody>
 </table>
 <p><strong>每一个表项共 16 B</strong>，下一项位于再后面的 16 B。表可以<strong>由 FPGA 内的寄存器或 RAM 实现</strong>，通过 <strong>BAR 地址译码进行访问</strong>。<a href="https://docs.altera.com/r/docs/683821/25.3.1/multi-channel-dma-ip-for-pci-express-user-guide/msi-x-memory-space">Altera MSI-X 表结构</a></p>
-<h4 id="2">2. 这组地址和数据怎样解读？<a class="headerlink" href="#2" title="Permanent link">&para;</a></h4>
+<h4 id="2-这组地址和数据怎样解读">2. 这组地址和数据怎样解读？<a class="headerlink" href="#2-这组地址和数据怎样解读" title="Permanent link">&para;</a></h4>
 <p>对这里选定的 x86 模式：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a>Address = 0xFEE00000 | (APIC_ID &lt;&lt; 12)
 </span><span id="__span-38-2"><a id="__codelineno-38-2" name="__codelineno-38-2" href="#__codelineno-38-2"></a>        = 0xFEE02000
@@ -14145,7 +14145,7 @@
 </span><span id="__span-39-3"><a id="__codelineno-39-3" name="__codelineno-39-3" href="#__codelineno-39-3"></a>    Length  = 1 DW
 </span><span id="__span-39-4"><a id="__codelineno-39-4" name="__codelineno-39-4" href="#__codelineno-39-4"></a>    Payload = 0x00004051
 </span></code></pre></div>
-<h4 id="3">3. 这组数值由谁给？<a class="headerlink" href="#3" title="Permanent link">&para;</a></h4>
+<h4 id="3-这组数值由谁给">3. 这组数值由谁给？<a class="headerlink" href="#3-这组数值由谁给" title="Permanent link">&para;</a></h4>
 <p>本例中：</p>
 <ul>
 <li>FPGA 设计／Bitstream 决定：表的<strong>容量</strong>、BAR <strong>位置</strong>、<strong>哪些设备事件选择哪个表项</strong>。</li>
@@ -14153,7 +14153,7 @@
 </ul>
 <p>例如 <strong>FPGA 可以将“输入 DMA 完成”固定关联到 Entry 0</strong>，但 <strong>Entry 0 的地址和数据由主机软件在初始化时填写</strong>。中断亲和性变化时，系统软件还可能更新这些配置。</p>
 <p>通常驱动向操作系统申请中断资源，PCI/MSI 子系统生成并配置相应信息，驱动关联处理函数，再按规则启用通知。FPGA 不需要知道操作系统中处理函数的地址。<a href="https://docs.kernel.org/PCI/msi-howto.html">Linux MSI/MSI-X 配置机制</a></p>
-<h4 id="4-msi-x">4. 主机收到这笔 MSI-X 写以后做什么？<a class="headerlink" href="#4-msi-x" title="Permanent link">&para;</a></h4>
+<h4 id="4-主机收到这笔-msi-x-写以后做什么">4. 主机收到这笔 MSI-X 写以后做什么？<a class="headerlink" href="#4-主机收到这笔-msi-x-写以后做什么" title="Permanent link">&para;</a></h4>
 <p>在本例模式下，硬件过程大致是：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-40-1"><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a>主机接收特殊地址的 MemWr
 </span><span id="__span-40-2"><a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a>    → 中断路由硬件解释 Address / Data
@@ -14165,7 +14165,7 @@
 </span></code></pre></div>
 <p><code>APIC ID=2</code> 不必等于操作系统界面中的“CPU 编号 2”。</p>
 <p>x86 CPU 利用向量索引自己的 IDT 中断描述符表，从而取得处理入口。必要的处理器状态由硬件和入口软件按规则保存。<a href="https://www.intel.com/content/dam/support/us/en/documents/processors/pentium4/sb/25366821.pdf">Intel 中断向量与 IDT 说明</a></p>
-<h4 id="5">5. 为什么处理程序还要读取设备状态？<a class="headerlink" href="#5" title="Permanent link">&para;</a></h4>
+<h4 id="5-为什么处理程序还要读取设备状态">5. 为什么处理程序还要读取设备状态？<a class="headerlink" href="#5-为什么处理程序还要读取设备状态" title="Permanent link">&para;</a></h4>
 <p>因为这笔 MSI-X 只携带中断路由所需的信息：“<strong>向这个处理器递送这个向量</strong>。”</p>
 <p>它没有在 Payload 中<strong>完整携带</strong>：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-41-1"><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a>Job ID=7
@@ -14174,7 +14174,7 @@
 </span><span id="__span-41-4"><a id="__codelineno-41-4" name="__codelineno-41-4" href="#__codelineno-41-4"></a>具体错误码是什么
 </span></code></pre></div>
 <p>本例将这些信息<strong>保存在 FPGA 的状态寄存器里</strong>，所以驱动需要读取它们。如果另一种设备设计将完成记录写入主机<strong>内存完成队列</strong>，<strong>驱动就可以检查完成队列</strong>。</p>
-<h4 id="6-mmio-memrd">6. 最后，把 MMIO 读与 MemRd 的关系对应起来<a class="headerlink" href="#6-mmio-memrd" title="Permanent link">&para;</a></h4>
+<h4 id="6-最后把-mmio-读与-memrd-的关系对应起来">6. 最后，把 MMIO 读与 MemRd 的关系对应起来<a class="headerlink" href="#6-最后把-mmio-读与-memrd-的关系对应起来" title="Permanent link">&para;</a></h4>
 <p>假设本例的 <code>JOB_STATUS</code> 位于 BAR0 偏移 <code>0x18</code>。驱动执行：</p>
 <div class="language-c highlight"><pre><span></span><code><span id="__span-42-1"><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">readl</span><span class="p">(</span><span class="n">bar0_mapping</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mh">0x18</span><span class="p">);</span>
 </span></code></pre></div>
@@ -14199,7 +14199,7 @@
 </ul>
 <p>它们在本例中是<strong>同一次访问在不同层次上的描述</strong>，但<strong>不是两个完全相同的概念</strong>：<strong>片内外设的 MMIO 可以通过 AXI/APB 实现</strong>；FPGA 读取主机 DRAM 的 DMA 也会使用 MemRd，却不是 CPU 发起的 MMIO。<a href="https://docs.kernel.org/driver-api/device-io.html">Linux MMIO 访问说明</a></p>
 <hr />
-<h3 id="appendix-c-more-about-tlp">Appendix C: More about TLP 传输<a class="headerlink" href="#appendix-c-more-about-tlp" title="Permanent link">&para;</a></h3>
+<h3 id="appendix-c-more-about-tlp-传输">Appendix C: More about TLP 传输<a class="headerlink" href="#appendix-c-more-about-tlp-传输" title="Permanent link">&para;</a></h3>
 <p>这一部分稍微展开 Step 6.,，介绍 TLP 怎样经过三层并最终在 Lane 上传输。</p>
 <p>上文说的：<code>TLP Length</code> 指的是 TLP 数据包中 <code>Length</code> 字段的值，这里的 64 DW 表示请求读取 64×4=256 B，<strong>不是这个 MemRd 自身的编码长度，更不是最大编码长度</strong>。</p>
 <p>同一个 <code>Length</code> 字段，还需要结合请求类型来理解，</p>

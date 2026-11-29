@@ -89,7 +89,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#denormalized-numbers" class="md-skip">
+        <a href="#详解非规格化浮点数denormalized-numbers" class="md-skip">
           跳转至
         </a>
       
@@ -13294,7 +13294,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-2-126" class="md-nav__link">
+  <a href="#1-数学定义为什么偏偏是-2-126" class="md-nav__link">
     <span class="md-ellipsis">
       
         1. 数学定义：为什么偏偏是 \(2^{-126}\)？
@@ -13305,7 +13305,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2" class="md-nav__link">
+  <a href="#2-核心使命拯救突然下溢与捍卫数学公理" class="md-nav__link">
     <span class="md-ellipsis">
       
         2. 核心使命：拯救“突然下溢”与捍卫数学公理
@@ -13316,7 +13316,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3" class="md-nav__link">
+  <a href="#3-非规格化数的稠密度与精度流失" class="md-nav__link">
     <span class="md-ellipsis">
       
         3. 非规格化数的“稠密度”与“精度流失”
@@ -13327,7 +13327,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4" class="md-nav__link">
+  <a href="#4-工程上的阴暗面性能杀手" class="md-nav__link">
     <span class="md-ellipsis">
       
         4. 工程上的阴暗面：性能杀手
@@ -13338,7 +13338,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#总结" class="md-nav__link">
     <span class="md-ellipsis">
       
         总结
@@ -13365,11 +13365,11 @@
 
 
 
-<h1 id="denormalized-numbers">详解非规格化浮点数（Denormalized Numbers）<a class="headerlink" href="#denormalized-numbers" title="Permanent link">&para;</a></h1>
+<h1 id="详解非规格化浮点数denormalized-numbers">详解非规格化浮点数（Denormalized Numbers）<a class="headerlink" href="#详解非规格化浮点数denormalized-numbers" title="Permanent link">&para;</a></h1>
 <p>非规格化浮点数（Denormalized numbers，在较新的 IEEE 754-2008 标准中也被称为 <strong>Subnormal numbers</strong>，即“次正规数”）是浮点数设计中最精妙、但也最容易被忽视的机制之一。</p>
 <p>为了让你彻底吃透非规格化数，我们将从<strong>它的设计初衷</strong>、<strong>数学平滑过渡</strong>、<strong>精度表现</strong>以及<strong>工程代价</strong>四个维度进行深度剖析。继续以单精度浮点数（Float32）为例。</p>
 <hr />
-<h3 id="1-2-126">1. 数学定义：为什么偏偏是 <span class="arithmatex">\(2^{-126}\)</span>？<a class="headerlink" href="#1-2-126" title="Permanent link">&para;</a></h3>
+<h3 id="1-数学定义为什么偏偏是-2-126">1. 数学定义：为什么偏偏是 <span class="arithmatex">\(2^{-126}\)</span>？<a class="headerlink" href="#1-数学定义为什么偏偏是-2-126" title="Permanent link">&para;</a></h3>
 <p>前面我们提到，当指数位 <span class="arithmatex">\(E = 0\)</span> 且尾数位 <span class="arithmatex">\(M \neq 0\)</span> 时，该数为非规格化数。<br />
 它的计算公式是：<br />
 $<span class="arithmatex">\(V = (-1)^S \times (0.M) \times 2^{-126}\)</span>$</p>
@@ -13383,9 +13383,9 @@ $<span class="arithmatex">\(V = (-1)^S \times (0.M) \times 2^{-126}\)</span>$</p
 <p>如果我们将非规格化数的指数设定为 <span class="arithmatex">\(-126\)</span>，那么从最大的非规格化数加 1 个 ULP（也就是加 <span class="arithmatex">\(0.000...1_2 \times 2^{-126}\)</span>），刚好就等于 <span class="arithmatex">\(1.0 \times 2^{-126}\)</span>，完美过渡到了最小规格化数！<br />
 如果使用 <span class="arithmatex">\(-127\)</span>，这两者之间就会出现断层。因此，<strong>IEEE 754 规定非规格化数的实际指数“冻结”在最小规格化数的指数上（即 <span class="arithmatex">\(-126\)</span>），仅仅将隐含位从 1 变成了 0。</strong></p>
 <hr />
-<h3 id="2">2. 核心使命：拯救“突然下溢”与捍卫数学公理<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
+<h3 id="2-核心使命拯救突然下溢与捍卫数学公理">2. 核心使命：拯救“突然下溢”与捍卫数学公理<a class="headerlink" href="#2-核心使命拯救突然下溢与捍卫数学公理" title="Permanent link">&para;</a></h3>
 <p>在没有非规格化数的早期计算机中，浮点数运算存在一个致命缺陷。</p>
-<h4 id="flush-to-zero">灾难场景：Flush-to-Zero（粗暴归零）<a class="headerlink" href="#flush-to-zero" title="Permanent link">&para;</a></h4>
+<h4 id="灾难场景flush-to-zero粗暴归零">灾难场景：Flush-to-Zero（粗暴归零）<a class="headerlink" href="#灾难场景flush-to-zero粗暴归零" title="Permanent link">&para;</a></h4>
 <p>如果没有非规格化数，单精度能表示的最小正数就是 <span class="arithmatex">\(N_{min} = 1.0 \times 2^{-126}\)</span>。<br />
 如果进行减法 <span class="arithmatex">\(x - y\)</span>，比如：<br />
 <span class="arithmatex">\(x = 1.0000001_2 \times 2^{-126}\)</span><br />
@@ -13395,38 +13395,38 @@ $<span class="arithmatex">\(V = (-1)^S \times (0.M) \times 2^{-126}\)</span>$</p
 <p>这违背了代数中最基本的一条公理：<br />
 <strong><span class="arithmatex">\(x - y = 0 \iff x = y\)</span></strong></p>
 <p>在数值分析中，如果 <span class="arithmatex">\(x \neq y\)</span> 但 <span class="arithmatex">\(x - y = 0\)</span>，会导致诸如 <code>if (x != y) z = 1 / (x - y)</code> 这样的代码发生<strong>除零崩溃</strong>（Divide by Zero）。</p>
-<h4 id="gradual-underflow">救星：逐渐下溢（Gradual Underflow）<a class="headerlink" href="#gradual-underflow" title="Permanent link">&para;</a></h4>
+<h4 id="救星逐渐下溢gradual-underflow">救星：逐渐下溢（Gradual Underflow）<a class="headerlink" href="#救星逐渐下溢gradual-underflow" title="Permanent link">&para;</a></h4>
 <p>非规格化数填补了 <span class="arithmatex">\(0\)</span> 到 <span class="arithmatex">\(N_{min}\)</span> 之间的巨大鸿沟。<br />
 这 <span class="arithmatex">\(2^{23} - 1\)</span> 个非规格化数，像极其细密的沙子一样填进了最靠近 0 的区间。<br />
 由于非规格化数的存在，只要 <span class="arithmatex">\(x\)</span> 和 <span class="arithmatex">\(y\)</span> 是浮点数，<span class="arithmatex">\(x - y\)</span> 的结果即使再小，也必定能用非规格化数精确表示出来。这就彻底保卫了 <span class="arithmatex">\(x - y = 0 \iff x = y\)</span> 这个定理。</p>
 <hr />
-<h3 id="3">3. 非规格化数的“稠密度”与“精度流失”<a class="headerlink" href="#3" title="Permanent link">&para;</a></h3>
+<h3 id="3-非规格化数的稠密度与精度流失">3. 非规格化数的“稠密度”与“精度流失”<a class="headerlink" href="#3-非规格化数的稠密度与精度流失" title="Permanent link">&para;</a></h3>
 <p>我们在前文讲过，规格化数是“相对精度不变，绝对间距（ULP）成倍变化”。<br />
 但<strong>非规格化数的特性完全不同：它是线性分布的（等间距）。</strong></p>
 <p>对于所有的单精度非规格化数，它们的实际指数被“锁死”在了 <span class="arithmatex">\(-126\)</span>。<br />
 因此，在这个区间内，无论数值多大，相邻两个非规格化数的距离（ULP）永远是定值：<br />
 $<span class="arithmatex">\(\text{ULP}_{subnormal} = 2^{-23} \times 2^{-126} = 2^{-149}\)</span>$<br />
 这也是单精度浮点数体系中所能表示的<strong>最小非零正数</strong>（也就是只有最低位是 1 的非规格化数）。</p>
-<h4 id="_1">代价：有效数字的流失<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h4>
+<h4 id="代价有效数字的流失">代价：有效数字的流失<a class="headerlink" href="#代价有效数字的流失" title="Permanent link">&para;</a></h4>
 <p>虽然等间距很好，但由于隐含位是 0，数值越靠近 0，尾数 <span class="arithmatex">\(M\)</span> 前面的前导 0 就越多，<strong>有效数字的位数就越少</strong>。<br />
 *   <span class="arithmatex">\(0.100...0_2 \times 2^{-126}\)</span>：有 23 位有效数字。<br />
 *   <span class="arithmatex">\(0.000...1_2 \times 2^{-126}\)</span>（即 <span class="arithmatex">\(2^{-149}\)</span>）：<strong>只有 1 位有效数字！</strong></p>
 <p>这意味着，当计算进入非规格化数区间时，虽然没有“突然归零”，但计算误差会急剧放大，这种现象叫作<strong>精度逐渐退化</strong>。</p>
 <hr />
-<h3 id="4">4. 工程上的阴暗面：性能杀手<a class="headerlink" href="#4" title="Permanent link">&para;</a></h3>
+<h3 id="4-工程上的阴暗面性能杀手">4. 工程上的阴暗面：性能杀手<a class="headerlink" href="#4-工程上的阴暗面性能杀手" title="Permanent link">&para;</a></h3>
 <p>从数学和数值分析来看，非规格化数极其优雅。但从 CPU 硬件工程师的角度看，它是个不折不扣的噩梦。</p>
 <ul>
 <li><strong>硬件处理极其复杂</strong>：规格化数的运算逻辑非常统一（隐含位总是 1）。而一旦遇到非规格化数，隐含位变成了 0，而且要做前导 0 的特殊移位处理。</li>
 <li><strong>数百倍的性能惩罚</strong>：在许多早期的或当前的 CPU 架构中，硬件 ALU（算术逻辑单元）并没有专门为非规格化数设计完整的快速电路。一旦运算结果落入非规格化数区间，CPU 硬件会触发一个异常（Exception），将计算任务抛给<strong>微代码（Microcode）</strong>或操作系统内核用软件来模拟计算。这会导致单条浮点指令的执行时间从几个时钟周期暴涨到<strong>成百上千个时钟周期</strong>。</li>
 </ul>
-<h4 id="daz-ftz">程序员的对策：DAZ 和 FTZ<a class="headerlink" href="#daz-ftz" title="Permanent link">&para;</a></h4>
+<h4 id="程序员的对策daz-和-ftz">程序员的对策：DAZ 和 FTZ<a class="headerlink" href="#程序员的对策daz-和-ftz" title="Permanent link">&para;</a></h4>
 <p>在现代的高性能计算（比如深度学习训练、游戏物理引擎、实时音频处理）中，出现非规格化数通常意味着出现了极小的“噪声”，而这些计算对微弱的数值精度并不敏感，却对速度极其敏感。由于微小的噪声导致程序突然降速百倍是不可接受的。</p>
 <p>因此，现代 CPU（如 Intel 的 SSE/AVX 指令集）提供了两个寄存器标志位供程序员开启：<br />
 1.  <strong>FTZ (Flush-to-Zero)</strong>：如果计算结果是非规格化数，直接硬件置为 0。<br />
 2.  <strong>DAZ (Denormals-Are-Zero)</strong>：如果输入的参数里有非规格化数，在计算前直接把它当 0 算。</p>
 <p>开启这两个标志位后，CPU 就不再理会这些细小的沙子，直接恢复最快的计算速度。这也是为什么在很多 AI 框架（如 PyTorch、TensorFlow）底层，经常会看到开启 FTZ/DAZ 优化的原因。</p>
 <hr />
-<h3 id="_2">总结<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<h3 id="总结">总结<a class="headerlink" href="#总结" title="Permanent link">&para;</a></h3>
 <p>非规格化数是 IEEE 754 标准中用来兜底的“软着陆”机制。<br />
 它通过<strong>冻结指数 (-126)</strong>、<strong>改变隐含位 (0)</strong>、<strong>保持绝对间距恒定 (<span class="arithmatex">\(2^{-149}\)</span>)</strong> 的方式，牺牲了有效精度，换取了向零过渡的平滑性，避免了灾难性的“突发下溢”和代数逻辑崩溃。但与此同时，它也是一把性能双刃剑，在实际的高并发工程中经常被选择性地关闭。</p>
 

@@ -89,7 +89,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#1-6-dof-6-dof-trajectory" class="md-skip">
+        <a href="#1-先修正一个隐含假设6-dof-控制-6-dof-都有复杂的时变-trajectory" class="md-skip">
           跳转至
         </a>
       
@@ -13296,7 +13296,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-6-dof-6-dof-trajectory" class="md-nav__link">
+  <a href="#1-先修正一个隐含假设6-dof-控制-6-dof-都有复杂的时变-trajectory" class="md-nav__link">
     <span class="md-ellipsis">
       
         1. 先修正一个隐含假设：6 DOF 控制 ≠ 6 DOF 都有复杂的时变 trajectory
@@ -13307,7 +13307,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-butler-2011-yaw" class="md-nav__link">
+  <a href="#2-butler-2011-实际上明确支持你的直觉曝光扫描时-yaw-尽量保持不变" class="md-nav__link">
     <span class="md-ellipsis">
       
         2. Butler 2011 实际上明确支持你的直觉：曝光扫描时 yaw 尽量保持不变
@@ -13318,7 +13318,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-theta_z-controller-sample" class="md-nav__link">
+  <a href="#3-那为什么-theta_z-controller-仍然必须每个-sample-工作" class="md-nav__link">
     <span class="md-ellipsis">
       
         3. 那为什么 \(\theta_z\) controller 仍然必须每个 sample 工作？
@@ -13329,7 +13329,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4-theta_z" class="md-nav__link">
+  <a href="#4-那-theta_z-是否可能在不同曝光任务之间发生改变" class="md-nav__link">
     <span class="md-ellipsis">
       
         4. 那 \(\theta_z\) 是否可能在不同曝光任务之间发生改变？
@@ -13340,7 +13340,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5-ztheta_xtheta_y" class="md-nav__link">
+  <a href="#5-ztheta_xtheta_y-就真的不一样了" class="md-nav__link">
     <span class="md-ellipsis">
       
         5. \(z,\theta_x,\theta_y\) 就真的不一样了
@@ -13351,7 +13351,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#6-wafer" class="md-nav__link">
+  <a href="#6-如果-wafer-只是整体倾斜那不是一次调好就可以了吗" class="md-nav__link">
     <span class="md-ellipsis">
       
         6. “如果 wafer 只是整体倾斜，那不是一次调好就可以了吗？”
@@ -13362,7 +13362,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#7-wafer-surface" class="md-nav__link">
+  <a href="#7-那么我们怎么提前知道-wafer-surface-长什么样" class="md-nav__link">
     <span class="md-ellipsis">
       
         7. 那么我们怎么提前知道 wafer surface 长什么样？
@@ -13401,7 +13401,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#8-3-d-map-theta_z" class="md-nav__link">
+  <a href="#8-一个小修正3-d-map-与-theta_z-没有直接关系" class="md-nav__link">
     <span class="md-ellipsis">
       
         8. 一个小修正：3-D map 与 \(\theta_z\) 没有直接关系
@@ -13412,7 +13412,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#9-workload" class="md-nav__link">
+  <a href="#9-从-workload-角度这里其实冒出了一个很有价值的新问题" class="md-nav__link">
     <span class="md-ellipsis">
       
         9. 从 workload 角度，这里其实冒出了一个很有价值的新问题
@@ -13455,7 +13455,7 @@
 </ul>
 <p>下面逐层拆开。</p>
 <hr />
-<h2 id="1-6-dof-6-dof-trajectory">1. 先修正一个隐含假设：6 DOF 控制 ≠ 6 DOF 都有复杂的时变 trajectory<a class="headerlink" href="#1-6-dof-6-dof-trajectory" title="Permanent link">&para;</a></h2>
+<h2 id="1-先修正一个隐含假设6-dof-控制-6-dof-都有复杂的时变-trajectory">1. 先修正一个隐含假设：6 DOF 控制 ≠ 6 DOF 都有复杂的时变 trajectory<a class="headerlink" href="#1-先修正一个隐含假设6-dof-控制-6-dof-都有复杂的时变-trajectory" title="Permanent link">&para;</a></h2>
 <p>你现在可能潜意识里把 Section IV 和 Section V 连成了：</p>
 <div class="arithmatex">\[
 \text{6 DOF}
@@ -13501,7 +13501,7 @@ y_r(t)
 <p>从 scan 开始到结束保持不变。</p>
 <p>这仍然是一个合法的 setpoint trajectory，只不过它是常数函数。</p>
 <hr />
-<h1 id="2-butler-2011-yaw">2. Butler 2011 实际上明确支持你的直觉：曝光扫描时 yaw 尽量保持不变<a class="headerlink" href="#2-butler-2011-yaw" title="Permanent link">&para;</a></h1>
+<h1 id="2-butler-2011-实际上明确支持你的直觉曝光扫描时-yaw-尽量保持不变">2. Butler 2011 实际上明确支持你的直觉：曝光扫描时 yaw 尽量保持不变<a class="headerlink" href="#2-butler-2011-实际上明确支持你的直觉曝光扫描时-yaw-尽量保持不变" title="Permanent link">&para;</a></h1>
 <p>这个地方非常有意思，因为 Butler 2011 比 Song 2024 讲得更直接。</p>
 <p>Butler 在推 horizontal Gain Scheduling 时明确写道：</p>
 <blockquote>
@@ -13524,7 +13524,7 @@ y_r(t)
 <p>这也是他后面简化 GS 公式的原因之一。<a href="https://www.researchgate.net/publication/265509162_Position_Control_in_Lithographic_Equipment">ResearchGate</a></p>
 <p>因此，我们上一轮如果让你形成了“6 个 DOF 都持续有复杂 trajectory”的印象，这里应该明确修正。</p>
 <hr />
-<h1 id="3-theta_z-controller-sample">3. 那为什么 <span class="arithmatex">\(\theta_z\)</span> controller 仍然必须每个 sample 工作？<a class="headerlink" href="#3-theta_z-controller-sample" title="Permanent link">&para;</a></h1>
+<h1 id="3-那为什么-theta_z-controller-仍然必须每个-sample-工作">3. 那为什么 <span class="arithmatex">\(\theta_z\)</span> controller 仍然必须每个 sample 工作？<a class="headerlink" href="#3-那为什么-theta_z-controller-仍然必须每个-sample-工作" title="Permanent link">&para;</a></h1>
 <p>因为：</p>
 <div class="arithmatex">\[
 \boxed{
@@ -13581,7 +13581,7 @@ e_{\theta_z}[k]
 </blockquote>
 <p>即使“我想待在原地”，feedback controller 也不能停。</p>
 <hr />
-<h1 id="4-theta_z">4. 那 <span class="arithmatex">\(\theta_z\)</span> 是否可能在不同曝光任务之间发生改变？<a class="headerlink" href="#4-theta_z" title="Permanent link">&para;</a></h1>
+<h1 id="4-那-theta_z-是否可能在不同曝光任务之间发生改变">4. 那 <span class="arithmatex">\(\theta_z\)</span> 是否可能在不同曝光任务之间发生改变？<a class="headerlink" href="#4-那-theta_z-是否可能在不同曝光任务之间发生改变" title="Permanent link">&para;</a></h1>
 <p>可以，但这里要区分“论文明确说了什么”和“进一步的工程可能性”。</p>
 <p>Song 这篇论文在这一段只把 <span class="arithmatex">\(\theta_z\)</span> 说成 alignment 所需要的 rotation，并没有详细建立一个“wafer alignment map → <span class="arithmatex">\(\theta_z(x,y)\)</span>”算法。因此不能从 Song 直接推出：</p>
 <div class="arithmatex">\[
@@ -13603,7 +13603,7 @@ e_{\theta_z}[k]
 <p><strong><span class="arithmatex">\(\theta_z\)</span>：alignment DOF；scan 内通常近似 constant，但仍持续闭环控制。</strong></p>
 </blockquote>
 <hr />
-<h1 id="5-ztheta_xtheta_y">5. <span class="arithmatex">\(z,\theta_x,\theta_y\)</span> 就真的不一样了<a class="headerlink" href="#5-ztheta_xtheta_y" title="Permanent link">&para;</a></h1>
+<h1 id="5-ztheta_xtheta_y-就真的不一样了">5. <span class="arithmatex">\(z,\theta_x,\theta_y\)</span> 就真的不一样了<a class="headerlink" href="#5-ztheta_xtheta_y-就真的不一样了" title="Permanent link">&para;</a></h1>
 <p>这一部分你的思维链基本正确。</p>
 <p>Song 在 Section V 开头明确说：</p>
 <div class="arithmatex">\[
@@ -13666,7 +13666,7 @@ z,\theta_x,\theta_y:
 \]</div>
 <p>它们的时变性质完全不同。</p>
 <hr />
-<h1 id="6-wafer">6. “如果 wafer 只是整体倾斜，那不是一次调好就可以了吗？”<a class="headerlink" href="#6-wafer" title="Permanent link">&para;</a></h1>
+<h1 id="6-如果-wafer-只是整体倾斜那不是一次调好就可以了吗">6. “如果 wafer 只是整体倾斜，那不是一次调好就可以了吗？”<a class="headerlink" href="#6-如果-wafer-只是整体倾斜那不是一次调好就可以了吗" title="Permanent link">&para;</a></h1>
 <p>完全正确。</p>
 <p>如果 wafer 真的是一个严格平面：</p>
 <div class="arithmatex">\[
@@ -13710,7 +13710,7 @@ z,\theta_x,\theta_y.
 \]</div>
 <p>这实际上是一个“coarse lateral scan + fine vertical following”的过程。</p>
 <hr />
-<h1 id="7-wafer-surface">7. 那么我们怎么提前知道 wafer surface 长什么样？<a class="headerlink" href="#7-wafer-surface" title="Permanent link">&para;</a></h1>
+<h1 id="7-那么我们怎么提前知道-wafer-surface-长什么样">7. 那么我们怎么提前知道 wafer surface 长什么样？<a class="headerlink" href="#7-那么我们怎么提前知道-wafer-surface-长什么样" title="Permanent link">&para;</a></h1>
 <p>对，你想到的正是 <strong>wafer measurement / mapping</strong>。</p>
 <p>Song 在论文前面明确说，wafer measurement 阶段负责生成一个：</p>
 <div class="arithmatex">\[
@@ -13792,7 +13792,7 @@ z_l[k]\\
 }
 \]</div>
 <hr />
-<h1 id="8-3-d-map-theta_z">8. 一个小修正：3-D map 与 <span class="arithmatex">\(\theta_z\)</span> 没有直接关系<a class="headerlink" href="#8-3-d-map-theta_z" title="Permanent link">&para;</a></h1>
+<h1 id="8-一个小修正3-d-map-与-theta_z-没有直接关系">8. 一个小修正：3-D map 与 <span class="arithmatex">\(\theta_z\)</span> 没有直接关系<a class="headerlink" href="#8-一个小修正3-d-map-与-theta_z-没有直接关系" title="Permanent link">&para;</a></h1>
 <p>你刚才把：</p>
 <div class="arithmatex">\[
 \theta_z,\theta_x,\theta_y,z
@@ -13825,7 +13825,7 @@ h(x,y)
 <p>更准确。</p>
 <p>当然，一个完整的 wafer measurement/alignment system 可能同时建立多类 map，但 Song 这里明确提到的 “3-D map → vertical setpoints” 主要就是前一类。</p>
 <hr />
-<h1 id="9-workload">9. 从 workload 角度，这里其实冒出了一个很有价值的新问题<a class="headerlink" href="#9-workload" title="Permanent link">&para;</a></h1>
+<h1 id="9-从-workload-角度这里其实冒出了一个很有价值的新问题">9. 从 workload 角度，这里其实冒出了一个很有价值的新问题<a class="headerlink" href="#9-从-workload-角度这里其实冒出了一个很有价值的新问题" title="Permanent link">&para;</a></h1>
 <p>你这次的问题反而引出了一个可能比普通 S-curve 更值得研究的 setpoint-generation workload：</p>
 <div class="arithmatex">\[
 \boxed{

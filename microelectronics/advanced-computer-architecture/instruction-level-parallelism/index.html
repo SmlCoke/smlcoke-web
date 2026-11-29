@@ -13537,7 +13537,7 @@
 <h3 id="12-data-dependence-and-name-dependence">1.2 Data Dependence and Name Dependence<a class="headerlink" href="#12-data-dependence-and-name-dependence" title="Permanent link">&para;</a></h3>
 <p>Data dependence = True Dependence: 数据相关/真相关，关注的<strong>数据依赖</strong>。<br />
 Name dependence: 因为<strong>重复使用了相同的寄存器名（或内存地址名）而产生的伪相关</strong>，包括 Antidependence (反相关) 和 Output dependence (输出相关)。</p>
-<h4 id="1-datatrue-dependence">① Data/True Dependence<a class="headerlink" href="#1-datatrue-dependence" title="Permanent link">&para;</a></h4>
+<h4 id="①-datatrue-dependence">① Data/True Dependence<a class="headerlink" href="#①-datatrue-dependence" title="Permanent link">&para;</a></h4>
 <p>指令序列案例：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>L:  L.D F0, 0(R1)
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    ADD.D F4, F0, F2
@@ -13557,7 +13557,7 @@ Name dependence: 因为<strong>重复使用了相同的寄存器名（或内存�
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>L.D 20(R6)
 </span></code></pre></div>
 <p>这是体系结构中的经典难题。两条指令 <code>S.D</code> 和 <code>L.D</code> 可能访问同一个物理地址，但硬件在流水线中很难立刻判断出来。因为 <code>R4</code> 和 <code>R6</code> 里面的值在<strong>运行时才知道</strong>。这种<strong>内存别名</strong>会导致潜在的真相关，编译器为了安全通常不会把这两条内存指令重排。</p>
-<h4 id="2-name-dependence">② Name Dependence<a class="headerlink" href="#2-name-dependence" title="Permanent link">&para;</a></h4>
+<h4 id="②-name-dependence">② Name Dependence<a class="headerlink" href="#②-name-dependence" title="Permanent link">&para;</a></h4>
 <p><strong>Name Dependence 是实现乱序执行（OoO）的核心突破口</strong>。</p>
 <ul>
 <li>
@@ -13745,7 +13745,7 @@ Name dependence: 因为<strong>重复使用了相同的寄存器名（或内存�
 <li>异常指令及其<strong>之后</strong>的指令没有留下不应存在的架构状态修改；</li>
 <li>保存正确的异常指令 PC，使程序能够在处理后继续或重新执行（如 Page Fault）。</li>
 </ol>
-<h4 id="_1">多个流水线阶段同时检测到异常<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h4>
+<h4 id="多个流水线阶段同时检测到异常">多个流水线阶段同时检测到异常<a class="headerlink" href="#多个流水线阶段同时检测到异常" title="Permanent link">&para;</a></h4>
 <p>异常不一定只在一个阶段被发现：IF 可能检测到取指 Page Fault，ID 可能检测到非法指令，EX 可能检测到算术异常，MEM 可能检测到数据 Page Fault。</p>
 <p>两个例子：</p>
 <p><img alt="alt text" src="assets/image-5.webp" /></p>
@@ -13754,7 +13754,7 @@ Name dependence: 因为<strong>重复使用了相同的寄存器名（或内存�
 <li><strong>Case 2</strong>：老指令在 MEM 遇到 Data Page Fault，年轻指令在 IF 遇到 Instruction Page Fault。<strong>同样不能因为年轻指令的异常在前端先被报告，就忽略老指令的异常</strong>。</li>
 </ul>
 <p>一种思路是为流水线中的指令携带 <strong>Exception Status / Cause（Associated Status Vector）</strong>，将异常信息与对应指令、PC 关联起来，在能够判断指令先后关系的位置选出需要报告的异常，并屏蔽年轻指令的副作用。</p>
-<h4 id="exception">Exception 处理的流水线控制<a class="headerlink" href="#exception" title="Permanent link">&para;</a></h4>
+<h4 id="exception-处理的流水线控制">Exception 处理的流水线控制<a class="headerlink" href="#exception-处理的流水线控制" title="Permanent link">&para;</a></h4>
 <p>经典 MIPS 流水线的 Exception 处理流程可以概括为：</p>
 <ol>
 <li>记录异常 PC 与原因</li>
@@ -13858,7 +13858,7 @@ Name dependence: 因为<strong>重复使用了相同的寄存器名（或内存�
 <li>从顺序后继地址或目标地址开始取指</li>
 <li>如果预测错误，清空流水线并反转 BHT 中的预测值</li>
 </ul>
-<h4 id="322-1-bit-bht">3.2.2 1-Bit BHT 的缺点<a class="headerlink" href="#322-1-bit-bht" title="Permanent link">&para;</a></h4>
+<h4 id="322-1-bit-bht-的缺点">3.2.2 1-Bit BHT 的缺点<a class="headerlink" href="#322-1-bit-bht-的缺点" title="Permanent link">&para;</a></h4>
 <p>在两层循环的边界处，会连续预测错误两次，例如：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>L1:  for (i = 0; i &lt; N; i++) {
 </span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>        for (j = 0; j &lt; M; j++) {
@@ -13885,7 +13885,7 @@ Name dependence: 因为<strong>重复使用了相同的寄存器名（或内存�
 </ul>
 <p><strong>观察结论</strong>：仔细对比深灰和浅灰柱子，会发现大部分程序（如 <code>doduc</code>, <code>spice</code>, <code>eqntott</code>）的误预测率<strong>几乎没有变化</strong>。只有极个别程序（如 <code>gcc</code>，误预测率从 12% 降到了 11%）在扩充表项容量后误预测率降低。<br />
 这就引出了一个结论：<strong>对于基本的 2-bit 预测器，盲目增加表项容量，对于提升准确率的帮助微乎其微</strong>。</p>
-<h5 id="_2">为什么会这样？<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h5>
+<h5 id="为什么会这样">为什么会这样？<a class="headerlink" href="#为什么会这样" title="Permanent link">&para;</a></h5>
 <p>既然无限大都没用，说明误差不是表不够存导致的，而是“存储方式”或“预测逻辑”有根本缺陷：</p>
 <ol>
 <li><strong>别名冲突</strong>：就算表无限大（假设有 <span class="arithmatex">\(2^{32}\)</span> 个表项），如果 PC 索引设计得不好，多个不同的分支指令还是会<strong>映射到同一个表项里</strong>。增大表项只能缓解冲突，不能从根本上消除复杂程序中的高频冲突。</li>
@@ -13903,7 +13903,7 @@ Name dependence: 因为<strong>重复使用了相同的寄存器名（或内存�
 <blockquote>
 <p>Look at recent behavior of <strong>other branches (global)</strong> rather than just the branch (local) we are trying to predict.</p>
 </blockquote>
-<h4 id="331-correlation">3.3.1 Correlation 问题的提出<a class="headerlink" href="#331-correlation" title="Permanent link">&para;</a></h4>
+<h4 id="331-correlation-问题的提出">3.3.1 Correlation 问题的提出<a class="headerlink" href="#331-correlation-问题的提出" title="Permanent link">&para;</a></h4>
 <p>示例：</p>
 <div class="language-c highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">aa</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="cm">/* b1 */</span>
 </span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="n">aa</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
@@ -13949,7 +13949,7 @@ Name dependence: 因为<strong>重复使用了相同的寄存器名（或内存�
 <li>通过 decode 逻辑（比如最高位为 1 预测 Taken，0 预测 NT）输出预测结果。</li>
 <li>当这条分支实际执行后，更新 GBHR（移入新结果），并更新 PHT 对应表项的计数器。</li>
 </ol>
-<h4 id="333-mn-predictor">3.3.3 (m,n) Predictor 工作示例<a class="headerlink" href="#333-mn-predictor" title="Permanent link">&para;</a></h4>
+<h4 id="333-mn-predictor-工作示例">3.3.3 (m,n) Predictor 工作示例<a class="headerlink" href="#333-mn-predictor-工作示例" title="Permanent link">&para;</a></h4>
 <p>依旧考虑如下这段代码:</p>
 <div class="language-c highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">aa</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="cm">/* b1 */</span>
 </span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">bb</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="cm">/* b2 */</span>
@@ -13999,7 +13999,7 @@ Name dependence: 因为<strong>重复使用了相同的寄存器名（或内存�
 <p>上述示例只演示了一次分支指令的迭代，还没有体现记录“全局”分支指令历史的优势。<br />
 不过，通过上面的分析，我们可以发现，最终虽然 b3 指令修改了其饱和计数器，但是也只是修改了 <code>index=1111</code> 这一个<strong>局部</strong>表项，它还有其他三个表项 <code>1100</code>, <code>1101</code>, <code>1110</code> 的饱和计数器依旧保持着 <code>00</code>——这直接体现了，b3 <strong>在不同的全局历史下，未来可能有不同的预测结果</strong>。</p>
 </blockquote>
-<h4 id="334-correlating-predictor">3.3.4 Correlating Predictor 的缺陷<a class="headerlink" href="#334-correlating-predictor" title="Permanent link">&para;</a></h4>
+<h4 id="334-correlating-predictor-的缺陷">3.3.4 Correlating Predictor 的缺陷<a class="headerlink" href="#334-correlating-predictor-的缺陷" title="Permanent link">&para;</a></h4>
 <p>PHT 总容量达到：<span class="arithmatex">\(n\times 2^{k+m}\)</span>！</p>
 <p>如果：</p>
 <ul>
@@ -14011,7 +14011,7 @@ Name dependence: 因为<strong>重复使用了相同的寄存器名（或内存�
 <blockquote>
 <p>Gshare Predictor 解决了这种功耗和面积爆炸的问题。</p>
 </blockquote>
-<h4 id="335-correlating-predictor">3.3.5 Correlating Predictor 的实际预测效果<a class="headerlink" href="#335-correlating-predictor" title="Permanent link">&para;</a></h4>
+<h4 id="335-correlating-predictor-的实际预测效果">3.3.5 Correlating Predictor 的实际预测效果<a class="headerlink" href="#335-correlating-predictor-的实际预测效果" title="Permanent link">&para;</a></h4>
 <p><img alt="alt text" src="assets/image-10.webp" /></p>
 <ul>
 <li><strong>深灰色（4096 entries, 2-bit）</strong>：之前学的普通 2-bit 预测器，只记录自身历史。</li>
@@ -14103,7 +14103,7 @@ Name dependence: 因为<strong>重复使用了相同的寄存器名（或内存�
 <li>Global Predictor（如 Gshare）：更擅长<strong>利用不同分支之间的相关性</strong>（Inter-Branch Correlation）。</li>
 <li>Local Predictor（如采用 LHR + PHT 的两级预测器）：更擅长识别<strong>某条分支自身反复出现的执行模式</strong>（Per-Branch Pattern），即使其他分支的行为不规律。</li>
 </ul>
-<h4 id="341-global-predictor">3.4.1 Global Predictor: 捕捉不同分支之间的相关性<a class="headerlink" href="#341-global-predictor" title="Permanent link">&para;</a></h4>
+<h4 id="341-global-predictor-捕捉不同分支之间的相关性">3.4.1 Global Predictor: 捕捉不同分支之间的相关性<a class="headerlink" href="#341-global-predictor-捕捉不同分支之间的相关性" title="Permanent link">&para;</a></h4>
 <p>考虑如下案例：</p>
 <div class="language-c highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">volatile</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 </span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>
@@ -14129,7 +14129,7 @@ Name dependence: 因为<strong>重复使用了相同的寄存器名（或内存�
 </li>
 </ol>
 <p>这就是 Global Predictor 的强大之处：<strong>分支本身的历史可能毫无规律，但其他分支的执行结果能够提供强预测信息</strong>。</p>
-<h4 id="342-local-predictor">3.4.2 Local Predictor: 捕捉某条分支自身的周期性模式<a class="headerlink" href="#342-local-predictor" title="Permanent link">&para;</a></h4>
+<h4 id="342-local-predictor-捕捉某条分支自身的周期性模式">3.4.2 Local Predictor: 捕捉某条分支自身的周期性模式<a class="headerlink" href="#342-local-predictor-捕捉某条分支自身的周期性模式" title="Permanent link">&para;</a></h4>
 <p>在给出 Local Predictor 的应用案例之前，我们先展开一下什么是 Local Predictor。</p>
 <p>我们回到 PAg：PAg 中的三个字符分别代表：</p>
 <ul>
@@ -14416,7 +14416,7 @@ B1 执行时，又可能推动同一个计数器向 Strongly Not Taken 变化；
 </li>
 </ol>
 <h4 id="362-btb-workflow">3.6.2 BTB Workflow<a class="headerlink" href="#362-btb-workflow" title="Permanent link">&para;</a></h4>
-<h5 id="_3">冷启动与分支预测器训练<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h5>
+<h5 id="冷启动与分支预测器训练">冷启动与分支预测器训练<a class="headerlink" href="#冷启动与分支预测器训练" title="Permanent link">&para;</a></h5>
 <p>假设复位后：<code>BTB[0...255].valid = 0</code>，所有表项都是无效的。Direction Predictor 也没有任何训练信息。</p>
 <p>当第一条分支指令：<code>beq x1, x2, TARGET</code> (<code>PC = 0x1000</code>) 进入 IF 阶段时：</p>
 <ul>
@@ -14478,7 +14478,7 @@ B1 执行时，又可能推动同一个计数器向 Strongly Not Taken 变化；
 <blockquote>
 <p>如果 BTB 使用单端口 SRAM，则还需要处理读写端口竞争、更新排队或旁路问题——这些属于额外的结构设计。</p>
 </blockquote>
-<h5 id="btb-miss">完整案例：一条分支从 BTB Miss 到成功预测<a class="headerlink" href="#btb-miss" title="Permanent link">&para;</a></h5>
+<h5 id="完整案例一条分支从-btb-miss-到成功预测">完整案例：一条分支从 BTB Miss 到成功预测<a class="headerlink" href="#完整案例一条分支从-btb-miss-到成功预测" title="Permanent link">&para;</a></h5>
 <p>考虑：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>// PC = 0x1000
 </span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>beq x1, x2, TARGET
@@ -14585,11 +14585,11 @@ B1 执行时，又可能推动同一个计数器向 Strongly Not Taken 变化；
 <p>IF 阶段，<strong>I-Cache 查询、Direction Predictor 查询、BTB 查询都可以使用当前 PC 作为起点，并行发起</strong>。</p>
 <p>因为 Direction Predictor 和 BTB 都是预测结构，它们不必等 I-Cache 返回指令，也不必等 Decoder 确定当前是不是分支。</p>
 <hr />
-<h5 id="a-i-cache">路径 A: I-Cache<a class="headerlink" href="#a-i-cache" title="Permanent link">&para;</a></h5>
+<h5 id="路径-a-i-cache">路径 A: I-Cache<a class="headerlink" href="#路径-a-i-cache" title="Permanent link">&para;</a></h5>
 <p><span class="diagram-pair"><img alt="IF I-Cache Path" src="../../../assets/diagrams/8cd0415bd2d0b5ac5230890d.light.svg" class="diagram-light" loading="lazy" decoding="async" width="760" height="130"><img alt="IF I-Cache Path" src="../../../assets/diagrams/93444b4abd092fe84ea479b3.dark.svg" class="diagram-dark" loading="lazy" decoding="async" width="760" height="130"></span></p>
 <p>这是正常取指数据通路。假设 I-Cache Hit 且数据在本周期内返回，指令会在周期末写入 IF/ID 流水线寄存器。</p>
 <hr />
-<h5 id="b-direction-predictor">路径 B: Direction Predictor<a class="headerlink" href="#b-direction-predictor" title="Permanent link">&para;</a></h5>
+<h5 id="路径-b-direction-predictor">路径 B: Direction Predictor<a class="headerlink" href="#路径-b-direction-predictor" title="Permanent link">&para;</a></h5>
 <p>这里我们以 Tournament Predictor 为例，假设它由一个 Global Predictor 和一个 Local Predictor 组成。</p>
 <p><span class="diagram-pair"><img alt="IF Direction Predictor Path" src="../../../assets/diagrams/a279231820efe40bbfe1d8ce.light.svg" class="diagram-light" loading="lazy" decoding="async" width="760" height="302"><img alt="IF Direction Predictor Path" src="../../../assets/diagrams/2ead1375cbfe5ab898592b5a.dark.svg" class="diagram-dark" loading="lazy" decoding="async" width="760" height="302"></span></p>
 <p>这里可以发现：</p>
@@ -14602,7 +14602,7 @@ B1 执行时，又可能推动同一个计数器向 Strongly Not Taken 变化；
 <p>因此，Direction Predictor 的不同子模块不一定全部并行，<strong>最终预测方向也不一定能在一个时钟周期内产生</strong>。</p>
 <p>这就是复杂预测器可能需要多级流水化的原因。</p>
 <hr />
-<h5 id="c-btb">路径 C: BTB<a class="headerlink" href="#c-btb" title="Permanent link">&para;</a></h5>
+<h5 id="路径-c-btb">路径 C: BTB<a class="headerlink" href="#路径-c-btb" title="Permanent link">&para;</a></h5>
 <p><span class="diagram-pair"><img alt="IF BTB Path" src="../../../assets/diagrams/3c0016cc7961110d1d23a313.light.svg" class="diagram-light" loading="lazy" decoding="async" width="646" height="132"><img alt="IF BTB Path" src="../../../assets/diagrams/67d2014622d16d102ff5b4dd.dark.svg" class="diagram-dark" loading="lazy" decoding="async" width="646" height="132"></span></p>
 <hr />
 <p>针对独立 Direction Predictor + BTB、BTB Miss 默认顺序取指的策略，上述 Branch Predictor + BTB 对不同情况的处理总结如下：</p>
@@ -14709,7 +14709,7 @@ B1 执行时，又可能推动同一个计数器向 Strongly Not Taken 变化；
 </li>
 </ul>
 <h3 id="37-callreturn-address-predictor">3.7 Call/Return Address Predictor<a class="headerlink" href="#37-callreturn-address-predictor" title="Permanent link">&para;</a></h3>
-<h4 id="371">3.7.1 嵌套函数调用的软件处理手段<a class="headerlink" href="#371" title="Permanent link">&para;</a></h4>
+<h4 id="371-嵌套函数调用的软件处理手段">3.7.1 嵌套函数调用的软件处理手段<a class="headerlink" href="#371-嵌套函数调用的软件处理手段" title="Permanent link">&para;</a></h4>
 <p>以 RISC-V 为例，这里涉及到两个重要寄存器：</p>
 <ul>
 <li><strong>ra(Return Address)</strong>：返回地址寄存器<ul>
@@ -14746,13 +14746,10 @@ B1 执行时，又可能推动同一个计数器向 Strongly Not Taken 变化；
 <p>上面提到的 <code>ra</code> 寄存器和 <code>sp</code> 内存栈，是属于<strong>软件执行的绝对正确路径</strong>。它 100% 不会出错，但<strong>代价是：慢</strong>。去内存里读写，哪怕是 L1 Cache，都需要好几个时钟周期。如果在 IF 阶段碰到一个 <code>Ret</code> / <code>jalr x0, 0(x1)</code> 指令，硬件<strong>没法立刻知道到底要跳回哪里，只能停下来等 ID 阶段读 ra 或者等 EX 阶段读内存</strong>。</p>
 <p>分支指令是跳转，函数返回也是跳转！<strong>既然我们能够为分支指令创建 Branch Predictor 和 BTB 这样复杂的预测器，那么为什么我们不能也在 IF 对函数返回的目的地址做预测呢</strong>？</p>
 <p>但是，为函数返回做预测不如普通分支指令那样简单直接暴力，见下。</p>
-<h4 id="372">3.7.2 跳转指令的类型<a class="headerlink" href="#372" title="Permanent link">&para;</a></h4>
+<h4 id="372-跳转指令的类型">3.7.2 跳转指令的类型<a class="headerlink" href="#372-跳转指令的类型" title="Permanent link">&para;</a></h4>
 <ul>
-<li><strong>条件分支（beq/bne）</strong>：<strong>目标地址固定</strong>（PC+Offset），BTB 正常处理。</li>
-<li><strong>函数调用（Call/JAL）</strong>：虽然它是无条件跳转，但目标地址也是固定的（即<strong>要调用的那个函数在内存里的固定入口</strong>）。只要 PC 查 BTB 命中，直接正常输出目标地址。<ul>
-<li>例如：<code>jal x1, A</code></li>
-</ul>
-</li>
+<li><strong>条件分支（beq/bne）</strong>：<strong>目标地址固定</strong>（PC+Offset），BTB 正常处理。例如：<code>beq x1, x2, A</code>。</li>
+<li><strong>函数调用（Call/JAL）</strong>：例如：<code>jal x1, A</code>。虽然它是无条件跳转，但目标地址也是固定的（即<strong>要调用的那个函数在内存里的固定入口</strong>）。只要 PC 查 BTB 命中，直接正常输出目标地址。</li>
 <li><strong>函数返回（Return/JALR）</strong>: BTB 无法处理的情况！因为同一个函数会<strong>被多个地方调用</strong>，同样的<strong>返回指令在不同位置会用不同的返回地址</strong>。更直白的说：<code>ret</code> 在 RISC-V 中其实就是：<code>jalr x0, 0(x1)</code>，其中 <code>x1</code>（即 <code>ra</code>）的值是<strong>动态变化的</strong>。BTB 无法预测这个值，因为<strong>它不是固定的 PC+Offset，而是寄存器里的内容</strong>。</li>
 </ul>
 <p>对于“函数返回”这种跳转目的地址取决于指令/寄存器具体内容的情况，BTB 无法处理，我们必须在 IF 中实现一块专门的电路进行处理。</p>

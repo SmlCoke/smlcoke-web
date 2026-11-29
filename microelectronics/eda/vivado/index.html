@@ -89,7 +89,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#vivado" class="md-skip">
+        <a href="#vivado-使用笔记" class="md-skip">
           跳转至
         </a>
       
@@ -13292,7 +13292,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#i-vivado" class="md-nav__link">
+  <a href="#i-vivado-简介" class="md-nav__link">
     <span class="md-ellipsis">
       
         I. Vivado 简介
@@ -13304,7 +13304,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#11-vivado" class="md-nav__link">
+  <a href="#11-vivado-是用什么语言编写的" class="md-nav__link">
     <span class="md-ellipsis">
       
         1.1 Vivado 是用什么语言编写的？
@@ -13315,7 +13315,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#12-vivado" class="md-nav__link">
+  <a href="#12-底层运作方式vivado-的统一数据模型" class="md-nav__link">
     <span class="md-ellipsis">
       
         1.2 底层运作方式：Vivado 的“统一数据模型”
@@ -13326,7 +13326,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#13-vivado" class="md-nav__link">
+  <a href="#13-vivado-工具栈" class="md-nav__link">
     <span class="md-ellipsis">
       
         1.3 Vivado 工具栈
@@ -13386,9 +13386,9 @@
 
 
 
-<h1 id="vivado">Vivado 使用笔记<a class="headerlink" href="#vivado" title="Permanent link">&para;</a></h1>
-<h2 id="i-vivado">I. Vivado 简介<a class="headerlink" href="#i-vivado" title="Permanent link">&para;</a></h2>
-<h3 id="11-vivado">1.1 Vivado 是用什么语言编写的？<a class="headerlink" href="#11-vivado" title="Permanent link">&para;</a></h3>
+<h1 id="vivado-使用笔记">Vivado 使用笔记<a class="headerlink" href="#vivado-使用笔记" title="Permanent link">&para;</a></h1>
+<h2 id="i-vivado-简介">I. Vivado 简介<a class="headerlink" href="#i-vivado-简介" title="Permanent link">&para;</a></h2>
+<h3 id="11-vivado-是用什么语言编写的">1.1 Vivado 是用什么语言编写的？<a class="headerlink" href="#11-vivado-是用什么语言编写的" title="Permanent link">&para;</a></h3>
 <p>与 ModelSim 类似，EDA 工具的语言栈高度分化：</p>
 <ol>
 <li><strong>核心算法引擎（底层）</strong>：<strong>C/C++</strong>。Vivado 内部包含了极其复杂的综合算法、时序分析（STA）算法、以及布局布线（Place &amp; Route）算法（本质上是超大规模图论计算和模拟退火等最优化问题），这些部分全是由 <code>C/C++</code> 编写，以压榨 CPU 和内存的极限性能。</li>
@@ -13396,7 +13396,7 @@
 <li><strong>脚本与胶水层（核心操控语言）</strong>：<strong>纯 Tcl (Tool Command Language)</strong>。Vivado <strong>100% 是一套基于 Tcl 的原生系统</strong>。在 GUI 上点击的每一个按钮，底层统统会翻译成标准的 Tcl 命令执行。</li>
 <li><strong>约束语言</strong>：<strong>XDC (Xilinx Design Constraints)</strong>。它是 Tcl 的一个子集，且完全兼容 Synopsys 的 SDC 工业标准（这与 Design Compiler 的约束是同一套体系）。</li>
 </ol>
-<h3 id="12-vivado">1.2 底层运作方式：Vivado 的“统一数据模型”<a class="headerlink" href="#12-vivado" title="Permanent link">&para;</a></h3>
+<h3 id="12-底层运作方式vivado-的统一数据模型">1.2 底层运作方式：Vivado 的“统一数据模型”<a class="headerlink" href="#12-底层运作方式vivado-的统一数据模型" title="Permanent link">&para;</a></h3>
 <h4 id="121-unified-data-model">1.2.1 Unified Data Model<a class="headerlink" href="#121-unified-data-model" title="Permanent link">&para;</a></h4>
 <p>以前的旧版工具（如 Xilinx ISE 或 Altera Quartus II 早期版本）是“串行链式”的：综合工具吐出一个网表文件，布局工具读入网表再吐出一个文件，布线工具再读入……不同工具之间互不相通。每个工具都使用<strong>不同的数据模型，输出格式各异</strong>，导致设计数据在不同阶段“走样”。<strong>综合的中间结果无法直接被下一阶段的布局布线工具理解，约束文件也需要反复转换</strong>，这就像是不同部门说着不同的语言。</p>
 <p><strong>Vivado 的底层运作机制是革命性的：“In-Memory 统一数据模型（Unified Data Model）”</strong>。</p>
@@ -13428,7 +13428,7 @@
 <strong>版本兼容性</strong>：DCP 文件与 Vivado 版本之间不是完全兼容的，<strong>较新的版本通常无法被旧版软件打开</strong>。因此，在团队协作或归档时，保留原始RTL代码和约束文件依然非常重要。<br />
 <strong>共享与安全</strong>：DCP文件是一种<strong>加密</strong>的二进制格式，可以在<strong>不泄露原始 RTL 代码</strong>的前提下，安全地分享设计信息</p>
 </blockquote>
-<h3 id="13-vivado">1.3 Vivado 工具栈<a class="headerlink" href="#13-vivado" title="Permanent link">&para;</a></h3>
+<h3 id="13-vivado-工具栈">1.3 Vivado 工具栈<a class="headerlink" href="#13-vivado-工具栈" title="Permanent link">&para;</a></h3>
 <p>Vivado 远不止“综合→布局布线→生成比特流”，它内部集成了多个极其强大的独立子系统。我们可以把它拆分为 <strong>6 大核心板块</strong>：</p>
 <ol>
 <li><strong>内置仿真器：Vivado Simulator (XSim)</strong><ul>
@@ -13469,7 +13469,7 @@
 <h2 id="ii-quick-start-guide">II. Quick Start Guide<a class="headerlink" href="#ii-quick-start-guide" title="Permanent link">&para;</a></h2>
 <h3 id="21-project-mode">2.1 Project Mode<a class="headerlink" href="#21-project-mode" title="Permanent link">&para;</a></h3>
 <p>Project Mode (工程模式)，也就是 GUI 模式，是 Vivado 最直观、最适合初学者的使用方式。它把整个设计流程（从创建工程、添加源文件、综合、布局布线，到生成比特流）用一个统一的图形界面封装了起来。通过点击鼠标建立 <code>.xpr</code> 工程，Vivado 会<strong>自动在后台管理所有文件的状态和依赖关系</strong>。</p>
-<h4 id="step-1-create-project">Step 1: 创建工程与选型 (Create Project)<a class="headerlink" href="#step-1-create-project" title="Permanent link">&para;</a></h4>
+<h4 id="step-1-创建工程与选型-create-project">Step 1: 创建工程与选型 (Create Project)<a class="headerlink" href="#step-1-创建工程与选型-create-project" title="Permanent link">&para;</a></h4>
 <ol>
 <li>在欢迎界面点击 <strong>Create Project</strong>。</li>
 <li><strong>Project Type</strong>：选择 <strong>RTL Project</strong>（记得勾选“Do not specify sources at this time”，我们稍后再加文件，这样更清晰）。</li>
@@ -13478,7 +13478,7 @@
 </ul>
 </li>
 </ol>
-<h4 id="step-2-add-sources-constraints">Step 2: 管理源文件 (Add Sources &amp; Constraints)<a class="headerlink" href="#step-2-add-sources-constraints" title="Permanent link">&para;</a></h4>
+<h4 id="step-2-管理源文件-add-sources-constraints">Step 2: 管理源文件 (Add Sources &amp; Constraints)<a class="headerlink" href="#step-2-管理源文件-add-sources-constraints" title="Permanent link">&para;</a></h4>
 <p>进入主界面后，在 <strong>Sources</strong> 窗口中，需要添加三类文件：</p>
 <ol>
 <li><strong>Design Sources</strong>：Design 的所有 <code>.v</code>/<code>.sv</code> 文件。</li>
@@ -13488,7 +13488,7 @@
 </ul>
 </li>
 </ol>
-<h4 id="step-3-rtl-rtl-analysis">Step 3: RTL 级分析 (RTL Analysis)<a class="headerlink" href="#step-3-rtl-rtl-analysis" title="Permanent link">&para;</a></h4>
+<h4 id="step-3-rtl-级分析-rtl-analysis">Step 3: RTL 级分析 (RTL Analysis)<a class="headerlink" href="#step-3-rtl-级分析-rtl-analysis" title="Permanent link">&para;</a></h4>
 <p>在左侧 Flow Navigator 点击 <strong>Open Elaborated Design</strong>。</p>
 <ul>
 <li><strong>功能</strong>：这是在跑综合之前的“语法树展开”阶段。Vivado 会把你的代码画成一张宏观的<strong>门级原理图 (Schematic)</strong>。</li>

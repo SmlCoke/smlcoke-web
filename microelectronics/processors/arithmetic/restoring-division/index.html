@@ -89,7 +89,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#restoring-division" class="md-skip">
+        <a href="#一-恢复余数法-restoring-division-完整追踪" class="md-skip">
           跳转至
         </a>
       
@@ -13292,7 +13292,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#restoring-division" class="md-nav__link">
+  <a href="#一-恢复余数法-restoring-division-完整追踪" class="md-nav__link">
     <span class="md-ellipsis">
       
         一、 恢复余数法 (Restoring Division) 完整追踪
@@ -13303,7 +13303,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#non-restoring-division" class="md-nav__link">
+  <a href="#二-不恢复余数法-non-restoring-division-完整追踪" class="md-nav__link">
     <span class="md-ellipsis">
       
         二、 不恢复余数法 (Non-restoring Division) 完整追踪
@@ -13314,7 +13314,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#三-总结对比考研期末高频分析" class="md-nav__link">
     <span class="md-ellipsis">
       
         三、 总结对比（考研/期末高频分析）
@@ -13351,14 +13351,14 @@
 *   <strong>预期结果</strong>：商 <span class="arithmatex">\(Q = 3\)</span>（二进制 <code>0011</code>），余数 <span class="arithmatex">\(A = 2\)</span>（二进制 <code>00010</code>）。</p>
 <p>下面我们分别用<strong>恢复余数法</strong>和<strong>不恢复余数法</strong>完整走一遍这 4 步迭代。</p>
 <hr />
-<h3 id="restoring-division">一、 恢复余数法 (Restoring Division) 完整追踪<a class="headerlink" href="#restoring-division" title="Permanent link">&para;</a></h3>
+<h3 id="一-恢复余数法-restoring-division-完整追踪">一、 恢复余数法 (Restoring Division) 完整追踪<a class="headerlink" href="#一-恢复余数法-restoring-division-完整追踪" title="Permanent link">&para;</a></h3>
 <p><strong>恢复余数法的硬件规则：</strong><br />
 1. <span class="arithmatex">\((A, Q)\)</span> 整体左移 1 位。<br />
 2. 计算 <span class="arithmatex">\(A = A - M\)</span>。<br />
 3. 检查 <span class="arithmatex">\(A\)</span> 的符号位：<br />
    * 若 <span class="arithmatex">\(A &lt; 0\)</span>（符号位为 1），代表减法失败：<strong>商的最低位置 0（<span class="arithmatex">\(Q[0]=0\)</span>），并把 <span class="arithmatex">\(A\)</span> 加上 <span class="arithmatex">\(M\)</span> 恢复原值</strong>。<br />
    * 若 <span class="arithmatex">\(A \ge 0\)</span>（符号位为 0），代表减法成功：<strong>商的最低位置 1（<span class="arithmatex">\(Q[0]=1\)</span>），不恢复</strong>。</p>
-<h4 id="_1">详细计算步骤：<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h4>
+<h4 id="详细计算步骤">详细计算步骤：<a class="headerlink" href="#详细计算步骤" title="Permanent link">&para;</a></h4>
 <table>
 <thead>
 <tr>
@@ -13486,7 +13486,7 @@
 <li><strong>代价分析</strong>：在 4 步里，我们一共做了 <strong>4 次减法 + 2 次恢复加法 = 6 次加减法操作</strong>。</li>
 </ul>
 <hr />
-<h3 id="non-restoring-division">二、 不恢复余数法 (Non-restoring Division) 完整追踪<a class="headerlink" href="#non-restoring-division" title="Permanent link">&para;</a></h3>
+<h3 id="二-不恢复余数法-non-restoring-division-完整追踪">二、 不恢复余数法 (Non-restoring Division) 完整追踪<a class="headerlink" href="#二-不恢复余数法-non-restoring-division-完整追踪" title="Permanent link">&para;</a></h3>
 <p><strong>不恢复余数法的硬件规则（第 <span class="arithmatex">\(i\)</span> 步）：</strong><br />
 1. <span class="arithmatex">\(AQ\)</span> 整体左移 1 位。<br />
 2. 检查<strong>上一步计算完后</strong> <span class="arithmatex">\(A\)</span> 的符号（第一步时初始 <span class="arithmatex">\(A \ge 0\)</span>）：<br />
@@ -13496,7 +13496,7 @@
    * 若新 <span class="arithmatex">\(A \ge 0\)</span>：置 <strong><span class="arithmatex">\(Q[0] = 1\)</span></strong>。<br />
    * 若新 <span class="arithmatex">\(A &lt; 0\)</span>：置 <strong><span class="arithmatex">\(Q[0] = 0\)</span></strong>。<br />
 4. <strong>特殊修正步</strong>：当所有 <span class="arithmatex">\(N\)</span> 步迭代完成后，如果最终的 <span class="arithmatex">\(A &lt; 0\)</span>，我们需要在最后补做一次 <strong><span class="arithmatex">\(A = A + M\)</span></strong> 来纠正最终的余数。</p>
-<h4 id="_2">详细计算步骤：<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h4>
+<h4 id="详细计算步骤_1">详细计算步骤：<a class="headerlink" href="#详细计算步骤_1" title="Permanent link">&para;</a></h4>
 <table>
 <thead>
 <tr>
@@ -13617,7 +13617,7 @@
 <li><strong>代价分析</strong>：在整个 4 步中，我们一共做了 <strong>2 次减法 + 2 次加法 = 4 次加减法操作</strong>。</li>
 </ul>
 <hr />
-<h3 id="_3">三、 总结对比（考研/期末高频分析）<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<h3 id="三-总结对比考研期末高频分析">三、 总结对比（考研/期末高频分析）<a class="headerlink" href="#三-总结对比考研期末高频分析" title="Permanent link">&para;</a></h3>
 <p>通过这个完整的例子，我们可以清晰地看到不恢复余数法的强大之处：</p>
 <ol>
 <li><strong>运算次数减少</strong>：<ul>

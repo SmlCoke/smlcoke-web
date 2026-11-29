@@ -89,7 +89,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#iteration-bound" class="md-skip">
+        <a href="#迭代边界iteration-bound-反馈环路里性能的天花板" class="md-skip">
           跳转至
         </a>
       
@@ -13294,7 +13294,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#iteration-bound" class="md-nav__link">
+  <a href="#迭代边界iteration-bound-反馈环路里性能的天花板" class="md-nav__link">
     <span class="md-ellipsis">
       
         迭代边界（Iteration Bound）—— 反馈环路里性能的“天花板”
@@ -13306,7 +13306,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#1-iteration" class="md-nav__link">
+  <a href="#1-到底什么是迭代iteration" class="md-nav__link">
     <span class="md-ellipsis">
       
         1. 到底什么是“迭代（Iteration）”？
@@ -13317,7 +13317,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#2" class="md-nav__link">
+  <a href="#2-为什么会有性能上限迭代边界" class="md-nav__link">
     <span class="md-ellipsis">
       
         2. 为什么会有“性能上限（迭代边界）”？
@@ -13328,7 +13328,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#3-iteration-bound-t_l-w_l" class="md-nav__link">
+  <a href="#3-什么是迭代边界iteration-bound为什么公式是-t_l-w_l" class="md-nav__link">
     <span class="md-ellipsis">
       
         3. 什么是“迭代边界（Iteration Bound）”？为什么公式是 \(T_L / w_L\)？
@@ -13339,7 +13339,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#总结一下你的笔记精髓" class="md-nav__link">
     <span class="md-ellipsis">
       
         总结一下你的笔记精髓
@@ -13373,12 +13373,12 @@
 
   <h1>Index</h1>
 
-<h2 id="iteration-bound">迭代边界（Iteration Bound）—— 反馈环路里性能的“天花板”<a class="headerlink" href="#iteration-bound" title="Permanent link">&para;</a></h2>
+<h2 id="迭代边界iteration-bound-反馈环路里性能的天花板">迭代边界（Iteration Bound）—— 反馈环路里性能的“天花板”<a class="headerlink" href="#迭代边界iteration-bound-反馈环路里性能的天花板" title="Permanent link">&para;</a></h2>
 <blockquote>
 <p>by Google AI Studio Gemini 3.1 Pro 2026-03-17</p>
 </blockquote>
 <hr />
-<h3 id="1-iteration">1. 到底什么是“迭代（Iteration）”？<a class="headerlink" href="#1-iteration" title="Permanent link">&para;</a></h3>
+<h3 id="1-到底什么是迭代iteration">1. 到底什么是“迭代（Iteration）”？<a class="headerlink" href="#1-到底什么是迭代iteration" title="Permanent link">&para;</a></h3>
 <p>在 DSP（数字信号处理）里，系统通常面对的是<strong>源源不断的数据流</strong>（比如麦克风不断采集的语音采样点，或者天线接收到的无线电信号）。</p>
 <ul>
 <li><strong>输入</strong>是一串排好队的数字：<span class="arithmatex">\(x[0], x[1], x[2], x[3]...\)</span></li>
@@ -13391,9 +13391,9 @@
 <li><strong>迭代周期（Iteration Period）</strong>，就是算出一个 <span class="arithmatex">\(y[n]\)</span> 平均需要花的时间。</li>
 </ul>
 <hr />
-<h3 id="2">2. 为什么会有“性能上限（迭代边界）”？<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
+<h3 id="2-为什么会有性能上限迭代边界">2. 为什么会有“性能上限（迭代边界）”？<a class="headerlink" href="#2-为什么会有性能上限迭代边界" title="Permanent link">&para;</a></h3>
 <p>我们先不管公式，看两个极端的例子。假设我们有一个加法器，<strong>做一次加法需要 10 纳秒 (10ns)</strong>。</p>
-<h4 id="afir">例子 A：没有反馈的系统（FIR 滤波器，开环）<a class="headerlink" href="#afir" title="Permanent link">&para;</a></h4>
+<h4 id="例子-a没有反馈的系统fir-滤波器开环">例子 A：没有反馈的系统（FIR 滤波器，开环）<a class="headerlink" href="#例子-a没有反馈的系统fir-滤波器开环" title="Permanent link">&para;</a></h4>
 <p>算法：<span class="arithmatex">\(y[n] = x[n] + x[n-1]\)</span><br />
 （当前输出 = 当前输入 + 上一个输入）</p>
 <ul>
@@ -13404,7 +13404,7 @@
 答案是：<strong>无限快（只要你有钱）！</strong><br />
 因为 <span class="arithmatex">\(y[1]\)</span> 和 <span class="arithmatex">\(y[2]\)</span> <strong>互不依赖</strong>。我可以买 100 个加法器并排放在那里，同时算 <span class="arithmatex">\(y[1]\)</span> 到 <span class="arithmatex">\(y[100]\)</span>。虽然每个输出从进去到出来都要经历 10ns，但我可以<strong>每一纳秒甚至每一皮秒吐出一个结果</strong>（这就是流水线和并行处理的威力）。<br />
 <strong>结论：没有反馈的系统，吞吐率没有理论上限，砸钱加硬件就能变快。</strong></p>
-<h4 id="biir">例子 B：有反馈的系统（IIR 滤波器，闭环）—— <strong>这就是迭代边界存在的根源</strong><a class="headerlink" href="#biir" title="Permanent link">&para;</a></h4>
+<h4 id="例子-b有反馈的系统iir-滤波器闭环-这就是迭代边界存在的根源">例子 B：有反馈的系统（IIR 滤波器，闭环）—— <strong>这就是迭代边界存在的根源</strong><a class="headerlink" href="#例子-b有反馈的系统iir-滤波器闭环-这就是迭代边界存在的根源" title="Permanent link">&para;</a></h4>
 <p>算法：<span class="arithmatex">\(y[n] = y[n-1] + x[n]\)</span><br />
 （当前输出 = <strong>上一个输出</strong> + 当前输入）</p>
 <ul>
@@ -13420,7 +13420,7 @@
 <strong>迭代边界，就是“时光不能倒流、因果不能打破”在硬件上的体现。</strong><br />
 前向的数据（没有环路）可以无限流水线化、并行化；但<strong>反馈环路里存在严格的“辈分”依赖</strong>，长辈没生出来，晚辈就绝不可能出生。这个“等待长辈出生”的最短时间，就是性能上限（也就是迭代周期 <span class="arithmatex">\(T_{it}\)</span> 的下限，即迭代边界 <span class="arithmatex">\(T_{\infty}\)</span>）。</p>
 <hr />
-<h3 id="3-iteration-bound-t_l-w_l">3. 什么是“迭代边界（Iteration Bound）”？为什么公式是 <span class="arithmatex">\(T_L / w_L\)</span>？<a class="headerlink" href="#3-iteration-bound-t_l-w_l" title="Permanent link">&para;</a></h3>
+<h3 id="3-什么是迭代边界iteration-bound为什么公式是-t_l-w_l">3. 什么是“迭代边界（Iteration Bound）”？为什么公式是 <span class="arithmatex">\(T_L / w_L\)</span>？<a class="headerlink" href="#3-什么是迭代边界iteration-bound为什么公式是-t_l-w_l" title="Permanent link">&para;</a></h3>
 <p>在上面的例子 B 中，公式是 <span class="arithmatex">\(y[n] = y[n-1] + x[n]\)</span>。<br />
 在这个环路里，计算时间 <span class="arithmatex">\(T_L = 10ns\)</span>（一个加法），延时数量 <span class="arithmatex">\(w_L = 1\)</span>（因为是 <span class="arithmatex">\(n-1\)</span>，即相差 1 次迭代，也就是 1 个 <span class="arithmatex">\(D\)</span> 触发器）。<br />
 所以迭代边界 <span class="arithmatex">\(T_{\infty} = 10 / 1 = 10ns\)</span>。</p>
@@ -13452,7 +13452,7 @@
 <p>所以，一个环路对系统速度的真正卡脖子程度，不是看它总延时多长（<span class="arithmatex">\(T_L\)</span>），而是看它<strong>均摊到每一个可以并行的线程上的时间</strong>（<span class="arithmatex">\(T_L / w_L\)</span>）。</p>
 <p>而一个复杂系统里有很多个环路，木桶效应告诉我们，系统最快能跑多快，取决于<strong>最慢的那个环路</strong>。这就是为什么迭代边界 <span class="arithmatex">\(T_{\infty} = \max (T_L / w_L)\)</span>。</p>
 <hr />
-<h3 id="_1">总结一下你的笔记精髓<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<h3 id="总结一下你的笔记精髓">总结一下你的笔记精髓<a class="headerlink" href="#总结一下你的笔记精髓" title="Permanent link">&para;</a></h3>
 <p>如果你把这门课看作是在造一家“数字工厂”，那么：</p>
 <ol>
 <li><strong>关键路径（Critical Path）</strong>：决定了你工厂里<strong>流水线传送带的速度</strong>（时钟频率）。</li>

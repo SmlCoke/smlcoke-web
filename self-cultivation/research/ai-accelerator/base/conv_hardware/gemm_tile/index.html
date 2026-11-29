@@ -13298,7 +13298,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#i-gemm" class="md-nav__link">
+  <a href="#i-朴素-gemm-的访存" class="md-nav__link">
     <span class="md-ellipsis">
       
         I. 朴素 GEMM 的访存
@@ -13321,7 +13321,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#p1-tile-working-set" class="md-nav__link">
+  <a href="#p1-tile-具有更小的-working-set" class="md-nav__link">
     <span class="md-ellipsis">
       
         P1: Tile 具有更小的 Working Set
@@ -13332,7 +13332,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#p2-tile" class="md-nav__link">
+  <a href="#p2-tile-可以被更好地复用" class="md-nav__link">
     <span class="md-ellipsis">
       
         P2: Tile 可以被更好地复用
@@ -13343,7 +13343,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#p3-blocking" class="md-nav__link">
+  <a href="#p3-blocking-同时改善两种局部性" class="md-nav__link">
     <span class="md-ellipsis">
       
         P3: Blocking 同时改善两种局部性
@@ -13370,7 +13370,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#iii" class="md-nav__link">
+  <a href="#iii-更多实际情况" class="md-nav__link">
     <span class="md-ellipsis">
       
         III. 更多实际情况
@@ -13382,7 +13382,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#31-gpu-global-memory-traffic" class="md-nav__link">
+  <a href="#31-对于-gpu应该是减少-global-memory-traffic" class="md-nav__link">
     <span class="md-ellipsis">
       
         3.1 对于 GPU，应该是“减少 Global Memory Traffic”
@@ -13393,7 +13393,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#32-gpu-gemm-1616-tile" class="md-nav__link">
+  <a href="#32-实际-gpu-gemm-往往不是只有一级-1616-tile" class="md-nav__link">
     <span class="md-ellipsis">
       
         3.2 实际 GPU GEMM 往往不是“只有一级 16×16 tile”
@@ -13439,7 +13439,7 @@
 <h1 id="tiled-gemm">Tiled GEMM<a class="headerlink" href="#tiled-gemm" title="Permanent link">&para;</a></h1>
 <p>GEMM 算法在 GPU/NPU 处理器上运行时，常常采用 tile/分块矩阵乘法的手段进行处理，例如矩阵乘法 [1024×1024]×[1024×1024] ，往往会被拆解成 16×16 或者 32×32 的这种小型 tile。处理由于处理器本身 Core 无法支持这么大之外，还存在着 Cache miss rate 可以降低的主要原因。</p>
 <p>tile 降低 Cache miss，并不是因为“小矩阵天然更容易算”，而是因为它改变了数据访问顺序，从而显著提高了 <strong>temporal locality（时间局部性）</strong> 和 <strong>spatial locality（空间局部性）</strong>。</p>
-<h2 id="i-gemm">I. 朴素 GEMM 的访存<a class="headerlink" href="#i-gemm" title="Permanent link">&para;</a></h2>
+<h2 id="i-朴素-gemm-的访存">I. 朴素 GEMM 的访存<a class="headerlink" href="#i-朴素-gemm-的访存" title="Permanent link">&para;</a></h2>
 <p>假设我们要计算矩阵乘法 <span class="arithmatex">\(C=A\times B\)</span>，其中<span class="arithmatex">\(A,B,C\in \mathbb{R}^{1024\times1024}@\mathrm{FP32}\)</span>，每个元素 4 Byte。<br />
 于是单个矩阵大小：<span class="arithmatex">\(1024^2\times4=4\text{ MB}\)</span>，三个矩阵就是约 12 MB。显然，这远大于一个 Core 的 L1 Cache，更不用说寄存器了。</p>
 <p>最直观的实现是：</p>
@@ -13524,7 +13524,7 @@ A[0:15][16K_b:16K_b+15]
 B[16K_b:16K_b+15][0:15]
 \]</div>
 <p>这里发生了根本性的变化。</p>
-<h3 id="p1-tile-working-set">P1: Tile 具有更小的 Working Set<a class="headerlink" href="#p1-tile-working-set" title="Permanent link">&para;</a></h3>
+<h3 id="p1-tile-具有更小的-working-set">P1: Tile 具有更小的 Working Set<a class="headerlink" href="#p1-tile-具有更小的-working-set" title="Permanent link">&para;</a></h3>
 <p>FP32 情况下：</p>
 <div class="arithmatex">\[
 16\times16\times4=1024\text{ Byte}=1\text{ KB}
@@ -13541,7 +13541,7 @@ B[16K_b:16K_b+15][0:15]
 </ul>
 <p>之后，在计算完成之前，它们基本不会被别的数据挤出去。</p>
 <p>这就是为什么 blocking 可以显著减少 <strong>capacity miss</strong>。</p>
-<h3 id="p2-tile">P2: Tile 可以被更好地复用<a class="headerlink" href="#p2-tile" title="Permanent link">&para;</a></h3>
+<h3 id="p2-tile-可以被更好地复用">P2: Tile 可以被更好地复用<a class="headerlink" href="#p2-tile-可以被更好地复用" title="Permanent link">&para;</a></h3>
 <p>考虑 <span class="arithmatex">\(16\times 16\)</span> 的矩阵乘法。</p>
 <p>为了计算：</p>
 <div class="arithmatex">\[C_{\text{tile}}=A_{\text{tile}}B_{\text{tile}}\]</div>
@@ -13554,7 +13554,7 @@ B[16K_b:16K_b+15][0:15]
 \]</div>
 <p>而不是：DRAM读一次，MAC一次，然后扔掉（上述朴素 GEMM 访存中案例的做法）</p>
 <p>这才是 tiled GEMM 性能提升最核心的地方。</p>
-<h3 id="p3-blocking">P3: Blocking 同时改善两种局部性<a class="headerlink" href="#p3-blocking" title="Permanent link">&para;</a></h3>
+<h3 id="p3-blocking-同时改善两种局部性">P3: Blocking 同时改善两种局部性<a class="headerlink" href="#p3-blocking-同时改善两种局部性" title="Permanent link">&para;</a></h3>
 <p>blocked GEMM 通常会把循环写成这样的结构</p>
 <p>概念上：</p>
 <div class="language-cpp highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">ii</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">ii</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">N</span><span class="p">;</span><span class="w"> </span><span class="n">ii</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">T</span><span class="p">)</span>
@@ -13591,11 +13591,11 @@ B[16K_b:16K_b+15][0:15]
 <p><strong>一个 A 元素连续使用 16 次</strong>。</p>
 <p>所以这段循环本身就在明确表达：<strong>把 A/B 放进高速存储，然后最大化 reuse。</strong></p>
 <p>因此通常会说程序有两种 locality。</p>
-<h4 id="spatial-locality">Spatial Locality——空间局部性<a class="headerlink" href="#spatial-locality" title="Permanent link">&para;</a></h4>
+<h4 id="spatial-locality空间局部性">Spatial Locality——空间局部性<a class="headerlink" href="#spatial-locality空间局部性" title="Permanent link">&para;</a></h4>
 <p>访问了 <code>B[k][0]</code> 后，立即访问：<code>B[k][1], B[k][2]...B[k][15]</code>，这些恰好处于连续内存。</p>
 <p>例如 64 Byte Cache Line + FP32：64/4=16。</p>
 <p><strong>一次 Cache Line fetch 得到的 16 个 FP32 可以全部消费</strong>，而不是只使用其中一个。</p>
-<h4 id="temporal-locality">Temporal Locality——时间局部性<a class="headerlink" href="#temporal-locality" title="Permanent link">&para;</a></h4>
+<h4 id="temporal-locality时间局部性">Temporal Locality——时间局部性<a class="headerlink" href="#temporal-locality时间局部性" title="Permanent link">&para;</a></h4>
 <p>例如 <code>A[i][k]</code></p>
 <p>加载后，会用于：<code>C[i][0], C[i][1]...C[i][15]</code> 同一个数据短时间内使用 16 次。</p>
 <p>因此：</p>
@@ -13611,8 +13611,8 @@ B[16K_b:16K_b+15][0:15]
 <p>矩阵乘法维度为：<span class="arithmatex">\([12\times 12]\times [12 \times 12]=[12\times 12]\)</span>，按照 <span class="arithmatex">\(3\times3\)</span> 划分 A, B, C tile。计算时按照的 <span class="arithmatex">\(i \rightarrow k \rightarrow j\)</span> 访问模式。<strong>Cache line = 3</strong> 格数据，Cache <strong>总容量为 27 格</strong>数据。</p>
 <p><img alt="tiled gemm" src="assets/02_tiled_v2.gif" /></p>
 </div>
-<h2 id="iii">III. 更多实际情况<a class="headerlink" href="#iii" title="Permanent link">&para;</a></h2>
-<h3 id="31-gpu-global-memory-traffic">3.1 对于 GPU，应该是“减少 Global Memory Traffic”<a class="headerlink" href="#31-gpu-global-memory-traffic" title="Permanent link">&para;</a></h3>
+<h2 id="iii-更多实际情况">III. 更多实际情况<a class="headerlink" href="#iii-更多实际情况" title="Permanent link">&para;</a></h2>
+<h3 id="31-对于-gpu应该是减少-global-memory-traffic">3.1 对于 GPU，应该是“减少 Global Memory Traffic”<a class="headerlink" href="#31-对于-gpu应该是减少-global-memory-traffic" title="Permanent link">&para;</a></h3>
 <p>对于 GPU，严格地说我们经常不应该只说：Tiling 降低 Cache miss。</p>
 <p>更准确的是：<strong>Tiling 减少 Global Memory Traffic</strong>。</p>
 <p>因为 CUDA GEMM 往往不会完全依赖硬件 Cache。</p>
@@ -13640,7 +13640,7 @@ B[16K_b:16K_b+15][0:15]
 <blockquote>
 <p><strong>软件显式管理的 Cache。</strong></p>
 </blockquote>
-<h3 id="32-gpu-gemm-1616-tile">3.2 实际 GPU GEMM 往往不是“只有一级 16×16 tile”<a class="headerlink" href="#32-gpu-gemm-1616-tile" title="Permanent link">&para;</a></h3>
+<h3 id="32-实际-gpu-gemm-往往不是只有一级-1616-tile">3.2 实际 GPU GEMM 往往不是“只有一级 16×16 tile”<a class="headerlink" href="#32-实际-gpu-gemm-往往不是只有一级-1616-tile" title="Permanent link">&para;</a></h3>
 <p>这是很值得注意的一点。我们看到的 Tensor Core 的 <span class="arithmatex">\(16\times 16\)</span>，不一定代表整个 GEMM 只被切成 16×16。</p>
 <p>实际高性能 GEMM 通常采用：<strong>Hierarchical Tiling</strong></p>
 <p>比如可能是：</p>

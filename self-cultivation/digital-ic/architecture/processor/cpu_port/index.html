@@ -89,7 +89,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#cpu" class="md-skip">
+        <a href="#现代-cpu-中的封装引脚" class="md-skip">
           跳转至
         </a>
       
@@ -13296,7 +13296,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#i-cpu" class="md-nav__link">
+  <a href="#i-现代-cpu-引脚概览" class="md-nav__link">
     <span class="md-ellipsis">
       
         I. 现代 CPU 引脚概览
@@ -13308,7 +13308,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#1" class="md-nav__link">
+  <a href="#1-电源与接地" class="md-nav__link">
     <span class="md-ellipsis">
       
         1. 电源与接地
@@ -13319,7 +13319,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#2" class="md-nav__link">
+  <a href="#2-时钟与复位" class="md-nav__link">
     <span class="md-ellipsis">
       
         2. 时钟与复位
@@ -13330,7 +13330,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#3" class="md-nav__link">
+  <a href="#3-调试与测试" class="md-nav__link">
     <span class="md-ellipsis">
       
         3. 调试与测试
@@ -13341,7 +13341,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#4" class="md-nav__link">
+  <a href="#4-内存接口" class="md-nav__link">
     <span class="md-ellipsis">
       
         4. 内存接口
@@ -13352,7 +13352,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#5" class="md-nav__link">
+  <a href="#5-高速串行接口" class="md-nav__link">
     <span class="md-ellipsis">
       
         5. 高速串行接口
@@ -13363,7 +13363,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#6-io-gpio" class="md-nav__link">
+  <a href="#6-通用-io-gpio-与其他接口" class="md-nav__link">
     <span class="md-ellipsis">
       
         6. 通用 I/O (GPIO) 与其他接口
@@ -13374,7 +13374,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#举例不同场景下的引脚构成" class="md-nav__link">
     <span class="md-ellipsis">
       
         举例：不同场景下的引脚构成
@@ -13390,7 +13390,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#ii" class="md-nav__link">
+  <a href="#ii-关于高速串行接口" class="md-nav__link">
     <span class="md-ellipsis">
       
         II. 关于高速串行接口
@@ -13445,10 +13445,10 @@
 
 
 
-<h1 id="cpu">现代 CPU 中的封装引脚<a class="headerlink" href="#cpu" title="Permanent link">&para;</a></h1>
+<h1 id="现代-cpu-中的封装引脚">现代 CPU 中的封装引脚<a class="headerlink" href="#现代-cpu-中的封装引脚" title="Permanent link">&para;</a></h1>
 <p>现代 CPU 的封装引脚（或触点、焊球）是一个高度集成的接口集合，其功能远不止简单的“输入输出”。从功能上看，这些引脚大致可以分为<strong>电源与接地、时钟与复位、调试与测试、内存接口、高速串行总线、芯片组/总线接口、通用 I/O</strong>等几大类别。</p>
-<h2 id="i-cpu">I. 现代 CPU 引脚概览<a class="headerlink" href="#i-cpu" title="Permanent link">&para;</a></h2>
-<h3 id="1">1. 电源与接地<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
+<h2 id="i-现代-cpu-引脚概览">I. 现代 CPU 引脚概览<a class="headerlink" href="#i-现代-cpu-引脚概览" title="Permanent link">&para;</a></h2>
+<h3 id="1-电源与接地">1. 电源与接地<a class="headerlink" href="#1-电源与接地" title="Permanent link">&para;</a></h3>
 <p>这是数量最多、最基础的一类引脚，负责为 CPU 内部不同功能模块提供稳定、纯净的电能。</p>
 <ol>
 <li><strong>核心供电 (VCC_CORE / VCC_PCORE)</strong>：为 CPU 的计算核心（P核、E核）提供动态可调的电压。现代 CPU 通过 <strong>SVID</strong>（串行电压识别）等机制与主板上的供电控制器通信，实时调整电压和电流，以平衡性能与功耗。</li>
@@ -13457,18 +13457,18 @@
 <li><strong>辅助/待机电源 (VCCST, VCCRTC)</strong>：为电源管理、实时时钟 (RTC) 等即使在休眠状态下也需要工作的模块供电。<code>VCCRTC</code> 常由主板上的纽扣电池供电，以在主电源断开时保持系统时间和 BIOS 设置。</li>
 <li><strong>接地引脚 (VSS)</strong>：为所有电路提供参考“0”电位和电流回流路径，数量极其庞大，以确保信号完整性和电源稳定性。</li>
 </ol>
-<h3 id="2">2. 时钟与复位<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
+<h3 id="2-时钟与复位">2. 时钟与复位<a class="headerlink" href="#2-时钟与复位" title="Permanent link">&para;</a></h3>
 <ol>
 <li><strong>时钟输入 (BCLK/XTAL)</strong>：CPU 本身不产生基础时钟，需要一个外部时钟源。主板上的时钟发生器通过<strong>差分时钟信号</strong>（BCLK 和 BCLK#）向 CPU 提供基准频率（如 100MHz 或 133MHz）。CPU 内部的<strong>锁相环 (PLL)</strong> 再将其倍频至核心工作频率。</li>
 <li><strong>复位 (RESET#)</strong>：当该引脚被拉低时，CPU 会中止所有操作并回到初始状态，是系统启动和从异常中恢复的关键。</li>
 </ol>
-<h3 id="3">3. 调试与测试<a class="headerlink" href="#3" title="Permanent link">&para;</a></h3>
+<h3 id="3-调试与测试">3. 调试与测试<a class="headerlink" href="#3-调试与测试" title="Permanent link">&para;</a></h3>
 <p>这类引脚用于芯片的测试、程序下载和实时调试，是开发阶段不可或缺的接口。</p>
 <ol>
 <li><strong>JTAG (IEEE 1149.1)</strong>：标准的工业测试接口，包含 <strong>TCK</strong>（时钟）、<strong>TMS</strong>（模式选择）、<strong>TDI</strong>（数据输入）、<strong>TDO</strong>（数据输出）和可选的 <strong>TRST#</strong>（复位）等引脚。它支持边界扫描，用于检测芯片焊接和电路板连接问题。</li>
 <li><strong>SWD (Serial Wire Debug)</strong>：ARM 架构 CPU 常用的精简调试接口，仅需 <strong>SWDIO</strong>（双向数据）和 <strong>SWCLK</strong>（时钟）<strong>两根引脚</strong>，在引脚资源紧张时非常有用，且性能不输 JTAG。许多 CPU 的调试引脚会与 JTAG <strong>复用</strong>（如 <code>SWDIO/TMS</code>），以节省引脚。</li>
 </ol>
-<h3 id="4">4. 内存接口<a class="headerlink" href="#4" title="Permanent link">&para;</a></h3>
+<h3 id="4-内存接口">4. 内存接口<a class="headerlink" href="#4-内存接口" title="Permanent link">&para;</a></h3>
 <p>这是 CPU 与<strong>系统内存（DRAM）</strong>之间的专用高速通道，现代桌面和服务器 CPU 通常集成<strong>双通道或更多通道</strong>的内存控制器。</p>
 <ol>
 <li><strong>数据总线 (DQ)</strong>：双向传输数据。例如，Intel 的引脚命名规范中，<code>DDR0_DQ2[5]</code> 可能代表通道 0、字节 2 的第 5 位数据线。</li>
@@ -13476,24 +13476,24 @@
 <li><strong>地址/命令总线</strong>：单向传输行/列地址和读写命令。</li>
 <li><strong>数据选通 (DQS)</strong>：用于在高速传输中精确锁存数据。</li>
 </ol>
-<h3 id="5">5. 高速串行接口<a class="headerlink" href="#5" title="Permanent link">&para;</a></h3>
+<h3 id="5-高速串行接口">5. 高速串行接口<a class="headerlink" href="#5-高速串行接口" title="Permanent link">&para;</a></h3>
 <p>现代 CPU 通过<strong>串行</strong>差分信号对（Lane）与外部设备通信，每个 Lane 包含一对发送（TX）和一对接收（RX）引脚。</p>
 <ol>
 <li><strong>PCIe (Peripheral Component Interconnect Express)</strong>：最主要的<strong>高速外设总线</strong>，用于连接独立显卡（通常使用 x16 条 Lane）、NVMe 固态硬盘（x4）等。PCIe 5.0 的一条 Lane 即可提供约 4GB/s 的单向带宽。</li>
 <li><strong>芯片组/DMI/Infinity Fabric</strong>：连接 CPU 与主板上的<strong>芯片组 (PCH)</strong>，用于扩展出 SATA、USB、更多 PCIe 等低速接口。AMD 平台使用 <strong>Infinity Fabric</strong>，Intel 则使用 <strong>DMI（直接媒体接口）</strong>。</li>
 </ol>
-<h3 id="6-io-gpio">6. 通用 I/O (GPIO) 与其他接口<a class="headerlink" href="#6-io-gpio" title="Permanent link">&para;</a></h3>
+<h3 id="6-通用-io-gpio-与其他接口">6. 通用 I/O (GPIO) 与其他接口<a class="headerlink" href="#6-通用-io-gpio-与其他接口" title="Permanent link">&para;</a></h3>
 <ol>
 <li><strong>GPIO (General-Purpose Input/Output)</strong>：可由软件配置为输入或输出，用于控制 LED、读取按键状态等低速控制场景。在嵌入式 CPU/微控制器（如 STM32）上极为丰富，但在主流桌面 CPU 的封装上直接引出的数量较少，功能多由芯片组承担。</li>
 <li><strong>中断 (Interrupt) 与配置 (Configuration) 引脚</strong>：用于接收外部设备的中断请求，或在复位时通过引脚电平决定启动模式（如 <code>BOOT0</code>）。</li>
 </ol>
-<h3 id="_1">举例：不同场景下的引脚构成<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<h3 id="举例不同场景下的引脚构成">举例：不同场景下的引脚构成<a class="headerlink" href="#举例不同场景下的引脚构成" title="Permanent link">&para;</a></h3>
 <ol>
 <li><strong>桌面旗舰 (Intel Core / AMD Ryzen)</strong>：采用 <strong>LGA</strong>（Intel）或 <strong>PGA</strong>（AMD）封装，拥有<strong>上千个</strong>触点/针脚。绝大部分被用于<strong>电源和接地</strong>，其次是<strong>DDR 内存</strong>和<strong>PCIe</strong>通道。调试引脚（JTAG）通常不对外暴露，仅供生产测试使用。</li>
 <li><strong>服务器 CPU (Intel Xeon / AMD EPYC)</strong>：采用 <strong>LGA</strong> 封装，引脚数量庞大，功能复杂。除了基本的电源、时钟、内存和 PCIe 接口外，还包含大量的专用接口，如 Intel 的 QuickPath Interconnect (QPI) 和 AMD 的 HyperTransport。</li>
 <li><strong>嵌入式微控制器 (STM32F103)</strong>：采用 <strong>LQFP48</strong> 封装，仅 <strong>48 个引脚</strong>，功能高度<strong>复用</strong>。一个引脚可能同时是 GPIO、串口发送、定时器通道和调试接口。电源引脚数量少，但<strong>模拟电源 (VDDA)</strong> 被独立分开，以保证 ADC 精度。</li>
 </ol>
-<h2 id="ii">II. 关于高速串行接口<a class="headerlink" href="#ii" title="Permanent link">&para;</a></h2>
+<h2 id="ii-关于高速串行接口">II. 关于高速串行接口<a class="headerlink" href="#ii-关于高速串行接口" title="Permanent link">&para;</a></h2>
 <p>这里我们关注高速串行接口中的“芯片组/DMI/Infinity Fabric”部分。</p>
 <p><strong>总线是是一组共享的通信线路</strong>，负责在CPU、内存、硬盘、USB接口等各个部件之间传输数据、地址和控制信号。有几个关键特点：</p>
 <ol>

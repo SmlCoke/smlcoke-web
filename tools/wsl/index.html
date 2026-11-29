@@ -89,7 +89,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#wsl2" class="md-skip">
+        <a href="#wsl2-子系统开发笔记" class="md-skip">
           跳转至
         </a>
       
@@ -13290,7 +13290,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#i-linux" class="md-nav__link">
+  <a href="#i-linux基础" class="md-nav__link">
     <span class="md-ellipsis">
       
         I. Linux基础
@@ -13301,7 +13301,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#ii-pythonvenv" class="md-nav__link">
+  <a href="#ii-python虚拟环境管理工具venv" class="md-nav__link">
     <span class="md-ellipsis">
       
         II. python虚拟环境管理工具venv
@@ -13312,7 +13312,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#iii" class="md-nav__link">
+  <a href="#iii-代理" class="md-nav__link">
     <span class="md-ellipsis">
       
         III. 代理
@@ -13323,7 +13323,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#iv-yosys" class="md-nav__link">
+  <a href="#iv-yosys安装笔记" class="md-nav__link">
     <span class="md-ellipsis">
       
         IV. Yosys安装笔记
@@ -13334,7 +13334,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#v-symbiyosys-boolector-z3" class="md-nav__link">
+  <a href="#v-symbiyosys-boolector-z3-工具链配置笔记" class="md-nav__link">
     <span class="md-ellipsis">
       
         V. Symbiyosys, boolector, z3 工具链配置笔记
@@ -13345,7 +13345,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#配套阅读" class="md-nav__link">
     <span class="md-ellipsis">
       
         配套阅读
@@ -13372,8 +13372,8 @@
 
 
 
-<h1 id="wsl2">WSL2 子系统开发笔记<a class="headerlink" href="#wsl2" title="Permanent link">&para;</a></h1>
-<h2 id="i-linux">I. Linux基础<a class="headerlink" href="#i-linux" title="Permanent link">&para;</a></h2>
+<h1 id="wsl2-子系统开发笔记">WSL2 子系统开发笔记<a class="headerlink" href="#wsl2-子系统开发笔记" title="Permanent link">&para;</a></h1>
+<h2 id="i-linux基础">I. Linux基础<a class="headerlink" href="#i-linux基础" title="Permanent link">&para;</a></h2>
 <p>WSL2 环境：Ubuntu 22.04，无图形化界面</p>
 <p><a href="../linux/filesystem/">系统目录结构、环境变量配置说明文档</a><br />
 <a href="../linux/commands/">Linux 基础命令使用文档</a></p>
@@ -13385,19 +13385,19 @@ WSL2 关断方式：<code>wsl --shutdown</code></p>
 <li>2025-10-05：安装了cmake 3.22.1</li>
 <li>2025-10-05：配置了 SAT 工具: kissat。利用 github 源码编译。在根目录下。如需同步最新版本：<code>cd ~/kissat &amp;&amp; cd build &amp;&amp; make</code></li>
 </ul>
-<h2 id="ii-pythonvenv">II. python虚拟环境管理工具venv<a class="headerlink" href="#ii-pythonvenv" title="Permanent link">&para;</a></h2>
+<h2 id="ii-python虚拟环境管理工具venv">II. python虚拟环境管理工具venv<a class="headerlink" href="#ii-python虚拟环境管理工具venv" title="Permanent link">&para;</a></h2>
 <p><strong>WSL2 使用日志</strong>：<br />
 <code>miniconda</code> 配置在路径：<code>~/miniconda3/</code> 中，虚拟环境路径：<code>~/miniconda3/envs/</code>。<br />
 <code>conda</code> 启动方法：<code>source ~/miniconda3/etc/profile.d/conda.sh</code><br />
 <strong>配置步骤</strong>：<a href="../../programming/python/environments/venv/">venv 与 conda 配置方法文档</a></p>
-<h2 id="iii">III. 代理<a class="headerlink" href="#iii" title="Permanent link">&para;</a></h2>
+<h2 id="iii-代理">III. 代理<a class="headerlink" href="#iii-代理" title="Permanent link">&para;</a></h2>
 <p><strong>WSL2 使用日志</strong>：<br />
 <strong>配置方法步骤</strong>：<a href="proxy/">代理配置方法文档</a></p>
-<h2 id="iv-yosys">IV. Yosys安装笔记<a class="headerlink" href="#iv-yosys" title="Permanent link">&para;</a></h2>
+<h2 id="iv-yosys安装笔记">IV. Yosys安装笔记<a class="headerlink" href="#iv-yosys安装笔记" title="Permanent link">&para;</a></h2>
 <p><strong>WSL2 使用日志</strong>：<br />
 从 GitHub 上克隆了 Yosys 源码，配置在 <code>~</code> 目录下，使用 <code>Clang</code> 进行编译，安装在系统级目录 <code>/usr/local/bin</code> 中。因此可以在任何位置直接使用 <code>yosys</code> 调用。<br />
 <strong>配置方法步骤</strong>：<a href="../../microelectronics/eda/yosys/">Yosys 配置方法文档</a></p>
-<h2 id="v-symbiyosys-boolector-z3">V. Symbiyosys, boolector, z3 工具链配置笔记<a class="headerlink" href="#v-symbiyosys-boolector-z3" title="Permanent link">&para;</a></h2>
+<h2 id="v-symbiyosys-boolector-z3-工具链配置笔记">V. Symbiyosys, boolector, z3 工具链配置笔记<a class="headerlink" href="#v-symbiyosys-boolector-z3-工具链配置笔记" title="Permanent link">&para;</a></h2>
 <p><strong>WSL2 使用日志</strong>：<br />
 <strong>2026-03-20</strong> 配置了 Symbiyosys、boolector 和 z3 工具链。</p>
 <ul>
@@ -13413,7 +13413,7 @@ WSL2 关断方式：<code>wsl --shutdown</code></p>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--config<span class="w"> </span>gcc
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>sudo<span class="w"> </span>update-alternatives<span class="w"> </span>--config<span class="w"> </span>g++
 </span></code></pre></div>
-<h2 id="_1">配套阅读<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<h2 id="配套阅读">配套阅读<a class="headerlink" href="#配套阅读" title="Permanent link">&para;</a></h2>
 <div class="card-grid">
 
 <a class="note-card blue" href="proxy/">

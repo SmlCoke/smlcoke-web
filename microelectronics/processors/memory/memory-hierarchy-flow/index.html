@@ -89,7 +89,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#memory-hierarchy-flow" class="md-skip">
+        <a href="#memory-hierarchy-flow内存层次结构流程" class="md-skip">
           跳转至
         </a>
       
@@ -13294,7 +13294,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#第一阶段地址翻译从幻觉走向现实" class="md-nav__link">
     <span class="md-ellipsis">
       
         第一阶段：地址翻译（从“幻觉”走向“现实”）
@@ -13305,7 +13305,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#第二阶段数据访问拿到真正的物理地址后" class="md-nav__link">
     <span class="md-ellipsis">
       
         第二阶段：数据访问（拿到真正的物理地址后）
@@ -13316,7 +13316,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#终极流程图文字极简版" class="md-nav__link">
     <span class="md-ellipsis">
       
         🗺️ 终极流程图（文字极简版）
@@ -13343,13 +13343,13 @@
 
 
 
-<h1 id="memory-hierarchy-flow">Memory Hierarchy Flow（内存层次结构流程）<a class="headerlink" href="#memory-hierarchy-flow" title="Permanent link">&para;</a></h1>
+<h1 id="memory-hierarchy-flow内存层次结构流程">Memory Hierarchy Flow（内存层次结构流程）<a class="headerlink" href="#memory-hierarchy-flow内存层次结构流程" title="Permanent link">&para;</a></h1>
 <p>这是整个计算机体系结构中<strong>最核心、最宏大的一张运行版图</strong>。我们假设 CPU 现在发出了一条指令要访问内存（比如执行了一次读操作）。下面是这一粒微小的“地址电信号”，在庞大的存储帝国中经历的所有可能旅程：</p>
 <hr />
-<h3 id="_1">第一阶段：地址翻译（从“幻觉”走向“现实”）<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<h3 id="第一阶段地址翻译从幻觉走向现实">第一阶段：地址翻译（从“幻觉”走向“现实”）<a class="headerlink" href="#第一阶段地址翻译从幻觉走向现实" title="Permanent link">&para;</a></h3>
 <p><strong>起点：CPU 产生虚拟地址 (VA)。</strong><br />
 硬件首先将虚拟地址拆分为：<strong>VPN (虚拟页号) + Page Offset (页内偏移)</strong>。</p>
-<h4 id="1-tlb">1. TLB 查找（闪电战，绝大多数情况）<a class="headerlink" href="#1-tlb" title="Permanent link">&para;</a></h4>
+<h4 id="1-tlb-查找闪电战绝大多数情况">1. TLB 查找（闪电战，绝大多数情况）<a class="headerlink" href="#1-tlb-查找闪电战绝大多数情况" title="Permanent link">&para;</a></h4>
 <ul>
 <li><strong>【TLB 命中 (TLB Hit)】</strong>：<ul>
 <li>太好了！直接在 TLB 中找到了对应的 <strong>PPN (物理页号)</strong> [1.2.4]。</li>
@@ -13363,7 +13363,7 @@
 </ul>
 </li>
 </ul>
-<h4 id="2-page-table">2. Page Table 查找（常规通道）<a class="headerlink" href="#2-page-table" title="Permanent link">&para;</a></h4>
+<h4 id="2-page-table-查找常规通道">2. Page Table 查找（常规通道）<a class="headerlink" href="#2-page-table-查找常规通道" title="Permanent link">&para;</a></h4>
 <ul>
 <li>MMU 顺着 <strong>PTBR（页表基址寄存器）</strong> 的导航，去物理内存（DRAM）中查该程序的 <strong>Page Table（页表）</strong> [1.2.9]。</li>
 <li><strong>【页表命中 (PTE Valid = 1)】</strong>：<ul>
@@ -13379,7 +13379,7 @@
 </ul>
 </li>
 </ul>
-<h4 id="3">3. 缺页处理（操作系统介入，最慢通道）<a class="headerlink" href="#3" title="Permanent link">&para;</a></h4>
+<h4 id="3-缺页处理操作系统介入最慢通道">3. 缺页处理（操作系统介入，最慢通道）<a class="headerlink" href="#3-缺页处理操作系统介入最慢通道" title="Permanent link">&para;</a></h4>
 <ul>
 <li>CPU 触发 <strong>Page Fault 异常</strong>，暂停当前程序，操作系统（OS）接管 CPU [1.2.9]。</li>
 <li>OS 去<strong>硬盘 (Disk)</strong> 中定位该页的数据。</li>
@@ -13393,10 +13393,10 @@
 <li><strong>重新回到第 1 步</strong>（这次一定会进入 【TLB Hit】 的快车道）。</li>
 </ul>
 <hr />
-<h3 id="_2">第二阶段：数据访问（拿到真正的物理地址后）<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<h3 id="第二阶段数据访问拿到真正的物理地址后">第二阶段：数据访问（拿到真正的物理地址后）<a class="headerlink" href="#第二阶段数据访问拿到真正的物理地址后" title="Permanent link">&para;</a></h3>
 <p><strong>此时：MMU 已经拼装出了绝对真实的物理地址 (PA)。</strong><br />
 硬件将物理地址拆分为：<strong>Tag (标记) + Index (索引) + Block Offset (块内偏移)</strong>。</p>
-<h4 id="4-cache">4. Cache 查找（高速通道）<a class="headerlink" href="#4-cache" title="Permanent link">&para;</a></h4>
+<h4 id="4-cache-查找高速通道">4. Cache 查找（高速通道）<a class="headerlink" href="#4-cache-查找高速通道" title="Permanent link">&para;</a></h4>
 <ul>
 <li>硬件根据 Index 找到对应的 Cache Set（组），并在该组内比对 Tag [1.1.2]。</li>
 <li><strong>【Cache 命中 (Cache Hit)】</strong>：<ul>
@@ -13411,7 +13411,7 @@
 </ul>
 </li>
 </ul>
-<h4 id="5-dram">5. DRAM 访问（最终存储）<a class="headerlink" href="#5-dram" title="Permanent link">&para;</a></h4>
+<h4 id="5-dram-访问最终存储">5. DRAM 访问（最终存储）<a class="headerlink" href="#5-dram-访问最终存储" title="Permanent link">&para;</a></h4>
 <ul>
 <li>系统总线向<strong>物理内存 (DRAM)</strong> 发出读请求，读取包含该物理地址的<strong>整个数据块 (Block)</strong> [1.1.2]。</li>
 <li><strong>Cache 替换（踢人环节）</strong>：<ul>
@@ -13423,7 +13423,7 @@
 <li><strong>整个访存流程结束！</strong></li>
 </ul>
 <hr />
-<h3 id="_3">🗺️ 终极流程图（文字极简版）<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<h3 id="终极流程图文字极简版">🗺️ 终极流程图（文字极简版）<a class="headerlink" href="#终极流程图文字极简版" title="Permanent link">&para;</a></h3>
 <p><img alt="" src="../assets/image-19.webp" /></p>
 
 

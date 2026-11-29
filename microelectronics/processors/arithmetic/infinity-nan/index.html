@@ -89,7 +89,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#infinity-nan-e255" class="md-skip">
+        <a href="#infinity-与-nan当-e255-时浮点数的另类人生" class="md-skip">
           跳转至
         </a>
       
@@ -13294,7 +13294,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#infinity-pminfty" class="md-nav__link">
+  <a href="#第一类无穷大infinity-pminfty" class="md-nav__link">
     <span class="md-ellipsis">
       
         第一类：无穷大（Infinity, \(\pm\infty\)）
@@ -13305,7 +13305,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#nan-not-a-number" class="md-nav__link">
+  <a href="#第二类非数值nan-not-a-number" class="md-nav__link">
     <span class="md-ellipsis">
       
         第二类：非数值（NaN, Not a Number）
@@ -13316,7 +13316,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#e255" class="md-nav__link">
+  <a href="#总结为什么要在-e255-塞进这些东西" class="md-nav__link">
     <span class="md-ellipsis">
       
         总结：为什么要在 \(E=255\) 塞进这些东西？
@@ -13343,23 +13343,23 @@
 
 
 
-<h1 id="infinity-nan-e255">Infinity 与 NaN：当 <span class="arithmatex">\(E=255\)</span> 时，浮点数的“另类人生”<a class="headerlink" href="#infinity-nan-e255" title="Permanent link">&para;</a></h1>
+<h1 id="infinity-与-nan当-e255-时浮点数的另类人生">Infinity 与 NaN：当 <span class="arithmatex">\(E=255\)</span> 时，浮点数的“另类人生”<a class="headerlink" href="#infinity-与-nan当-e255-时浮点数的另类人生" title="Permanent link">&para;</a></h1>
 <p>在 IEEE 754 单精度浮点数（Float32）标准中，当指数部分的 8 个比特全为 1（即无符号整数 <strong><span class="arithmatex">\(E = 255\)</span></strong>）时，它不再套用我们之前讨论的 <span class="arithmatex">\(1.M \times 2^{E-127}\)</span> 这个数学公式。</p>
 <p>此时，<strong><span class="arithmatex">\(E = 255\)</span> 变成了一个“控制信号”或“特殊状态标志”</strong>。它标志着数值已经超出了正常实数的范畴。</p>
 <p>IEEE 754 根据<strong>尾数（M）</strong>是否为 0，将 <span class="arithmatex">\(E=255\)</span> 分为两大类极其重要的特殊值：<strong>无穷大（Infinity）</strong> 和 <strong>非数值（NaN, Not a Number）</strong>。</p>
 <p>我们来深入剖析这两种状态的设计初衷、数学规则以及工程意义。</p>
 <hr />
-<h3 id="infinity-pminfty">第一类：无穷大（Infinity, <span class="arithmatex">\(\pm\infty\)</span>）<a class="headerlink" href="#infinity-pminfty" title="Permanent link">&para;</a></h3>
-<h4 id="1">1. 定义与表示<a class="headerlink" href="#1" title="Permanent link">&para;</a></h4>
+<h3 id="第一类无穷大infinity-pminfty">第一类：无穷大（Infinity, <span class="arithmatex">\(\pm\infty\)</span>）<a class="headerlink" href="#第一类无穷大infinity-pminfty" title="Permanent link">&para;</a></h3>
+<h4 id="1-定义与表示">1. 定义与表示<a class="headerlink" href="#1-定义与表示" title="Permanent link">&para;</a></h4>
 <p>当 <span class="arithmatex">\(E = 255\)</span> 且 <strong><span class="arithmatex">\(M = 0\)</span></strong> 时，该浮点数表示无穷大。<br />
 它保留了符号位 <span class="arithmatex">\(S\)</span> 的作用，因此无穷大分正负：<br />
 *   <strong><span class="arithmatex">\(+\infty\)</span></strong>：<span class="arithmatex">\(S = 0, E = 255, M = 0\)</span><br />
 *   <strong><span class="arithmatex">\(-\infty\)</span></strong>：<span class="arithmatex">\(S = 1, E = 255, M = 0\)</span></p>
-<h4 id="2">2. 它是怎么产生的？<a class="headerlink" href="#2" title="Permanent link">&para;</a></h4>
+<h4 id="2-它是怎么产生的">2. 它是怎么产生的？<a class="headerlink" href="#2-它是怎么产生的" title="Permanent link">&para;</a></h4>
 <p>无穷大主要用来兜底<strong>“溢出（Overflow）”</strong>和<strong>“极限计算”</strong>。<br />
 *   <strong>上溢出（Overflow）</strong>：当计算结果绝对值超过了单精度能表示的最大值（约 <span class="arithmatex">\(3.4 \times 10^{38}\)</span>）时，为了不让程序崩溃，硬件会将其近似为无穷大（而不是截断回绕成一个随机数，这比整数溢出安全得多）。<br />
 *   <strong>非零数除以零</strong>：在极限运算中，<span class="arithmatex">\(\lim_{x \to 0^+} \frac{1}{x} = +\infty\)</span>。因此，浮点数运算 <span class="arithmatex">\(1.0 / 0.0\)</span> 会平滑地返回 <span class="arithmatex">\(+\infty\)</span>，<span class="arithmatex">\(-1.0 / 0.0\)</span> 会返回 <span class="arithmatex">\(-\infty\)</span>。</p>
-<h4 id="3">3. 无穷大的数学代数规则<a class="headerlink" href="#3" title="Permanent link">&para;</a></h4>
+<h4 id="3-无穷大的数学代数规则">3. 无穷大的数学代数规则<a class="headerlink" href="#3-无穷大的数学代数规则" title="Permanent link">&para;</a></h4>
 <p>IEEE 754 规定了一套严格的带无穷大的算术规则，它几乎完全符合微积分中的极限理论：<br />
 *   <strong>加减法</strong>：<span class="arithmatex">\(x + \infty = \infty\)</span>（<span class="arithmatex">\(x\)</span> 为有限数）<br />
 *   <strong>乘法</strong>：<span class="arithmatex">\(x \times (-\infty) = -\infty\)</span>（当 <span class="arithmatex">\(x &gt; 0\)</span> 时）<br />
@@ -13367,17 +13367,17 @@
 *   <strong>比较</strong>：<span class="arithmatex">\(-\infty &lt; \text{任何有限浮点数} &lt; +\infty\)</span></p>
 <p>引入无穷大的<strong>核心工程价值</strong>在于：<strong>允许程序在遇到局部上溢出或除零时继续运行</strong>，而不是抛出致命异常导致系统崩溃。</p>
 <hr />
-<h3 id="nan-not-a-number">第二类：非数值（NaN, Not a Number）<a class="headerlink" href="#nan-not-a-number" title="Permanent link">&para;</a></h3>
-<h4 id="1_1">1. 定义与表示<a class="headerlink" href="#1_1" title="Permanent link">&para;</a></h4>
+<h3 id="第二类非数值nan-not-a-number">第二类：非数值（NaN, Not a Number）<a class="headerlink" href="#第二类非数值nan-not-a-number" title="Permanent link">&para;</a></h3>
+<h4 id="1-定义与表示_1">1. 定义与表示<a class="headerlink" href="#1-定义与表示_1" title="Permanent link">&para;</a></h4>
 <p>当 <span class="arithmatex">\(E = 255\)</span> 且 <strong><span class="arithmatex">\(M \neq 0\)</span></strong> 时，该浮点数表示 NaN（Not a Number）。<br />
 只要尾数的 23 位中哪怕只有一个比特是 1，这个数就是 NaN。符号位 <span class="arithmatex">\(S\)</span> 在此时失去了数学意义（可 0 可 1）。</p>
-<h4 id="2_1">2. 它是怎么产生的？<a class="headerlink" href="#2_1" title="Permanent link">&para;</a></h4>
+<h4 id="2-它是怎么产生的_1">2. 它是怎么产生的？<a class="headerlink" href="#2-它是怎么产生的_1" title="Permanent link">&para;</a></h4>
 <p>NaN 专门用来表示<strong>“未定义的数学操作”</strong>（Invalid Operations）。当计算机遇到无法用代数体系解释的运算时，就会生成 NaN：<br />
 *   <strong>无意义的除法</strong>：<span class="arithmatex">\(0.0 / 0.0\)</span> 或 <span class="arithmatex">\(\infty / \infty\)</span><br />
 *   <strong>无穷大的抵消</strong>：<span class="arithmatex">\(+\infty - (+\infty)\)</span><br />
 *   <strong>非法乘法</strong>：<span class="arithmatex">\(0 \times \infty\)</span><br />
 *   <strong>负数开偶次根号</strong>：<span class="arithmatex">\(\sqrt{-1.0}\)</span>（在没有复数类型的实数浮点体系中）</p>
-<h4 id="3-nan">3. NaN 的“病毒性”与不可比性（核心特性）<a class="headerlink" href="#3-nan" title="Permanent link">&para;</a></h4>
+<h4 id="3-nan-的病毒性与不可比性核心特性">3. NaN 的“病毒性”与不可比性（核心特性）<a class="headerlink" href="#3-nan-的病毒性与不可比性核心特性" title="Permanent link">&para;</a></h4>
 <p>NaN 在编程语言中有两个极为反直觉的特性：</p>
 <ul>
 <li>
@@ -13391,7 +13391,7 @@
 <strong>工程应用</strong>：现代编程语言（如 C/C++, Python, Java）底层判断一个变量 <code>x</code> 是否为 NaN 的标准方法，就是看 <code>x != x</code> 是否为真。</p>
 </li>
 </ul>
-<h4 id="4-nan-qnan-snan">4. NaN 的隐藏分类：qNaN 与 sNaN<a class="headerlink" href="#4-nan-qnan-snan" title="Permanent link">&para;</a></h4>
+<h4 id="4-nan-的隐藏分类qnan-与-snan">4. NaN 的隐藏分类：qNaN 与 sNaN<a class="headerlink" href="#4-nan-的隐藏分类qnan-与-snan" title="Permanent link">&para;</a></h4>
 <p>你可能会好奇：既然只要 <span class="arithmatex">\(M \neq 0\)</span> 就是 NaN，那 23 位的尾数岂不是可以组成 <span class="arithmatex">\(2^{23}-1\)</span> 种不同的 NaN？<br />
 没错！这 23 位并非废弃不用，它们被称为 NaN 的 <strong>Payload（有效载荷）</strong>。IEEE 754-2008 标准利用尾数的最高位，将 NaN 分为两类：</p>
 <ol>
@@ -13403,7 +13403,7 @@
 </ol>
 <p><em>(注：某些语言实现中，NaN 剩下的尾数位甚至被用来打包存放对象的指针，这种奇技淫巧被称为 </em><em>NaN Boxing</em><em>，在 V8 (JavaScript) 和 LuaJIT 引擎中被广泛用来优化内存分配。)</em></p>
 <hr />
-<h3 id="e255">总结：为什么要在 <span class="arithmatex">\(E=255\)</span> 塞进这些东西？<a class="headerlink" href="#e255" title="Permanent link">&para;</a></h3>
+<h3 id="总结为什么要在-e255-塞进这些东西">总结：为什么要在 <span class="arithmatex">\(E=255\)</span> 塞进这些东西？<a class="headerlink" href="#总结为什么要在-e255-塞进这些东西" title="Permanent link">&para;</a></h3>
 <p>在 IEEE 754 诞生之前，早期的计算机只要遇到 <span class="arithmatex">\(1/0\)</span> 或者溢出，硬件就会直接停机或崩溃（Out-of-band signaling，带外报错）。</p>
 <p>IEEE 754 将 <span class="arithmatex">\(\infty\)</span> 和 NaN 设计进浮点数内部（In-band signaling，带内状态），是一个<strong>史诗级的进步</strong>。<br />
 它赋予了浮点数运算极强的<strong>鲁棒性（Robustness）</strong>。假设你在渲染一帧 3D 游戏画面，需要计算 100 万个顶点的光照，如果其中有一个像素出现了除零错误，你希望：<br />

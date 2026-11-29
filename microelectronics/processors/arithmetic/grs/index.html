@@ -89,7 +89,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#g-r-s" class="md-skip">
+        <a href="#一-硬件的中间表示g-r-s-保护位" class="md-skip">
           跳转至
         </a>
       
@@ -13292,7 +13292,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#g-r-s" class="md-nav__link">
+  <a href="#一-硬件的中间表示g-r-s-保护位" class="md-nav__link">
     <span class="md-ellipsis">
       
         一、 硬件的中间表示：G, R, S 保护位
@@ -13303,7 +13303,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#ieee-754-5" class="md-nav__link">
+  <a href="#二-ieee-754-的-5-种舍入模式" class="md-nav__link">
     <span class="md-ellipsis">
       
         二、 IEEE 754 的 5 种舍入模式
@@ -13314,7 +13314,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#三-经典浮点数计算与舍入实例" class="md-nav__link">
     <span class="md-ellipsis">
       
         三、 经典浮点数计算与舍入实例
@@ -13325,7 +13325,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#tie-grs-100" class="md-nav__link">
+  <a href="#四-tie-状态grs-100的奇偶舍入补充实例" class="md-nav__link">
     <span class="md-ellipsis">
       
         四、 💡 Tie 状态（\(GRS = 100\)）的“奇偶舍入”补充实例
@@ -13357,7 +13357,7 @@
 <p>在浮点数加减法（以及其他算术运算）中，为了在有限的硬件位宽下最大程度地减少计算误差，<strong>IEEE 754 标准</strong>定义了极其严密的<strong>舍入规则</strong>。</p>
 <p>在期末考试中，这部分内容属于高分大题的常客。以下为你全面拆解 IEEE 754 的舍入机制，并结合一个极其经典的浮点数计算实例进行详细分析。</p>
 <hr />
-<h3 id="g-r-s">一、 硬件的中间表示：G, R, S 保护位<a class="headerlink" href="#g-r-s" title="Permanent link">&para;</a></h3>
+<h3 id="一-硬件的中间表示g-r-s-保护位">一、 硬件的中间表示：G, R, S 保护位<a class="headerlink" href="#一-硬件的中间表示g-r-s-保护位" title="Permanent link">&para;</a></h3>
 <p>在将两个浮点数对齐（Exponent Alignment）或进行计算时，部分低位数据会被移出有效尾数（Fraction）的范围。为了不丢失这些信息，处理器的浮点运算单元（FPU）在尾数的右侧增加了 3 个临时的物理保护位：<br />
 $<span class="arithmatex">\(\text{[Significand 尾数]} \ | \ \mathbf{G} \ | \ \mathbf{R} \ | \ \mathbf{S}\)</span>$</p>
 <ol>
@@ -13366,13 +13366,13 @@ $<span class="arithmatex">\(\text{[Significand 尾数]} \ | \ \mathbf{G} \ | \ \
 <li><strong>粘性位 (Sticky bit, S)</strong>：R 右边的所有位。<strong>它的机制非常特殊</strong>：只要有任何一个 <code>1</code> 被移出到它的位置（或它的右边），<strong>S 就会被永久置为 <code>1</code> 并锁死</strong>；只有当移出的全都是 <code>0</code> 时，S 才为 <code>0</code>。</li>
 <li><em>数学公式</em>：一旦有 <code>1</code> 移入 <span class="arithmatex">\(S\)</span>，则 <span class="arithmatex">\(S = 1\)</span>。</li>
 </ol>
-<h4 id="grs">💡 GRS 的数学含义<a class="headerlink" href="#grs" title="Permanent link">&para;</a></h4>
+<h4 id="grs-的数学含义">💡 GRS 的数学含义<a class="headerlink" href="#grs-的数学含义" title="Permanent link">&para;</a></h4>
 <p>你可以把 G, R, S 三位组合看作是尾数最低有效位（LSB, Unit of Last Place）右侧的小数：<br />
 *   <strong><code>GRS = 0xx</code></strong> (即 <span class="arithmatex">\(G=0\)</span>)：代表丢弃的部分 <strong><span class="arithmatex">\(&lt; 0.5\)</span> LSB</strong>（距离下舍入的值更近）。<br />
 *   <strong><code>GRS = 100</code></strong>：代表丢弃的部分 <strong>恰好等于 <span class="arithmatex">\(0.5\)</span> LSB</strong>（处于两个可表示值的正中间，即 <strong>Tie</strong> 状态）。<br />
 *   <strong><code>GRS = 1xx</code> (且 <span class="arithmatex">\(R\)</span> 或 <span class="arithmatex">\(S\)</span> 至少有一个为 1)</strong>：代表丢弃的部分 <strong><span class="arithmatex">\(&gt; 0.5\)</span> LSB</strong>（距离上舍入的值更近）。</p>
 <hr />
-<h3 id="ieee-754-5">二、 IEEE 754 的 5 种舍入模式<a class="headerlink" href="#ieee-754-5" title="Permanent link">&para;</a></h3>
+<h3 id="二-ieee-754-的-5-种舍入模式">二、 IEEE 754 的 5 种舍入模式<a class="headerlink" href="#二-ieee-754-的-5-种舍入模式" title="Permanent link">&para;</a></h3>
 <p>IEEE 754-2008 定义了 5 种舍入模式。在体系结构考试中，<strong>最常考也最复杂的是第一种（默认模式）</strong>：</p>
 <table>
 <thead>
@@ -13410,7 +13410,7 @@ $<span class="arithmatex">\(\text{[Significand 尾数]} \ | \ \mathbf{G} \ | \ \
 </tr>
 </tbody>
 </table>
-<h4 id="rne">针对 RNE 模式（偶数优先）的具体操作代码：<a class="headerlink" href="#rne" title="Permanent link">&para;</a></h4>
+<h4 id="针对-rne-模式偶数优先的具体操作代码">针对 RNE 模式（偶数优先）的具体操作代码：<a class="headerlink" href="#针对-rne-模式偶数优先的具体操作代码" title="Permanent link">&para;</a></h4>
 <ul>
 <li>若 <strong><code>GRS &lt; 100</code></strong>（即 <span class="arithmatex">\(G=0\)</span>）：<strong>直接截断</strong>（尾数不变）。</li>
 <li>若 <strong><code>GRS &gt; 100</code></strong>（即 <span class="arithmatex">\(G=1\)</span> 且 <span class="arithmatex">\(R \| S == 1\)</span>）：<strong>尾数加 1</strong>。</li>
@@ -13421,10 +13421,10 @@ $<span class="arithmatex">\(\text{[Significand 尾数]} \ | \ \mathbf{G} \ | \ \
 </li>
 </ul>
 <hr />
-<h3 id="_1">三、 经典浮点数计算与舍入实例<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<h3 id="三-经典浮点数计算与舍入实例">三、 经典浮点数计算与舍入实例<a class="headerlink" href="#三-经典浮点数计算与舍入实例" title="Permanent link">&para;</a></h3>
 <p>为了最清晰地展示这个过程，我们假设一个<strong>4 位有效尾数</strong>（1 位隐含的整数 + 3 位小数，即格式为 <code>1.xxx</code>）的简化浮点系统。</p>
 <p><strong>计算：<span class="arithmatex">\(1.000_2 \times 2^5 - 1.001_2 \times 2^1\)</span></strong></p>
-<h4 id="align-exponents">第一步：对齐阶数 (Align Exponents)<a class="headerlink" href="#align-exponents" title="Permanent link">&para;</a></h4>
+<h4 id="第一步对齐阶数-align-exponents">第一步：对齐阶数 (Align Exponents)<a class="headerlink" href="#第一步对齐阶数-align-exponents" title="Permanent link">&para;</a></h4>
 <p>为了进行减法，我们需要将阶数小的数据右移，使其阶数对齐到 <span class="arithmatex">\(2^5\)</span>。<br />
 *   操作数 <span class="arithmatex">\(X = 1.000_2 \times 2^5\)</span> （不需要移动）<br />
 *   操作数 <span class="arithmatex">\(Y = 1.001_2 \times 2^1\)</span> （需要右移 <span class="arithmatex">\(5 - 1 = 4\)</span> 位）</p>
@@ -13436,30 +13436,30 @@ $<span class="arithmatex">\(\text{[Significand 尾数]} \ | \ \mathbf{G} \ | \ \
 *   右移 4 位：<code>0.000</code>，尾数末尾的另一个 <code>1</code> 移入 <span class="arithmatex">\(G\)</span>。先前移入 <span class="arithmatex">\(S\)</span> 的 <code>1</code> 依然保存在 <span class="arithmatex">\(S\)</span>。<br />
     最终对齐后的 <span class="arithmatex">\(Y\)</span> 为：<br />
     $<span class="arithmatex">\(Y = 0.000_2 \times 2^5 \quad (\mathbf{G=1, R=0, S=1})\)</span>$</p>
-<h4 id="significand-subtraction">第二步：尾数减法 (Significand Subtraction)<a class="headerlink" href="#significand-subtraction" title="Permanent link">&para;</a></h4>
+<h4 id="第二步尾数减法-significand-subtraction">第二步：尾数减法 (Significand Subtraction)<a class="headerlink" href="#第二步尾数减法-significand-subtraction" title="Permanent link">&para;</a></h4>
 <p>我们带上 G, R, S 位进行高精度减法：<br />
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>  X:  1.000 | 0 0 0  (GRS)
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>- Y:  0.000 | 1 0 1  (GRS)
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>-----------------------
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>结果: 0.111 | 0 1 1  (GRS)  &lt;-- 结果为 0.111_011_2 * 2^5
 </span></code></pre></div></p>
-<h4 id="renormalization">第三步：规格化 (Renormalization)<a class="headerlink" href="#renormalization" title="Permanent link">&para;</a></h4>
+<h4 id="第三步规格化-renormalization">第三步：规格化 (Renormalization)<a class="headerlink" href="#第三步规格化-renormalization" title="Permanent link">&para;</a></h4>
 <p>因为结果为 <code>0.111...</code>，不满足 <code>1.xxx</code> 的规格化要求。我们需要将其<strong>左移 1 位</strong>，同时将阶数减 1。<br />
 *   左移 1 位后，原来的 <span class="arithmatex">\(G\)</span>（<code>0</code>）被移入尾数的最低位。<br />
 *   原来的 <span class="arithmatex">\(R\)</span>（<code>1</code>）移入 <span class="arithmatex">\(G\)</span>，<span class="arithmatex">\(S\)</span>（<code>1</code>）移入 <span class="arithmatex">\(R\)</span>。<br />
 *   规格化后的中间结果为：<br />
     $<span class="arithmatex">\(\text{Fraction} = 1.110_2 \times 2^4 \quad (\mathbf{G=1, R=1, S=0})\)</span>$<br />
 <em>(注意：这就是为什么我们需要 R 和 S 位的深层次原因。左移后，原来的保护位补了上来，我们依然拥有高精度的舍入信息。)</em></p>
-<h4 id="rne_1">第四步：执行 RNE（偶数优先）舍入<a class="headerlink" href="#rne_1" title="Permanent link">&para;</a></h4>
+<h4 id="第四步执行-rne偶数优先舍入">第四步：执行 RNE（偶数优先）舍入<a class="headerlink" href="#第四步执行-rne偶数优先舍入" title="Permanent link">&para;</a></h4>
 <p>此时我们的尾数最后一行为 <code>1.110</code>，其保护位为 <strong><code>GRS = 110</code></strong>。<br />
 1.  <strong>评估 GRS</strong>：因为 <span class="arithmatex">\(G=1, R=1, S=0\)</span>，所以 <span class="arithmatex">\(GRS = 110\)</span>。<br />
 2.  <strong>判断大小</strong>：<span class="arithmatex">\(110 &gt; 100\)</span>，说明丢弃的部分大于 <span class="arithmatex">\(0.5\)</span> LSB（更靠近大数一侧）。<br />
 3.  <strong>舍入操作</strong>：执行<strong>上舍入 (Round Up)</strong>，将尾数最低位加 1：<br />
     $<span class="arithmatex">\(1.110 + 0.001 = 1.111\)</span>$</p>
-<h4 id="_2">最终计算结果：<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h4>
+<h4 id="最终计算结果">最终计算结果：<a class="headerlink" href="#最终计算结果" title="Permanent link">&para;</a></h4>
 <p>输出值存入寄存器：<strong><span class="arithmatex">\(1.111_2 \times 2^4\)</span></strong></p>
 <hr />
-<h3 id="tie-grs-100">四、 💡 Tie 状态（<span class="arithmatex">\(GRS = 100\)</span>）的“奇偶舍入”补充实例<a class="headerlink" href="#tie-grs-100" title="Permanent link">&para;</a></h3>
+<h3 id="四-tie-状态grs-100的奇偶舍入补充实例">四、 💡 Tie 状态（<span class="arithmatex">\(GRS = 100\)</span>）的“奇偶舍入”补充实例<a class="headerlink" href="#四-tie-状态grs-100的奇偶舍入补充实例" title="Permanent link">&para;</a></h3>
 <p>如果上述减法算出来的最终中间结果是：<br />
 $<span class="arithmatex">\(\text{Fraction} = 1.110_2 \times 2^4 \quad (\mathbf{G=1, R=0, S=0})\)</span>$<br />
 此时 <span class="arithmatex">\(GRS = 100\)</span>，处于 <strong>Tie</strong> 状态（正中间）。</p>

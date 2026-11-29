@@ -89,7 +89,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#mkdocs" class="md-skip">
+        <a href="#mkdocs-站点开发笔记" class="md-skip">
           跳转至
         </a>
       
@@ -13292,7 +13292,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1" class="md-nav__link">
+  <a href="#1-这次主要改了什么" class="md-nav__link">
     <span class="md-ellipsis">
       
         1. 这次主要改了什么
@@ -13303,7 +13303,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2" class="md-nav__link">
+  <a href="#2-以后优先改哪里" class="md-nav__link">
     <span class="md-ellipsis">
       
         2. 以后优先改哪里
@@ -13315,7 +13315,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#颜色" class="md-nav__link">
     <span class="md-ellipsis">
       
         颜色
@@ -13326,7 +13326,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#字体" class="md-nav__link">
     <span class="md-ellipsis">
       
         字体
@@ -13337,7 +13337,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#正文层级" class="md-nav__link">
     <span class="md-ellipsis">
       
         正文层级
@@ -13348,7 +13348,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#代码块和公式块" class="md-nav__link">
     <span class="md-ellipsis">
       
         代码块和公式块
@@ -13364,7 +13364,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3" class="md-nav__link">
+  <a href="#3-新增了哪些可复用类" class="md-nav__link">
     <span class="md-ellipsis">
       
         3. 新增了哪些可复用类
@@ -13375,7 +13375,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4" class="md-nav__link">
+  <a href="#4-推荐维护方式" class="md-nav__link">
     <span class="md-ellipsis">
       
         4. 推荐维护方式
@@ -13386,7 +13386,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5" class="md-nav__link">
+  <a href="#5-本地验证" class="md-nav__link">
     <span class="md-ellipsis">
       
         5. 本地验证
@@ -13397,7 +13397,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#6" class="md-nav__link">
+  <a href="#6-这次我刻意保留的边界" class="md-nav__link">
     <span class="md-ellipsis">
       
         6. 这次我刻意保留的边界
@@ -13424,9 +13424,9 @@
 
 
 
-<h1 id="mkdocs">MkDocs 站点开发笔记<a class="headerlink" href="#mkdocs" title="Permanent link">&para;</a></h1>
+<h1 id="mkdocs-站点开发笔记">MkDocs 站点开发笔记<a class="headerlink" href="#mkdocs-站点开发笔记" title="Permanent link">&para;</a></h1>
 <p>这页是这次视觉重构的维护说明。以后你要继续调站点，不需要重新猜整套结构，直接看这里就行。</p>
-<h2 id="1">1. 这次主要改了什么<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
+<h2 id="1-这次主要改了什么">1. 这次主要改了什么<a class="headerlink" href="#1-这次主要改了什么" title="Permanent link">&para;</a></h2>
 <ul>
 <li><code>mkdocs.yml</code></li>
 <li>补了亮色 / 暗色 palette</li>
@@ -13438,8 +13438,8 @@
 <li><code>docs/tools/writing/style-guide/index.md</code></li>
 <li>给后续写文章留了规范</li>
 </ul>
-<h2 id="2">2. 以后优先改哪里<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
-<h3 id="_1">颜色<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<h2 id="2-以后优先改哪里">2. 以后优先改哪里<a class="headerlink" href="#2-以后优先改哪里" title="Permanent link">&para;</a></h2>
+<h3 id="颜色">颜色<a class="headerlink" href="#颜色" title="Permanent link">&para;</a></h3>
 <p>先改 <code>docs/stylesheets/extra.css</code> 顶部两组变量：</p>
 <ul>
 <li><code>:root</code> 是浅色模式</li>
@@ -13455,7 +13455,7 @@
 <li><code>--site-math-bg</code></li>
 </ul>
 <p>如果只想整体换风格，优先改这些，不要先去下面逐个组件里硬改颜色。</p>
-<h3 id="_2">字体<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<h3 id="字体">字体<a class="headerlink" href="#字体" title="Permanent link">&para;</a></h3>
 <p>正文现在用的是：</p>
 <div class="language-css highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">font-family</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Inter&quot;</span><span class="o">,</span><span class="w"> </span><span class="s2">&quot;MiSans&quot;</span><span class="o">,</span><span class="w"> </span><span class="s2">&quot;PingFang SC&quot;</span><span class="o">,</span><span class="w"> </span><span class="s2">&quot;Noto Sans SC&quot;</span><span class="o">,</span><span class="w"> </span><span class="s2">&quot;Microsoft YaHei&quot;</span><span class="o">,</span><span class="w"> </span><span class="o">...</span>
 </span></code></pre></div>
@@ -13463,7 +13463,7 @@
 <div class="language-css highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">font-family</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Maple Mono&quot;</span><span class="o">,</span><span class="w"> </span><span class="o">...</span>
 </span></code></pre></div>
 <p>如果以后想继续换中文字体，只改正文栈，不要碰 <code>Maple Mono</code> 那一行。</p>
-<h3 id="_3">正文层级<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<h3 id="正文层级">正文层级<a class="headerlink" href="#正文层级" title="Permanent link">&para;</a></h3>
 <p>标题层级主要在这些选择器里：</p>
 <ul>
 <li><code>.md-typeset h1</code></li>
@@ -13472,7 +13472,7 @@
 <li><code>.md-typeset h4</code></li>
 </ul>
 <p>其中 <code>h4</code> 是这次特别增强过的，因为你的课程笔记里很多关键结论都放在四级标题。</p>
-<h3 id="_4">代码块和公式块<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<h3 id="代码块和公式块">代码块和公式块<a class="headerlink" href="#代码块和公式块" title="Permanent link">&para;</a></h3>
 <p>代码块看：</p>
 <ul>
 <li><code>.md-typeset pre</code></li>
@@ -13485,7 +13485,7 @@
 <li><code>.md-typeset span.arithmatex</code></li>
 </ul>
 <p>如果只是想微调“框感”和“科技感”，通常改边框、背景、阴影就够了，不必动 KaTeX 脚本。</p>
-<h2 id="3">3. 新增了哪些可复用类<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
+<h2 id="3-新增了哪些可复用类">3. 新增了哪些可复用类<a class="headerlink" href="#3-新增了哪些可复用类" title="Permanent link">&para;</a></h2>
 <p>这些类是给你以后写文章时直接复用的：</p>
 <ul>
 <li><code>chapter-summary</code></li>
@@ -13498,14 +13498,14 @@
 <li><code>section-hero</code></li>
 </ul>
 <p>前 6 个主要给正文内容使用；后 2 个主要给首页和栏目导航页使用。</p>
-<h2 id="4">4. 推荐维护方式<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
+<h2 id="4-推荐维护方式">4. 推荐维护方式<a class="headerlink" href="#4-推荐维护方式" title="Permanent link">&para;</a></h2>
 <ol>
 <li>先改 <code>mkdocs.yml</code> 里的主题能力，再改 CSS。</li>
 <li>改颜色先改变量，不要直接全局查找替换十几处十六进制色值。</li>
 <li>新增正文样式时，先想“是不是能复用现有 class”，再决定要不要造新类。</li>
 <li>写文章尽量吃标准 Markdown + admonition + tabs，少依赖太碎的 HTML。</li>
 </ol>
-<h2 id="5">5. 本地验证<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
+<h2 id="5-本地验证">5. 本地验证<a class="headerlink" href="#5-本地验证" title="Permanent link">&para;</a></h2>
 <p>最稳妥的是每次改完都跑一次：</p>
 <div class="language-powershell highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">mkdocs</span> <span class="n">build</span>
 </span></code></pre></div>
@@ -13520,7 +13520,7 @@
 <li>工具说明页，例如 <code>docs/tools/...</code></li>
 <li>图片密集页，例如 <code>docs/microelectronics/hdl/verilog/index.md</code></li>
 </ul>
-<h2 id="6">6. 这次我刻意保留的边界<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6-这次我刻意保留的边界">6. 这次我刻意保留的边界<a class="headerlink" href="#6-这次我刻意保留的边界" title="Permanent link">&para;</a></h2>
 <ul>
 <li>没换掉 <code>Material for MkDocs</code></li>
 <li>没批量重写你现有 Markdown 内容</li>

@@ -89,7 +89,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#parallel-processor" class="md-skip">
+        <a href="#第六章parallel-processor" class="md-skip">
           跳转至
         </a>
       
@@ -13292,7 +13292,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#i-parallel" class="md-nav__link">
+  <a href="#i-parallel-基础" class="md-nav__link">
     <span class="md-ellipsis">
       
         I. Parallel 基础
@@ -13304,7 +13304,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#11" class="md-nav__link">
+  <a href="#11-什么是处理器领域的并行处理" class="md-nav__link">
     <span class="md-ellipsis">
       
         1.1 什么是处理器领域的“并行处理”？
@@ -13315,7 +13315,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#12" class="md-nav__link">
+  <a href="#12-处理器中常用的并行分类经典架构视角" class="md-nav__link">
     <span class="md-ellipsis">
       
         1.2 处理器中常用的并行分类（经典架构视角）
@@ -13326,7 +13326,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#13-flynn-flynns-taxonomy" class="md-nav__link">
+  <a href="#13-体系结构祖师爷的分类flynn-分类法-flynns-taxonomy" class="md-nav__link">
     <span class="md-ellipsis">
       
         1.3 体系结构祖师爷的分类：Flynn 分类法 (Flynn's Taxonomy)
@@ -13365,7 +13365,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#21-vector-processor" class="md-nav__link">
+  <a href="#21-vector-processor向量处理器" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.1 Vector Processor（向量处理器）
@@ -13376,7 +13376,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#22-simd" class="md-nav__link">
+  <a href="#22-simd单指令多数据流" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.2 SIMD（单指令多数据流）
@@ -13430,9 +13430,9 @@
 
 
 
-<h1 id="parallel-processor">第六章：Parallel Processor<a class="headerlink" href="#parallel-processor" title="Permanent link">&para;</a></h1>
-<h2 id="i-parallel">I. Parallel 基础<a class="headerlink" href="#i-parallel" title="Permanent link">&para;</a></h2>
-<h3 id="11">1.1 什么是处理器领域的“并行处理”？<a class="headerlink" href="#11" title="Permanent link">&para;</a></h3>
+<h1 id="第六章parallel-processor">第六章：Parallel Processor<a class="headerlink" href="#第六章parallel-processor" title="Permanent link">&para;</a></h1>
+<h2 id="i-parallel-基础">I. Parallel 基础<a class="headerlink" href="#i-parallel-基础" title="Permanent link">&para;</a></h2>
+<h3 id="11-什么是处理器领域的并行处理">1.1 什么是处理器领域的“并行处理”？<a class="headerlink" href="#11-什么是处理器领域的并行处理" title="Permanent link">&para;</a></h3>
 <p>在微电子和数字电路优化（VLSI）中，<strong>“展开（Unrolling）”本质上是一种“空间并行（Spatial Parallelism）”</strong> ——通过复制多份硬件资源（比如放多个加法器），让它们在同一个时钟周期内同时干活。</p>
 <p>在处理器架构领域，并行的核心思想是一致的：<strong>在同一时刻（或同一个时间段内）执行多个操作，以提高系统的吞吐量（Throughput）和性能。</strong><br />
 只不过，相比于纯硬件电路的“暴力复制”，处理器的并行具有<strong>更强的通用性、更复杂的控制逻辑，并且需要软硬件（指令集与微架构）的协同</strong>。</p>
@@ -13441,9 +13441,9 @@
 <li><strong>时间并行（Temporal Parallelism）</strong>：<strong>流水线（Pipelining）</strong>是典型代表。一条指令没有执行完，下一条指令就开始了，时间上重叠。</li>
 <li><strong>空间并行（Spatial Parallelism）</strong>：增加多套执行单元（ALU、FPU等），在同一个时钟周期内同时处理多条指令或多份数据。</li>
 </ul>
-<h3 id="12">1.2 处理器中常用的并行分类（经典架构视角）<a class="headerlink" href="#12" title="Permanent link">&para;</a></h3>
+<h3 id="12-处理器中常用的并行分类经典架构视角">1.2 处理器中常用的并行分类（经典架构视角）<a class="headerlink" href="#12-处理器中常用的并行分类经典架构视角" title="Permanent link">&para;</a></h3>
 <p>在现代计算机体系结构中，我们通常将并行按照<strong>“粒度”</strong>划分为三个主要层次。</p>
-<h4 id="1-ilp-instruction-level-parallelism">(1) 指令级并行 (ILP: Instruction-Level Parallelism)<a class="headerlink" href="#1-ilp-instruction-level-parallelism" title="Permanent link">&para;</a></h4>
+<h4 id="1-指令级并行-ilp-instruction-level-parallelism">(1) 指令级并行 (ILP: Instruction-Level Parallelism)<a class="headerlink" href="#1-指令级并行-ilp-instruction-level-parallelism" title="Permanent link">&para;</a></h4>
 <ul>
 <li><strong>概念</strong>：在<strong>单线程</strong>中，寻找可以同时执行的、没有相互依赖的机器指令，让它们并行执行。</li>
 <li><strong>特点</strong>：通常由<strong>硬件</strong>（CPU的微架构）动态挖掘，对程序员是透明的（程序员不需要改代码）。</li>
@@ -13454,7 +13454,7 @@
 </ul>
 </li>
 </ul>
-<h4 id="2-dlp-data-level-parallelism">(2) 数据级并行 (DLP: Data-Level Parallelism)<a class="headerlink" href="#2-dlp-data-level-parallelism" title="Permanent link">&para;</a></h4>
+<h4 id="2-数据级并行-dlp-data-level-parallelism">(2) 数据级并行 (DLP: Data-Level Parallelism)<a class="headerlink" href="#2-数据级并行-dlp-data-level-parallelism" title="Permanent link">&para;</a></h4>
 <ul>
 <li><strong>概念</strong>：对于<strong>同一组操作（指令）</strong>，同时应用到<strong>大批量的不同数据</strong>上。</li>
 <li><strong>关联背景</strong>：这和“展开（Unroll）”非常像！比如想把两个各有100个元素的数组相加。在 SISD（单指令单数据）CPU里要循环100次；在 DLP 架构下，我们直接把硬件 ALU 复制 16 份、32 份，一条指令下去，同时算出 16 个或 32 个结果。</li>
@@ -13465,7 +13465,7 @@
 </ul>
 </li>
 </ul>
-<h4 id="3-tlp-thread-level-parallelism">(3) 线程级并行 (TLP: Thread-Level Parallelism)<a class="headerlink" href="#3-tlp-thread-level-parallelism" title="Permanent link">&para;</a></h4>
+<h4 id="3-线程级并行-tlp-thread-level-parallelism">(3) 线程级并行 (TLP: Thread-Level Parallelism)<a class="headerlink" href="#3-线程级并行-tlp-thread-level-parallelism" title="Permanent link">&para;</a></h4>
 <ul>
 <li><strong>概念</strong>：当 ILP（指令级并行）遇到瓶颈，DLP（数据级并行）又要求特定应用场景时，人们开始让处理器同时运行<strong>多个相对独立的线程或任务</strong>。</li>
 <li><strong>常见技术</strong>：<ul>
@@ -13474,7 +13474,7 @@
 </ul>
 </li>
 </ul>
-<h3 id="13-flynn-flynns-taxonomy">1.3 体系结构祖师爷的分类：Flynn 分类法 (Flynn's Taxonomy)<a class="headerlink" href="#13-flynn-flynns-taxonomy" title="Permanent link">&para;</a></h3>
+<h3 id="13-体系结构祖师爷的分类flynn-分类法-flynns-taxonomy">1.3 体系结构祖师爷的分类：Flynn 分类法 (Flynn's Taxonomy)<a class="headerlink" href="#13-体系结构祖师爷的分类flynn-分类法-flynns-taxonomy" title="Permanent link">&para;</a></h3>
 <p>根据<strong>指令流（Instruction Stream）</strong>和<strong>数据流（Data Stream）</strong>的数量，把计算机分成了四类：</p>
 <ol>
 <li><strong>SISD（Single Instruction Single Data）</strong>：传统的单核 CPU，没有向量扩展。</li>
@@ -13502,7 +13502,7 @@
 </li>
 </ul>
 <h2 id="ii-dlp">II. DLP<a class="headerlink" href="#ii-dlp" title="Permanent link">&para;</a></h2>
-<h3 id="21-vector-processor">2.1 Vector Processor（向量处理器）<a class="headerlink" href="#21-vector-processor" title="Permanent link">&para;</a></h3>
+<h3 id="21-vector-processor向量处理器">2.1 Vector Processor（向量处理器）<a class="headerlink" href="#21-vector-processor向量处理器" title="Permanent link">&para;</a></h3>
 <h4 id="211-design">2.1.1 Design<a class="headerlink" href="#211-design" title="Permanent link">&para;</a></h4>
 <ul>
 <li>传统形式的 <strong>SIMD</strong></li>
@@ -13566,7 +13566,7 @@
 <p><strong>(1) Example 2</strong></p>
 <p>No structural hazard ! I1 每处理一个元素，I2 就会在下一个周期处理该元素。这种操作叫做：chaining（链式操作）。好处就是如果相邻两条指令有 dependence，可以将两条指令<strong>链接</strong>起来，用<strong>同样差不多 N 个周期的时间处理完两条指令</strong>。当然，前提是功能单元有多个。</p>
 <p><img alt="alt text" src="assets/image-2.webp" /></p>
-<h3 id="22-simd">2.2 SIMD（单指令多数据流）<a class="headerlink" href="#22-simd" title="Permanent link">&para;</a></h3>
+<h3 id="22-simd单指令多数据流">2.2 SIMD（单指令多数据流）<a class="headerlink" href="#22-simd单指令多数据流" title="Permanent link">&para;</a></h3>
 <p><span style="color: green;">核心：一条指令控制多个处理单元，处理多份数据。</span></p>
 <p>案例：</p>
 <ul>
@@ -13608,7 +13608,7 @@
 <li>SIMD: <code>9 * 64/4 + 5 = 149</code> instructions, reduce bandwidth to 4x</li>
 </ul>
 <h3 id="23-vector-processor-vs-simd">2.3 Vector Processor vs SIMD<a class="headerlink" href="#23-vector-processor-vs-simd" title="Permanent link">&para;</a></h3>
-<h4 id="231">2.3.1 加速方式的对比<a class="headerlink" href="#231" title="Permanent link">&para;</a></h4>
+<h4 id="231-加速方式的对比">2.3.1 加速方式的对比<a class="headerlink" href="#231-加速方式的对比" title="Permanent link">&para;</a></h4>
 <p>Vector Processor 加速的方式：将底层整个单元向量化，例如功能单元和寄存器都要向量化<br />
 SIMD 加速的方式：在原来的数据宽度的基础上，拆成更小的数据宽度，例如 256 拆分成 4 个 64-bit 的数据块，<strong>功能单元和寄存器不需要向量化，还是用原来的标量 Datapath，缺点就是要定义新的指令（.4D, .4S, .16D, .16S...），指令集的膨胀非常快</strong>。</p>
 <h4 id="232-vector-vs-scalar">2.3.2 Vector VS Scalar<a class="headerlink" href="#232-vector-vs-scalar" title="Permanent link">&para;</a></h4>
@@ -13632,7 +13632,7 @@ SIMD 加速的方式：在原来的数据宽度的基础上，拆成更小的数
 <h3 id="24-misd-example-systolic-array">2.4 MISD Example: Systolic Array<a class="headerlink" href="#24-misd-example-systolic-array" title="Permanent link">&para;</a></h3>
 <p>核心：访问存储器的代价很大，因此：</p>
 <p><strong>Reuse the data read from memory as many times as possible（尽可能多次地重用从内存读取的数据）</strong></p>
-<h4 id="gemm">脉动阵列的典型算法：矩阵乘法 GEMM<a class="headerlink" href="#gemm" title="Permanent link">&para;</a></h4>
+<h4 id="脉动阵列的典型算法矩阵乘法-gemm">脉动阵列的典型算法：矩阵乘法 GEMM<a class="headerlink" href="#脉动阵列的典型算法矩阵乘法-gemm" title="Permanent link">&para;</a></h4>
 <div class="arithmatex">\[\begin{bmatrix}
 a_{11} &amp; a_{12} &amp; a_{13} \\
 a_{21} &amp; a_{22} &amp; a_{23} \\

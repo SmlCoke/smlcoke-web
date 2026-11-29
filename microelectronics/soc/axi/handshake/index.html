@@ -89,7 +89,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#axi" class="md-skip">
+        <a href="#axi-握手协议详解" class="md-skip">
           跳转至
         </a>
       
@@ -13294,7 +13294,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#i-axi" class="md-nav__link">
+  <a href="#i-axi-为什么要用握手协议" class="md-nav__link">
     <span class="md-ellipsis">
       
         I. AXI 为什么要用握手协议？
@@ -13305,7 +13305,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#ii-axi" class="md-nav__link">
+  <a href="#ii-axi-握手的最基本规则" class="md-nav__link">
     <span class="md-ellipsis">
       
         II. AXI 握手的最基本规则
@@ -13316,7 +13316,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#iii" class="md-nav__link">
+  <a href="#iii-最重要的握手时序规则" class="md-nav__link">
     <span class="md-ellipsis">
       
         III. 最重要的握手时序规则
@@ -13328,7 +13328,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#31-valid-ready" class="md-nav__link">
+  <a href="#31-规则一发送方-valid-不能依赖接收方的-ready" class="md-nav__link">
     <span class="md-ellipsis">
       
         3.1 规则一：发送方 VALID 不能依赖接收方的 READY
@@ -13339,7 +13339,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#32-ready-valid" class="md-nav__link">
+  <a href="#32-规则二接收方-ready-可以依赖-valid也可以提前准备好" class="md-nav__link">
     <span class="md-ellipsis">
       
         3.2 规则二：接收方 READY 可以依赖 VALID，也可以提前准备好
@@ -13350,7 +13350,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#33-valid-1" class="md-nav__link">
+  <a href="#33-规则三valid-拉高后在握手完成前必须保持为-1" class="md-nav__link">
     <span class="md-ellipsis">
       
         3.3 规则三：VALID 拉高后，在握手完成前必须保持为 1
@@ -13361,7 +13361,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#34-valid1-ready0-payload" class="md-nav__link">
+  <a href="#34-规则四valid1-ready0-时payload-必须保持不变" class="md-nav__link">
     <span class="md-ellipsis">
       
         3.4 规则四：VALID=1 &amp;&amp; READY=0 时，payload 必须保持不变
@@ -13372,7 +13372,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#35-valid-ready-1" class="md-nav__link">
+  <a href="#35-规则五只有-valid-ready-同时为-1-的那个时钟沿才算传输成功" class="md-nav__link">
     <span class="md-ellipsis">
       
         3.5 规则五：只有 VALID &amp;&amp; READY 同时为 1 的那个时钟沿才算传输成功
@@ -13388,7 +13388,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#iv-axi" class="md-nav__link">
+  <a href="#iv-axi-的五个独立通道" class="md-nav__link">
     <span class="md-ellipsis">
       
         IV. AXI 的五个独立通道
@@ -13399,7 +13399,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#v" class="md-nav__link">
+  <a href="#v-写事务的握手过程" class="md-nav__link">
     <span class="md-ellipsis">
       
         V. 写事务的握手过程
@@ -13411,7 +13411,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#51-aw" class="md-nav__link">
+  <a href="#51-写地址通道-aw" class="md-nav__link">
     <span class="md-ellipsis">
       
         5.1 写地址通道 AW
@@ -13422,7 +13422,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#52-w" class="md-nav__link">
+  <a href="#52-写数据通道-w" class="md-nav__link">
     <span class="md-ellipsis">
       
         5.2 写数据通道 W
@@ -13433,7 +13433,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#53-b" class="md-nav__link">
+  <a href="#53-写响应通道-b" class="md-nav__link">
     <span class="md-ellipsis">
       
         5.3 写响应通道 B
@@ -13449,7 +13449,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#vi" class="md-nav__link">
+  <a href="#vi-写地址和写数据谁先到" class="md-nav__link">
     <span class="md-ellipsis">
       
         VI. 写地址和写数据谁先到？
@@ -13461,7 +13461,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#61-aw-w" class="md-nav__link">
+  <a href="#61-情况一aw-先于-w" class="md-nav__link">
     <span class="md-ellipsis">
       
         6.1 情况一：AW 先于 W
@@ -13472,7 +13472,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#62-w-aw" class="md-nav__link">
+  <a href="#62-情况二w-先于-aw" class="md-nav__link">
     <span class="md-ellipsis">
       
         6.2 情况二：W 先于 AW
@@ -13483,7 +13483,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#63-aw-w" class="md-nav__link">
+  <a href="#63-情况三aw-和-w-同时发生" class="md-nav__link">
     <span class="md-ellipsis">
       
         6.3 情况三：AW 和 W 同时发生
@@ -13499,7 +13499,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#vii-axi" class="md-nav__link">
+  <a href="#vii-一个完整-axi-写事务例子" class="md-nav__link">
     <span class="md-ellipsis">
       
         VII. 一个完整 AXI 写事务例子
@@ -13510,7 +13510,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#viii" class="md-nav__link">
+  <a href="#viii-读事务的握手过程" class="md-nav__link">
     <span class="md-ellipsis">
       
         VIII. 读事务的握手过程
@@ -13522,7 +13522,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#81-ar" class="md-nav__link">
+  <a href="#81-读地址通道-ar" class="md-nav__link">
     <span class="md-ellipsis">
       
         8.1 读地址通道 AR
@@ -13533,7 +13533,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#82-r" class="md-nav__link">
+  <a href="#82-读数据通道-r" class="md-nav__link">
     <span class="md-ellipsis">
       
         8.2 读数据通道 R
@@ -13549,7 +13549,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#ix-axi" class="md-nav__link">
+  <a href="#ix-一个完整-axi-读事务例子" class="md-nav__link">
     <span class="md-ellipsis">
       
         IX. 一个完整 AXI 读事务例子
@@ -13560,7 +13560,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#x-axi" class="md-nav__link">
+  <a href="#x-axi-握手与流水线的关系" class="md-nav__link">
     <span class="md-ellipsis">
       
         X. AXI 握手与流水线的关系
@@ -13571,7 +13571,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#xi-axi-master-slave" class="md-nav__link">
+  <a href="#xi-axi-中-master-和-slave-的职责" class="md-nav__link">
     <span class="md-ellipsis">
       
         XI. AXI 中 Master 和 Slave 的职责
@@ -13582,7 +13582,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#xii-axi" class="md-nav__link">
+  <a href="#xii-axi-握手中的常见错误" class="md-nav__link">
     <span class="md-ellipsis">
       
         XII. AXI 握手中的常见错误
@@ -13594,7 +13594,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#121-valid-ready" class="md-nav__link">
+  <a href="#121-错误一valid-等待-ready" class="md-nav__link">
     <span class="md-ellipsis">
       
         12.1 错误一：VALID 等待 READY
@@ -13605,7 +13605,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#122-valid1-ready0" class="md-nav__link">
+  <a href="#122-错误二valid1-ready0-时改变数据" class="md-nav__link">
     <span class="md-ellipsis">
       
         12.2 错误二：VALID=1 &amp;&amp; READY=0 时改变数据
@@ -13616,7 +13616,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#123-last" class="md-nav__link">
+  <a href="#123-错误三忘记处理-last" class="md-nav__link">
     <span class="md-ellipsis">
       
         12.3 错误三：忘记处理 LAST
@@ -13627,7 +13627,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#124-aw-w" class="md-nav__link">
+  <a href="#124-错误四认为-aw-和-w-必须同时握手" class="md-nav__link">
     <span class="md-ellipsis">
       
         12.4 错误四：认为 AW 和 W 必须同时握手
@@ -13643,7 +13643,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#xiii-axi-apbahb" class="md-nav__link">
+  <a href="#xiii-axi-握手协议和-apbahb-的区别" class="md-nav__link">
     <span class="md-ellipsis">
       
         XIII. AXI 握手协议和 APB/AHB 的区别
@@ -13654,7 +13654,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#xiv-axi" class="md-nav__link">
+  <a href="#xiv-用一句话理解-axi-握手" class="md-nav__link">
     <span class="md-ellipsis">
       
         XIV. 用一句话理解 AXI 握手
@@ -13665,7 +13665,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#xv-rtl" class="md-nav__link">
+  <a href="#xv-rtl-设计中推荐的思维模板" class="md-nav__link">
     <span class="md-ellipsis">
       
         XV. RTL 设计中推荐的思维模板
@@ -13676,7 +13676,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#xvi-axi" class="md-nav__link">
+  <a href="#xvi-axi-握手最核心的总结" class="md-nav__link">
     <span class="md-ellipsis">
       
         XVI. AXI 握手最核心的总结
@@ -13703,7 +13703,7 @@
 
 
 
-<h1 id="axi">AXI 握手协议详解<a class="headerlink" href="#axi" title="Permanent link">&para;</a></h1>
+<h1 id="axi-握手协议详解">AXI 握手协议详解<a class="headerlink" href="#axi-握手协议详解" title="Permanent link">&para;</a></h1>
 <p>AXI 的握手协议本质上是一个非常经典的 <strong>valid-ready 双向握手机制</strong>。</p>
 <p>它的核心思想是：</p>
 <blockquote>
@@ -13713,7 +13713,7 @@
 </blockquote>
 <p>这个规则贯穿 AXI 的所有通道。</p>
 <hr />
-<h2 id="i-axi">I. AXI 为什么要用握手协议？<a class="headerlink" href="#i-axi" title="Permanent link">&para;</a></h2>
+<h2 id="i-axi-为什么要用握手协议">I. AXI 为什么要用握手协议？<a class="headerlink" href="#i-axi-为什么要用握手协议" title="Permanent link">&para;</a></h2>
 <p>AXI 是 AMBA 总线协议族中的高性能总线协议，常用于 CPU、DMA、GPU、NPU、Memory Controller、片上互联 NoC/Interconnect 等模块之间的数据传输。</p>
 <p>在 SoC 中，不同模块的速度可能不同：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>CPU 可能很快
@@ -13729,7 +13729,7 @@
 </span></code></pre></div>
 <p>所以 AXI 天然支持 <strong>背压 back-pressure</strong>。</p>
 <hr />
-<h2 id="ii-axi">II. AXI 握手的最基本规则<a class="headerlink" href="#ii-axi" title="Permanent link">&para;</a></h2>
+<h2 id="ii-axi-握手的最基本规则">II. AXI 握手的最基本规则<a class="headerlink" href="#ii-axi-握手的最基本规则" title="Permanent link">&para;</a></h2>
 <p>AXI 的每个通道都有一组类似的握手信号：</p>
 <div class="language-verilog highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">VALID</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">READY</span>
@@ -13791,8 +13791,8 @@
 <div class="language-verilog highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">handshake</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xVALID</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">xREADY</span><span class="p">;</span>
 </span></code></pre></div>
 <hr />
-<h2 id="iii">III. 最重要的握手时序规则<a class="headerlink" href="#iii" title="Permanent link">&para;</a></h2>
-<h3 id="31-valid-ready">3.1 规则一：发送方 <code>VALID</code> 不能依赖接收方的 <code>READY</code><a class="headerlink" href="#31-valid-ready" title="Permanent link">&para;</a></h3>
+<h2 id="iii-最重要的握手时序规则">III. 最重要的握手时序规则<a class="headerlink" href="#iii-最重要的握手时序规则" title="Permanent link">&para;</a></h2>
+<h3 id="31-规则一发送方-valid-不能依赖接收方的-ready">3.1 规则一：发送方 <code>VALID</code> 不能依赖接收方的 <code>READY</code><a class="headerlink" href="#31-规则一发送方-valid-不能依赖接收方的-ready" title="Permanent link">&para;</a></h3>
 <p>这是 AXI 握手中最重要的一条。</p>
 <p>发送方如果有数据要发，就应该拉高 <code>VALID</code>，不能等到看到 <code>READY</code> 之后才拉高 <code>VALID</code>。</p>
 <p>错误写法类似：</p>
@@ -13813,7 +13813,7 @@
 </span></code></pre></div>
 <p>否则可能死锁。</p>
 <hr />
-<h3 id="32-ready-valid">3.2 规则二：接收方 <code>READY</code> 可以依赖 <code>VALID</code>，也可以提前准备好<a class="headerlink" href="#32-ready-valid" title="Permanent link">&para;</a></h3>
+<h3 id="32-规则二接收方-ready-可以依赖-valid也可以提前准备好">3.2 规则二：接收方 <code>READY</code> 可以依赖 <code>VALID</code>，也可以提前准备好<a class="headerlink" href="#32-规则二接收方-ready-可以依赖-valid也可以提前准备好" title="Permanent link">&para;</a></h3>
 <p>接收方是否拉高 <code>READY</code>，可以根据自己的状态决定。</p>
 <p>例如：</p>
 <div class="language-verilog highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">assign</span><span class="w"> </span><span class="n">ready</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fifo_not_full</span><span class="p">;</span>
@@ -13828,7 +13828,7 @@
 </span></code></pre></div>
 <p>原因是 AXI 要保证只要发送方有东西，就会主动表达出来；接收方可以根据是否真的有人发送，再决定是否接收。</p>
 <hr />
-<h3 id="33-valid-1">3.3 规则三：<code>VALID</code> 拉高后，在握手完成前必须保持为 1<a class="headerlink" href="#33-valid-1" title="Permanent link">&para;</a></h3>
+<h3 id="33-规则三valid-拉高后在握手完成前必须保持为-1">3.3 规则三：<code>VALID</code> 拉高后，在握手完成前必须保持为 1<a class="headerlink" href="#33-规则三valid-拉高后在握手完成前必须保持为-1" title="Permanent link">&para;</a></h3>
 <p>假设发送方某一拍拉高了 <code>VALID</code>，但是接收方 <code>READY = 0</code>，这说明接收方暂时无法接收。</p>
 <p>此时发送方不能随便撤掉 <code>VALID</code>。</p>
 <p>必须保持：</p>
@@ -13840,7 +13840,7 @@
 </span></code></pre></div>
 <p>传输完成后，发送方才可以撤掉 <code>VALID</code> 或者切换到下一笔传输。</p>
 <hr />
-<h3 id="34-valid1-ready0-payload">3.4 规则四：<code>VALID=1 &amp;&amp; READY=0</code> 时，payload 必须保持不变<a class="headerlink" href="#34-valid1-ready0-payload" title="Permanent link">&para;</a></h3>
+<h3 id="34-规则四valid1-ready0-时payload-必须保持不变">3.4 规则四：<code>VALID=1 &amp;&amp; READY=0</code> 时，payload 必须保持不变<a class="headerlink" href="#34-规则四valid1-ready0-时payload-必须保持不变" title="Permanent link">&para;</a></h3>
 <p>这条非常重要。</p>
 <p>例如写数据通道：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>WVALID = 1
@@ -13857,7 +13857,7 @@
 </span></code></pre></div>
 <p>时，发送方必须保持所有 payload 信号稳定。</p>
 <hr />
-<h3 id="35-valid-ready-1">3.5 规则五：只有 <code>VALID &amp;&amp; READY</code> 同时为 1 的那个时钟沿才算传输成功<a class="headerlink" href="#35-valid-ready-1" title="Permanent link">&para;</a></h3>
+<h3 id="35-规则五只有-valid-ready-同时为-1-的那个时钟沿才算传输成功">3.5 规则五：只有 <code>VALID &amp;&amp; READY</code> 同时为 1 的那个时钟沿才算传输成功<a class="headerlink" href="#35-规则五只有-valid-ready-同时为-1-的那个时钟沿才算传输成功" title="Permanent link">&para;</a></h3>
 <p>比如：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>Cycle 1: VALID=1, READY=0  → 没传输
 </span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>Cycle 2: VALID=1, READY=0  → 没传输
@@ -13865,7 +13865,7 @@
 </span></code></pre></div>
 <p>只有 Cycle 3 的时钟上升沿，接收方才真正采样 payload。</p>
 <hr />
-<h2 id="iv-axi">IV. AXI 的五个独立通道<a class="headerlink" href="#iv-axi" title="Permanent link">&para;</a></h2>
+<h2 id="iv-axi-的五个独立通道">IV. AXI 的五个独立通道<a class="headerlink" href="#iv-axi-的五个独立通道" title="Permanent link">&para;</a></h2>
 <p>AXI 最经典的特点是：<strong>读写分离，地址和数据分离，响应独立</strong>。</p>
 <p>AXI4 Full 有五个通道：</p>
 <table>
@@ -13919,7 +13919,7 @@
 </span></code></pre></div>
 <p>这五个通道相互独立，可以并行工作。</p>
 <hr />
-<h2 id="v">V. 写事务的握手过程<a class="headerlink" href="#v" title="Permanent link">&para;</a></h2>
+<h2 id="v-写事务的握手过程">V. 写事务的握手过程<a class="headerlink" href="#v-写事务的握手过程" title="Permanent link">&para;</a></h2>
 <p>AXI 写事务涉及三个通道：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>AW 通道：发送写地址
 </span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>W  通道：发送写数据
@@ -13935,7 +13935,7 @@
 </span></code></pre></div>
 <p>但是在 AXI 中，写地址和写数据是两个独立通道，它们的握手可以独立发生。</p>
 <hr />
-<h3 id="51-aw">5.1 写地址通道 AW<a class="headerlink" href="#51-aw" title="Permanent link">&para;</a></h3>
+<h3 id="51-写地址通道-aw">5.1 写地址通道 AW<a class="headerlink" href="#51-写地址通道-aw" title="Permanent link">&para;</a></h3>
 <p>AW 通道负责传输写地址和控制信息，例如：</p>
 <div class="language-verilog highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="n">AWADDR</span><span class="w">   </span><span class="c1">// 写起始地址</span>
 </span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="n">AWLEN</span><span class="w">    </span><span class="c1">// burst 长度</span>
@@ -13958,7 +13958,7 @@
 </span></code></pre></div>
 <p>在 Cycle 1 和 Cycle 2 中，因为 <code>AWREADY=0</code>，所以地址不能变化。</p>
 <hr />
-<h3 id="52-w">5.2 写数据通道 W<a class="headerlink" href="#52-w" title="Permanent link">&para;</a></h3>
+<h3 id="52-写数据通道-w">5.2 写数据通道 W<a class="headerlink" href="#52-写数据通道-w" title="Permanent link">&para;</a></h3>
 <p>W 通道负责传输写数据：</p>
 <div class="language-verilog highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="n">WDATA</span>
 </span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="n">WSTRB</span>
@@ -13993,7 +13993,7 @@
 <p>因此 Cycle 3 仍然必须保持 <code>D1</code>。</p>
 <p>同理，Cycle 5 中 <code>D3</code> 也没有被接收，所以 Cycle 6 仍然保持 <code>D3</code> 和 <code>WLAST=1</code>。</p>
 <hr />
-<h3 id="53-b">5.3 写响应通道 B<a class="headerlink" href="#53-b" title="Permanent link">&para;</a></h3>
+<h3 id="53-写响应通道-b">5.3 写响应通道 B<a class="headerlink" href="#53-写响应通道-b" title="Permanent link">&para;</a></h3>
 <p>当 Slave 完成写操作后，会通过 B 通道返回响应：</p>
 <div class="language-verilog highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="n">BRESP</span>
 </span><span id="__span-32-2"><a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a><span class="n">BVALID</span>
@@ -14038,7 +14038,7 @@
 </span></code></pre></div>
 <p>写事务只有在 B 通道响应握手完成后，才算完整结束。</p>
 <hr />
-<h2 id="vi">VI. 写地址和写数据谁先到？<a class="headerlink" href="#vi" title="Permanent link">&para;</a></h2>
+<h2 id="vi-写地址和写数据谁先到">VI. 写地址和写数据谁先到？<a class="headerlink" href="#vi-写地址和写数据谁先到" title="Permanent link">&para;</a></h2>
 <p>这是 AXI 中很容易混淆的一点。</p>
 <p>AXI 允许：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a>AW 先到，W 后到
@@ -14047,14 +14047,14 @@
 </span></code></pre></div>
 <p>因为 AW 和 W 是独立通道。</p>
 <p>例如：</p>
-<h3 id="61-aw-w">6.1 情况一：AW 先于 W<a class="headerlink" href="#61-aw-w" title="Permanent link">&para;</a></h3>
+<h3 id="61-情况一aw-先于-w">6.1 情况一：AW 先于 W<a class="headerlink" href="#61-情况一aw-先于-w" title="Permanent link">&para;</a></h3>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a>Cycle:     1   2   3   4
 </span><span id="__span-37-2"><a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a>AW fire:   1
 </span><span id="__span-37-3"><a id="__codelineno-37-3" name="__codelineno-37-3" href="#__codelineno-37-3"></a>W fire:            1   1 ...
 </span></code></pre></div>
 <p>Slave 先收到写地址，再收到写数据。</p>
 <hr />
-<h3 id="62-w-aw">6.2 情况二：W 先于 AW<a class="headerlink" href="#62-w-aw" title="Permanent link">&para;</a></h3>
+<h3 id="62-情况二w-先于-aw">6.2 情况二：W 先于 AW<a class="headerlink" href="#62-情况二w-先于-aw" title="Permanent link">&para;</a></h3>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a>Cycle:     1   2   3   4
 </span><span id="__span-38-2"><a id="__codelineno-38-2" name="__codelineno-38-2" href="#__codelineno-38-2"></a>W fire:    1   1
 </span><span id="__span-38-3"><a id="__codelineno-38-3" name="__codelineno-38-3" href="#__codelineno-38-3"></a>AW fire:           1
@@ -14062,14 +14062,14 @@
 <p>Slave 先收到写数据，再收到写地址。</p>
 <p>这意味着 Slave 或 Interconnect 可能需要 buffer 来暂存先到的数据。</p>
 <hr />
-<h3 id="63-aw-w">6.3 情况三：AW 和 W 同时发生<a class="headerlink" href="#63-aw-w" title="Permanent link">&para;</a></h3>
+<h3 id="63-情况三aw-和-w-同时发生">6.3 情况三：AW 和 W 同时发生<a class="headerlink" href="#63-情况三aw-和-w-同时发生" title="Permanent link">&para;</a></h3>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-39-1"><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a>Cycle:     1   2   3
 </span><span id="__span-39-2"><a id="__codelineno-39-2" name="__codelineno-39-2" href="#__codelineno-39-2"></a>AW fire:   1
 </span><span id="__span-39-3"><a id="__codelineno-39-3" name="__codelineno-39-3" href="#__codelineno-39-3"></a>W fire:    1   1   ...
 </span></code></pre></div>
 <p>这种情况性能最好。</p>
 <hr />
-<h2 id="vii-axi">VII. 一个完整 AXI 写事务例子<a class="headerlink" href="#vii-axi" title="Permanent link">&para;</a></h2>
+<h2 id="vii-一个完整-axi-写事务例子">VII. 一个完整 AXI 写事务例子<a class="headerlink" href="#vii-一个完整-axi-写事务例子" title="Permanent link">&para;</a></h2>
 <p>假设 Master 要写 4 个 beat：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-40-1"><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a>地址：0x1000
 </span><span id="__span-40-2"><a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a>每 beat：32 bit
@@ -14121,7 +14121,7 @@
 </span><span id="__span-44-27"><a id="__codelineno-44-27" name="__codelineno-44-27" href="#__codelineno-44-27"></a>B 握手完成，写事务结束
 </span></code></pre></div>
 <hr />
-<h2 id="viii">VIII. 读事务的握手过程<a class="headerlink" href="#viii" title="Permanent link">&para;</a></h2>
+<h2 id="viii-读事务的握手过程">VIII. 读事务的握手过程<a class="headerlink" href="#viii-读事务的握手过程" title="Permanent link">&para;</a></h2>
 <p>AXI 读事务涉及两个通道：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-45-1"><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a>AR 通道：发送读地址
 </span><span id="__span-45-2"><a id="__codelineno-45-2" name="__codelineno-45-2" href="#__codelineno-45-2"></a>R  通道：返回读数据和读响应
@@ -14134,7 +14134,7 @@
 </span><span id="__span-46-5"><a id="__codelineno-46-5" name="__codelineno-46-5" href="#__codelineno-46-5"></a>  |                       |
 </span></code></pre></div>
 <hr />
-<h3 id="81-ar">8.1 读地址通道 AR<a class="headerlink" href="#81-ar" title="Permanent link">&para;</a></h3>
+<h3 id="81-读地址通道-ar">8.1 读地址通道 AR<a class="headerlink" href="#81-读地址通道-ar" title="Permanent link">&para;</a></h3>
 <p>AR 通道类似 AW 通道，负责传输读地址和控制信息：</p>
 <div class="language-verilog highlight"><pre><span></span><code><span id="__span-47-1"><a id="__codelineno-47-1" name="__codelineno-47-1" href="#__codelineno-47-1"></a><span class="n">ARADDR</span>
 </span><span id="__span-47-2"><a id="__codelineno-47-2" name="__codelineno-47-2" href="#__codelineno-47-2"></a><span class="n">ARLEN</span>
@@ -14148,7 +14148,7 @@
 </span></code></pre></div>
 <p>当握手成功后，Slave 接收读请求。</p>
 <hr />
-<h3 id="82-r">8.2 读数据通道 R<a class="headerlink" href="#82-r" title="Permanent link">&para;</a></h3>
+<h3 id="82-读数据通道-r">8.2 读数据通道 R<a class="headerlink" href="#82-读数据通道-r" title="Permanent link">&para;</a></h3>
 <p>Slave 根据 AR 请求返回数据：</p>
 <div class="language-verilog highlight"><pre><span></span><code><span id="__span-49-1"><a id="__codelineno-49-1" name="__codelineno-49-1" href="#__codelineno-49-1"></a><span class="n">RDATA</span>
 </span><span id="__span-49-2"><a id="__codelineno-49-2" name="__codelineno-49-2" href="#__codelineno-49-2"></a><span class="n">RRESP</span>
@@ -14169,7 +14169,7 @@
 <p>如果是 burst 读，R 通道也会返回多拍数据。</p>
 <p>最后一拍通过 <code>RLAST=1</code> 标记。</p>
 <hr />
-<h2 id="ix-axi">IX. 一个完整 AXI 读事务例子<a class="headerlink" href="#ix-axi" title="Permanent link">&para;</a></h2>
+<h2 id="ix-一个完整-axi-读事务例子">IX. 一个完整 AXI 读事务例子<a class="headerlink" href="#ix-一个完整-axi-读事务例子" title="Permanent link">&para;</a></h2>
 <p>假设 Master 从地址 <code>0x2000</code> 读取 4 个 beat：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-53-1"><a id="__codelineno-53-1" name="__codelineno-53-1" href="#__codelineno-53-1"></a>ARADDR  = 0x2000
 </span><span id="__span-53-2"><a id="__codelineno-53-2" name="__codelineno-53-2" href="#__codelineno-53-2"></a>ARLEN   = 3
@@ -14209,7 +14209,7 @@
 </span></code></pre></div>
 <p>读事务没有单独的响应通道，读响应 <code>RRESP</code> 和读数据 <code>RDATA</code> 一起返回。</p>
 <hr />
-<h2 id="x-axi">X. AXI 握手与流水线的关系<a class="headerlink" href="#x-axi" title="Permanent link">&para;</a></h2>
+<h2 id="x-axi-握手与流水线的关系">X. AXI 握手与流水线的关系<a class="headerlink" href="#x-axi-握手与流水线的关系" title="Permanent link">&para;</a></h2>
 <p>AXI 的 <code>VALID/READY</code> 很适合流水线设计。</p>
 <p>如果接收方一直 <code>READY=1</code>，发送方也一直 <code>VALID=1</code>，那么每个周期都能传输一拍数据。</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-55-1"><a id="__codelineno-55-1" name="__codelineno-55-1" href="#__codelineno-55-1"></a>Cycle:   1   2   3   4   5
@@ -14231,7 +14231,7 @@
 </span></code></pre></div>
 <p>只有 <code>VALID &amp;&amp; READY</code> 的周期才真正传输。</p>
 <hr />
-<h2 id="xi-axi-master-slave">XI. AXI 中 Master 和 Slave 的职责<a class="headerlink" href="#xi-axi-master-slave" title="Permanent link">&para;</a></h2>
+<h2 id="xi-axi-中-master-和-slave-的职责">XI. AXI 中 Master 和 Slave 的职责<a class="headerlink" href="#xi-axi-中-master-和-slave-的职责" title="Permanent link">&para;</a></h2>
 <p>以写事务为例：</p>
 <table>
 <thead>
@@ -14301,8 +14301,8 @@
 </span></code></pre></div>
 <p>这是判断 AXI 信号方向的最简单方法。</p>
 <hr />
-<h2 id="xii-axi">XII. AXI 握手中的常见错误<a class="headerlink" href="#xii-axi" title="Permanent link">&para;</a></h2>
-<h3 id="121-valid-ready">12.1 错误一：<code>VALID</code> 等待 <code>READY</code><a class="headerlink" href="#121-valid-ready" title="Permanent link">&para;</a></h3>
+<h2 id="xii-axi-握手中的常见错误">XII. AXI 握手中的常见错误<a class="headerlink" href="#xii-axi-握手中的常见错误" title="Permanent link">&para;</a></h2>
+<h3 id="121-错误一valid-等待-ready">12.1 错误一：<code>VALID</code> 等待 <code>READY</code><a class="headerlink" href="#121-错误一valid-等待-ready" title="Permanent link">&para;</a></h3>
 <p>错误：</p>
 <div class="language-verilog highlight"><pre><span></span><code><span id="__span-59-1"><a id="__codelineno-59-1" name="__codelineno-59-1" href="#__codelineno-59-1"></a><span class="k">always_ff</span><span class="w"> </span><span class="p">@(</span><span class="k">posedge</span><span class="w"> </span><span class="n">clk</span><span class="p">)</span><span class="w"> </span><span class="k">begin</span>
 </span><span id="__span-59-2"><a id="__codelineno-59-2" name="__codelineno-59-2" href="#__codelineno-59-2"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ready</span><span class="p">)</span>
@@ -14321,7 +14321,7 @@
 </span><span id="__span-60-8"><a id="__codelineno-60-8" name="__codelineno-60-8" href="#__codelineno-60-8"></a><span class="k">end</span>
 </span></code></pre></div>
 <hr />
-<h3 id="122-valid1-ready0">12.2 错误二：<code>VALID=1 &amp;&amp; READY=0</code> 时改变数据<a class="headerlink" href="#122-valid1-ready0" title="Permanent link">&para;</a></h3>
+<h3 id="122-错误二valid1-ready0-时改变数据">12.2 错误二：<code>VALID=1 &amp;&amp; READY=0</code> 时改变数据<a class="headerlink" href="#122-错误二valid1-ready0-时改变数据" title="Permanent link">&para;</a></h3>
 <p>错误：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-61-1"><a id="__codelineno-61-1" name="__codelineno-61-1" href="#__codelineno-61-1"></a>Cycle 1: VALID=1, READY=0, DATA=D0
 </span><span id="__span-61-2"><a id="__codelineno-61-2" name="__codelineno-61-2" href="#__codelineno-61-2"></a>Cycle 2: VALID=1, READY=0, DATA=D1
@@ -14333,14 +14333,14 @@
 </span><span id="__span-62-3"><a id="__codelineno-62-3" name="__codelineno-62-3" href="#__codelineno-62-3"></a>Cycle 3: VALID=1, READY=1, DATA=D0  → 传输完成
 </span></code></pre></div>
 <hr />
-<h3 id="123-last">12.3 错误三：忘记处理 <code>LAST</code><a class="headerlink" href="#123-last" title="Permanent link">&para;</a></h3>
+<h3 id="123-错误三忘记处理-last">12.3 错误三：忘记处理 <code>LAST</code><a class="headerlink" href="#123-错误三忘记处理-last" title="Permanent link">&para;</a></h3>
 <p>对于 burst 传输，最后一拍必须标记：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-63-1"><a id="__codelineno-63-1" name="__codelineno-63-1" href="#__codelineno-63-1"></a>写数据最后一拍：WLAST = 1
 </span><span id="__span-63-2"><a id="__codelineno-63-2" name="__codelineno-63-2" href="#__codelineno-63-2"></a>读数据最后一拍：RLAST = 1
 </span></code></pre></div>
 <p>否则接收方不知道 burst 什么时候结束。</p>
 <hr />
-<h3 id="124-aw-w">12.4 错误四：认为 AW 和 W 必须同时握手<a class="headerlink" href="#124-aw-w" title="Permanent link">&para;</a></h3>
+<h3 id="124-错误四认为-aw-和-w-必须同时握手">12.4 错误四：认为 AW 和 W 必须同时握手<a class="headerlink" href="#124-错误四认为-aw-和-w-必须同时握手" title="Permanent link">&para;</a></h3>
 <p>AXI 中 AW 和 W 是独立通道。</p>
 <p>所以不能写出这种强绑定逻辑：</p>
 <div class="language-verilog highlight"><pre><span></span><code><span id="__span-64-1"><a id="__codelineno-64-1" name="__codelineno-64-1" href="#__codelineno-64-1"></a><span class="n">AWREADY</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">WREADY</span><span class="p">;</span>
@@ -14349,7 +14349,7 @@
 <p>这类逻辑容易造成性能下降甚至死锁。</p>
 <p>正确设计中，AW 和 W 通道应尽量独立处理，必要时通过 FIFO 或 buffer 对齐地址和数据。</p>
 <hr />
-<h2 id="xiii-axi-apbahb">XIII. AXI 握手协议和 APB/AHB 的区别<a class="headerlink" href="#xiii-axi-apbahb" title="Permanent link">&para;</a></h2>
+<h2 id="xiii-axi-握手协议和-apbahb-的区别">XIII. AXI 握手协议和 APB/AHB 的区别<a class="headerlink" href="#xiii-axi-握手协议和-apbahb-的区别" title="Permanent link">&para;</a></h2>
 <p>你前面已经学习了 APB、AHB，可以这样对比：</p>
 <table>
 <thead>
@@ -14387,7 +14387,7 @@
 </span></code></pre></div>
 <p>所以 AXI 更适合高性能 SoC。</p>
 <hr />
-<h2 id="xiv-axi">XIV. 用一句话理解 AXI 握手<a class="headerlink" href="#xiv-axi" title="Permanent link">&para;</a></h2>
+<h2 id="xiv-用一句话理解-axi-握手">XIV. 用一句话理解 AXI 握手<a class="headerlink" href="#xiv-用一句话理解-axi-握手" title="Permanent link">&para;</a></h2>
 <p>可以把 AXI 握手想象成两个人递东西：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-68-1"><a id="__codelineno-68-1" name="__codelineno-68-1" href="#__codelineno-68-1"></a>VALID：我手上有东西，伸出来了
 </span><span id="__span-68-2"><a id="__codelineno-68-2" name="__codelineno-68-2" href="#__codelineno-68-2"></a>READY：我准备好接了
@@ -14402,7 +14402,7 @@
 </span></code></pre></div>
 <p>就不能让对方误以为当前数据有效。</p>
 <hr />
-<h2 id="xv-rtl">XV. RTL 设计中推荐的思维模板<a class="headerlink" href="#xv-rtl" title="Permanent link">&para;</a></h2>
+<h2 id="xv-rtl-设计中推荐的思维模板">XV. RTL 设计中推荐的思维模板<a class="headerlink" href="#xv-rtl-设计中推荐的思维模板" title="Permanent link">&para;</a></h2>
 <p>你写 AXI 相关 RTL 时，建议每个通道都先抽象成这种结构：</p>
 <div class="language-verilog highlight"><pre><span></span><code><span id="__span-71-1"><a id="__codelineno-71-1" name="__codelineno-71-1" href="#__codelineno-71-1"></a><span class="kt">wire</span><span class="w"> </span><span class="n">fire</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">valid</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">ready</span><span class="p">;</span>
 </span></code></pre></div>
@@ -14435,7 +14435,7 @@
 </span></code></pre></div>
 <p>说明当前 payload 还没被接收，必须保持不变。</p>
 <hr />
-<h2 id="xvi-axi">XVI. AXI 握手最核心的总结<a class="headerlink" href="#xvi-axi" title="Permanent link">&para;</a></h2>
+<h2 id="xvi-axi-握手最核心的总结">XVI. AXI 握手最核心的总结<a class="headerlink" href="#xvi-axi-握手最核心的总结" title="Permanent link">&para;</a></h2>
 <p>你只需要牢牢记住以下几条：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-76-1"><a id="__codelineno-76-1" name="__codelineno-76-1" href="#__codelineno-76-1"></a>1. VALID 表示发送方有有效信息。
 </span><span id="__span-76-2"><a id="__codelineno-76-2" name="__codelineno-76-2" href="#__codelineno-76-2"></a>2. READY 表示接收方可以接收信息。

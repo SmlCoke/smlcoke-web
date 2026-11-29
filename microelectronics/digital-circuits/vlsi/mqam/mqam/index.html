@@ -89,7 +89,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#_1" class="md-skip">
+        <a href="#准备知识高中的三角函数公式" class="md-skip">
           跳转至
         </a>
       
@@ -13294,7 +13294,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#准备知识高中的三角函数公式" class="md-nav__link">
     <span class="md-ellipsis">
       
         准备知识：高中的三角函数公式
@@ -13305,7 +13305,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#第一步把高速比特流劈成两半" class="md-nav__link">
     <span class="md-ellipsis">
       
         第一步：把高速比特流“劈成两半”
@@ -13316,7 +13316,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4ask" class="md-nav__link">
+  <a href="#第二步将比特映射为电平幅值即产生-4ask-信号" class="md-nav__link">
     <span class="md-ellipsis">
       
         第二步：将比特映射为“电平幅值”（即产生 4ASK 信号）
@@ -13327,7 +13327,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#第三步物理叠加见证奇迹的时刻" class="md-nav__link">
     <span class="md-ellipsis">
       
         第三步：物理叠加（见证奇迹的时刻）
@@ -13338,7 +13338,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#第四步更换下一组比特观察变化" class="md-nav__link">
     <span class="md-ellipsis">
       
         第四步：更换下一组比特，观察变化
@@ -13349,7 +13349,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#总结什么是正交调幅" class="md-nav__link">
     <span class="md-ellipsis">
       
         总结：什么是“正交调幅”？
@@ -13378,14 +13378,14 @@
 
   <h1>Index</h1>
 
-<h3 id="_1">准备知识：高中的三角函数公式<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<h3 id="准备知识高中的三角函数公式">准备知识：高中的三角函数公式<a class="headerlink" href="#准备知识高中的三角函数公式" title="Permanent link">&para;</a></h3>
 <p>在开始之前，请回忆一下高中学过的辅助角公式：<br />
 $<span class="arithmatex">\(X \cos(\omega_0 t) + Y \sin(\omega_0 t) = \sqrt{X^2 + Y^2} \cos(\omega_0 t - \phi)\)</span>$<br />
 其中，<span class="arithmatex">\(\phi = \arctan\left(\frac{Y}{X}\right)\)</span>。</p>
 <p><strong>这个公式就是 QAM 技术的全部数学灵魂！</strong> <br />
 等式左边代表<strong>产生过程</strong>（两路正交信号相加），等式右边代表<strong>最终结果</strong>（产生了一个同时改变了<strong>振幅</strong>和<strong>相位</strong>的新正弦波）。</p>
 <hr />
-<h3 id="_2">第一步：把高速比特流“劈成两半”<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<h3 id="第一步把高速比特流劈成两半">第一步：把高速比特流“劈成两半”<a class="headerlink" href="#第一步把高速比特流劈成两半" title="Permanent link">&para;</a></h3>
 <p>假设现在你拿着手机要发送数据，有一串高速的二进制比特流传了过来。<br />
 在 16QAM 中，因为 <span class="arithmatex">\(16 = 2^4\)</span>，所以<strong>每 4 个比特 (bit) 被捆绑成一组</strong>，用来生成一个波形。</p>
 <p>假设当前我们要发送的这组 4 个比特是：<code>1011</code></p>
@@ -13393,7 +13393,7 @@ $<span class="arithmatex">\(X \cos(\omega_0 t) + Y \sin(\omega_0 t) = \sqrt{X^2 
 *   <strong>前 2 个比特 <code>10</code></strong>：分发给 <strong>I 路</strong>（同相支路，控制 <span class="arithmatex">\(\cos\)</span>）<br />
 *   <strong>后 2 个比特 <code>11</code></strong>：分发给 <strong>Q 路</strong>（正交支路，控制 <span class="arithmatex">\(\sin\)</span>）</p>
 <hr />
-<h3 id="4ask">第二步：将比特映射为“电平幅值”（即产生 4ASK 信号）<a class="headerlink" href="#4ask" title="Permanent link">&para;</a></h3>
+<h3 id="第二步将比特映射为电平幅值即产生-4ask-信号">第二步：将比特映射为“电平幅值”（即产生 4ASK 信号）<a class="headerlink" href="#第二步将比特映射为电平幅值即产生-4ask-信号" title="Permanent link">&para;</a></h3>
 <p>拿到比特后，I路和Q路会各自去查表，把数字转换为真实的电压幅度。<br />
 既然每路拿到 2 个比特，那么就有 <span class="arithmatex">\(2^2 = 4\)</span> 种组合（00, 01, 10, 11）。系统会规定好 4 种特定的电压幅值（这就叫 4ASK），比如我们采用课件上规定的：<strong>-3, -1, +1, +3</strong>。</p>
 <p>假设映射规则如下（具体规则依系统而定）：<br />
@@ -13410,7 +13410,7 @@ $<span class="arithmatex">\(X \cos(\omega_0 t) + Y \sin(\omega_0 t) = \sqrt{X^2 
     $<span class="arithmatex">\(Q(t) = +1 \sin(\omega_0 t)\)</span>$</p>
 <p>此时，如果你用示波器去量测，你会看到两条线上分别跑着一个振幅为 3 的余弦波，和一个振幅为 1 的正弦波。</p>
 <hr />
-<h3 id="_3">第三步：物理叠加（见证奇迹的时刻）<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<h3 id="第三步物理叠加见证奇迹的时刻">第三步：物理叠加（见证奇迹的时刻）<a class="headerlink" href="#第三步物理叠加见证奇迹的时刻" title="Permanent link">&para;</a></h3>
 <p>最后一步，发射机里有一个加法器，直接把这两路波形加起来，送到天线发射出去。</p>
 <p>此时，空中的最终带通信号表达式为：<br />
 $<span class="arithmatex">\(s(t) = I(t) + Q(t) = 3 \cos(\omega_0 t) + 1 \sin(\omega_0 t)\)</span>$</p>
@@ -13420,7 +13420,7 @@ $<span class="arithmatex">\(s(t) = I(t) + Q(t) = 3 \cos(\omega_0 t) + 1 \sin(\om
 <p>所以，最终发射出去的波形其实长这样：<br />
 $<span class="arithmatex">\(s(t) = \sqrt{10} \cos(\omega_0 t - 18.4^\circ)\)</span>$</p>
 <hr />
-<h3 id="_4">第四步：更换下一组比特，观察变化<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<h3 id="第四步更换下一组比特观察变化">第四步：更换下一组比特，观察变化<a class="headerlink" href="#第四步更换下一组比特观察变化" title="Permanent link">&para;</a></h3>
 <p>现在，假设下一个要发送的 4 个比特变成了 <code>0100</code>。<br />
 *   <strong>I 路拿到 <code>01</code></strong> <span class="arithmatex">\(\rightarrow X = -1\)</span> <span class="arithmatex">\(\rightarrow I(t) = -1 \cos(\omega_0 t)\)</span><br />
 *   <strong>Q 路拿到 <code>00</code></strong> <span class="arithmatex">\(\rightarrow Y = -3\)</span> <span class="arithmatex">\(\rightarrow Q(t) = -3 \sin(\omega_0 t)\)</span></p>
@@ -13432,7 +13432,7 @@ $<span class="arithmatex">\(s(t) = -1 \cos(\omega_0 t) - 3 \sin(\omega_0 t)\)</s
 <p>最终发射出去的波形变成了：<br />
 $<span class="arithmatex">\(s(t) = \sqrt{10} \cos(\omega_0 t - 251.6^\circ)\)</span>$</p>
 <hr />
-<h3 id="_5">总结：什么是“正交调幅”？<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<h3 id="总结什么是正交调幅">总结：什么是“正交调幅”？<a class="headerlink" href="#总结什么是正交调幅" title="Permanent link">&para;</a></h3>
 <p>我们对比一下上述两次发送出的最终波形：<br />
 *   第一次：<span class="arithmatex">\(s_1(t) = \mathbf{3.16} \cos(\omega_0 t - \mathbf{18.4^\circ})\)</span><br />
 *   第二次：<span class="arithmatex">\(s_2(t) = \mathbf{3.16} \cos(\omega_0 t - \mathbf{251.6^\circ})\)</span><br />

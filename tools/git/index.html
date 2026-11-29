@@ -13290,7 +13290,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#i-git-github" class="md-nav__link">
+  <a href="#i-git-与-github-基础命令" class="md-nav__link">
     <span class="md-ellipsis">
       
         I. Git 与 GitHub 基础命令
@@ -13302,7 +13302,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#11" class="md-nav__link">
+  <a href="#11-初始配置化" class="md-nav__link">
     <span class="md-ellipsis">
       
         1.1 初始配置化
@@ -13313,7 +13313,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#12" class="md-nav__link">
+  <a href="#12-日常工作流" class="md-nav__link">
     <span class="md-ellipsis">
       
         1.2 日常工作流
@@ -13324,7 +13324,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#13" class="md-nav__link">
+  <a href="#13-分支管理" class="md-nav__link">
     <span class="md-ellipsis">
       
         1.3. 分支管理
@@ -13340,7 +13340,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#ii-git-github" class="md-nav__link">
+  <a href="#ii-git-与-github-高级操作" class="md-nav__link">
     <span class="md-ellipsis">
       
         II. Git 与 GitHub 高级操作
@@ -13352,7 +13352,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#21-vs-code" class="md-nav__link">
+  <a href="#21-vs-code-集成终端" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.1 VS Code 集成终端
@@ -13374,7 +13374,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#23" class="md-nav__link">
+  <a href="#23-远程仓库变更" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.3 远程仓库变更
@@ -13385,7 +13385,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#24-lfslarge-file-storage" class="md-nav__link">
+  <a href="#24-大文件管理-lfslarge-file-storage" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.4 大文件管理: LFS（Large File Storage）
@@ -13396,7 +13396,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#25-huggingface-hub" class="md-nav__link">
+  <a href="#25-huggingface-hub-集成" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.5 Huggingface Hub 集成
@@ -13418,7 +13418,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#27" class="md-nav__link">
+  <a href="#27-版本回退" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.7 版本回退
@@ -13429,7 +13429,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#28" class="md-nav__link">
+  <a href="#28-垃圾清理" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.8 垃圾清理
@@ -13440,7 +13440,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#29-hook" class="md-nav__link">
+  <a href="#29-hook-机制" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.9 hook 机制
@@ -13451,7 +13451,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#210" class="md-nav__link">
+  <a href="#210-多分支并行开发" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.10 多分支并行开发
@@ -13484,11 +13484,11 @@
 
 
 <h1 id="vcs-tool-git-github">VCS Tool: Git &amp; GitHub<a class="headerlink" href="#vcs-tool-git-github" title="Permanent link">&para;</a></h1>
-<h2 id="i-git-github">I. Git 与 GitHub 基础命令<a class="headerlink" href="#i-git-github" title="Permanent link">&para;</a></h2>
+<h2 id="i-git-与-github-基础命令">I. Git 与 GitHub 基础命令<a class="headerlink" href="#i-git-与-github-基础命令" title="Permanent link">&para;</a></h2>
 <blockquote>
 <p>涵盖 90% 的日常开发工作流</p>
 </blockquote>
-<h3 id="11">1.1 初始配置化<a class="headerlink" href="#11" title="Permanent link">&para;</a></h3>
+<h3 id="11-初始配置化">1.1 初始配置化<a class="headerlink" href="#11-初始配置化" title="Permanent link">&para;</a></h3>
 <p>首次配置时记录好即可。<br />
 1. 配置用户名：<code>git config --global user.name "Your Name"</code><br />
 2. 配置邮箱：<code>git config --global user.email "your.email@example.com"</code><br />
@@ -13503,8 +13503,8 @@
 <p>复制完整一行。注意复制的是：<code>id_ed25519.pub</code><br />
 不要泄露没有 .pub 后缀的私钥文件。</p>
 <p>接下来，在 GitHub 网页端，进入：<code>settings</code> -&gt; <code>SSH and GPG keys</code> -&gt; <code>New SSH key</code>，粘贴刚才复制的公钥，点击保存即可。</p>
-<h3 id="12">1.2 日常工作流<a class="headerlink" href="#12" title="Permanent link">&para;</a></h3>
-<h4 id="121">1.2.1 自建仓库版<a class="headerlink" href="#121" title="Permanent link">&para;</a></h4>
+<h3 id="12-日常工作流">1.2 日常工作流<a class="headerlink" href="#12-日常工作流" title="Permanent link">&para;</a></h3>
+<h4 id="121-自建仓库版">1.2.1 自建仓库版<a class="headerlink" href="#121-自建仓库版" title="Permanent link">&para;</a></h4>
 <ol>
 <li>初始化仓库：<code>git init</code></li>
 <li>在 GitHub 上创建一个新的空仓库，不要勾选 README、.gitignore 等选项。复制仓库 URL。</li>
@@ -13516,7 +13516,7 @@
 <li>后续推送：<code>git push</code></li>
 <li>拉取远程更新：<code>git pull</code></li>
 </ol>
-<h4 id="122">1.2.2 克隆仓库版<a class="headerlink" href="#122" title="Permanent link">&para;</a></h4>
+<h4 id="122-克隆仓库版">1.2.2 克隆仓库版<a class="headerlink" href="#122-克隆仓库版" title="Permanent link">&para;</a></h4>
 <ol>
 <li>克隆仓库：<code>git clone &lt;github-url&gt;</code></li>
 <li>进入项目目录：<code>cd &lt;repo-name&gt;</code></li>
@@ -13527,7 +13527,7 @@
 <p>如果该仓库是别人的仓库，想要提交修改需要先 Fork 到自己的 GitHub 账号下，然后克隆自己的 Fork 仓库，修改后推送到自己的仓库，再通过 GitHub 发起 Pull Request 给原仓库。<br />
 如果该仓库是自己的仓库，直接克隆后修改提交推送即可。</p>
 </div>
-<h3 id="13">1.3. 分支管理<a class="headerlink" href="#13" title="Permanent link">&para;</a></h3>
+<h3 id="13-分支管理">1.3. 分支管理<a class="headerlink" href="#13-分支管理" title="Permanent link">&para;</a></h3>
 <ol>
 <li>查看所有分支：<code>git branch</code> （带 <code>*</code> 的是当前分支）</li>
 <li>创建新分支：<code>git branch &lt;branch-name&gt;</code></li>
@@ -13541,12 +13541,12 @@
 <p><code>git push/pull</code>：默认操作当前分支，即将本地/远程的<strong>当前分支</strong>与<strong>远程/本地对应分支</strong>进行同步。<br />
 <code>git push/pull origin &lt;branch-name&gt;</code>：操纵<strong>指定分支</strong> <code>&lt;branch-name&gt;</code>，即将本地/远程的 <code>&lt;branch-name&gt;</code> 分支与<strong>远程/本地对应分支</strong>进行同步。</p>
 </div>
-<h2 id="ii-git-github">II. Git 与 GitHub 高级操作<a class="headerlink" href="#ii-git-github" title="Permanent link">&para;</a></h2>
+<h2 id="ii-git-与-github-高级操作">II. Git 与 GitHub 高级操作<a class="headerlink" href="#ii-git-与-github-高级操作" title="Permanent link">&para;</a></h2>
 <blockquote>
 <p>在基础版之上，用于解决代码冲突、版本回退、历史重写及复杂项目管理。<br />
 <strong>待更新</strong></p>
 </blockquote>
-<h3 id="21-vs-code">2.1 VS Code 集成终端<a class="headerlink" href="#21-vs-code" title="Permanent link">&para;</a></h3>
+<h3 id="21-vs-code-集成终端">2.1 VS Code 集成终端<a class="headerlink" href="#21-vs-code-集成终端" title="Permanent link">&para;</a></h3>
 <p>VS Code 中 <strong>ctrl + `</strong> 默认启动终端为：<br />
 - powershell（Windows）<br />
 - bash（Linux/Mac）</p>
@@ -13560,12 +13560,12 @@
 2. 提交修改：<code>git commit -m "移除不需要跟踪的文件"</code><br />
 3. 在<code>.gitignore</code>中添加该文件或文件夹的路径，确保后续不再被跟踪。<br />
 4. 推送修改</p>
-<h3 id="23">2.3 远程仓库变更<a class="headerlink" href="#23" title="Permanent link">&para;</a></h3>
+<h3 id="23-远程仓库变更">2.3 远程仓库变更<a class="headerlink" href="#23-远程仓库变更" title="Permanent link">&para;</a></h3>
 <p>当远程仓库名字变更时，需要更新本地仓库的远程地址：<br />
 1. 查看当前远程仓库地址：<code>git remote -v</code><br />
 2. <strong>更新远程仓库地址</strong>：<code>git remote set-url origin &lt;new-github-url&gt;</code><br />
 3. 再次查看确认：<code>git remote -v</code></p>
-<h3 id="24-lfslarge-file-storage">2.4 大文件管理: LFS（Large File Storage）<a class="headerlink" href="#24-lfslarge-file-storage" title="Permanent link">&para;</a></h3>
+<h3 id="24-大文件管理-lfslarge-file-storage">2.4 大文件管理: LFS（Large File Storage）<a class="headerlink" href="#24-大文件管理-lfslarge-file-storage" title="Permanent link">&para;</a></h3>
 <p>在 Git 的世界里，纯文本代码的管理可以说是如鱼得水，但如果你的项目里包含了大型二进制文件（音视频 .mp4、压缩包 .zip、或者动辄几个 G 的机器学习数据集和模型文件），Git 就会变得极其臃肿和缓慢。</p>
 <p>Git LFS 采用了一种“狸猫换太子”的策略：<br />
 它把真正的大文件<strong>存在一个专门的 LFS 服务器上</strong>。在你的本地 Git 仓库历史中，只保留一个体积不到 100 字节的<strong>文本指针</strong>。只有当你 <code>checkout</code> 到具体的某个分支/提交时，LFS 才会根据指针去下载那个特定版本的大文件实体。历史版本的庞大文件不再强制塞进每个人的电脑里。</p>
@@ -13588,7 +13588,7 @@
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;添加宣传视频&quot;</span>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>main
 </span></code></pre></div>
-<h3 id="25-huggingface-hub">2.5 Huggingface Hub 集成<a class="headerlink" href="#25-huggingface-hub" title="Permanent link">&para;</a></h3>
+<h3 id="25-huggingface-hub-集成">2.5 Huggingface Hub 集成<a class="headerlink" href="#25-huggingface-hub-集成" title="Permanent link">&para;</a></h3>
 <p>一般来说，即便有 lfs 工具帮助我们处理大文件，像机器学习数据集、模型参数文件也不建议直接放在 GitHub 仓库里。</p>
 <p><strong>更推荐的做法是将这些大文件上传到 <a href="https://huggingface.co/">Huggingface Hub</a> 这样的专门平台</strong>上，而 <code>git</code> 工具作为一个通用的版本控制系统，可以直接 <code>clone</code> Huggingface 仓库以及推送提交。<br />
 例如：<br />
@@ -13633,8 +13633,8 @@
 4. <strong>填写 Release Notes信息</strong><br />
 5. <strong>点击 Publish release</strong></p>
 <p>Release 还有更多的方法，例如创建多操作系统的 assets，或者通过 GitHub API 自动化发布流程等。</p>
-<h3 id="27">2.7 版本回退<a class="headerlink" href="#27" title="Permanent link">&para;</a></h3>
-<h4 id="270">2.7.0 未提交到暂存区的修改<a class="headerlink" href="#270" title="Permanent link">&para;</a></h4>
+<h3 id="27-版本回退">2.7 版本回退<a class="headerlink" href="#27-版本回退" title="Permanent link">&para;</a></h3>
+<h4 id="270-未提交到暂存区的修改">2.7.0 未提交到暂存区的修改<a class="headerlink" href="#270-未提交到暂存区的修改" title="Permanent link">&para;</a></h4>
 <p>有时候我们在修改代码的过程中，可能会不小心把代码改坏了，或者做了一些尝试性的修改，结果发现这些修改并不理想，并且此时我们没有<code>add</code>这些文件到暂存区，这个时候如果想要撤回这些修改回到之前commit的状态：<br />
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>git<span class="w"> </span>restore<span class="w"> </span>&lt;file&gt;<span class="w"> </span><span class="c1"># 撤销指定文件的修改</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>git<span class="w"> </span>restore<span class="w"> </span>.<span class="w">      </span><span class="c1"># 撤销所有文件的修改</span>
@@ -13643,14 +13643,14 @@
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>git<span class="w"> </span>clean<span class="w"> </span>-fd
 </span></code></pre></div><br />
 <code>-f</code> 表示强制删除，<code>-d</code> 表示同时删除未追踪的文件夹。</p>
-<h4 id="271">2.7.1 撤回暂存区<a class="headerlink" href="#271" title="Permanent link">&para;</a></h4>
+<h4 id="271-撤回暂存区">2.7.1 撤回暂存区<a class="headerlink" href="#271-撤回暂存区" title="Permanent link">&para;</a></h4>
 <p>有时候我们不小心 <code>git add</code> 了某些文件到暂存区，但又不想提交它们了，这时候可以使用以下命令将它们从暂存区撤回：<br />
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>git<span class="w"> </span>reset<span class="w"> </span>&lt;file&gt;
 </span></code></pre></div></p>
 <p>如果想要撤回所有文件，可以使用：<br />
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>git<span class="w"> </span>reset
 </span></code></pre></div></p>
-<h4 id="272-commit">2.7.2 回到上一个 commit<a class="headerlink" href="#272-commit" title="Permanent link">&para;</a></h4>
+<h4 id="272-回到上一个-commit">2.7.2 回到上一个 commit<a class="headerlink" href="#272-回到上一个-commit" title="Permanent link">&para;</a></h4>
 <p>有时候我们 commit 了一个版本后，又做了一些修改，然后发现当前修改把项目改坏了，想要强制恢复到上一个commit版本，完全舍弃当前所有修改，可以这样做：</p>
 <p><strong>(1) 抹除所有以追踪的文件的修改（包括add到暂存区的）</strong><br />
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>git<span class="w"> </span>reset<span class="w"> </span>--hard<span class="w"> </span>HEAD
@@ -13669,7 +13669,7 @@
   所以无论当前的修改是否真的损坏了项目代码，都建议在执行此命令前将当前整个仓库备份一下，这是绝对稳妥的保底策略。<br><br />
   Git 最大的设计哲学之一就是“<strong>去中心化</strong>”和“<strong>一切皆在本地</strong>”。项目里的所有历史版本、分支信息、甚至与 GitHub 的远程绑定关系（origin），都在项目根目录下一个名为 .git 的隐藏文件夹里。当我们连同这个 <code>.git/</code> 文件夹一起复制时，我们<strong>不仅复制了代码，还原封不动地复制了整个 Git 数据库</strong>。只要 <code>.git/</code>还在，就算整个仓库的代码被扬了，Git 也能救回来，这就是 Git 带来的强大安心感。</p>
 </div>
-<h4 id="273-commit">2.7.3 撤回上一个 commit 及其推送<a class="headerlink" href="#273-commit" title="Permanent link">&para;</a></h4>
+<h4 id="273-撤回上一个-commit-及其推送">2.7.3 撤回上一个 commit 及其推送<a class="headerlink" href="#273-撤回上一个-commit-及其推送" title="Permanent link">&para;</a></h4>
 <p><strong>(1) <code>git revert</code></strong></p>
 <p><strong>适用场景</strong>：公共分支、多人协作的分支<br />
 <strong>原理</strong>：不删除历史记录，而是生成一个新的提交，来 “反做” 掉那一次错误提交的内容。</p>
@@ -13689,13 +13689,13 @@
 <p class="admonition-title">Warning</p>
 <p>暴力删除时会导致仓库被重写，因此在撤销 commit 前，最好将当前代码备份一下，无论是不是真的损坏了项目代码。</p>
 </div>
-<h3 id="28">2.8 垃圾清理<a class="headerlink" href="#28" title="Permanent link">&para;</a></h3>
+<h3 id="28-垃圾清理">2.8 垃圾清理<a class="headerlink" href="#28-垃圾清理" title="Permanent link">&para;</a></h3>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>git<span class="w"> </span>gc<span class="w"> </span>--prune<span class="o">=</span>now
 </span></code></pre></div>
 <p><code>git gc</code> (Garbage Collection，<strong>垃圾回收</strong>) 是一个<strong>纯本地的数据库优化命令</strong>。它就像是给你的本地电脑磁盘做了一次“碎片整理”。它压缩了文件、删除了你本地那些悬空的废弃对象（比如曾经 <code>git add</code> 但后来又撤销的文件）。<br />
 既然它只操作本地数据库的底层结构，不改变任何代码逻辑和文件内容，<strong>所以不需要（也无法）被 commit 或 push</strong>。<br />
 (注：GitHub 的<strong>远端服务器会在后台定期自动运行它自己的 <code>git gc</code></strong>，所以不用操心远端。)</p>
-<h3 id="29-hook">2.9 hook 机制<a class="headerlink" href="#29-hook" title="Permanent link">&para;</a></h3>
+<h3 id="29-hook-机制">2.9 hook 机制<a class="headerlink" href="#29-hook-机制" title="Permanent link">&para;</a></h3>
 <h4 id="291-pre-commit-hook">2.9.1 pre-commit hook<a class="headerlink" href="#291-pre-commit-hook" title="Permanent link">&para;</a></h4>
 <p>有些时候，我们希望在 <code>git commit</code> 时，<code>git</code> 或者其他什么东西能够对当前的目录或者暂存区中的修改做一些检查，这些检查例如源码的版本号与文档的版本号有没有对齐，更新日期有没有同步到今天等。如果检查不通过，<code>git</code> 就会阻止这次提交，提示我们修改。</p>
 <p>事实上，<code>git</code> 确实有这种功能，在 <code>git</code> 中，实现这个功能的机制叫做 <strong>Git Hooks（Git 钩子）</strong>。下面我们介绍 pre-commit hook 的创建和使用方法。这里我们以<strong>版本号和日期检查</strong>为例。</p>
@@ -13743,7 +13743,7 @@
 4. 安装 pre-commit 框架：<code>pip install pre-commit</code><br />
 5. 在项目根目录下运行 <code>pre-commit install</code>，它会自动在 <code>.git/hooks/</code> 文件夹下创建一个 <code>pre-commit</code> 文件，并且这个文件会调用 pre-commit 框架来执行我们在 <code>.pre-commit-config.yaml</code> 中配置的钩子。<br />
 6. 之后每次修改 <code>Scripts/pre_commit.py</code> 中的拦截逻辑后，需要重新 <code>pre-commit install</code> 来更新 <code>.git/hooks/pre-commit</code> 文件中的调用逻辑。</p>
-<h3 id="210">2.10 多分支并行开发<a class="headerlink" href="#210" title="Permanent link">&para;</a></h3>
+<h3 id="210-多分支并行开发">2.10 多分支并行开发<a class="headerlink" href="#210-多分支并行开发" title="Permanent link">&para;</a></h3>
 <p>假设我们目前只有一个主分支 <code>main</code>, 接下来我们一起看看如何新建开发分支 <code>dev</code> 并协同 <code>main</code> 进行独立开发</p>
 <p><strong>(1) 创建分支</strong><br />
 基于 <code>main</code> 分支创建一个新的分支 <code>dev</code>：<br />

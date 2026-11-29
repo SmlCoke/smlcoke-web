@@ -85,7 +85,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#1-ndp-unit" class="md-skip">
+        <a href="#1-ndp-unit-到底是什么硬件" class="md-skip">
           跳转至
         </a>
       
@@ -13349,7 +13349,7 @@ M² µthread 是这块硬件采用的一种“线程执行/调度抽象”。</p
 <p>论文明确说 M² func 和 M² µthread 都位于带 NDP 的 CXL memory 侧，并由 CXL controller 芯片实现；M² func 负责 host–NDP communication，M² µthread 负责 NDP kernel execution。Low-Overhead_General-Purpose_Ne…</p>
 <p>下面按你的 10 个问题回答。</p>
 <hr />
-<h1 id="1-ndp-unit">1. NDP Unit 到底是什么硬件？<a class="headerlink" href="#1-ndp-unit" title="Permanent link">&para;</a></h1>
+<h1 id="1-ndp-unit-到底是什么硬件">1. NDP Unit 到底是什么硬件？<a class="headerlink" href="#1-ndp-unit-到底是什么硬件" title="Permanent link">&para;</a></h1>
 <p>这里其实 Section III-E 的 Fig. 7 已经把答案画出来了，只是你现在刚读到 III-D，所以之前还没看到完整硬件。</p>
 <p>作者的 NDP Unit 本质上可以理解成：</p>
 <blockquote>
@@ -13422,7 +13422,7 @@ M² µthread 是这块硬件采用的一种“线程执行/调度抽象”。</p
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>把 DRAM bandwidth 吃满
 </span></code></pre></div>
 <hr />
-<h1 id="2-ndp-controller">2. NDP Controller 是什么？硬件还是软件？<a class="headerlink" href="#2-ndp-controller" title="Permanent link">&para;</a></h1>
+<h1 id="2-ndp-controller-是什么硬件还是软件">2. NDP Controller 是什么？硬件还是软件？<a class="headerlink" href="#2-ndp-controller-是什么硬件还是软件" title="Permanent link">&para;</a></h1>
 <p>论文中的 NDP Controller 是：</p>
 <blockquote>
 <p><strong>CXL Memory Expander 内部的控制硬件。</strong></p>
@@ -13474,9 +13474,9 @@ M² µthread 是这块硬件采用的一种“线程执行/调度抽象”。</p
 <p>所以它有点类似 GPU 里的 command processor / firmware controller。</p>
 <p>但要注意：论文并没有把 NDP Controller 的 RTL 微架构详细画出来，因此“内部到底几个 FSM、有没有小 RISC-V core”等更底层细节，论文没有明确给出，不能从本文确定。</p>
 <hr />
-<h1 id="3-kernelthreadresource">3. Kernel、Thread、Resource 分别到底是什么？<a class="headerlink" href="#3-kernelthreadresource" title="Permanent link">&para;</a></h1>
+<h1 id="3-kernelthreadresource-分别到底是什么">3. Kernel、Thread、Resource 分别到底是什么？<a class="headerlink" href="#3-kernelthreadresource-分别到底是什么" title="Permanent link">&para;</a></h1>
 <p>这是最需要厘清的一组概念。</p>
-<h2 id="kernel">Kernel：软件程序<a class="headerlink" href="#kernel" title="Permanent link">&para;</a></h2>
+<h2 id="kernel软件程序">Kernel：软件程序<a class="headerlink" href="#kernel软件程序" title="Permanent link">&para;</a></h2>
 <p>Kernel 本质是：</p>
 <blockquote>
 <p><strong>一段准备让 accelerator/NDP 执行的程序。</strong></p>
@@ -13511,7 +13511,7 @@ M² µthread 是这块硬件采用的一种“线程执行/调度抽象”。</p
 </span></code></pre></div>
 <p>不是硬件。</p>
 <hr />
-<h2 id="thread-kernel">µthread：一次 kernel 的轻量执行实例<a class="headerlink" href="#thread-kernel" title="Permanent link">&para;</a></h2>
+<h2 id="µthread一次-kernel-的轻量执行实例">µthread：一次 kernel 的轻量执行实例<a class="headerlink" href="#µthread一次-kernel-的轻量执行实例" title="Permanent link">&para;</a></h2>
 <p>例如 kernel 是：</p>
 <div class="language-c highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">C</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">A</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">B</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
 </span></code></pre></div>
@@ -13552,7 +13552,7 @@ M² µthread 是这块硬件采用的一种“线程执行/调度抽象”。</p
 </span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>大量 M² µthreads
 </span></code></pre></div>
 <hr />
-<h2 id="thread">µthread 在硬件里是什么？<a class="headerlink" href="#thread" title="Permanent link">&para;</a></h2>
+<h2 id="µthread-在硬件里是什么">µthread 在硬件里是什么？<a class="headerlink" href="#µthread-在硬件里是什么" title="Permanent link">&para;</a></h2>
 <p>具体就是一份硬件 context，例如：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>PC
 </span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>register mapping/base IDs
@@ -13579,7 +13579,7 @@ M² µthread 是这块硬件采用的一种“线程执行/调度抽象”。</p
 <p>每个 cycle 调度其中一些执行。</p>
 <p>这和 GPU 一个 SM 可以 resident 很多 warp/thread，但并不是每个 thread 独占完整 datapath 是同一思想。</p>
 <hr />
-<h2 id="resource">Resource 是什么？<a class="headerlink" href="#resource" title="Permanent link">&para;</a></h2>
+<h2 id="resource-是什么">Resource 是什么？<a class="headerlink" href="#resource-是什么" title="Permanent link">&para;</a></h2>
 <p>论文中说：</p>
 <blockquote>
 <p>“available resource is insufficient”</p>
@@ -13615,14 +13615,14 @@ M² µthread 是这块硬件采用的一种“线程执行/调度抽象”。</p
 </span></code></pre></div>
 <p>论文明确说明，当可用 NDP resource 不足时，launch request 会被 buffer，等前面的 kernel 完成后再服务；buffer 满则返回 error。Low-Overhead_General-Purpose_Ne…</p>
 <hr />
-<h1 id="4-ring-buffer-direct-mmio">4. Ring Buffer 和 Direct MMIO 到底是硬件还是软件？<a class="headerlink" href="#4-ring-buffer-direct-mmio" title="Permanent link">&para;</a></h1>
+<h1 id="4-ring-buffer-和-direct-mmio-到底是硬件还是软件">4. Ring Buffer 和 Direct MMIO 到底是硬件还是软件？<a class="headerlink" href="#4-ring-buffer-和-direct-mmio-到底是硬件还是软件" title="Permanent link">&para;</a></h1>
 <p>答案是：</p>
 <blockquote>
 <p><strong>它们都是“软硬件共同组成的 Host–Device communication mechanism”。</strong></p>
 </blockquote>
 <p>不能单纯叫软件协议，也不能单纯叫一块硬件。</p>
 <hr />
-<h2 id="ring-buffer">Ring Buffer 是什么？<a class="headerlink" href="#ring-buffer" title="Permanent link">&para;</a></h2>
+<h2 id="ring-buffer-是什么">Ring Buffer 是什么？<a class="headerlink" href="#ring-buffer-是什么" title="Permanent link">&para;</a></h2>
 <p>本质是：</p>
 <blockquote>
 <p>Host 和 Device 共享的一块循环命令队列。</p>
@@ -13695,7 +13695,7 @@ M² µthread 是这块硬件采用的一种“线程执行/调度抽象”。</p
 </span><span id="__span-32-8"><a id="__codelineno-32-8" name="__codelineno-32-8" href="#__codelineno-32-8"></a>device command fetch
 </span></code></pre></div>
 <hr />
-<h2 id="direct-mmio">Direct MMIO 是什么？<a class="headerlink" href="#direct-mmio" title="Permanent link">&para;</a></h2>
+<h2 id="direct-mmio-是什么">Direct MMIO 是什么？<a class="headerlink" href="#direct-mmio-是什么" title="Permanent link">&para;</a></h2>
 <p>更简单。</p>
 <p>设备在 PCIe BAR 中暴露一些 register：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a>0x00 COMMAND
@@ -13741,7 +13741,7 @@ M² µthread 是这块硬件采用的一种“线程执行/调度抽象”。</p
 </span></code></pre></div>
 <p>Low-Overhead_General-Purpose_Ne…</p>
 <hr />
-<h1 id="5">5. 三种通信路径到底差多少延迟？<a class="headerlink" href="#5" title="Permanent link">&para;</a></h1>
+<h1 id="5-三种通信路径到底差多少延迟">5. 三种通信路径到底差多少延迟？<a class="headerlink" href="#5-三种通信路径到底差多少延迟" title="Permanent link">&para;</a></h1>
 <p>现在就可以把 Fig. 5 看懂了。</p>
 <p>论文定义：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-39-1"><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a>x = CXL.mem one-way latency ≈ 75 ns
@@ -13757,7 +13757,7 @@ M² µthread 是这块硬件采用的一种“线程执行/调度抽象”。</p
 </span></code></pre></div>
 <p>论文 Fig. 5 给出这两个近似值。Low-Overhead_General-Purpose_Ne…</p>
 <p>然后：</p>
-<h3 id="m2-func">M² func<a class="headerlink" href="#m2-func" title="Permanent link">&para;</a></h3>
+<h3 id="m²-func">M² func<a class="headerlink" href="#m²-func" title="Permanent link">&para;</a></h3>
 <p>通信开销大约：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-41-1"><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a>2x
 </span><span id="__span-41-2"><a id="__codelineno-41-2" name="__codelineno-41-2" href="#__codelineno-41-2"></a>
@@ -13766,7 +13766,7 @@ M² µthread 是这块硬件采用的一种“线程执行/调度抽象”。</p
 </span><span id="__span-41-5"><a id="__codelineno-41-5" name="__codelineno-41-5" href="#__codelineno-41-5"></a>= 0.15 µs
 </span></code></pre></div>
 <hr />
-<h3 id="ring-buffer_1">Ring Buffer<a class="headerlink" href="#ring-buffer_1" title="Permanent link">&para;</a></h3>
+<h3 id="ring-buffer">Ring Buffer<a class="headerlink" href="#ring-buffer" title="Permanent link">&para;</a></h3>
 <p>Fig. 5 抽象模型：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-42-1"><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a>8y
 </span><span id="__span-42-2"><a id="__codelineno-42-2" name="__codelineno-42-2" href="#__codelineno-42-2"></a>
@@ -13774,7 +13774,7 @@ M² µthread 是这块硬件采用的一种“线程执行/调度抽象”。</p
 </span><span id="__span-42-4"><a id="__codelineno-42-4" name="__codelineno-42-4" href="#__codelineno-42-4"></a>= 4 µs
 </span></code></pre></div>
 <hr />
-<h3 id="direct-mmio_1">Direct MMIO<a class="headerlink" href="#direct-mmio_1" title="Permanent link">&para;</a></h3>
+<h3 id="direct-mmio">Direct MMIO<a class="headerlink" href="#direct-mmio" title="Permanent link">&para;</a></h3>
 <p>约：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-43-1"><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a>3y
 </span><span id="__span-43-2"><a id="__codelineno-43-2" name="__codelineno-43-2" href="#__codelineno-43-2"></a>
@@ -13819,7 +13819,7 @@ M² µthread 是这块硬件采用的一种“线程执行/调度抽象”。</p
 <p>论文也报告传统 ring-buffer kernel launch 约 3–6 µs，polling 可达约 2–3 µs，PCIe DMA 至少约 1 µs。Low-Overhead_General-Purpose_Ne…</p>
 <p>当然，这些不是“所有真实机器永远固定如此”的定律，而是论文引用已有系统数据并用于其评估模型。</p>
 <hr />
-<h1 id="6-ndp-hardware-process-m2-func-region">6. 都是同一块 NDP Hardware，为什么每个 Process 还要有自己的 M² func region？<a class="headerlink" href="#6-ndp-hardware-process-m2-func-region" title="Permanent link">&para;</a></h1>
+<h1 id="6-都是同一块-ndp-hardware为什么每个-process-还要有自己的-m²-func-region">6. 都是同一块 NDP Hardware，为什么每个 Process 还要有自己的 M² func region？<a class="headerlink" href="#6-都是同一块-ndp-hardware为什么每个-process-还要有自己的-m²-func-region" title="Permanent link">&para;</a></h1>
 <p>这是一个非常好的问题。</p>
 <p>答案是：</p>
 <blockquote>
@@ -13882,7 +13882,7 @@ M² µthread 是这块硬件采用的一种“线程执行/调度抽象”。</p
 </span><span id="__span-54-5"><a id="__codelineno-54-5" name="__codelineno-54-5" href="#__codelineno-54-5"></a>= Process-specific control address space
 </span></code></pre></div>
 <hr />
-<h1 id="7-ndp-kernel-dram">7. “多个 NDP kernel 并行”到底怎么可能？DRAM 一次能把它们数据全部取出来？<a class="headerlink" href="#7-ndp-kernel-dram" title="Permanent link">&para;</a></h1>
+<h1 id="7-多个-ndp-kernel-并行到底怎么可能dram-一次能把它们数据全部取出来">7. “多个 NDP kernel 并行”到底怎么可能？DRAM 一次能把它们数据全部取出来？<a class="headerlink" href="#7-多个-ndp-kernel-并行到底怎么可能dram-一次能把它们数据全部取出来" title="Permanent link">&para;</a></h1>
 <p>不需要“一次全部取出来”。</p>
 <p>这里的并行是：</p>
 <blockquote>
@@ -13960,7 +13960,7 @@ M² µthread 是这块硬件采用的一种“线程执行/调度抽象”。</p
 </span></code></pre></div>
 <p>论文明确允许 concurrent kernels，也明确说资源不足时会 buffer。Low-Overhead_General-Purpose_Ne…</p>
 <hr />
-<h1 id="8-ndplaunchkernel">8. 一次 <code>ndpLaunchKernel</code> 到底传哪些参数？<a class="headerlink" href="#8-ndplaunchkernel" title="Permanent link">&para;</a></h1>
+<h1 id="8-一次-ndplaunchkernel-到底传哪些参数">8. 一次 <code>ndpLaunchKernel</code> 到底传哪些参数？<a class="headerlink" href="#8-一次-ndplaunchkernel-到底传哪些参数" title="Permanent link">&para;</a></h1>
 <p>Table II 给得非常明确：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-63-1"><a id="__codelineno-63-1" name="__codelineno-63-1" href="#__codelineno-63-1"></a>ndpLaunchKernel(
 </span><span id="__span-63-2"><a id="__codelineno-63-2" name="__codelineno-63-2" href="#__codelineno-63-2"></a>    synchronicity,
@@ -13996,7 +13996,7 @@ M² µthread 是这块硬件采用的一种“线程执行/调度抽象”。</p
 </span><span id="__span-66-3"><a id="__codelineno-66-3" name="__codelineno-66-3" href="#__codelineno-66-3"></a>Kernel ID 3 = SPMV
 </span></code></pre></div>
 <hr />
-<h3 id="threadpoolregionbase-bound">µthreadPoolRegion(base, bound)<a class="headerlink" href="#threadpoolregionbase-bound" title="Permanent link">&para;</a></h3>
+<h3 id="µthreadpoolregionbase-bound">µthreadPoolRegion(base, bound)<a class="headerlink" href="#µthreadpoolregionbase-bound" title="Permanent link">&para;</a></h3>
 <p>表示：</p>
 <blockquote>
 <p>这一次 kernel 要处理的数据区域，从而定义要生成哪些 µthreads。</p>
@@ -14053,7 +14053,7 @@ M² µthread 是这块硬件采用的一种“线程执行/调度抽象”。</p
 <p>“这段程序代码在哪，需要多少硬件资源。”</p>
 </blockquote>
 <hr />
-<h1 id="9-thread">9. 什么叫 µthread 是“地址驱动”的？<a class="headerlink" href="#9-thread" title="Permanent link">&para;</a></h1>
+<h1 id="9-什么叫-µthread-是地址驱动的">9. 什么叫 µthread 是“地址驱动”的？<a class="headerlink" href="#9-什么叫-µthread-是地址驱动的" title="Permanent link">&para;</a></h1>
 <p>这是 M² µthread 最独特的点。</p>
 <p>传统 GPU 逻辑：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-73-1"><a id="__codelineno-73-1" name="__codelineno-73-1" href="#__codelineno-73-1"></a>Thread ID
@@ -14151,7 +14151,7 @@ M² µthread 是这块硬件采用的一种“线程执行/调度抽象”。</p
 <p>所有 NDP kernel 必须数学上“一条 thread = 一个真实地址”。</p>
 </blockquote>
 <hr />
-<h1 id="10-synchronousasynchronous">10. 返回值、synchronous、asynchronous 到底是什么？和异步电路有关吗？<a class="headerlink" href="#10-synchronousasynchronous" title="Permanent link">&para;</a></h1>
+<h1 id="10-返回值synchronousasynchronous-到底是什么和异步电路有关吗">10. 返回值、synchronous、asynchronous 到底是什么？和异步电路有关吗？<a class="headerlink" href="#10-返回值synchronousasynchronous-到底是什么和异步电路有关吗" title="Permanent link">&para;</a></h1>
 <p>完全没有关系。</p>
 <p>这里：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-82-1"><a id="__codelineno-82-1" name="__codelineno-82-1" href="#__codelineno-82-1"></a>synchronous
@@ -14237,7 +14237,7 @@ M² µthread 是这块硬件采用的一种“线程执行/调度抽象”。</p
 </span></code></pre></div>
 <p>重叠执行。Low-Overhead_General-Purpose_Ne…</p>
 <hr />
-<h2 id="_1">那“返回值”到底是什么？<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<h2 id="那返回值到底是什么">那“返回值”到底是什么？<a class="headerlink" href="#那返回值到底是什么" title="Permanent link">&para;</a></h2>
 <p>这里还要区分两种完全不同的返回。</p>
 <p>第一种：</p>
 <blockquote>
@@ -14285,7 +14285,7 @@ M² µthread 是这块硬件采用的一种“线程执行/调度抽象”。</p
 </span></code></pre></div>
 <p>这两个一定不要混。</p>
 <hr />
-<h1 id="_2">最后，把真实软件—硬件执行过程完整走一遍<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h1>
+<h1 id="最后把真实软件硬件执行过程完整走一遍">最后，把真实软件—硬件执行过程完整走一遍<a class="headerlink" href="#最后把真实软件硬件执行过程完整走一遍" title="Permanent link">&para;</a></h1>
 <p>假设 Host 要做：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-97-1"><a id="__codelineno-97-1" name="__codelineno-97-1" href="#__codelineno-97-1"></a>C = A + B
 </span></code></pre></div>

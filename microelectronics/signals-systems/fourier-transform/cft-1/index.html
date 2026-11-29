@@ -89,7 +89,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#1" class="md-skip">
+        <a href="#连续时间傅里叶变换1" class="md-skip">
           跳转至
         </a>
       
@@ -13294,7 +13294,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
+  <a href="#一-导言" class="md-nav__link">
     <span class="md-ellipsis">
       
         一. 导言
@@ -13305,7 +13305,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#二-非周期信号的傅里叶级数表示连续时间傅里叶变换" class="md-nav__link">
     <span class="md-ellipsis">
       
         二. 非周期信号的傅里叶级数表示：连续时间傅里叶变换
@@ -13317,7 +13317,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#21" class="md-nav__link">
+  <a href="#21-如何用傅里叶级数展开非周期信号" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.1 如何用傅里叶级数展开非周期信号？
@@ -13328,7 +13328,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#22" class="md-nav__link">
+  <a href="#22-傅里叶变换" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.2 傅里叶变换
@@ -13339,7 +13339,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#23" class="md-nav__link">
+  <a href="#23-傅里叶变换的收敛条件" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.3 傅里叶变换的收敛条件
@@ -13350,7 +13350,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#24" class="md-nav__link">
+  <a href="#24-傅里叶变换的物理意义" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.4 傅里叶变换的物理意义
@@ -13361,7 +13361,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#25" class="md-nav__link">
+  <a href="#25-常见非周期信号的傅里叶变换" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.5 常见非周期信号的傅里叶变换
@@ -13377,7 +13377,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#三-周期信号的傅里叶变换" class="md-nav__link">
     <span class="md-ellipsis">
       
         三. 周期信号的傅里叶变换
@@ -13389,7 +13389,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#31" class="md-nav__link">
+  <a href="#31-周期信号的傅里叶变换推导" class="md-nav__link">
     <span class="md-ellipsis">
       
         3.1 周期信号的傅里叶变换推导
@@ -13400,7 +13400,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#32" class="md-nav__link">
+  <a href="#32-常见周期信号的傅里叶变换" class="md-nav__link">
     <span class="md-ellipsis">
       
         3.2 常见周期信号的傅里叶变换
@@ -13432,11 +13432,11 @@
 
 
 
-<h1 id="1">连续时间傅里叶变换（1）<a class="headerlink" href="#1" title="Permanent link">&para;</a></h1>
-<h2 id="_1">一. 导言<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<h1 id="连续时间傅里叶变换1">连续时间傅里叶变换（1）<a class="headerlink" href="#连续时间傅里叶变换1" title="Permanent link">&para;</a></h1>
+<h2 id="一-导言">一. 导言<a class="headerlink" href="#一-导言" title="Permanent link">&para;</a></h2>
 <p>本文将从傅里叶级数的对于非周期信号无效的缺陷开始，一步一步推导出连续时间信号频域分析中的一个更强有力的工具——傅里叶变换，并继续推导常见信号的傅里叶变换表达式，以及将傅里叶变换的适用范围继续推广至周期信号，完成频域分析基础的奠定。</p>
-<h2 id="_2">二.  非周期信号的傅里叶级数表示：连续时间傅里叶变换<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
-<h3 id="21">2.1  如何用傅里叶级数展开非周期信号？<a class="headerlink" href="#21" title="Permanent link">&para;</a></h3>
+<h2 id="二-非周期信号的傅里叶级数表示连续时间傅里叶变换">二.  非周期信号的傅里叶级数表示：连续时间傅里叶变换<a class="headerlink" href="#二-非周期信号的傅里叶级数表示连续时间傅里叶变换" title="Permanent link">&para;</a></h2>
+<h3 id="21-如何用傅里叶级数展开非周期信号">2.1  如何用傅里叶级数展开非周期信号？<a class="headerlink" href="#21-如何用傅里叶级数展开非周期信号" title="Permanent link">&para;</a></h3>
 <p>我们先考虑最小正周期为<span class="arithmatex">\(T\)</span>的周期信号<span class="arithmatex">\(f(t)\)</span>，其傅里叶级数公式为：</p>
 <div class="arithmatex">\[f(t)=\sum_{k=-\infty}^{+\infty}F_ke^{jk\omega_0t}, \quad F_k = \frac{1}{T}\int_{T}f(t)e^{-jk\omega_{0}t}\, dt\]</div>
 <p>其中：<span class="arithmatex">\(\omega_{0}=\frac{2\pi}{T}\)</span><br />
@@ -13460,7 +13460,7 @@
 <p>至此，我们就得到了<strong>非周期信号</strong>的“傅里叶级数展开”形式，由于是非周期信号，与一般周期信号的傅里叶展开不同，其“傅里叶系数”<span class="arithmatex">\(F_k\)</span>的频谱不再是离散的，而成为<strong>连续</strong>的，同时其“展开”也并非简单的代数和，而是<strong>黎曼和</strong>。<br />
 可以发现，在这些步骤中，最关键的一步就是基于<span class="arithmatex">\(T\)</span>为无穷大的前置条件，而<strong>将离散频谱形式的傅里叶系数化为连续形式</strong>，即(2.3)，我们将该转换中的周期-频率无关项提取出来，得到了其中有关原函数<span class="arithmatex">\(f(t)\)</span>的、最基础的变换形式<span class="arithmatex">\(F(\omega)\)</span><strong>（很多时候，我们也将<span class="arithmatex">\(F(\omega)\)</span>写作<span class="arithmatex">\(F(j\omega)\)</span>）</strong>，即(2.4)，我们把该变换称作：<strong>傅里叶变换</strong>，即：</p>
 <div class="arithmatex">\[F(j\omega)=\int_{-\infty}^{+\infty}f(t)e^{-j\omega t} \,dt\]</div>
-<h3 id="22">2.2  傅里叶变换<a class="headerlink" href="#22" title="Permanent link">&para;</a></h3>
+<h3 id="22-傅里叶变换">2.2  傅里叶变换<a class="headerlink" href="#22-傅里叶变换" title="Permanent link">&para;</a></h3>
 <p>对于满足狄里赫利条件的非周期信号<span class="arithmatex">\(f(t)\)</span>，其傅里叶变换对定义为：</p>
 <div class="arithmatex">\[f(t)=\frac{1}{2\pi}\int_{-\infty}^{+\infty}F(j\omega)e^{j\omega t}\, d\omega \text{——综合公式}\]</div>
 <div class="arithmatex">\[F(j\omega)=\int_{-\infty}^{+\infty}f(t)e^{-j\omega t} \,dt \text{——分析公式}\]</div>
@@ -13494,7 +13494,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="23">2.3  傅里叶变换的收敛条件<a class="headerlink" href="#23" title="Permanent link">&para;</a></h3>
+<h3 id="23-傅里叶变换的收敛条件">2.3  傅里叶变换的收敛条件<a class="headerlink" href="#23-傅里叶变换的收敛条件" title="Permanent link">&para;</a></h3>
 <p>信号<span class="arithmatex">\(f(t)\)</span>满足下述条件之一，其傅里叶变换存在：</p>
 <ol>
 <li><strong>能量有限</strong> <span class="arithmatex">\(\int_{-\infty}^{\infty} |f(t)|^2 dt &lt; \infty\)</span></li>
@@ -13506,14 +13506,14 @@
 </li>
 </ol>
 <p>在信号与系统课程中，我们无需关心这些条件如何证明，我们遇到的大多数信号都是不用考虑这些问题的。</p>
-<h3 id="24">2.4 傅里叶变换的物理意义<a class="headerlink" href="#24" title="Permanent link">&para;</a></h3>
+<h3 id="24-傅里叶变换的物理意义">2.4 傅里叶变换的物理意义<a class="headerlink" href="#24-傅里叶变换的物理意义" title="Permanent link">&para;</a></h3>
 <p>在回答读者这个问题之前，请读者先思索一下下面这几个问题：</p>
 <ol>
 <li>已经有了LTI的卷积分析方法了，我们为什么还要引入周期信号的傅里叶级数？</li>
 <li>周期信号傅里叶级数的物理意义是什么?</li>
 <li>傅里叶级数能否推广给非周期信号？</li>
 </ol>
-<h3 id="25">2.5 常见非周期信号的傅里叶变换<a class="headerlink" href="#25" title="Permanent link">&para;</a></h3>
+<h3 id="25-常见非周期信号的傅里叶变换">2.5 常见非周期信号的傅里叶变换<a class="headerlink" href="#25-常见非周期信号的傅里叶变换" title="Permanent link">&para;</a></h3>
 <p><strong>1. 单边指数信号：<span class="arithmatex">\(e^{-\alpha t}u(t), \alpha＞0 \rightarrow \mathcal{F}\{f(t)\} =  \frac{1}{a + j\omega}\)</span></strong></p>
 <blockquote>
 <p>证明：<br />
@@ -13691,12 +13691,12 @@ F(j\omega)
 </tr>
 </tbody>
 </table>
-<h2 id="_3">三.  周期信号的傅里叶变换<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h2 id="三-周期信号的傅里叶变换">三.  周期信号的傅里叶变换<a class="headerlink" href="#三-周期信号的傅里叶变换" title="Permanent link">&para;</a></h2>
 <p>在正式给出周期信号傅里叶变换的公式前，我们先思考一下，其傅里叶变换的形状大致是怎样的。<br />
 我们通过不断扩大周期信号的周期，使其频谱不断密集，直到称为连续谱，得到了非周期信号的傅里<br />
 叶变换(<span class="arithmatex">\(\times \frac{d\omega}{2\pi}\)</span>就是频谱)。<br />
 <strong>那么我们想从非周期信号的频谱还原回周期信号的傅里叶变换，可以想象，与非周期信号不同，它必然是离散的。</strong></p>
-<h3 id="31">3.1  周期信号的傅里叶变换推导<a class="headerlink" href="#31" title="Permanent link">&para;</a></h3>
+<h3 id="31-周期信号的傅里叶变换推导">3.1  周期信号的傅里叶变换推导<a class="headerlink" href="#31-周期信号的傅里叶变换推导" title="Permanent link">&para;</a></h3>
 <p>为了得到一般性的结果，考虑一个信号<span class="arithmatex">\(x(t)\)</span>，其傅里叶变换<span class="arithmatex">\(X(j\omega)\)</span>是一个面积为<span class="arithmatex">\(2\pi\)</span>，出现在<span class="arithmatex">\(\omega = \omega_0\)</span>处的单独冲激，即：</p>
 <div class="arithmatex">\[X(j\omega) = 2\pi \delta(\omega - \omega_0)\]</div>
 <p>为了求出与<span class="arithmatex">\(X(j\omega)\)</span>相应的<span class="arithmatex">\(x(t)\)</span>，可以应用傅里叶变换的综合公式得到：</p>
@@ -13712,8 +13712,8 @@ F(j\omega)
 <p><strong>傅里叶反变换：</strong></p>
 <div class="arithmatex">\[f(t)=\frac{1}{2\pi}\int_{-\infty}^{+\infty}F(j\omega)e^{j\omega t}dt=\sum_{k=-\infty}^{+\infty} F_k e^{jk\omega_0 t}——综合公式\]</div>
 <p>其综合公式，就是傅里叶级数展开形式，这一点理所当然。</p>
-<h3 id="32">3.2  常见周期信号的傅里叶变换<a class="headerlink" href="#32" title="Permanent link">&para;</a></h3>
-<h4 id="321">3.2.1 正余弦信号<a class="headerlink" href="#321" title="Permanent link">&para;</a></h4>
+<h3 id="32-常见周期信号的傅里叶变换">3.2  常见周期信号的傅里叶变换<a class="headerlink" href="#32-常见周期信号的傅里叶变换" title="Permanent link">&para;</a></h3>
+<h4 id="321-正余弦信号">3.2.1 正余弦信号<a class="headerlink" href="#321-正余弦信号" title="Permanent link">&para;</a></h4>
 <p><strong>1. 正弦信号<span class="arithmatex">\(\sin(\omega_0 t)\)</span></strong><br />
 <span class="arithmatex">\(\sin(\omega_0 t) = \frac{1}{2j}(e^{j\omega_0 t}-e^{-j\omega_0 t})\)</span>，其傅里叶级数展开只有两项。分别是：</p>
 <div class="arithmatex">\[\frac{1}{2j}e^{j\omega_0 t}, -\frac{1}{2j}e^{-jomega_0 t}\]</div>
@@ -13728,7 +13728,7 @@ F(j\omega)
 <p><strong>2. 余弦信号<span class="arithmatex">\(\cos(\omega_0 t)\)</span></strong><br />
 同理，我们可以求得余弦信号的傅里叶变换为：</p>
 <div class="arithmatex">\[\mathcal{F}\{\cos(\omega_0 t)\} = \pi[\delta(\omega-\omega_0)+\delta(\omega+\omega_0)]\]</div>
-<h4 id="322">3.2.2 周期性冲激串<a class="headerlink" href="#322" title="Permanent link">&para;</a></h4>
+<h4 id="322-周期性冲激串">3.2.2 周期性冲激串<a class="headerlink" href="#322-周期性冲激串" title="Permanent link">&para;</a></h4>
 <p>周期性冲激串定义为：</p>
 <div class="arithmatex">\[\delta_{T}(t)=\sum_{k=-\infty}^{+\infty}\delta(t-kT)\]</div>
 <p>其中，<span class="arithmatex">\(T\)</span>为周期。这样的话，<span class="arithmatex">\(\delta_{T}(t)\)</span>信号表示每个<span class="arithmatex">\(kT\)</span>时刻都会有一个面积为1的冲激。为了求<span class="arithmatex">\(\delta_{T}(t)\)</span>的傅里叶变换，我们首先需要知道它的傅里叶级数。<br />
@@ -13744,7 +13744,7 @@ F_{k}
 <p>周期性冲激串的主要应用是对一个信号进行采样，便于之后的模数转换、数字信号处理等步骤。例如对信号<span class="arithmatex">\(f(t)\)</span>采样，直接让周期性冲激串与该信号相乘，得到<span class="arithmatex">\(f(t)\delta_{T}(t)\)</span>，效果如图：<br />
 <img alt="" src="assets/%E5%91%A8%E6%9C%9F%E6%80%A7%E5%86%B2%E6%BF%80%E4%B8%B2%E9%87%87%E6%A0%B7.webp" /><br />
 图4. 周期性冲激串采样</p>
-<h4 id="323">3.2.3 周期性矩形脉冲信号<a class="headerlink" href="#323" title="Permanent link">&para;</a></h4>
+<h4 id="323-周期性矩形脉冲信号">3.2.3 周期性矩形脉冲信号<a class="headerlink" href="#323-周期性矩形脉冲信号" title="Permanent link">&para;</a></h4>
 <p>我们将非周期矩形脉冲信号<span class="arithmatex">\(G_{\tau}(t)\)</span>以<span class="arithmatex">\(T\)</span>为周期扩展成非周期信号，如图5.</p>
 <p><img alt="在这里插入图片描述" src="assets/%E5%91%A8%E6%9C%9F%E7%9F%A9%E5%BD%A2%E8%84%89%E5%86%B2%E4%BF%A1%E5%8F%B7.webp" /></p>
 <p>图5. 周期性矩形脉冲信号</p>

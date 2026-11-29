@@ -89,7 +89,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#_1" class="md-skip">
+        <a href="#常系数线性微分方程的特解" class="md-skip">
           跳转至
         </a>
       
@@ -13294,7 +13294,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#一-导言" class="md-nav__link">
     <span class="md-ellipsis">
       
         一. 导言
@@ -13305,7 +13305,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#二-常系数线性微分方程的求解" class="md-nav__link">
     <span class="md-ellipsis">
       
         二. 常系数线性微分方程的求解
@@ -13317,7 +13317,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#21" class="md-nav__link">
+  <a href="#21-回顾齐次解部分" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.1 回顾齐次解部分
@@ -13328,7 +13328,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#22" class="md-nav__link">
+  <a href="#22-常系数线性微分方程特解" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.2 常系数线性微分方程——特解
@@ -13339,7 +13339,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#221-b" class="md-nav__link">
+  <a href="#221-非齐次项为常数b" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.2.1 非齐次项为常数\(B\)
@@ -13350,7 +13350,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#222-p_mt" class="md-nav__link">
+  <a href="#222-非齐次项为p_mt" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.2.2 非齐次项为\(P_m(t)\)
@@ -13361,7 +13361,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#223-p_mt" class="md-nav__link">
+  <a href="#223-非齐次项为p_mt特殊情况" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.2.3 非齐次项为\(P_m(t)\)：特殊情况
@@ -13372,7 +13372,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#224-elambda-t" class="md-nav__link">
+  <a href="#224-非齐次项为elambda-t" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.2.4 非齐次项为\(e^{\lambda t}\)
@@ -13388,7 +13388,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#三-总结" class="md-nav__link">
     <span class="md-ellipsis">
       
         三. 总结
@@ -13400,7 +13400,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#31" class="md-nav__link">
+  <a href="#31-基本结论集" class="md-nav__link">
     <span class="md-ellipsis">
       
         3.1 基本结论集
@@ -13411,7 +13411,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#32" class="md-nav__link">
+  <a href="#32-综合定理" class="md-nav__link">
     <span class="md-ellipsis">
       
         3.2 综合定理
@@ -13443,14 +13443,14 @@
 
 
 
-<h1 id="_1">常系数线性微分方程的特解<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
-<h2 id="_2">一. 导言<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h1 id="常系数线性微分方程的特解">常系数线性微分方程的特解<a class="headerlink" href="#常系数线性微分方程的特解" title="Permanent link">&para;</a></h1>
+<h2 id="一-导言">一. 导言<a class="headerlink" href="#一-导言" title="Permanent link">&para;</a></h2>
 <p>本节主要介绍常系数线性微分方程的求解方法。</p>
-<h2 id="_3">二.  常系数线性微分方程的求解<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h2 id="二-常系数线性微分方程的求解">二.  常系数线性微分方程的求解<a class="headerlink" href="#二-常系数线性微分方程的求解" title="Permanent link">&para;</a></h2>
 <p>描述LTI系统的常系数线性微分方程的一般形式为：</p>
 <div class="arithmatex">\[a_n\frac{d^n}{dt^n}r(t)+a_{n-1}\frac{d^{n-1}}{dt^{n-1}}r(t)+...+a_{1}\frac{d}{dt}r(t)+a_0=b_m\frac{d^m}{dt^m}e(t)+b_{m-1}\frac{d^{m-1}}{dt^{m-1}}e(t)+...+b_{1}\frac{d}{dt}e(t)+b_0\]</div>
 <p>其中，<span class="arithmatex">\(r(t)\)</span>为系统响应，<span class="arithmatex">\(e(t)\)</span>为激励信号。我们将响应部分的函数及各阶导数置于方程左侧，称这部分为微分方程的“齐次项”，将激励部分的函数及其各阶导数置于方程右侧，称这部分为微分方程的“非齐次项”。</p>
-<h3 id="21">2.1  回顾齐次解部分<a class="headerlink" href="#21" title="Permanent link">&para;</a></h3>
+<h3 id="21-回顾齐次解部分">2.1  回顾齐次解部分<a class="headerlink" href="#21-回顾齐次解部分" title="Permanent link">&para;</a></h3>
 <p>上述常系数线性微分方程对应的齐次方程为：</p>
 <div class="arithmatex">\[a_n\frac{d^n}{dt^n}r(t)+a_{n-1}\frac{d^{n-1}}{dt^{n-1}}r(t)+...+a_{1}\frac{d}{dt}r(t)+a_0=0\]</div>
 <p>这里，我们直接给出该方程的特征根与齐次解的对应关系：</p>
@@ -13486,7 +13486,7 @@
 <strong>结论二：</strong> 如果线性齐次微分方程的特征根<span class="arithmatex">\(\lambda\)</span>的代数重数为<span class="arithmatex">\(k\)</span>，那么这个线性齐次微分方程的解中，必然包含：<span class="arithmatex">\(e^{-\lambda t}, \quad te^{-\lambda t},\quad t^2e^{-\lambda t},...,\quad t^{k-1}e^{-\lambda t}\)</span>，而且它们是线性无关的。<br />
 <strong>结论三：</strong> 如果特征方程存在成对共轭复数根<span class="arithmatex">\(\sigma \pm j\omega\)</span>，那么对应齐次解：<span class="arithmatex">\(e^{\sigma t}\cos(\omega t), e^{\sigma t}\sin(\omega t)\)</span>。<br />
 <strong>结论四：</strong> 常系数线性齐次微分方程中线性无关解的个数，等于原微分方程的阶数。<br></p>
-<h3 id="22">2.2  常系数线性微分方程——特解<a class="headerlink" href="#22" title="Permanent link">&para;</a></h3>
+<h3 id="22-常系数线性微分方程特解">2.2  常系数线性微分方程——特解<a class="headerlink" href="#22-常系数线性微分方程特解" title="Permanent link">&para;</a></h3>
 <p>本节的终极目标就是给出完整的求解常系数线性微分方程的方法。在之前已经介绍过齐次解的求解方法，根据线性代数的知识，任意一个线性方程的解的情况为:<br />
 完全解=齐次解+特解  <br></p>
 <p>这里我们考虑的并不是线性方程，而是线性<strong>微分</strong>方程，但是道理是一样。我们只需要找到一个特解，结合齐次解，就能完全解出常系数线性微分方程。<br />
@@ -13502,13 +13502,13 @@
 <p>的左侧前两项为0，第三项为8，刚好等于右侧。<br />
 所以，<span class="arithmatex">\(r(t)=4\)</span>就是这里的特解，我们可以观察到，无论齐次解的组合系数<span class="arithmatex">\(c_1,  c_2\)</span>取多少，都无法使得齐次解部分恒等于4，那么<span class="arithmatex">\(r(t)=4\)</span>这一结果就是方程的<strong>特解</strong>，为什么称作“<strong>特</strong>解”呢？因为与齐次解不同，齐次解仅仅与微分方程的齐次项的结构有关，而特解还与<strong>非齐次项</strong>有关。<br />
 因此，接下来，我们将讨论的是，特解的形式与非齐次项形式的关系。</p>
-<h3 id="221-b">2.2.1 非齐次项为常数<span class="arithmatex">\(B\)</span><a id="chapter-221"></a><a class="headerlink" href="#221-b" title="Permanent link">&para;</a></h3>
+<h3 id="221-非齐次项为常数b">2.2.1 非齐次项为常数<span class="arithmatex">\(B\)</span><a id="chapter-221"></a><a class="headerlink" href="#221-非齐次项为常数b" title="Permanent link">&para;</a></h3>
 <p>这一点我们在上面的案例中已经讨论过了，这里直接给出<strong>基本结论一</strong>：<br />
 <strong>如果方程的齐次项为常数<span class="arithmatex">\(B\)</span>，那么特解也必定是常数</strong><br />
 那么如何求得这个常数呢？刚刚到案例中我们毫无逻辑的猜出<span class="arithmatex">\(r(t)=4\)</span>，发现代回原方程，发现刚好满足。现在，我们如果已经知道了特解为常数，那么我们只需要设出该常数，代回原方程就能求出。<br />
 其他各种情况也是一样的，我们只需要根据非齐次项的形式，猜出<strong>特解的形式</strong>，然后再将该特解代回原方程，求出该特解中的系数，就能确定特解。<br />
 相信看到这里的读者必定很疑惑，证明一会儿又是非齐次项，一会儿又是特解，一会儿又是系数。但不用担心，通过下面的例子演示，读者就能完全理解<strong>求特解</strong>这个过程。</p>
-<h3 id="222-p_mt">2.2.2 非齐次项为<span class="arithmatex">\(P_m(t)\)</span><a id="chapter-222"></a><a class="headerlink" href="#222-p_mt" title="Permanent link">&para;</a></h3>
+<h3 id="222-非齐次项为p_mt">2.2.2 非齐次项为<span class="arithmatex">\(P_m(t)\)</span><a id="chapter-222"></a><a class="headerlink" href="#222-非齐次项为p_mt" title="Permanent link">&para;</a></h3>
 <p>其中<span class="arithmatex">\(P_m(t)\)</span>为关于<span class="arithmatex">\(t\)</span>的<span class="arithmatex">\(m\)</span>次多项式，例如</p>
 <div class="arithmatex">\[a_mt^m+a_{m-1}t^{m-1}+...+a_1t+a_0\]</div>
 <p>我们同样不加证明的给出结论（<strong>基本结论二</strong>）：<br />
@@ -13537,7 +13537,7 @@
 原因就在于，齐次方程的解是有无限多的。这些解都是由几个最基本的解进行线性组合构成的。<br />
 在实际的物理系统中，方程的解必定是确定的，即c_1,c_2也是能够通过其他外加条件确定的。读者可以想一想所谓的“外加条件”到底是什么？</p>
 </blockquote>
-<h3 id="223-p_mt">2.2.3 非齐次项为<span class="arithmatex">\(P_m(t)\)</span>：特殊情况<a id="chapter-223"></a><a class="headerlink" href="#223-p_mt" title="Permanent link">&para;</a></h3>
+<h3 id="223-非齐次项为p_mt特殊情况">2.2.3 非齐次项为<span class="arithmatex">\(P_m(t)\)</span>：特殊情况<a id="chapter-223"></a><a class="headerlink" href="#223-非齐次项为p_mt特殊情况" title="Permanent link">&para;</a></h3>
 <p>经过2.2.2的例子，相信读者已经理解了整个求解的过程。那我们再来看一个例子：</p>
 <div class="arithmatex">\[\frac{d^2}{dt^2}r(t)+3\frac{d}{dt}r(t)=t^3   \quad(3)    \]</div>
 <p>那根据基本结论二，非齐次项依旧是一个3次多项式，那么我们依旧设特解为：</p>
@@ -13553,7 +13553,7 @@
 这两个说法是等价的。请读者自行思考这是为什么。<br />
 所以，我们的基本结论二，其实是有适用条件的，我们必须对其进行修正，为了兼容上面那个例子。<br />
 针对基本结论二，我们有两种修正方式：</p>
-<h4 id="2231">2.2.3.1 基本结论二的修正：方式一<a class="headerlink" href="#2231" title="Permanent link">&para;</a></h4>
+<h4 id="2231-基本结论二的修正方式一">2.2.3.1 基本结论二的修正：方式一<a class="headerlink" href="#2231-基本结论二的修正方式一" title="Permanent link">&para;</a></h4>
 <p>我们观察到方程(3)中没有原函数，因此这个方程实际上等价于：</p>
 <div class="arithmatex">\[\frac{d}{dt}g(t)+3g(t)=t^3 \quad \quad(3-1)\]</div>
 <p>其中，<span class="arithmatex">\(g(t)=\frac{d}{dt}r(t)\)</span><br />
@@ -13561,7 +13561,7 @@
 方程(3-1)，完全适用于基本结论二，不会出现方程(3)的特殊情况。<br />
 因此，基本结论二可以修正为：<br />
 <strong>当0不是特征方程的根时，非齐次项为<span class="arithmatex">\(P_m(t)\)</span>时，特解应该设为:<span class="arithmatex">\(r(t)=Q_m(t)\)</span>，其中<span class="arithmatex">\(Q_m(t)\)</span>是关于<span class="arithmatex">\(t\)</span>的<span class="arithmatex">\(m\)</span> 次多项式：<span class="arithmatex">\(b_mt^m+b_{m-1}t^{m-1}+...+b_1t+b_0\)</span>。当0是特征方程的根时，需对原微分方程降阶后，再进行求解。</strong></p>
-<h5 id="2232">2.2.3.2 基本结论二的修正：方式二<a class="headerlink" href="#2232" title="Permanent link">&para;</a></h5>
+<h5 id="2232-基本结论二的修正方式二">2.2.3.2 基本结论二的修正：方式二<a class="headerlink" href="#2232-基本结论二的修正方式二" title="Permanent link">&para;</a></h5>
 <p>事实上，在求解微分方程时，我们并不希望对原函数进行先求导再积分这样繁琐的步骤。我们希望基本结论二能被修正成这样，即即便特征根含0，仍能够直接给出特解形式。<br />
 怎么做呢，我们再回到之前的分析：<br />
 当我们设</p>
@@ -13581,12 +13581,12 @@
 <p>其中，<span class="arithmatex">\(Q_3(t)\)</span>是关于<span class="arithmatex">\(t\)</span>的三次多项式。<br />
 因此，我们便基于上面的分析，得到了基本结论二的这样的修正：<br />
 <strong>当0不是特征方程的根时，非齐次项为<span class="arithmatex">\(P_m(t)\)</span>时，特解应该设为:<span class="arithmatex">\(r(t)=Q_m(t)\)</span>，其中<span class="arithmatex">\(Q_m(t)\)</span>是关于<span class="arithmatex">\(t\)</span>的<span class="arithmatex">\(m\)</span> 次多项式：<span class="arithmatex">\(b_mt^m+b_{m-1}t^{m-1}+...+b_1t+b_0\)</span>。当0是特征方程的根时，特解应该设为:<span class="arithmatex">\(r(t)=tQ_m(t)\)</span></strong></p>
-<h4 id="2233">2.2.3.3 基本结论二的正确修正<a id="chapter-2223"></a><a class="headerlink" href="#2233" title="Permanent link">&para;</a></h4>
+<h4 id="2233-基本结论二的正确修正">2.2.3.3 基本结论二的正确修正<a id="chapter-2223"></a><a class="headerlink" href="#2233-基本结论二的正确修正" title="Permanent link">&para;</a></h4>
 <p>事实上，2.2.2.1和2.2.2.2的两种方式，都还没有考虑到更一般的情况，也就是说，在某些情况下，还是会出现不适用——<strong>这些情况就是特征根中0的代数重数大于1的情况</strong>。在这里，我们直接给出基本结论二的正确修正：<br />
 <strong>基本结论二：若非齐次项为<span class="arithmatex">\(P_m(t)\)</span>，当0不是特征方程的根时，特解应该设为:<span class="arithmatex">\(r(t)=Q_m(t)\)</span>，其中<span class="arithmatex">\(Q_m(t)\)</span>是关于<span class="arithmatex">\(t\)</span>的<span class="arithmatex">\(m\)</span> 次多项式：<span class="arithmatex">\(b_mt^m+b_{m-1}t^{m-1}+...+b_1t+b_0\)</span>。当0是特征方程的<span class="arithmatex">\(k\)</span>重特征根时，特解应该设为:<span class="arithmatex">\(r(t)=t^kQ_m(t)\)</span></strong></p>
 <p>为什么会用<span class="arithmatex">\(t^k\)</span>倍乘呢？我们可以这样理解：<br />
 如果方程的特征根不止含一个零，那么当我们考虑修正方式一时，那我们就要考虑<strong>多次积分</strong>，这样的话，特解中的<span class="arithmatex">\(t\)</span>低次幂就会消失的越来越多，同时会由更高次幂来补全。这一点从修正方式二中可以观察的更为直观。</p>
-<h3 id="224-elambda-t">2.2.4 非齐次项为<span class="arithmatex">\(e^{\lambda t}\)</span><a id="chapter-224"></a><a class="headerlink" href="#224-elambda-t" title="Permanent link">&para;</a></h3>
+<h3 id="224-非齐次项为elambda-t">2.2.4 非齐次项为<span class="arithmatex">\(e^{\lambda t}\)</span><a id="chapter-224"></a><a class="headerlink" href="#224-非齐次项为elambda-t" title="Permanent link">&para;</a></h3>
 <p>我们不加证明的直接给出结论（饶是如此，相信读者想要理解这个结论，也是非常直观和容易的）：<br />
 <strong>基本结论三(pre): 当非齐次项为<span class="arithmatex">\(e^{\lambda t}\)</span>时，特解应该设为：<span class="arithmatex">\(b e^{\lambda t}\)</span></strong></p>
 <p>举例：</p>
@@ -13621,22 +13621,22 @@
 <p>这样，代回原方程之后，就能成立，并且不会与齐次解冲突。<br />
 <strong>更进一步的，当非齐次项<span class="arithmatex">\(e^{\lambda t}\)</span>中的<span class="arithmatex">\(\lambda\)</span>为方程的<span class="arithmatex">\(k\)</span>特征根时，情况也会产生一些变化</strong>，并且，可以告诉读者的是，这种变化与<a href="#chapter-2223">2.2.2.3</a>中的变化完全相同，因此，我们直接给出基本结论三的正确形式：<br />
 <strong>基本结论三: 当非齐次项为<span class="arithmatex">\(e^{\lambda t}\)</span>时，并且<span class="arithmatex">\(\lambda\)</span>为方程的<span class="arithmatex">\(k\)</span>重特征根时(若不是特征根，则<span class="arithmatex">\(k=0\)</span>)，特解应该设为：<span class="arithmatex">\(bt^ke^{\lambda t}\)</span></strong></p>
-<h4 id="225-p_mtelambda-t">2.2.5 非齐次项为<span class="arithmatex">\(P_m(t)e^{\lambda t}\)</span><a class="headerlink" href="#225-p_mtelambda-t" title="Permanent link">&para;</a></h4>
+<h4 id="225-非齐次项为p_mtelambda-t">2.2.5 非齐次项为<span class="arithmatex">\(P_m(t)e^{\lambda t}\)</span><a class="headerlink" href="#225-非齐次项为p_mtelambda-t" title="Permanent link">&para;</a></h4>
 <p>有了<a href="#chapter-222">2.2.2</a>~<a href="#chapter-224">2.2.4</a>的求解经验，这里我们直接给出<strong>基本结论四</strong>：<br />
 <strong>当非齐次项为<span class="arithmatex">\(P_{m}(t)e^{\lambda t}\)</span>时，并且<span class="arithmatex">\(\lambda\)</span>为方程的<span class="arithmatex">\(k\)</span>重特征根时(若不是特征根，则<span class="arithmatex">\(k=0\)</span>)，特解应该设为：<span class="arithmatex">\(t^kQ_m(t)e^{\lambda t}\)</span>,<span class="arithmatex">\(\quad\)</span>其中<span class="arithmatex">\(Q_m(t)\)</span>是关于<span class="arithmatex">\(t\)</span>的<span class="arithmatex">\(m\)</span> 次多项式：<span class="arithmatex">\(b_mt^m+b_{m-1}t^{m-1}+...+b_1t+b_0\)</span>。</strong><br />
 这里就不在给读者分析了，如果读者感到疑惑，不妨假设一些例子动手做做。<br />
 <strong>比较有意思的是，当<span class="arithmatex">\(\lambda=0\)</span>时，基本结论四还原为<a href="#chapter-2223">基本结论二</a></strong>，这是一个很重要的结论，是本文最后给出<strong>综合定理</strong>的基础之一。</p>
 <p>接下来，我们在给出两个情况及其对应结论，就可以解决常系数线性微分方程特解求解的所有情况。同样，我们不再给出证明，只是稍微的提示一下，请读者自行思考(<del>其实是实在没有时间写了</del>，阔咩纳塞🥺🥺🥺)。</p>
-<h4 id="226-p_mtcosomega-tp_mtsinomega-t">2.2.6 非齐次项为<span class="arithmatex">\(P_m(t)\cos{\omega t}\)</span>或<span class="arithmatex">\(P_m(t)\sin{\omega t}\)</span><a class="headerlink" href="#226-p_mtcosomega-tp_mtsinomega-t" title="Permanent link">&para;</a></h4>
+<h4 id="226-非齐次项为p_mtcosomega-t或p_mtsinomega-t">2.2.6 非齐次项为<span class="arithmatex">\(P_m(t)\cos{\omega t}\)</span>或<span class="arithmatex">\(P_m(t)\sin{\omega t}\)</span><a class="headerlink" href="#226-非齐次项为p_mtcosomega-t或p_mtsinomega-t" title="Permanent link">&para;</a></h4>
 <p><strong>基本结论五：非齐次项为<span class="arithmatex">\(P_m(t)\cos{\omega t}\)</span>或<span class="arithmatex">\(P_m(t)\sin{\omega t}\)</span>时，并且<span class="arithmatex">\(\pm j\omega\)</span>为方程的<span class="arithmatex">\(k\)</span>重特征根时(若不是特征根，则<span class="arithmatex">\(k=0\)</span>)，特解设为：<span class="arithmatex">\(t^k[P_m(t)\cos{\omega t}+R_m(t)\sin{\omega t}]\)</span>，其中<span class="arithmatex">\(Q_m(t)\)</span>和<span class="arithmatex">\(R_m(t)\)</span>都是关于<span class="arithmatex">\(t\)</span>的<span class="arithmatex">\(m\)</span> 次多项式</strong><br />
 在基本结论中，应用欧拉公式：</p>
 <div class="arithmatex">\[e^{jt}=\cos{t}+j\sin{t}\]</div>
 <p>可以直接得出基本结论五。</p>
-<h4 id="227-p_mtcdot-cosomega-tcdot-esigma-tp_mtcdot-sinomega-tcdot-esigma-t">2.2.7 非齐次项为<span class="arithmatex">\(P_m(t)\cdot \cos{\omega t}\cdot e^{\sigma t}\)</span>或<span class="arithmatex">\(P_m(t)\cdot \sin{\omega t}\cdot e^{\sigma t}\)</span><a class="headerlink" href="#227-p_mtcdot-cosomega-tcdot-esigma-tp_mtcdot-sinomega-tcdot-esigma-t" title="Permanent link">&para;</a></h4>
+<h4 id="227-非齐次项为p_mtcdot-cosomega-tcdot-esigma-t或p_mtcdot-sinomega-tcdot-esigma-t">2.2.7 非齐次项为<span class="arithmatex">\(P_m(t)\cdot \cos{\omega t}\cdot e^{\sigma t}\)</span>或<span class="arithmatex">\(P_m(t)\cdot \sin{\omega t}\cdot e^{\sigma t}\)</span><a class="headerlink" href="#227-非齐次项为p_mtcdot-cosomega-tcdot-esigma-t或p_mtcdot-sinomega-tcdot-esigma-t" title="Permanent link">&para;</a></h4>
 <p><strong>基本结论六：非齐次项为<span class="arithmatex">\(P_m(t)\cdot \cos{\omega t}\cdot e^{\sigma t}\)</span>或<span class="arithmatex">\(P_m(t)\cdot \sin{\omega t}\cdot e^{\sigma t}\)</span>时，并且<span class="arithmatex">\(\sigma \pm j\omega\)</span>为方程的<span class="arithmatex">\(k\)</span>重特征根时(若不是特征根，则<span class="arithmatex">\(k=0\)</span>)，特解设为：<span class="arithmatex">\(t^ke^{\sigma t}[P_m(t)\cos{\omega t}+R_m(t)\sin{\omega t}]\)</span>，其中<span class="arithmatex">\(Q_m(t)\)</span>和<span class="arithmatex">\(R_m(t)\)</span>都是关于<span class="arithmatex">\(t\)</span>的<span class="arithmatex">\(m\)</span> 次多项式</strong></p>
 <p>至此，常系数线性微分方程，常见的非齐次项形式以及特解设法，均全部给大家介绍完毕</p>
-<h2 id="_4">三.  总结<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
-<h3 id="31">3.1 基本结论集<a class="headerlink" href="#31" title="Permanent link">&para;</a></h3>
+<h2 id="三-总结">三.  总结<a class="headerlink" href="#三-总结" title="Permanent link">&para;</a></h2>
+<h3 id="31-基本结论集">3.1 基本结论集<a class="headerlink" href="#31-基本结论集" title="Permanent link">&para;</a></h3>
 <p>本文的所有核心知识点，全部总结在上述各种“<strong>基本结论</strong>”字样中，这里再次给大家列出：<br />
 <strong>(1) 基本结论一</strong>：如果方程的齐次项为常数<span class="arithmatex">\(B\)</span>，并且0不是方程特征根时，特解也必定是常数<br />
 <strong>(2) 基本结论二</strong>：若非齐次项为<span class="arithmatex">\(P_m(t)\)</span>，当0不是特征方程的根时，特解应该设为:<span class="arithmatex">\(r(t)=Q_m(t)\)</span>，其中<span class="arithmatex">\(Q_m(t)\)</span>是关于<span class="arithmatex">\(t\)</span>的<span class="arithmatex">\(m\)</span> 次多项式：<span class="arithmatex">\(b_mt^m+b_{m-1}t^{m-1}+...+b_1t+b_0\)</span>。当0是特征方程的<span class="arithmatex">\(k\)</span>重特征根时，特解应该设为:<span class="arithmatex">\(r(t)=t^kQ_m(t)\)</span><br />
@@ -13644,7 +13644,7 @@
 <strong>(4) 基本结论四</strong>：当非齐次项为<span class="arithmatex">\(P_{m}(t)e^{\lambda t}\)</span>时，并且<span class="arithmatex">\(\lambda\)</span>为方程的<span class="arithmatex">\(k\)</span>重特征根时(若不是特征根，则<span class="arithmatex">\(k=0\)</span>)，特解应该设为：<span class="arithmatex">\(t^kQ_m(t)e^{\lambda t}\)</span>, 其中<span class="arithmatex">\(Q_m(t)\)</span>是关于<span class="arithmatex">\(t\)</span>的<span class="arithmatex">\(m\)</span> 次多项式：<span class="arithmatex">\(b_mt^m+b_{m-1}t^{m-1}+...+b_1t+b_0\)</span>。<br />
 <strong>(5) 基本结论五</strong>：非齐次项为<span class="arithmatex">\(P_m(t)\cos{\omega t}\)</span>或<span class="arithmatex">\(P_m(t)\sin{\omega t}\)</span>时，并且<span class="arithmatex">\(\pm j\omega\)</span>为方程的<span class="arithmatex">\(k\)</span>重特征根时(若不是特征根，则<span class="arithmatex">\(k=0\)</span>)，特解设为：<span class="arithmatex">\(t^k[P_m(t)\cos{\omega t}+R_m(t)\sin{\omega t}]\)</span>，其中<span class="arithmatex">\(Q_m(t)\)</span>和<span class="arithmatex">\(R_m(t)\)</span>都是关于<span class="arithmatex">\(t\)</span>的<span class="arithmatex">\(m\)</span> 次多项式<br />
 <strong>(6) 基本结论六</strong>：非齐次项为<span class="arithmatex">\(P_m(t)\cdot \cos{\omega t}\cdot e^{\sigma t}\)</span>或<span class="arithmatex">\(P_m(t)\cdot \sin{\omega t}\cdot e^{\sigma t}\)</span>时，并且<span class="arithmatex">\(\sigma \pm j\omega\)</span>为方程的<span class="arithmatex">\(k\)</span>重特征根时(若不是特征根，则<span class="arithmatex">\(k=0\)</span>)，特解设为：<span class="arithmatex">\(t^ke^{\sigma t}[P_m(t)\cos{\omega t}+R_m(t)\sin{\omega t}]\)</span>，其中<span class="arithmatex">\(Q_m(t)\)</span>和<span class="arithmatex">\(R_m(t)\)</span>都是关于<span class="arithmatex">\(t\)</span>的<span class="arithmatex">\(m\)</span> 次多项式</p>
-<h3 id="32">3.2 综合定理<a class="headerlink" href="#32" title="Permanent link">&para;</a></h3>
+<h3 id="32-综合定理">3.2 综合定理<a class="headerlink" href="#32-综合定理" title="Permanent link">&para;</a></h3>
 <p>前文提到过，对于本文分析的所有请况，实际上有一个<strong>综合定理</strong>存在，其实，这个结论就是：<br />
 基本结论六！<br />
 <strong>综合定理</strong>：非齐次项为<span class="arithmatex">\(P_m(t)\cdot \cos{\omega t}\cdot e^{\sigma t}\)</span>或<span class="arithmatex">\(P_m(t)\cdot \sin{\omega t}\cdot e^{\sigma t}\)</span>时，并且<span class="arithmatex">\(\sigma \pm j\omega\)</span>为方程的<span class="arithmatex">\(k\)</span>重特征根时(若不是特征根，则<span class="arithmatex">\(k=0\)</span>)，特解设为：<span class="arithmatex">\(t^ke^{\sigma t}[P_m(t)\cos{\omega t}+R_m(t)\sin{\omega t}]\)</span>，其中<span class="arithmatex">\(Q_m(t)\)</span>和<span class="arithmatex">\(R_m(t)\)</span>都是关于<span class="arithmatex">\(t\)</span>的<span class="arithmatex">\(m\)</span> 次多项式<br />
@@ -13655,7 +13655,7 @@
 (3) 当<span class="arithmatex">\(m=0,\omega=0\)</span>时，综合定理还原为<strong>基本结论三</strong>；<br />
 (4) 当<span class="arithmatex">\(\omega=0\)</span>时，综合定理还原为<strong>基本结论四</strong>；<br />
 (5) 当<span class="arithmatex">\(\sigma=0\)</span>时，综合定理还原为<strong>基本结论五</strong>。</p>
-<h4 id="33">3.3 非齐次项——特解对照表<a class="headerlink" href="#33" title="Permanent link">&para;</a></h4>
+<h4 id="33-非齐次项特解对照表">3.3 非齐次项——特解对照表<a class="headerlink" href="#33-非齐次项特解对照表" title="Permanent link">&para;</a></h4>
 <table>
 <thead>
 <tr>

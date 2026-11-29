@@ -13325,10 +13325,10 @@
 
 <h1 id="some-fundametals-of-io-subystem">Some Fundametals of I/O Subystem<a class="headerlink" href="#some-fundametals-of-io-subystem" title="Permanent link">&para;</a></h1>
 <h2 id="i-concepts">I. Concepts<a class="headerlink" href="#i-concepts" title="Permanent link">&para;</a></h2>
-<h4 id="1-pin">1. 引脚（Pin）：物理触点<a class="headerlink" href="#1-pin" title="Permanent link">&para;</a></h4>
+<h4 id="1-引脚pin物理触点">1. 引脚（Pin）：物理触点<a class="headerlink" href="#1-引脚pin物理触点" title="Permanent link">&para;</a></h4>
 <p><strong>引脚是芯片封装上肉眼可见的金属触点</strong>，是芯片与外部世界电气连接的物理端点。</p>
 <p>在高速差分信号中，一个方向需要<strong>一对引脚</strong>（P 正极和 N 负极）来传输。所以在引脚图上看到的往往是成对出现的。</p>
-<h4 id="2-lane">2. 通道（Lane）：一对差分信号线<a class="headerlink" href="#2-lane" title="Permanent link">&para;</a></h4>
+<h4 id="2-通道lane一对差分信号线">2. 通道（Lane）：一对差分信号线<a class="headerlink" href="#2-通道lane一对差分信号线" title="Permanent link">&para;</a></h4>
 <p><strong>“通道”在高速串行接口语境下，通常指一个双向的差分信号链路</strong>，即：</p>
 <ul>
 <li><strong>发送方向</strong>：一对引脚（TX_P / TX_N）</li>
@@ -13339,16 +13339,16 @@
 <blockquote>
 <p>注意：“通道”一词在不同语境下含义不同。CXL 协议里还有“虚拟通道（Virtual Channel）”的概念，那是逻辑层面的流量分类，不是物理通道</p>
 </blockquote>
-<h4 id="3-serdes">3. SerDes 通道：带收发电路的通道<a class="headerlink" href="#3-serdes" title="Permanent link">&para;</a></h4>
+<h4 id="3-serdes-通道带收发电路的通道">3. SerDes 通道：带收发电路的通道<a class="headerlink" href="#3-serdes-通道带收发电路的通道" title="Permanent link">&para;</a></h4>
 <p><strong>SerDes 是 Serializer/Deserializer（串行器/解串器）的缩写</strong>。SerDes 通道指的是<strong>一个完整的串行收发链路</strong>，它不仅包含引脚，还包含背后的模拟电路（发送器、接收器、时钟恢复等）。</p>
-<h4 id="4-port">4. 端口（Port）：逻辑接口实例<a class="headerlink" href="#4-port" title="Permanent link">&para;</a></h4>
+<h4 id="4-端口port逻辑接口实例">4. 端口（Port）：逻辑接口实例<a class="headerlink" href="#4-端口port逻辑接口实例" title="Permanent link">&para;</a></h4>
 <p><strong>端口是协议层面的逻辑概念</strong>，指一个完整的接口实例。比如：</p>
 <ul>
 <li>一个 <strong>x8 的 CXL 端口</strong> = 8 个通道组合在一起，对外表现为一个 CXL 接口</li>
 <li>一个 <strong>x16 的 PCIe 端口</strong> = 16 个通道组合</li>
 </ul>
 <p>端口不直接对应某个引脚，而是<strong>一组通道的集合</strong>。</p>
-<h4 id="5-transceiver">5. 收发器（Transceiver）：硬件电路，不是引脚<a class="headerlink" href="#5-transceiver" title="Permanent link">&para;</a></h4>
+<h4 id="5-收发器transceiver硬件电路不是引脚">5. 收发器（Transceiver）：硬件电路，不是引脚<a class="headerlink" href="#5-收发器transceiver硬件电路不是引脚" title="Permanent link">&para;</a></h4>
 <p><strong>收发器是一块硬件电路（模拟混合信号电路），不是引脚本身。</strong> 它负责：</p>
 <ul>
 <li><strong>发送方向</strong>：把芯片内部的并行数字信号 → 串行化成高速差分信号 → 驱动到引脚上</li>

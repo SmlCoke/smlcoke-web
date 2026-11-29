@@ -89,7 +89,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#_1" class="md-skip">
+        <a href="#多核处理与异构计算系统中的基本概念" class="md-skip">
           跳转至
         </a>
       
@@ -13349,7 +13349,7 @@
 
 
 
-<h1 id="_1">多核处理与异构计算系统中的基本概念<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<h1 id="多核处理与异构计算系统中的基本概念">多核处理与异构计算系统中的基本概念<a class="headerlink" href="#多核处理与异构计算系统中的基本概念" title="Permanent link">&para;</a></h1>
 <h2 id="i-overview">I. Overview<a class="headerlink" href="#i-overview" title="Permanent link">&para;</a></h2>
 <p>单核系统大概是：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>CPU Core
@@ -13371,7 +13371,7 @@
 <p>这里有一些较为基础的名词（非复杂概念级）：</p>
 <h3 id="11-base-concepts">1.1 Base Concepts<a class="headerlink" href="#11-base-concepts" title="Permanent link">&para;</a></h3>
 <hr />
-<h4 id="1-llc-last-level-cache">(1) LLC (Last-Level Cache, 末级缓存)<a class="headerlink" href="#1-llc-last-level-cache" title="Permanent link">&para;</a></h4>
+<h4 id="1-llc-last-level-cache-末级缓存">(1) LLC (Last-Level Cache, 末级缓存)<a class="headerlink" href="#1-llc-last-level-cache-末级缓存" title="Permanent link">&para;</a></h4>
 <p><strong>LLC</strong> 是多核系统中所有核心共享的<strong>最后一级片上缓存</strong>，位于<strong>核心私有的 L1/L2 缓存与主存（DRAM）之间</strong>。它<strong>通常就是大家常说的 L3 缓存</strong>，但在异构 SoC 中也可能表现为系统级缓存 SLC（System Level Cache），连接 CPU、GPU、NPU、ISP 等多个主设备。</p>
 <p>例如现代多核 CPU 中，一个很常见的设计是：</p>
 <ul>
@@ -13440,7 +13440,7 @@
 </li>
 </ul>
 <hr />
-<h4 id="3-on-chip-interconnect">(3) On-chip Interconnect (片上互连)<a class="headerlink" href="#3-on-chip-interconnect" title="Permanent link">&para;</a></h4>
+<h4 id="3-on-chip-interconnect-片上互连">(3) On-chip Interconnect (片上互连)<a class="headerlink" href="#3-on-chip-interconnect-片上互连" title="Permanent link">&para;</a></h4>
 <p>Core 之间通过 on-chip interconnect 进行通信：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Core0 ─┐
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>Core1 ─┤
@@ -13454,7 +13454,7 @@
 <p><span class="diagram-pair"><img alt="Case 3：NoC 与片上目标" src="../../../../assets/diagrams/7b1f68e5758da57ae3e69e31.light.svg" class="diagram-light" loading="lazy" decoding="async" width="572" height="320"><img alt="Case 3：NoC 与片上目标" src="../../../../assets/diagrams/26db4f14c2dc75afb150ff57.dark.svg" class="diagram-dark" loading="lazy" decoding="async" width="572" height="320"></span></p>
 <p>其思想仍然是：<strong>很多 requester 和 target 之间进行 transaction</strong>，只是<strong>复杂程度远高于普通 SoC 总线</strong>。</p>
 <hr />
-<h4 id="4-memory-controller">(4) Memory Controller (内存控制器)<a class="headerlink" href="#4-memory-controller" title="Permanent link">&para;</a></h4>
+<h4 id="4-memory-controller-内存控制器">(4) Memory Controller (内存控制器)<a class="headerlink" href="#4-memory-controller-内存控制器" title="Permanent link">&para;</a></h4>
 <p>CPU 与 DRAM 的通信路径一般包含：</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>CPU Core -- CAche -- LLC -- Memory Controller -- DDR PHY --- DIMM -- DRAM chips
 </span></code></pre></div>
@@ -13470,7 +13470,7 @@
 </ul>
 <p>然后<strong>产生 DDR 命令</strong>。</p>
 <hr />
-<h4 id="5-ddr-dimm-dram">(5) DDR, DIMM, DRAM 相关<a class="headerlink" href="#5-ddr-dimm-dram" title="Permanent link">&para;</a></h4>
+<h4 id="5-ddr-dimm-dram-相关">(5) DDR, DIMM, DRAM 相关<a class="headerlink" href="#5-ddr-dimm-dram-相关" title="Permanent link">&para;</a></h4>
 <ul>
 <li><strong>DRAM</strong>: Dynamic Random Access Memory，一种存储技术，动态随机存取存储器，是一种<strong>易失性存储器</strong>，需要周期性刷新。<strong>DRAM chip 是一颗颗真正保存 bit 的芯片</strong>。</li>
 <li>

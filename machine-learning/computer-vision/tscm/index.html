@@ -13337,7 +13337,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#1-3-x_3" class="md-nav__link">
+  <a href="#1-中间帧的处理以第-3-帧-x_3-为例" class="md-nav__link">
     <span class="md-ellipsis">
       
         1. 中间帧的处理（以第 3 帧 \(X'_3\) 为例）
@@ -13348,7 +13348,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#2-t5" class="md-nav__link">
+  <a href="#2-整个序列-t5-的变化预览" class="md-nav__link">
     <span class="md-ellipsis">
       
         2. 整个序列 \(T=5\) 的变化预览
@@ -13375,7 +13375,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#v" class="md-nav__link">
+  <a href="#v-可以借鉴的点" class="md-nav__link">
     <span class="md-ellipsis">
       
         V. 可以借鉴的点
@@ -13418,7 +13418,7 @@
 <h2 id="iii-methodology">III. METHODOLOGY<a class="headerlink" href="#iii-methodology" title="Permanent link">&para;</a></h2>
 <p><img alt="alt text" src="assets/image-2.webp" /></p>
 <h3 id="31-tscm">3.1 TSCM<a class="headerlink" href="#31-tscm" title="Permanent link">&para;</a></h3>
-<h4 id="311-temporal-superposition">3.1.1 Temporal Superposition 的计算方法<a class="headerlink" href="#311-temporal-superposition" title="Permanent link">&para;</a></h4>
+<h4 id="311-temporal-superposition-的计算方法">3.1.1 Temporal Superposition 的计算方法<a class="headerlink" href="#311-temporal-superposition-的计算方法" title="Permanent link">&para;</a></h4>
 <p><strong>(1) Channel Dilation and Conv</strong> <br />
 use a 1D convolution with a convolution kernel of size 1, an input channel number that is expanded by a factor of n (n is the number of superimposed data), and an output channel number that remains the same as the channel number of the original data Xi </p>
 <p>Kernel: <span class="arithmatex">\(W = [\omega_1, \omega_2, \omega_3]\)</span> (Concat in the channel dimension)</p>
@@ -13446,7 +13446,7 @@ use a 1D convolution with a convolution kernel of size 1, an input channel numbe
 <li><strong><span class="arithmatex">\(X_5\)</span></strong>: <span class="arithmatex">\([x^5_1, x^5_2, x^5_3, x^5_4, x^5_5, x^5_6]\)</span></li>
 </ul>
 <p>按照论文中 <strong>1/3 通道比例</strong> 进行<strong>梳状交叉混合</strong>（Comb-like crossover）的最优配置，TSCM 处理后的输出序列 <span class="arithmatex">\(X'\)</span> 如下：</p>
-<h3 id="1-3-x_3">1. 中间帧的处理（以第 3 帧 <span class="arithmatex">\(X'_3\)</span> 为例）<a class="headerlink" href="#1-3-x_3" title="Permanent link">&para;</a></h3>
+<h3 id="1-中间帧的处理以第-3-帧-x_3-为例">1. 中间帧的处理（以第 3 帧 <span class="arithmatex">\(X'_3\)</span> 为例）<a class="headerlink" href="#1-中间帧的处理以第-3-帧-x_3-为例" title="Permanent link">&para;</a></h3>
 <p>对于中间帧，它会同时吸收前一帧（<span class="arithmatex">\(X_2\)</span>）和后一帧（<span class="arithmatex">\(X_4\)</span>）的信息。</p>
 <ul>
 <li><strong>通道 1, 4</strong>：替换为 <span class="arithmatex">\(X_2\)</span> 的对应通道。</li>
@@ -13455,7 +13455,7 @@ use a 1D convolution with a convolution kernel of size 1, an input channel numbe
 </ul>
 <p><strong><span class="arithmatex">\(X'_3\)</span> 的最终形式：</strong></p>
 <div class="arithmatex">\[[x^1_2, \mathbf{x^2_3}, x^3_4, x^1_4, \mathbf{x^2_5}, x^3_6]\]</div>
-<h3 id="2-t5">2. 整个序列 <span class="arithmatex">\(T=5\)</span> 的变化预览<a class="headerlink" href="#2-t5" title="Permanent link">&para;</a></h3>
+<h3 id="2-整个序列-t5-的变化预览">2. 整个序列 <span class="arithmatex">\(T=5\)</span> 的变化预览<a class="headerlink" href="#2-整个序列-t5-的变化预览" title="Permanent link">&para;</a></h3>
 <p>通过这种<strong>位移与交叉</strong>操作，整个序列在通道层面发生了如下“演变”：</p>
 <table>
 <thead>
@@ -13504,7 +13504,7 @@ use a 1D convolution with a convolution kernel of size 1, an input channel numbe
 <p><img alt="alt text" src="assets/image.webp" /></p>
 <p>TSCM 参数量为 80 MB 左右，远超于 A1 NPU 支持的 10MB 不可用<br />
 此外，TSCM 的输入模态是 RGB 视频，也无法直接应用到我们的系统</p>
-<h2 id="v">V. 可以借鉴的点<a class="headerlink" href="#v" title="Permanent link">&para;</a></h2>
+<h2 id="v-可以借鉴的点">V. 可以借鉴的点<a class="headerlink" href="#v-可以借鉴的点" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Channel Crossover: 通过梳状排列的方式进行通道交叉混合，增强了<strong>模型对时序信息的感知能力</strong>。</li>
 <li>Multilevel CTC Loss: 在<strong>不同层次上引入 CTC 损失</strong>，促进模型在不同抽象层次上学习更有效的特征表示。</li>

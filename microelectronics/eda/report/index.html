@@ -89,7 +89,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#report" class="md-skip">
+        <a href="#report-阅读指南" class="md-skip">
           跳转至
         </a>
       
@@ -13292,7 +13292,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#i-timing-report" class="md-nav__link">
+  <a href="#i-时序报告-timing-report" class="md-nav__link">
     <span class="md-ellipsis">
       
         I. 时序报告 (Timing Report)
@@ -13304,7 +13304,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#11-metrics" class="md-nav__link">
+  <a href="#11-核心-metrics" class="md-nav__link">
     <span class="md-ellipsis">
       
         1.1 核心 Metrics
@@ -13336,26 +13336,26 @@
 
 
 
-<h1 id="report">Report 阅读指南<a class="headerlink" href="#report" title="Permanent link">&para;</a></h1>
-<h2 id="i-timing-report">I. 时序报告 (Timing Report)<a class="headerlink" href="#i-timing-report" title="Permanent link">&para;</a></h2>
-<h3 id="11-metrics">1.1 核心 Metrics<a class="headerlink" href="#11-metrics" title="Permanent link">&para;</a></h3>
-<h4 id="1-setup-time-t_su">(1) Setup Time (建立时间, <span class="arithmatex">\(t_{su}\)</span>)<a class="headerlink" href="#1-setup-time-t_su" title="Permanent link">&para;</a></h4>
+<h1 id="report-阅读指南">Report 阅读指南<a class="headerlink" href="#report-阅读指南" title="Permanent link">&para;</a></h1>
+<h2 id="i-时序报告-timing-report">I. 时序报告 (Timing Report)<a class="headerlink" href="#i-时序报告-timing-report" title="Permanent link">&para;</a></h2>
+<h3 id="11-核心-metrics">1.1 核心 Metrics<a class="headerlink" href="#11-核心-metrics" title="Permanent link">&para;</a></h3>
+<h4 id="1-setup-time-建立时间-t_su">(1) Setup Time (建立时间, <span class="arithmatex">\(t_{su}\)</span>)<a class="headerlink" href="#1-setup-time-建立时间-t_su" title="Permanent link">&para;</a></h4>
 <ol>
 <li><strong>物理含义</strong>：时钟有效沿到来<strong>之前</strong>，数据必须保持稳定的最短时间。</li>
 <li><strong>报告体现</strong>：对应“最大延迟（Max Delay）”检查。限制了逻辑的最长路径。</li>
 </ol>
-<h4 id="2-hold-time-t_h">(2) Hold Time (保持时间, <span class="arithmatex">\(t_{h}\)</span>)<a class="headerlink" href="#2-hold-time-t_h" title="Permanent link">&para;</a></h4>
+<h4 id="2-hold-time-保持时间-t_h">(2) Hold Time (保持时间, <span class="arithmatex">\(t_{h}\)</span>)<a class="headerlink" href="#2-hold-time-保持时间-t_h" title="Permanent link">&para;</a></h4>
 <ol>
 <li><strong>物理含义</strong>：时钟有效沿到来<strong>之后</strong>，数据必须继续保持稳定的最短时间。</li>
 <li><strong>报告体现</strong>：对应“最小延迟（Min Delay）”检查。限制了逻辑的最短路径。</li>
 </ol>
-<h4 id="3-arrivals-time-at">(3) Arrivals Time (AT, 到达时间)<a class="headerlink" href="#3-arrivals-time-at" title="Permanent link">&para;</a></h4>
+<h4 id="3-arrivals-time-at-到达时间">(3) Arrivals Time (AT, 到达时间)<a class="headerlink" href="#3-arrivals-time-at-到达时间" title="Permanent link">&para;</a></h4>
 <ol>
 <li><strong>物理含义</strong>：数据信号从<strong>时钟边沿触发</strong>（Launch FF）出发，经过各种门延迟和线延迟，<strong>实际到达终点（Capture FF）D 端</strong>的时间。</li>
 <li><strong>公式解释</strong>：</li>
 </ol>
 <div class="arithmatex">\[\text{Arrival Time} = \text{CLK→Q Time} + \sum \text{Gate Delays} + \sum \text{Wire Delays}\]</div>
-<h4 id="4-required-time-rt">(4) Required Time (RT, 需求时间)<a class="headerlink" href="#4-required-time-rt" title="Permanent link">&para;</a></h4>
+<h4 id="4-required-time-rt-需求时间">(4) Required Time (RT, 需求时间)<a class="headerlink" href="#4-required-time-rt-需求时间" title="Permanent link">&para;</a></h4>
 <ol>
 <li><strong>物理含义</strong>：为了<strong>满足 Setup 或 Hold 条件</strong>，数据<strong>必须到达终点的时间界限</strong>。它是工具根据时钟周期、时钟网络延迟和 <span class="arithmatex">\(t_{su}\)</span> 或 <span class="arithmatex">\(t_{h}\)</span> 反推出来的标准线。</li>
 <li><strong>公式解释</strong>：</li>
@@ -13364,7 +13364,7 @@
 \text{Required Time(Setup)} &amp;= \text{目标寄存器时钟到达时间} - t_{\text{setup}} \\
 \text{Required Time(Hold)} &amp;= \text{目标寄存器时钟到达时间} + t_{\text{hold}}
 \end{aligned}\]</div>
-<h4 id="5-slack">(5) Slack (时序裕量)<a class="headerlink" href="#5-slack" title="Permanent link">&para;</a></h4>
+<h4 id="5-slack-时序裕量">(5) Slack (时序裕量)<a class="headerlink" href="#5-slack-时序裕量" title="Permanent link">&para;</a></h4>
 <ol>
 <li><strong>物理含义</strong>：实际到达时间与需求时间之间的“安全距离”。</li>
 <li><strong>计算公式</strong>：</li>
@@ -13374,37 +13374,37 @@
 \text{Hold Slack} &amp;= \text{Arrival Time} - \text{Required Time}<br />
 \end{aligned}$$</p>
 <p><strong>正确范围</strong>：<strong>必须 <span class="arithmatex">\(\ge 0\)</span></strong>。如果是正数，说明满足时序且有盈余（Met）；如果是负数，说明<strong>违例（Violated）</strong>，芯片极大概率失效。</p>
-<h4 id="6-wns-worst-negative-slack">(6) WNS (Worst Negative Slack, 最差负裕量)<a class="headerlink" href="#6-wns-worst-negative-slack" title="Permanent link">&para;</a></h4>
+<h4 id="6-wns-worst-negative-slack-最差负裕量">(6) WNS (Worst Negative Slack, 最差负裕量)<a class="headerlink" href="#6-wns-worst-negative-slack-最差负裕量" title="Permanent link">&para;</a></h4>
 <ol>
 <li><strong>物理含义</strong>：整个设计中，所有路径里<strong>最差</strong>的那条路径的 Slack 值。</li>
 <li><strong>正确范围</strong>：<strong>目标是 <span class="arithmatex">\(\ge 0\)</span></strong>。如果 WNS 是 -0.5ns，说明你芯片的最高频率达不到预期，需要降频或优化 RTL。</li>
 </ol>
-<h4 id="7-tns-total-negative-slack">(7) TNS (Total Negative Slack, 总负裕量)<a class="headerlink" href="#7-tns-total-negative-slack" title="Permanent link">&para;</a></h4>
+<h4 id="7-tns-total-negative-slack-总负裕量">(7) TNS (Total Negative Slack, 总负裕量)<a class="headerlink" href="#7-tns-total-negative-slack-总负裕量" title="Permanent link">&para;</a></h4>
 <ol>
 <li><strong>物理含义</strong>：设计中所有违例路径（Slack &lt; 0）的 Slack 负值之和。</li>
 <li><strong>代表什么</strong>：WNS 代表你病得<strong>最重</strong>的地方，TNS 代表你<strong>全身病的范围</strong>。如果 WNS 只有 -0.1ns，但 TNS 是 -100ns，说明你的设计有成千上万条路径差一点点达标（通常是全局时钟约束过紧）。</li>
 </ol>
-<h4 id="8-whs-worst-hold-slack">(8) WHS (Worst Hold Slack, 最差保持裕量)<a class="headerlink" href="#8-whs-worst-hold-slack" title="Permanent link">&para;</a></h4>
+<h4 id="8-whs-worst-hold-slack-最差保持裕量">(8) WHS (Worst Hold Slack, 最差保持裕量)<a class="headerlink" href="#8-whs-worst-hold-slack-最差保持裕量" title="Permanent link">&para;</a></h4>
 <ol>
 <li><strong>物理含义</strong>：整个设计中，所有路径里<strong>最差</strong>的那条路径的 Hold Slack 值。</li>
 <li><strong>正确范围</strong>：<strong>目标是 <span class="arithmatex">\(\ge 0\)</span></strong>。如果 WHS 是 -0.2ns，说明你芯片的时钟树设计有问题，可能需要调整时钟树结构或增加缓冲器来降低 Skew。</li>
 </ol>
-<h4 id="9-ths-total-hold-slack">(9) THS (Total Hold Slack, 总保持裕量)<a class="headerlink" href="#9-ths-total-hold-slack" title="Permanent link">&para;</a></h4>
+<h4 id="9-ths-total-hold-slack-总保持裕量">(9) THS (Total Hold Slack, 总保持裕量)<a class="headerlink" href="#9-ths-total-hold-slack-总保持裕量" title="Permanent link">&para;</a></h4>
 <ol>
 <li><strong>物理含义</strong>：设计中所有 Hold 违例路径（Hold Slack &lt; 0）的 Hold Slack 负值之和。</li>
 <li><strong>代表什么</strong>：WHS 代表你<strong>最严重</strong>的保持问题，THS 代表你<strong>整体</strong>的保持问题。如果 WHS 只有 -0.05ns，但 THS 是 -50ns，说明你的设计有很多条路径存在轻微的保持违例，可能需要全局调整时钟树或优化 RTL 来解决。</li>
 </ol>
-<h4 id="10-skew">(10) Skew (时钟偏斜)<a class="headerlink" href="#10-skew" title="Permanent link">&para;</a></h4>
+<h4 id="10-skew-时钟偏斜">(10) Skew (时钟偏斜)<a class="headerlink" href="#10-skew-时钟偏斜" title="Permanent link">&para;</a></h4>
 <ol>
 <li><strong>物理含义</strong>：同一个时钟源发出的时钟信号，到达两个不同触发器时钟端的时间差。</li>
 <li><strong>报告体现</strong>：后端布线（CTS）后非常关注，合理的 Skew 可以用来“<strong>借时间（Useful Skew）</strong>”，但恶性 Skew 会导致严重的 Hold 违例。</li>
 </ol>
-<h4 id="11-uncertainty">(11) Uncertainty (时钟不确定性)<a class="headerlink" href="#11-uncertainty" title="Permanent link">&para;</a></h4>
+<h4 id="11-uncertainty-时钟不确定性">(11) Uncertainty (时钟不确定性)<a class="headerlink" href="#11-uncertainty-时钟不确定性" title="Permanent link">&para;</a></h4>
 <ol>
 <li><strong>物理含义</strong>：工具为了模拟真实世界中时钟的抖动（Jitter）、偏斜（Skew）以及给后期布线预留的余量，而人为加上的“惩罚值”。</li>
 <li><strong>正确范围</strong>：综合（DC）阶段通常设得较大（如周期的 5%-10%），后端（ICC/Innovus）阶段随着真实时钟树建好会逐渐减小。</li>
 </ol>
-<h4 id="12-data-path-delay">(12) Data Path Delay (数据路径延迟)<a class="headerlink" href="#12-data-path-delay" title="Permanent link">&para;</a></h4>
+<h4 id="12-data-path-delay-数据路径延迟">(12) Data Path Delay (数据路径延迟)<a class="headerlink" href="#12-data-path-delay-数据路径延迟" title="Permanent link">&para;</a></h4>
 <p><strong>含义：</strong> <br />
 信号从源触发器的<strong>时钟引脚</strong>（C）到目标触发器的<strong>数据引脚</strong>（D）所经过的全部延迟。</p>
 <p><strong>组成部分：</strong></p>
@@ -13443,7 +13443,7 @@
 <p>时钟偏斜计算公式：</p>
 <div class="arithmatex">\[\text{Skew} = \text{DCD} - \text{SCD} \pm \text{CPR}\]</div>
 <p>注意：不同的工具或版本中，CPR 可能是<strong>加</strong>或<strong>减</strong>，但其结果总是使有效 skew 更优（更有利于时序）。<strong>CPR 值越大</strong>，说明公共路径越长，相对于简单差值改善越大。</p>
-<h4 id="14-pulse-width-checks">(14) Pulse Width Checks (脉冲宽度检查)<a class="headerlink" href="#14-pulse-width-checks" title="Permanent link">&para;</a></h4>
+<h4 id="14-pulse-width-checks-脉冲宽度检查">(14) Pulse Width Checks (脉冲宽度检查)<a class="headerlink" href="#14-pulse-width-checks-脉冲宽度检查" title="Permanent link">&para;</a></h4>
 <p><strong>目的：</strong>验证时钟信号的高、低电平持续时间是否满足寄存器和时钟缓冲器的<strong>最小脉冲宽度要求</strong>。若不满足，可能导致寄存器无法正确采样或保持状态。</p>
 <p><strong>下属指标：</strong></p>
 <table>

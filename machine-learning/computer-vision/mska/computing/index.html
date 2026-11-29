@@ -89,7 +89,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#mska" class="md-skip">
+        <a href="#mska-架构计算流程详解" class="md-skip">
           跳转至
         </a>
       
@@ -13294,7 +13294,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#i" class="md-nav__link">
+  <a href="#i-基本流程概念" class="md-nav__link">
     <span class="md-ellipsis">
       
         I. 基本流程概念
@@ -13305,7 +13305,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#ii" class="md-nav__link">
+  <a href="#ii-计算流程细节" class="md-nav__link">
     <span class="md-ellipsis">
       
         II. 计算流程细节
@@ -13317,7 +13317,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#21" class="md-nav__link">
+  <a href="#21-输入张量" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.1 输入张量
@@ -13328,7 +13328,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#22-attention-module" class="md-nav__link">
+  <a href="#22-attention-module每个流内部的计算" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.2 Attention Module——每个流内部的计算
@@ -13361,7 +13361,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#24-head-network" class="md-nav__link">
+  <a href="#24-head-network-时序分类器" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.4 Head Network + 时序分类器
@@ -13394,7 +13394,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#27-loss" class="md-nav__link">
+  <a href="#27-loss-函数" class="md-nav__link">
     <span class="md-ellipsis">
       
         2.7 Loss 函数
@@ -13426,11 +13426,11 @@
 
 
 
-<h1 id="mska">MSKA 架构计算流程详解<a class="headerlink" href="#mska" title="Permanent link">&para;</a></h1>
+<h1 id="mska-架构计算流程详解">MSKA 架构计算流程详解<a class="headerlink" href="#mska-架构计算流程详解" title="Permanent link">&para;</a></h1>
 <blockquote>
 <p>论文: https://arxiv.org/pdf/2405.05672</p>
 </blockquote>
-<h2 id="i">I. 基本流程概念<a class="headerlink" href="#i" title="Permanent link">&para;</a></h2>
+<h2 id="i-基本流程概念">I. 基本流程概念<a class="headerlink" href="#i-基本流程概念" title="Permanent link">&para;</a></h2>
 <ul>
 <li>输入：关键点序列（左手、右手、面部、全身）</li>
 <li>输出：手语识别结果（SLR）或手语翻译结果（SLT）</li>
@@ -13448,9 +13448,9 @@
 </ul>
 </li>
 </ol>
-<h2 id="ii">II. 计算流程细节<a class="headerlink" href="#ii" title="Permanent link">&para;</a></h2>
-<h3 id="21">2.1 输入张量<a class="headerlink" href="#21" title="Permanent link">&para;</a></h3>
-<h4 id="211">2.1.1 关键点序列<a class="headerlink" href="#211" title="Permanent link">&para;</a></h4>
+<h2 id="ii-计算流程细节">II. 计算流程细节<a class="headerlink" href="#ii-计算流程细节" title="Permanent link">&para;</a></h2>
+<h3 id="21-输入张量">2.1 输入张量<a class="headerlink" href="#21-输入张量" title="Permanent link">&para;</a></h3>
+<h4 id="211-关键点序列">2.1.1 关键点序列<a class="headerlink" href="#211-关键点序列" title="Permanent link">&para;</a></h4>
 <p>论文输入是 <strong>关键点序列</strong>。<br />
 每一帧用若干关键点表示，每个关键点有：</p>
 <ul>
@@ -13469,7 +13469,7 @@
 2. 时间长度缩放（抽帧/变速）<br />
 3. 空间位置扰动（随机平移/旋转/缩放）</p>
 <p>其中最有效的是<strong>时间长度缩放以及旋转</strong>。</p>
-<h4 id="212">2.1.2 分流<a class="headerlink" href="#212" title="Permanent link">&para;</a></h4>
+<h4 id="212-分流">2.1.2 分流<a class="headerlink" href="#212-分流" title="Permanent link">&para;</a></h4>
 <p>这是整个模型的第一个关键设计：把同一段手语序列拆成四个子序列分别处理：</p>
 <ul>
 <li><strong>Left stream</strong>：左手关键点</li>
@@ -13490,17 +13490,17 @@
 <p class="admonition-title">分流的意义</p>
 <p>左手更关注非主导手动作，右手更关注主导手动作，面部更关注表情和嘴型，身体更关注整体姿态。分流后每个流可以专注于不同的语义信息。</p>
 </div>
-<h3 id="22-attention-module">2.2 Attention Module——每个流内部的计算<a class="headerlink" href="#22-attention-module" title="Permanent link">&para;</a></h3>
+<h3 id="22-attention-module每个流内部的计算">2.2 Attention Module——每个流内部的计算<a class="headerlink" href="#22-attention-module每个流内部的计算" title="Permanent link">&para;</a></h3>
 <p>Attention Module 内部的大致流程为：</p>
 <p><strong>关键点序列输入 → 双流 → 位置编码 → 线性映射 → Mat Mult. → tanh → <span class="arithmatex">\(N\times N\)</span> Attention Map → 与全局注意力矩阵结合做 SGR → 多head拼接 →线性函数映射 → 残差连接 → 激活 → Temporal Conv Layer</strong></p>
-<h4 id="221">2.2.1 关键点序列输入<a class="headerlink" href="#221" title="Permanent link">&para;</a></h4>
+<h4 id="221-关键点序列输入">2.2.1 关键点序列输入<a class="headerlink" href="#221-关键点序列输入" title="Permanent link">&para;</a></h4>
 <p>对于每一个流，关键点序列形状为： $<span class="arithmatex">\(X \in \mathbb{R}^{C_{in}\times T\times N_s}\)</span>$ ，其中:</p>
 <ul>
 <li><span class="arithmatex">\(C_{in}\)</span>：每个关键点的通道数，最开始是 3 ，之后的各个 block 会不对扩大</li>
 <li><span class="arithmatex">\(T\)</span>：时间长度，帧数</li>
 <li><span class="arithmatex">\(N_s\)</span>：该流中的关键点数（比如 body 流是 11，face 流是 26，left hand 流是 21，right hand 流是 21）</li>
 </ul>
-<h4 id="222">2.2.2 双流<a class="headerlink" href="#222" title="Permanent link">&para;</a></h4>
+<h4 id="222-双流">2.2.2 双流<a class="headerlink" href="#222-双流" title="Permanent link">&para;</a></h4>
 <p>这里的双流是直接把原始关键点序列拷贝两份，分别进行后续的流程。</p>
 <p>为什么要拷贝两份？<strong>相当于计算 Attention Matrix 中的 <span class="arithmatex">\(Q\)</span> 和 <span class="arithmatex">\(K\)</span></strong>。</p>
 <p>这里我们<strong>先想想 Attention Matrix 是在做什么</strong>，它是怎么计算的。</p>
@@ -13510,13 +13510,13 @@
 <p>在原始 Self-Attention 里，这个 Attenion Matrix 需要通过 <span class="arithmatex">\(Q\)</span> 和 <span class="arithmatex">\(K\)</span> 构造出，即：</p>
 <div class="arithmatex">\[A = \text{Softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)\]</div>
 <p>其中 <span class="arithmatex">\(Q\)</span> 和 <span class="arithmatex">\(K\)</span> 的维度都是 <span class="arithmatex">\(N_s \times d_k\)</span>，其中 <span class="arithmatex">\(N_s\)</span> 就是<strong>输入的关键点数</strong>，<span class="arithmatex">\(d_k\)</span> 是每个关键点向量的特征维度。这两个矩阵都是<strong>输入张量</strong>（也就是这里的关键点序列 <span class="arithmatex">\(X\)</span> ）通过<strong>线性变换</strong>得来的，因此我们就需要<strong>把输入张量复制两份</strong>，分别经过不同的线性变换得到 <span class="arithmatex">\(Q\)</span> 和 <span class="arithmatex">\(K\)</span>。</p>
-<h4 id="223">2.2.3 位置编码<a class="headerlink" href="#223" title="Permanent link">&para;</a></h4>
+<h4 id="223-位置编码">2.2.3 位置编码<a class="headerlink" href="#223-位置编码" title="Permanent link">&para;</a></h4>
 <p>这里的位置编码<strong>只做空间位置编码，不做时间位置编码</strong>。我们在后面的 Temporal Conv Layer 才会考虑时间信息的交融。</p>
 <p>这里的空间位置编码，是想告诉网络当前这个关键点是躯干中的哪一个关键点，相当于给每个关键点一个独特的 ID。</p>
 <p>输入张量的维度 <span class="arithmatex">\(X \in \mathbb{R}^{C_{in} \times T \times N_s}\)</span>，PE 的维度也是 <span class="arithmatex">\(PE \in \mathbb{R}^{C_{in} \times T \times N_s}\)</span>（当然 PE 的每一帧都相同）</p>
 <p>位置编码：</p>
 <div class="arithmatex">\[X \leftarrow X + PE\]</div>
-<h4 id="224">2.2.4 线性映射<a class="headerlink" href="#224" title="Permanent link">&para;</a></h4>
+<h4 id="224-线性映射">2.2.4 线性映射<a class="headerlink" href="#224-线性映射" title="Permanent link">&para;</a></h4>
 <p>位置编码后的输入张量 <span class="arithmatex">\(X\)</span> 会经过两个<strong>线性映射函数</strong>，分别得到 <span class="arithmatex">\(Q\)</span> 和 <span class="arithmatex">\(K\)</span>。</p>
 <p>线性映射体现在<strong>通道数的改变</strong>，比如对于第 <span class="arithmatex">\(t\)</span> 帧，第 <span class="arithmatex">\(n\)</span> 个关键点，其形状原本是：</p>
 <p>$<span class="arithmatex">\(x_{(t,n)} \in \mathbb{R}^{C_{in}}\)</span>$，经过映射后得到：</p>
@@ -13528,7 +13528,7 @@
 <p class="admonition-title">Note</p>
 <p>这是把原始的 ((x,y,c)) 或更高维特征，投影成更适合比较相关性的表示空间。可以把它想成：<strong>一路负责“我想看谁”（Query），一路负责“我能提供什么线索”（Key）</strong></p>
 </div>
-<h4 id="225">2.2.5 矩阵乘法<a class="headerlink" href="#225" title="Permanent link">&para;</a></h4>
+<h4 id="225-矩阵乘法">2.2.5 矩阵乘法<a class="headerlink" href="#225-矩阵乘法" title="Permanent link">&para;</a></h4>
 <p>如果我们想得到“<strong>关键点与关键点</strong>之间”的关系矩阵，那么就要把每个<strong>关键点</strong>在整个时间序列里的信息整理成一个向量。</p>
 <p>这种整理方式很简单，在原始的 Attention 里使用的是 Embbeding，在这里我们直接把<strong>每个关键点的信息在通道维度以及时间维度上展平</strong>即可：</p>
 <div class="arithmatex">\[q_n \in \mathbb{R}^{C_eT}, \quad k_n \in \mathbb{R}^{C_eT}\]</div>
@@ -13578,7 +13578,7 @@ z_{21} &amp; z_{22} &amp; z_{23} &amp; z_{24} \\
 z_{31} &amp; z_{32} &amp; z_{33} &amp; z_{34} \\
 \end{bmatrix}\]</div>
 <p>之后便可得到一个 <span class="arithmatex">\(4 \times 4\)</span> 的矩阵 <span class="arithmatex">\(A\)</span></p>
-<h4 id="226-tanh">2.2.6 Tanh 激活函数<a class="headerlink" href="#226-tanh" title="Permanent link">&para;</a></h4>
+<h4 id="226-tanh-激活函数">2.2.6 Tanh 激活函数<a class="headerlink" href="#226-tanh-激活函数" title="Permanent link">&para;</a></h4>
 <p>上面的矩阵 <span class="arithmatex">\(A\)</span> 经过 <span class="arithmatex">\(\tanh\)</span> 激活得到 Attention Matrix</p>
 <div class="arithmatex">\[A = \tanh(A)\]</div>
 <div class="admonition note 物理意义">
@@ -13590,7 +13590,7 @@ z_{31} &amp; z_{32} &amp; z_{33} &amp; z_{34} \\
 <p>在得到 Attention Matrix 之后，论文引入了一个<strong>全局注意力矩阵SGR</strong>，这个矩阵是一个 <span class="arithmatex">\(N_s \times N_s\)</span> 的矩阵，表示<strong>身体关节之间的普遍关系</strong>。这个全局注意力矩阵在<strong>所有数据实例间共享</strong>，并在网络训练过程中与其他参数协同优化。</p>
 <p>SGR 作用：</p>
 <div class="arithmatex">\[A \leftarrow A+\text{SGR}\]</div>
-<h4 id="228-attention-matrix">2.2.8 Attention Matrix 作用回输入<a class="headerlink" href="#228-attention-matrix" title="Permanent link">&para;</a></h4>
+<h4 id="228-attention-matrix-作用回输入">2.2.8 Attention Matrix 作用回输入<a class="headerlink" href="#228-attention-matrix-作用回输入" title="Permanent link">&para;</a></h4>
 <p>这是注意力机制最关键的一步，得到 attention map 后，要回去<strong>重新加权关键点特征</strong>。</p>
 <p>设<strong>原始输入</strong>为：</p>
 <div class="arithmatex">\[X \in \mathbb{R}^{C_{e}\times T\times N_s}
@@ -13611,10 +13611,10 @@ z_{31} &amp; z_{32} &amp; z_{33} &amp; z_{34} \\
 <p>如图<span style="color: green;">绿色矩形框</span>中所示</p>
 <p><img alt="" src="assets/image-1.webp" /></p>
 <p>之后 Attention Module 中<span style="color:blue">蓝色矩形框</span>的步骤如下：</p>
-<h4 id="229-concat">2.2.9 多头注意力与 Concat<a class="headerlink" href="#229-concat" title="Permanent link">&para;</a></h4>
+<h4 id="229-多头注意力与-concat">2.2.9 多头注意力与 Concat<a class="headerlink" href="#229-多头注意力与-concat" title="Permanent link">&para;</a></h4>
 <p>上述空间注意力模块是 Attention Module 的核心，事实上他也是个 <strong>Multi-Head Attention 有 h 个 head</strong>, 输出后拼接:</p>
 <div class="arithmatex">\[Y = \text{Concat}(Y_1, Y_2, \ldots, Y_h) \in \mathbb{R}^{(hC_{in}) \times T \times N_s}\]</div>
-<h4 id="2210">2.2.10 线性映射 + 残差连接<a class="headerlink" href="#2210" title="Permanent link">&para;</a></h4>
+<h4 id="2210-线性映射-残差连接">2.2.10 线性映射 + 残差连接<a class="headerlink" href="#2210-线性映射-残差连接" title="Permanent link">&para;</a></h4>
 <p>拼接后的输出 <span class="arithmatex">\(Y\)</span> 会经过一个线性映射函数，映射到输出空间 <span class="arithmatex">\(C_{\text{out}} \times T \times N_s\)</span> :</p>
 <div class="arithmatex">\[Y \xrightarrow{\text{Linear}} Y' \in \mathbb{R}^{C_{\text{out}} \times T \times N_s}\]</div>
 <p>之后再与输入的关键点序列 <span class="arithmatex">\(X = \mathbb{R}^{C_{in} \times T \times N_s}\)</span> 进行残差连接：</p>
@@ -13664,7 +13664,7 @@ z_{31} &amp; z_{32} &amp; z_{33} &amp; z_{34} \\
 <p>前面 attention 已经把“不同关键点之间的关系”编码进每个点特征里了。<br />
 现在做 pooling，相当于<strong>把一帧里的所有关节点总结成一个“该流的帧级表示”</strong>。</p>
 </div>
-<h3 id="24-head-network">2.4 Head Network + 时序分类器<a class="headerlink" href="#24-head-network" title="Permanent link">&para;</a></h3>
+<h3 id="24-head-network-时序分类器">2.4 Head Network + 时序分类器<a class="headerlink" href="#24-head-network-时序分类器" title="Permanent link">&para;</a></h3>
 <p>每个流后面都有一个 head network，结构包括：</p>
 <ul>
 <li>temporal linear</li>
@@ -13722,9 +13722,9 @@ F_{fuse} \rightarrow \text{Fuse Head} \rightarrow P_{fuse}\in\mathbb{R}^{T/4\tim
 <blockquote>
 <p>用“多流平均后的共识预测”去指导每一个单独流。</p>
 </blockquote>
-<h4 id="261-pesudo-target">2.6.1 Pesudo Target 构造<a class="headerlink" href="#261-pesudo-target" title="Permanent link">&para;</a></h4>
+<h4 id="261-pesudo-target-构造">2.6.1 Pesudo Target 构造<a class="headerlink" href="#261-pesudo-target-构造" title="Permanent link">&para;</a></h4>
 <div class="arithmatex">\[P_{\text{teacher}} = \frac{1}{M}\sum_{m=1}^{M} P_m\]</div>
-<h4 id="262">2.6.2 监督机制<a class="headerlink" href="#262" title="Permanent link">&para;</a></h4>
+<h4 id="262-监督机制">2.6.2 监督机制<a class="headerlink" href="#262-监督机制" title="Permanent link">&para;</a></h4>
 <p>对于每个 stream 的预测 <span class="arithmatex">\(P_s\)</span>，要求它接近这个平均教师分布。<br />
 论文明确说，他们最小化的是 <strong>KL divergence</strong>。</p>
 <p>所以对某个流 <span class="arithmatex">\(s\)</span>，蒸馏损失可以写成：</p>
@@ -13735,7 +13735,7 @@ F_{fuse} \rightarrow \text{Fuse Head} \rightarrow P_{fuse}\in\mathbb{R}^{T/4\tim
 <p class="admonition-title">Note</p>
 <p>监督发生在概率层，对每个时间步的 gloss 分布进行对齐。这比单纯的 CTC 更细：<strong>CTC</strong>：更偏序列级、粗粒度监督。<strong>Distillation</strong>：直接约束每个时间步的类别分布，更细粒度</p>
 </div>
-<h3 id="27-loss">2.7 Loss 函数<a class="headerlink" href="#27-loss" title="Permanent link">&para;</a></h3>
+<h3 id="27-loss-函数">2.7 Loss 函数<a class="headerlink" href="#27-loss-函数" title="Permanent link">&para;</a></h3>
 <p>每个<strong>流都有自己的 CTC Loss 函数</strong>:</p>
 <ul>
 <li>Left head: <span class="arithmatex">\(L^{left}_{CTC}\)</span></li>

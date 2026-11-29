@@ -13310,7 +13310,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#11" class="md-nav__link">
+  <a href="#11-南桥与北桥" class="md-nav__link">
     <span class="md-ellipsis">
       
         1.1 “南桥”与“北桥”
@@ -13321,7 +13321,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#12-host-bridge-pcie-switch" class="md-nav__link">
+  <a href="#12-host-bridge-与-pcie-switch" class="md-nav__link">
     <span class="md-ellipsis">
       
         1.2 Host Bridge 与 PCIe Switch
@@ -13332,7 +13332,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#13" class="md-nav__link">
+  <a href="#13-图中的一些黄色模块" class="md-nav__link">
     <span class="md-ellipsis">
       
         1.3 图中的一些“黄色”模块
@@ -13610,11 +13610,11 @@
 <p>关于右侧的处理器核：<strong>BSP 是 Bootstrap Processor</strong>，表示<strong>启动时承担引导职责的处理器</strong>；<code>AP</code> 是 Application Processor，表示其他处理器。这里主要是在标识启动角色。</p>
 <p>整体系统能够运行操作系统和应用程序，通过内存保存程序及数据，通过显卡显示，通过网卡联网，通过存储控制器访问存储设备。但是它不是一张完整的主板原理图。<strong>CPU 缓存</strong>、<strong>片上互连</strong>、<strong>时钟</strong>、<strong>电源</strong>、许多外设控制器等都被省略了。</p>
 <p>如下对这幅架构图中的一些关键结构做介绍。</p>
-<h3 id="11">1.1 “南桥”与“北桥”<a class="headerlink" href="#11" title="Permanent link">&para;</a></h3>
+<h3 id="11-南桥与北桥">1.1 “南桥”与“北桥”<a class="headerlink" href="#11-南桥与北桥" title="Permanent link">&para;</a></h3>
 <p>北桥、南桥是历史上的芯片组功能划分，左图中它们对应两颗独立芯片。</p>
 <p>“北”“南”是<strong>架构图中位置的惯用命名</strong>，不是某种特殊的电路原理。理解它们时，应关注各自连接哪些接口。</p>
 <hr />
-<h4 id="_1">北桥负责连接当时带宽要求较高的几部分*<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h4>
+<h4 id="北桥负责连接当时带宽要求较高的几部分">北桥负责连接当时带宽要求较高的几部分*<a class="headerlink" href="#北桥负责连接当时带宽要求较高的几部分" title="Permanent link">&para;</a></h4>
 <p>左图是早期的“CPU＋北桥＋南桥”架构，其中 82815 GMCH 是北桥，内部大概是这样的：</p>
 <p><span class="diagram-pair"><img alt="d2 diagram" src="../../../../../../assets/diagrams/b38877625bb25c2e8f4d37fd.light.svg" class="diagram-light" loading="lazy" decoding="async" width="420" height="320"><img alt="d2 diagram" src="../../../../../../assets/diagrams/21abc77fbced296a34c17498.dark.svg" class="diagram-dark" loading="lazy" decoding="async" width="420" height="320"></span></p>
 <p>从数字电路角度，这类芯片通常包含寄存器、地址比较器、FIFO、仲裁器、数据选择器、协议状态机和内存控制逻辑。</p>
@@ -13631,7 +13631,7 @@
 <p>到 SDRAM 一侧，则是内存地址、Bank、数据、片选以及读写命令相关信号。<strong>北桥需要协调两侧不同的协议和时序</strong>。</p>
 <p><strong>Hub Interface</strong> 是 Intel 当时用于 <strong>GMCH 与 ICH2 之间的专用互连</strong>，它承载南桥侧与北桥／主机内存侧之间的事务。ICH2 数据手册给出了具体接口信号，例如 <code>HL[11:0]</code>、<code>HL_STB</code>、<code>HL_STB#</code>，后两者是相关的选通信号。<a href="https://www.intel.com/content/dam/doc/datasheet/82801ba-i-o-controller-hub-2-82801bam-i-o-controller-hub-2-mobile-datasheet.pdf">ICH2 Hub Interface 信号说明</a></p>
 <hr />
-<h4 id="io">南桥负责汇集多种 I/O 控制功能<a class="headerlink" href="#io" title="Permanent link">&para;</a></h4>
+<h4 id="南桥负责汇集多种-io-控制功能">南桥负责汇集多种 I/O 控制功能<a class="headerlink" href="#南桥负责汇集多种-io-控制功能" title="Permanent link">&para;</a></h4>
 <p>左图的 ICH2 内部包含 <strong>PCI 接口</strong>、<strong>IDE 控制器</strong>、<strong>USB 控制器</strong>、<strong>中断及定时器功能</strong>、<strong>固件接口</strong>、<strong>电源管理</strong>等。它不是一个单纯的连线汇合点，而是<strong>一颗包含许多控制器和桥接逻辑的芯片</strong>。</p>
 <p>假设插在传统 PCI 插槽中的网卡向主机内存进行 DMA 写入，按左图的结构，路径大致是：</p>
 <blockquote>
@@ -13644,7 +13644,7 @@
 <li>以及时钟、复位等相关连接</li>
 </ul>
 <hr />
-<h3 id="12-host-bridge-pcie-switch">1.2 Host Bridge 与 PCIe Switch<a class="headerlink" href="#12-host-bridge-pcie-switch" title="Permanent link">&para;</a></h3>
+<h3 id="12-host-bridge-与-pcie-switch">1.2 Host Bridge 与 PCIe Switch<a class="headerlink" href="#12-host-bridge-与-pcie-switch" title="Permanent link">&para;</a></h3>
 <p>再看右侧，右图展示了部分北桥功能集成进 CPU、外设主要通过 PCIe 连接的较新（当时）架构。</p>
 <p>Host Bridge 的核心含义是：<strong>将处理器／主机内存这一侧的访问，与 I/O 总线这一侧的访问连接起来</strong>。</p>
 <p>例如：</p>
@@ -13659,7 +13659,7 @@
 <p>典型交换硬件需要<strong>接收 Packet</strong>、<strong>检查 Head</strong>、<strong>判断输出端口</strong>、<strong>进行缓冲和仲裁</strong>，再从相应端口发送。它可以做成独立 ASIC，也可以作为更大芯片中的集成功能。</p>
 <p>独立芯片的实际例子是 PEX8605：它具有多个 PCIe 端口和 SerDes，采用实体芯片封装。<a href="https://docs.broadcom.com/doc/12351821">Broadcom / PLX PEX8605产品资料</a></p>
 <hr />
-<h3 id="13">1.3 图中的一些“黄色”模块<a class="headerlink" href="#13" title="Permanent link">&para;</a></h3>
+<h3 id="13-图中的一些黄色模块">1.3 图中的一些“黄色”模块<a class="headerlink" href="#13-图中的一些黄色模块" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>

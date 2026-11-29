@@ -89,7 +89,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#aider" class="md-skip">
+        <a href="#aider-使用记录" class="md-skip">
           跳转至
         </a>
       
@@ -13292,7 +13292,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#i" class="md-nav__link">
+  <a href="#i-安装" class="md-nav__link">
     <span class="md-ellipsis">
       
         I. 安装
@@ -13303,7 +13303,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#ii" class="md-nav__link">
+  <a href="#ii-使用" class="md-nav__link">
     <span class="md-ellipsis">
       
         II. 使用
@@ -13314,7 +13314,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#iii" class="md-nav__link">
+  <a href="#iii-一些其他问题" class="md-nav__link">
     <span class="md-ellipsis">
       
         III. 一些其他问题
@@ -13325,7 +13325,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#iv-aider" class="md-nav__link">
+  <a href="#iv-aider-的实战方法" class="md-nav__link">
     <span class="md-ellipsis">
       
         IV. Aider 的实战方法
@@ -13352,8 +13352,8 @@
 
 
 
-<h1 id="aider">aider 使用记录<a class="headerlink" href="#aider" title="Permanent link">&para;</a></h1>
-<h2 id="i">I. 安装<a class="headerlink" href="#i" title="Permanent link">&para;</a></h2>
+<h1 id="aider-使用记录">aider 使用记录<a class="headerlink" href="#aider-使用记录" title="Permanent link">&para;</a></h1>
+<h2 id="i-安装">I. 安装<a class="headerlink" href="#i-安装" title="Permanent link">&para;</a></h2>
 <p>aider 位于 Python 生态，需要用 <code>pip</code> 包管理器安装。<br />
 但是 aider 包与所属环境会有依赖关系，因此<strong>最好为其单独创建一个虚拟环境，然后将Scripts/文件夹加入系统环境变量</strong>。这里用 <code>python -m venv</code> 为例，也可以使用 <code>uv</code> 或者 <code>conda</code><br />
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># 1. 使用全局 python 创建一个名为 D:\aider-env 的虚拟环境</span>
@@ -13370,7 +13370,7 @@
 </span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="c1"># 4. 正式安装 Aider（注意包名是 aider-chat）</span>
 </span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>pip<span class="w"> </span>install<span class="w"> </span>aider-chat
 </span></code></pre></div></p>
-<h2 id="ii">II. 使用<a class="headerlink" href="#ii" title="Permanent link">&para;</a></h2>
+<h2 id="ii-使用">II. 使用<a class="headerlink" href="#ii-使用" title="Permanent link">&para;</a></h2>
 <p>首先切换到工作文件夹目录（<strong>必须是 git 仓库</strong>），在当前文件夹目录放置一个<code>.env</code>文件，写明 <code>URL</code>, <code>API_KEY</code> 和 <code>MODEL</code> 等环境变量。然后只需要在命令行输入 <code>aider</code> 来启动交互式的命令行界面。<br />
 <code>.env</code>内容如下（这里采用 OpenRouter 提供的 API Key）<br />
 <div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>OPENAI_API_BASE=&quot;...&quot;
@@ -13384,7 +13384,7 @@
 示例：<br />
 <img alt="alt text" src="assets/image.webp" /></p>
 </blockquote>
-<h2 id="iii">III. 一些其他问题<a class="headerlink" href="#iii" title="Permanent link">&para;</a></h2>
+<h2 id="iii-一些其他问题">III. 一些其他问题<a class="headerlink" href="#iii-一些其他问题" title="Permanent link">&para;</a></h2>
 <p><strong>Q1. 为什么 <code>Aider</code> 对于 <code>OpenRouter</code> 的支持比 <code>Claude Code</code> 和 <code>OpenCode</code> 更好？</strong><br />
 1. 基于 <strong>LiteLLM</strong> 的“翻译官”机制：<br />
    Aider 底层不直接调用 API，而是通过 litellm 这个库。它能把全球 100 多个模型商的奇怪协议，全部标准化为类 OpenAI 的格式。这也就是为什么你可以通过 openai/ 前缀轻松调用任何模型。<br />
@@ -13401,7 +13401,7 @@
 2. 仓库地图 (Repository Map)<br />
    - 当你把 Aider 指向一个 Git 仓库时，<strong>它会扫描整个项目结构，生成一个“地图”</strong>。<br />
    - 意义：即使你只给 AI 看了 <code>A.py</code>，但由于它有地图，它知道 <code>A.py</code> 里的类是在 <code>B.py</code> 里定义的。这让它具备了超越单文件的“全局视野”。</p>
-<h2 id="iv-aider">IV. Aider 的实战方法<a class="headerlink" href="#iv-aider" title="Permanent link">&para;</a></h2>
+<h2 id="iv-aider-的实战方法">IV. Aider 的实战方法<a class="headerlink" href="#iv-aider-的实战方法" title="Permanent link">&para;</a></h2>
 <p>启动 Aider 后，你会进入一个交互式对话框。这里有两类输入：<strong>普通聊天</strong> 和 <strong>斜杠命令</strong>。<br />
 1. <strong>管理上下文（非常关键，省钱秘籍）</strong><br />
    AI 的额度是按 Token 算的，不要把成百上千个文件全部塞给它。<br />
