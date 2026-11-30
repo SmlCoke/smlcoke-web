@@ -766,7 +766,7 @@ for (int i = 0; i < N; i++) {
     | PHT | $2^{m}n$ bit | $2^{k+m}n$ bit |
 
     PAp 的 PHT 开销会**随分支指令索引位数指数增长**，而 PAg 则只需要一个共享的 PHT。
-            
+                
     因此，**PAg 是一种以更小硬件成本获得局部模式预测能力的折中方案**。这也是它具有研究价值的原因。
 
 ### 3.5 Hybrid Branch Predictors
@@ -1598,7 +1598,7 @@ SUB.D F12, F8, F14     ; 和前面两条完全无关！← 却被迫一起堵死
 
 这时候，**因为代码顺序早就定死了**，Pipeline 只能 Stall——**这种问题是 Software Scheduling 无法解决的**。
 
-**Dynamic Scheduling（动态调度） 被引入以解决这一问题**。核心思想：**打通超车通道——In-order issue, OOO execution & completion**
+**Dynamic Scheduling（动态调度）被引入以解决这一问题**。核心思想：**打通超车通道——In-order issue, OOO execution & completion**
 
 动态调度的本质就是**硬件在运行时重新安排指令的执行顺序**，例如，对于上述代码，如果我们将 `ID` 阶段拆成两步：
 
@@ -1661,6 +1661,7 @@ SUB.D F12, F8, F14     ; 和前面两条完全无关！← 却被迫一起堵死
 * **分流路径**：
     * **Load/Store 操作** $\rightarrow$ 送往 **Address Unit（地址计算单元）**，随后进入 **Load Buffers** 或 **Store Buffers**。
     * **Floating-point 操作** $\rightarrow$ 通过 **Operation Bus（操作总线）** 送往对应功能单元前端的 **Reservation Stations（保留站）**。
+
 ##### ② FP Registers & Operand Buses
 
 * **FP Registers**：即体系结构浮点寄存器堆，其内部/旁侧附带了 **Register Status 表（`Qi` 字段）**。
@@ -1740,19 +1741,20 @@ Tomasulo 将指令生命周期严格划分为 **Issue $\rightarrow$ Execute $\ri
         * 如果写 `Qi[D]` 时发现 `Qi[D] != 0`，**直接覆盖**——这里是**无条件写，避免出现 `WAW` 假依赖**。
     4. **Load/Store 特殊处理**：将偏移量存入 `A[r]`。对于 Store 指令，同时按上述规则检查待存储数据寄存器的 `Qi` 并写入其值或标签。
 
-##### ② Execute（执行阶段 — 乱序数据流驱动）
+##### ② Execute（执行阶段—乱序数据流驱动）
 
 * **操作数监听与就绪**：所有仍在等待操作数的保留站（`Qj != 0` 或 `Qk != 0`）**持续监听 CDB**。一旦**检测到** CDB 广播的 Tag 与自身的 `Qj` 或 `Qk` 匹配，立即将 CDB 上的数据锁存进 `Vj` 或 `Vk`，并将对应的 `Qj` 或 `Qk` 清零。
 * **发起执行**：当**检测到**某个保留站满足 `Qj == 0` 且 `Qk == 0`（且对应的功能单元空闲）时，向功能单元发起执行。
 
 **基础 Tomasulo 的两项严格执行约束**：
+
 1. **访存保序约束**：与寄存器不同，内存地址在 Issue 阶段尚未知晓，因此不能仅靠保留站标签解决内存数据冒险。
     * Load/Store 第一步先通过 Address Unit 计算出有效地址并存入 `A`。
     * **内存消歧规则**：一条 Load 在进入 Memory Unit 读数据前，必须确保所有**在程序顺序上早于它**且仍处于活跃状态的 Store 已经算完有效地址，且**没有地址冲突**（否则需等待该 Store 完成后才能读，防止内存 RAW 冒险）。同理，一条 Store 必须等早于它的同地址 Load/Store 全部完成后才能写内存（防止内存 WAR/WAW 冒险）。
 2. **分支控制边界约束**：
     * **原因**：在**无 ROB** 的基础 Tomasulo 架构中，指令执行完毕后直接修改体系结构寄存器和内存，**没有任何回滚撤销机制**。因此，基础 Tomasulo 允许分支之后的指令提前 **Issue** 进保留站等待，但**严禁它们在先前的分支指令彻底解析完成前启动执行（Initiate Execution）**。否则一旦执行了错误指令，无法回滚将导致错误。后续引入 ROB 后，这一性能瓶颈将被打破。
 
-##### 3. Write Result（写回阶段 — 广播唤醒与状态清理）
+##### 3. Write Result（写回阶段—广播唤醒与状态清理）
 
 当功能单元（或 Load Buffer）计算完成并仲裁获得 **CDB** 使用权后，立即将二元组 `(Tag = r, Value = Result)` 广播到 CDB 上：
 
@@ -1811,3 +1813,6 @@ I2: ADD.D F8, F5, F9
 
 > **RTL 电路级补充细节**：如果 `I1` 的源操作数里自己也用到了 `F5`（例如 `MUL.D F5, F5, F2`）怎么办？
 > 在同步数字电路中，`Qi[F5]` 是由时钟边沿触发的寄存器（Flip-Flop）。在 `I1` 的 Issue 周期内，读取 `Qi[F5]` 送往 `Mult2.Qj` 连的是寄存器**当前 Q 端输出**（即旧值 `Mult1`），而写入新值 `Mult2` 连的是寄存器 **D 端输入**，直到该周期结束的**下一个时钟上升沿才锁存生效**。因此在同一个周期内“先读后覆写”在硬件上天然无冲突。
+
+### 5.3 Tomasulo Algorithm Example
+
