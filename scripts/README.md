@@ -48,6 +48,41 @@ python scripts/mkdocs_diagrams.py --check
 
 `mkdocs.yml` 的 `extra.diagrams` 定义工具根目录、布局、深浅主题及超时。`SMLCOKE_DIAGRAM_TOOLS` 环境变量可替换工具根目录；`D2_EXECUTABLE`、`NODE_EXECUTABLE` 可覆盖可执行文件路径。更换 D2 版本时同步调整调用路径及 MPE 的机器级 `d2Path`。
 
+## mkdocs_code_colors.py
+
+由 `mkdocs.yml` 的 `hooks` 加载，在 `on_config` 注册一个 Markdown 后处理扩展。日常写笔记只需修改代码围栏首行，继续使用原有的代码块、行号和复制按钮。
+
+整行标红复用 SuperFences 的 `hl_lines`，由 `extra.css` 中的 `.code-red` 样式统一配色。局部标红使用本钩子处理的 `data-red-text="行号:目标文字"`。两者可以组合使用。
+
+````markdown
+```assembly {.code-red hl_lines="4 5" data-red-text="2:#-8"}
+Loop: L.D F0,0(R1)
+      DADDUI R1,R1,#-8
+      ADD.D F4,F0,F2
+      stall
+      stall
+      S.D F4,8(R1)
+      BNE R1,R2,Loop
+```
+````
+
+- `.code-red hl_lines="4 5"` 将第 4、5 行整行标红，去掉默认行高亮的背景和侧边标记。`hl_lines` 还支持 `"4-5 7"` 这样的范围。
+- `data-red-text="2:#-8"` 只在第 2 行精确匹配 `#-8`，该行重复出现的全部匹配处都会标红。行号从代码块第一行开始计数，与 Markdown 文件行号和 `linenums` 显示起点独立。
+- 每个代码块可写一条 `data-red-text` 规则，在第一个冒号处分隔行号与目标文字，后续冒号属于文字。含双引号的文字可改用单引号包住整个属性值。
+- 当前颜色为 `#dc2626`，由 `extra.css` 的 `.code-red .hll` 与 `.code-color-red` 规则集中管理。未声明这些类或属性的代码块使用原有样式。
+
+钩子先在现有 SuperFences 默认校验器之后转义 `data-red-text` 的属性值，兼容当前 PyMdown 10.21 对自定义属性的原样输出行为。SuperFences/Pygments 完成渲染后，后处理器读取 `.highlight` 上的这个属性，沿已有 `__span-` 行节点收集文字，对解码后的纯文本进行匹配。匹配可以跨语法高亮节点、空白及 HTML 实体。脚本只在对应文字节点中插入标色 `span`，保留高亮标签、行锚点及原始文本，因此复制内容包含原始代码。生成的样式随静态 HTML 生效，也适用于即时导航。采用 Markdown 扩展使 Material 后续重新渲染的博客摘要也能执行同一处理。
+
+依赖 Python 标准库及现有 MkDocs、Markdown、PyMdown 环境。局部标色要求 `pymdownx.highlight` 保持 `line_spans: __span`。规则格式错误、行号超出代码块或目标文字未匹配时，构建报告所在文档和原因，便于定位失效标记。保存文章和 CSS 后可由 `mkdocs serve` 自动重建；修改钩子 Python 代码后需重启预览。
+
+## test_mkdocs_code_colors.py
+
+验证跨语法节点与 HTML 实体的精确标色、重复匹配、复制文本和行锚点保留、错误规则、嵌套围栏，以及 Material 博客正文与摘要构建。临时站点位于系统临时目录。
+
+```powershell
+python -X utf8 -B scripts/test_mkdocs_code_colors.py
+```
+
 ## requirements-web.txt
 
 记录现有构建环境的兼容版本，供重建环境或修复依赖时使用，不是每次构建前的安装步骤：

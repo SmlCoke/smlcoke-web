@@ -889,6 +889,18 @@ body.reader-sidebar-resizing .reader-sidebar-resizer {
   color: #f44747;
 }
 
+/* Opt-in text colors for individual code blocks and matched fragments. */
+.md-typeset .highlight.code-red .hll {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.md-typeset .highlight.code-red .hll,
+.md-typeset .highlight.code-red .hll *,
+.md-typeset .highlight .code-color-red {
+  color: #dc2626;
+}
+
 .md-typeset .highlighttable {
   background: transparent;
 }
