@@ -766,7 +766,7 @@ for (int i = 0; i < N; i++) {
     | PHT | $2^{m}n$ bit | $2^{k+m}n$ bit |
 
     PAp 的 PHT 开销会**随分支指令索引位数指数增长**，而 PAg 则只需要一个共享的 PHT。
-        
+            
     因此，**PAg 是一种以更小硬件成本获得局部模式预测能力的折中方案**。这也是它具有研究价值的原因。
 
 ### 3.5 Hybrid Branch Predictors
@@ -1320,3 +1320,64 @@ A -> 可能预测错误
     - 解决方法之一就是：BTB 的表项除了存储 Target Address，还**可以存储 Branch Type**。对于已经训练过的指令，IF 阶段只需要**用 PC 查询 BTB**，就可以得知这条指令是否是：`call` / `ret`。
 2. **冷启动时**，BTB 还不知道它是 Call，怎么办？
     - 采用之前普通分支指令那样的策略：从 ID 阶段转发的结果学习 Branch Tpye, Branch Target, Branch Direction 等信息，更新 BTB 表项。下一次遇到同一条指令时，IF 阶段就可以直接从 BTB 得知它是 Call / Return。**因此，BTB 需要学习 `Call`/`Return` 的指令类型，但 RAS 本身并不需要像 BHT 那样训练一个预测计数器**。
+
+### 3.8 Alternative Techniques for Branches
+
+前面的 **BHT / Correlating / TAGE / BTB / RAS**，本质上都属于同一种思路——**“单路径投机（Single-path Speculation）”**：只猜一条最有可能的路径往下取指和执行，目标是将预测准确率从 85% 无限逼近 99%。
+
+但现实中总有一些分支极难预测（例如依赖于随机输入数据的 `if` 语句，准确率可能只有 50% 左右）。当单路径预测遇到瓶颈时，人们提出了另外两种“不靠猜”的思路：
+
+1. **Fetch Both Targets**：硬件上“我全都要”，把两条路都取出来备着，**降低预测失败的惩罚**。
+2. **Eliminate the Branch**：软硬件协同，干脆把分支指令删掉，**从根源上消灭预测失败**。
+
+#### 3.8.1 Fetch Both Targets
+
+**Fetch Both Targets** 的思路是：遇到分支时，**同时把 Target 和 Fall-through 两条路径的指令都从 I-Cache 取出来**，放进独立的指令缓冲器（Instruction Buffer）里，然后先按预测的方向往后端发射执行。
+
+**好处：Reduces the misprediction penalty**。一旦后续在执行阶段发现分支预测错了，**正确路径的指令其实早就在 Buffer 里待命了**！CPU 不需要重新访问 I-Cache，也不需要重新等待取指阶段的流水线延迟，直接切换缓冲器就能继续译码执行，大大缩短了预测错误的惩罚周期。
+
+##### 为什么现代 CPU 很少采用？
+
+* **Requires lots of I-cache bandwidth**：每个分支都要**取两倍的指令流**。更糟糕的是，如果在取完第一条路之前**又遇到了下一个分支**，路径数量会按 $2^n$ 指数级膨胀，前端带宽根本承受不住。
+* **A dual-ported instruction cache**：两条路径的地址在内存中是不连续的，要想在同一个周期读取两块不同地址的指令，普通的单端口 6T SRAM 做不到，必须用**真双端口 SRAM（Dual-ported SRAM，如 8T 单元）**。而双端口会导致 SRAM 单元面积、位线/字线电容、漏电和动态功耗急剧增加，同时**直接拉长 L1 I-Cache 的访问延迟**。
+* **Requires independent bank accessing**：为了避免真双端口 SRAM 的面积爆炸，工程上常把 Cache 切分成多个独立的 Bank，让两个地址去读不同的 Bank。但这会增加地址译码和 Crossbar 的仲裁逻辑；而且一旦两条路径恰好映射到了同一个 Bank，还是得堵住，无法同时取指。
+* **Wide cache-to-pipeline buses**：从 I-Cache 到译码器/缓冲区的片内**金属互连线宽必须翻倍**，在后端物理设计中会造成严重的布线拥塞和翻转功耗。
+
+#### 3.8.2 Eliminate the Branch
+
+> **Predicated execution**（谓词执行） or **If-conversion**。
+
+观察如下代码转换：
+
+![alt text](assets/image-17.webp)
+
+* **转换前（左图，传统控制流）**：
+  程序里有明显的 `if - then - else - exit` 结构。比较指令 `cmp(r2, 0)` 产生结果后，靠条件跳转 `P2 jmp else` 来决定下一条执行 `inst 3, 4` 还是 `inst 5, 6`。
+
+* **转换后（右图，If-conversion 谓词执行）**：
+    - 编译器直接把两句跳转指令（`P2 jmp else` 和 `jmp Exit`）**删掉了**，让所有代码排成一条没有跳转的直线。
+    - 同时，比较指令会设置一对互补的 1-bit **谓词寄存器（Predicate Registers）** `P1` 和 `P2`（比如条件为真时 `P1=1, P2=0`，为假时 `P1=0, P2=1`）。
+    - 原本在 `then` 和 `else` 块里的每条指令前面，都加上了一个谓词前缀（Guard）：
+        * `P1 inst 3`, `P1 inst 4`
+        * `P2 inst 5`, `P2 inst 6`
+    - **执行机制**：CPU **同时把 `inst 3` 到 `inst 7` 全部取指并送进流水线执行**。直到指令**快要修改寄存器或写入内存时，硬件才去检查它绑定的谓词寄存器**：如果为 `1`，正常写回结果；如果为 `0`，就把这条指令的写使能关掉，不产生任何副作用。
+
+##### 优点
+
+1. **Control flow $\rightarrow$ data flow**：消除了跳转带来的控制冒险（Control Hazard），把“要不要执行 `inst 3`”的控制问题，变成了“`inst 3` 依赖谓词寄存器 `P1` 的值”的普通数据依赖。
+2. **Exposes parallelism (inst3-7 can be fetched in parallel)**：原本被两个跳转拆得支离破碎的短 Basic Block，现在合并成了一个很长的直行代码块。这非常**有利于超标量或 VLIW 处理器在同一个周期内同时取指**、同时发射并执行原本处于不同分支里的指令。
+3. **No branch, no misprediction**：彻底免除了 BTB 查表、预测器预测以及最痛的流水线 Flush。**对于那些极难预测的随机条件分支，可以大幅提升性能**。
+
+##### 缺点与局限
+
+1. **仅适用于短分支体**：这种做法的代价是**无论条件成不成立，两条分支的指令都要消耗硬件执行单元和动态功耗去跑一遍**，最后扔掉一半的结果。如果 `then` 或 `else` 里只有 1~3 条指令，赚回来的分支预测失败惩罚很值；但**如果里面有几十条指令甚至有循环，强行两条路都跑会导致严重的资源浪费和性能下降**。
+2. **Complicates hw by adding logic to critical path, clock speed**：
+    * **ISA 与编码开销**：每条指令都需要额外的比特位来指定谓词寄存器。
+    * **微架构灾难（尤其是对乱序执行 OoO 处理器）**：这是最致命的一点。在基于 RISC-V/x86 的现代乱序执行流水线中，**寄存器重命名（Register Renaming）** 阶段默认“只要一条指令有目的寄存器 `rd`，它就会产生一个新值写入物理寄存器”。但引入全谓词执行后，指令执行前**并不知道它的谓词是 1 还是 0**（也就是说它可能写、也可能不写 `rd`）。如果最后谓词是 0 不写，那依赖它的后续指令该读取旧的物理寄存器还是新的？为了处理这个问题，硬件必须把旧的目的寄存器值也作为隐式源操作数读进流水线，最后在写回前加一个 Mux 二选一。这不仅平白增加了寄存器堆的读端口和物理寄存器寿命，还会直接压长关键路径、限制时钟频率。
+3. **Nest branches**：如果代码是 `if (a) { if (b) { ... } else { ... } }` 这种多层嵌套分支，谓词之间就需要做**复杂的布尔逻辑运算**，不仅谓词寄存器不够用，控制流合并后无效指令的比例也会指数级升高，编译器处理起来非常头疼。
+
+### 3.9 Summary
+
+![alt text](assets/image-18.webp)
+
+## IV. Software Scheduling
