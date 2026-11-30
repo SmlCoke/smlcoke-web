@@ -92,6 +92,7 @@ L.D 20(R6)
     ```
 
     后一条指令试图**写**一个寄存器，而前一条指令时读。如果乱序执行，**可能会把旧值覆盖了**。
+
 *   **Output dependence (输出相关) → WAW (Write After Write) 写后写**
 
     ```assembly
@@ -197,7 +198,7 @@ Exceptions
     *   **缺点**：如果指令延迟不固定（比如访存指令遇到 Cache Miss，**可能在 MEM 停很久**），ID 阶段就算不准它什么时候到 WB 了，这套逻辑就会失效。
 3. **Stall when it tries to enter either MEM or WB**
     *   **做法**：不做其他操作，指令正常往前执行。如果到了 MEM 或者 WB 阶段前，发现有其余指令在用写端口，当前指令就在原地等一个周期。这叫 **Backpressure（背压）**。
-    *   **缺点**：如果 WB 堵住了，前面的 MEM 就不能进 WB，MEM 就得停；MEM 停了，前面的 EX 就进不来，EX 也得停……**整个流水线会一路堵到最前面的 IF 阶段**。 这会导致硬件控制逻辑异常复杂（需要给每一段流水线加一堆 Valid/Ready 握手信号）。
+    *   **缺点**：如果 WB 堵住了，前面的 MEM 就不能进 WB，MEM 就得停；MEM 停了，前面的 EX 就进不来，EX 也得停……**整个流水线会一路堵到最前面的 IF 阶段**。这会导致硬件控制逻辑异常复杂（需要给每一段流水线加一堆 Valid/Ready 握手信号）。
 
 > 这些是**旧时代（静态调度，按序执行）的痛点**。
 > 如果不允许“乱序执行”，只要多个指令在 WB 撞车，要么在 ID 阶段硬等，要么在后面堵死。
@@ -544,8 +545,8 @@ if (aa != bb) /* b3 */
     *   **实际结果**：根据 `aa=0, bb=0`，`aa != bb` 为假，b3 实际应该是 **不跳转**。
     *   **结果**：预测成功。
     *   **更新硬件（吃一堑长一智）**：
-       1.  更新 PHT：把索引 `1111` 处的计数器**加 1**，从 `00` 变成 `01`（开始**倾向于跳转**）。
-       2.  更新 GBHR：将 `0` 移入，GBHR 变成 **`10`**。
+        1.  更新 PHT：把索引 `1111` 处的计数器**加 1**，从 `00` 变成 `01`（开始**倾向于跳转**）。
+        2.  更新 GBHR：将 `0` 移入，GBHR 变成 **`10`**。
 
 > 上述示例只演示了一次分支指令的迭代，还没有体现记录“全局”分支指令历史的优势。
 > 不过，通过上面的分析，我们可以发现，最终虽然 b3 指令修改了其饱和计数器，但是也只是修改了 `index=1111` 这一个**局部**表项，它还有其他三个表项 `1100`, `1101`, `1110` 的饱和计数器依旧保持着 `00`——这直接体现了，b3 **在不同的全局历史下，未来可能有不同的预测结果**。
@@ -578,7 +579,7 @@ PHT 总容量达到：$n\times 2^{k+m}$！
 
 > *这证明了：利用全局上下文带来的收益，远大于单纯砸钱（增加 SRAM 容量）。*
 
-####  3.3.6 Variants
+#### 3.3.6 Variants
 
 通过之前的分析，我们实则看出 (m, n) Predictor 提出了一个通用框架：**两级预测器（Two-Level Predictor）**。
 
@@ -610,11 +611,12 @@ PHT 总容量达到：$n\times 2^{k+m}$！
     2.  拿出这个局部历史（k 位），去查右边的 `Global PHT`，得到跳转预测结果。
 *   **为什么叫 PAg？** Per-address Global history。虽然名字里有 Global，但它的第一级实际上是用**每条指令各自的局部历史**。这在处理那些“只跟自己过去有关”的复杂循环时，效果极好。
 
-!!! Example "PAg 工作示例" 
+!!! Example "PAg 工作示例"
     假设我们有两条分支指令，PC 地址分别是 `Addr_A` 和 `Addr_B`。
     设定第一级历史长度 \(k=2\)（记录最近 2 次的行为）。PHT 中每个表项是 2-bit 计数器（初始 `00` 强不跳转）。
 
     **场景：**
+
     *   `Addr_A` 是一个 `for` 循环，模式非常规律：**跳 → 跳 → 不跳** 循环。
     *   `Addr_B` 是一个 `if-else`，行为不规律。
 
@@ -758,13 +760,13 @@ for (int i = 0; i < N; i++) {
 
     假设有 $2^{k}$ 条静态分支，每条分支使用 \(m\)-bit LHR，每个 PHT 表项采用 \(n\)-bit 饱和计数器。忽略 Tag、替换逻辑和其他辅助存储，理论上：
 
-    |  | PAg | PAp |
+    | | PAg | PAp |
     | --- | --- | --- |
     | LHR | $2^{k}m$ bit | $2^{k}m$ bit |
-    | PHT | $2^{m}n$  bit | $2^{k+m}n$ bit |
+    | PHT | $2^{m}n$ bit | $2^{k+m}n$ bit |
 
     PAp 的 PHT 开销会**随分支指令索引位数指数增长**，而 PAg 则只需要一个共享的 PHT。
-    
+        
     因此，**PAg 是一种以更小硬件成本获得局部模式预测能力的折中方案**。这也是它具有研究价值的原因。
 
 ### 3.5 Hybrid Branch Predictors
@@ -1032,12 +1034,12 @@ sub x6, x7, x8
 
 **第一次执行：BTB Miss**
 
-| 周期  | IF 阶段          | ID 阶段          | 关键事件                           |
+| 周期 | IF 阶段 | ID 阶段 | 关键事件 |
 | --- | -------------- | -------------- | ------------------------------ |
-| CC1 | `beq @ 0x1000` | 前一条指令          | BTB Miss，Next PC 取 `0x1004`    |
+| CC1 | `beq @ 0x1000` | 前一条指令 | BTB Miss，Next PC 取 `0x1004` |
 | CC2 | `add @ 0x1004` | `beq @ 0x1000` | ID 判定 Taken，计算 Target=`0x2000` |
-| CC3 | `sub @ 0x2000` | Bubble         | PC Redirect 生效，重新沿正确路径取指       |
-| CC4 | `0x2004` 的指令   | `sub @ 0x2000` | 正常流水线执行                        |
+| CC3 | `sub @ 0x2000` | Bubble | PC Redirect 生效，重新沿正确路径取指 |
+| CC4 | `0x2004` 的指令 | `sub @ 0x2000` | 正常流水线执行 |
 
 在 CC2 中：
 
@@ -1063,11 +1065,11 @@ Valid  = 1
 
 假设方向预测器预测 Taken，BTB 也已经记录正确目标。
 
-| 周期  | IF 阶段          | ID 阶段          | 关键事件                                |
+| 周期 | IF 阶段 | ID 阶段 | 关键事件 |
 | --- | -------------- | -------------- | ----------------------------------- |
-| CC1 | `beq @ 0x1000` | 前一条指令          | BTB Hit，方向预测 Taken，Next PC=`0x2000` |
-| CC2 | `sub @ 0x2000` | `beq @ 0x1000` | ID 判定 Taken，验证预测正确                  |
-| CC3 | `0x2004` 的指令   | `sub @ 0x2000` | 正常执行                                |
+| CC1 | `beq @ 0x1000` | 前一条指令 | BTB Hit，方向预测 Taken，Next PC=`0x2000` |
+| CC2 | `sub @ 0x2000` | `beq @ 0x1000` | ID 判定 Taken，验证预测正确 |
+| CC3 | `0x2004` 的指令 | `sub @ 0x2000` | 正常执行 |
 
 对比前一个例子，关键差别在 CC2。
 
@@ -1123,16 +1125,16 @@ IF 阶段，**I-Cache 查询、Direction Predictor 查询、BTB 查询都可以�
 
 针对独立 Direction Predictor + BTB、BTB Miss 默认顺序取指的策略，上述 Branch Predictor + BTB 对不同情况的处理总结如下：
 
-| 方向预测 |       BTB     | 实际跳转结果 | IF / ID 的处理  |
-| ------- | ----------    | ---- | ---------------------------------------- |
-| NT      | Miss          | NT   | 顺序取指正确，无须 Redirect |
-| NT      | Hit           | NT   | 忽略 BTB Target，顺序取指 |
-| NT      | Hit / Miss    | T    | 预测方向错误；ID Redirect 到真实 Target，Flush 错误路径 |
-| T       | Hit，目标正确   | T    | 预测完全正确，不需要 Flush |
-| T       | Hit           | NT   | 预测方向错误；ID Redirect 到顺序 PC，Flush |
-| T       | Miss          | T    | 缺少目标地址；按默认策略先顺序取指，ID 再 Redirect |
-| T       | Miss          | NT   | **方向预测错误，但实际取指路径正确，无须 Flush** |
-| T       | Hit，目标错误   | T    | 方向正确但目标错误；ID Redirect 并修正 BTB Target |
+| 方向预测 | BTB | 实际跳转结果 | IF / ID 的处理 |
+| ------- | ---------- | ---- | ---------------------------------------- |
+| NT | Miss | NT | 顺序取指正确，无须 Redirect |
+| NT | Hit | NT | 忽略 BTB Target，顺序取指 |
+| NT | Hit / Miss | T | 预测方向错误；ID Redirect 到真实 Target，Flush 错误路径 |
+| T | Hit，目标正确 | T | 预测完全正确，不需要 Flush |
+| T | Hit | NT | 预测方向错误；ID Redirect 到顺序 PC，Flush |
+| T | Miss | T | 缺少目标地址；按默认策略先顺序取指，ID 再 Redirect |
+| T | Miss | NT | **方向预测错误，但实际取指路径正确，无须 Flush** |
+| T | Hit，目标错误 | T | 方向正确但目标错误；ID Redirect 并修正 BTB Target |
 
 而 IF 中，Next PC 的选择来源至少包含如下三项：
 
@@ -1217,9 +1219,8 @@ $$PC.\text{Q 端} \rightarrow BTB/BP\rightarrow NextPC\ MUX \rightarrow PC.\text
 
 #### 3.7.2 跳转指令的类型
 
-- **条件分支（beq/bne）**：**目标地址固定**（PC+Offset），BTB 正常处理。
-- **函数调用（Call/JAL）**：虽然它是无条件跳转，但目标地址也是固定的（即**要调用的那个函数在内存里的固定入口**）。只要 PC 查 BTB 命中，直接正常输出目标地址。
-    - 例如：`jal x1, A`
+- **条件分支（beq/bne）**：**目标地址固定**（PC+Offset），BTB 正常处理。例如：`beq x1, x2, A`。
+- **函数调用（Call/JAL）**：例如：`jal x1, A`。虽然它是无条件跳转，但目标地址也是固定的（即**要调用的那个函数在内存里的固定入口**）。只要 PC 查 BTB 命中，直接正常输出目标地址。
 - **函数返回（Return/JALR）**: BTB 无法处理的情况！因为同一个函数会**被多个地方调用**，同样的**返回指令在不同位置会用不同的返回地址**。更直白的说：`ret` 在 RISC-V 中其实就是：`jalr x0, 0(x1)`，其中 `x1`（即 `ra`）的值是**动态变化的**。BTB 无法预测这个值，因为**它不是固定的 PC+Offset，而是寄存器里的内容**。
 
 对于“函数返回”这种跳转目的地址取决于指令/寄存器具体内容的情况，BTB 无法处理，我们必须在 IF 中实现一块专门的电路进行处理。
@@ -1239,8 +1240,83 @@ $$PC.\text{Q 端} \rightarrow BTB/BP\rightarrow NextPC\ MUX \rightarrow PC.\text
 
 - **遇到 Return 指令**：硬件直接把 RAS **栈顶的地址弹出**（**Pop**），作为**预测的跳转目标**，继续去取指。
 
-问题：
+#### 3.7.4 Some Questions
 
-1. 如何兼顾软件的显示调用
-2. RAS 满了怎么办
-3. 硬件怎么知道当前指令是不是 Call / Return，凭借什么依据 Push/Pop RAS 
+> 如下讨论以 RISC-V 指令集为例，分支判定在 ID 阶段执行，IF 阶段并行执行：I-Cache, Branch Direction Predictor 和 BTB。
+
+##### RAS 如何与正常 JALR 执行机制兼容？
+
+- 如果没有 RAS 这一预测结构，我们需要在 `ret` 指令的 ID 阶段才能得知跳转目标地址，因此必须 Flush 掉此时 IF 取出来的指令并且在重新取指，这会存在一个周期的 Bubble。
+- 如果我们实现了 RAS ，可以提前在 `ret` 指令仍然在 IF 阶段的时候预测出正确的目标指令地址，从而无需 Flush 一个周期。但是也**需要一块硬件电路将 ret 指令在 ID 阶段解码出的正确的目标地址与预测出的地址做比对**，如果一致则无需 Flush；**如果由于特殊原因不一致，那么还是需要 Flush 一个周期**。
+
+也就是说，正常的 Ret 处理以及 RAS 的预测机制是需要同时存在的，**RAS 只是为了减少 Flush 的概率**，而不是完全替代原有的机制。
+
+而上述提到的导致“正确地址”与“预测地址”不一致的“特殊原因”，其中一个就是：**“RAS 容量有限，发生 Overflow / Underflow”**。这一点可以由下文解释。
+
+##### RAS 容量满了怎么办？
+
+例如 RAS 发生 Overflow 的情况：
+
+假设 RAS 只有四个表项：RAS Depth = 4
+
+```
+Entry 3 : Return Address D  <- Top
+Entry 2 : Return Address C
+Entry 1 : Return Address B
+Entry 0 : Return Address A
+```
+
+此时又遇到一个 `Call`，需要 Push Return Address `E`。
+
+**策略 A：Circular Stack，覆盖最旧表项**
+
+使用环形结构，继续 Push：
+
+```
+Entry 0 : Return Address E  <- New Top
+Entry 1 : Return Address B
+Entry 2 : Return Address C
+Entry 3 : Return Address D
+```
+
+**原来的 Return Address A 被覆盖**。
+
+这样可以**确保最近四层函数调用的返回地址仍然保留**。
+
+当函数逐层返回：
+
+```
+E -> 正确
+D -> 正确
+C -> 正确
+B -> 正确
+A -> 可能预测错误
+```
+
+超过容量的旧调用历史已经丢失，因此较**深层函数返回之后，可能出现 RAS Underflow 或 Stale Entry**。这个时候就会出现所谓的“正确地址”与“预测地址”不一致的情况，因为“预测地址”早已不存在于 RAS 中了。
+
+**策略 B：禁用部分 RAS 预测或停止分配**
+
+另一种方案是在容量即将耗尽时，暂停使用 RAS 对相关 Return 进行预测，必要时改为 BTB 或正常 ID 阶段解析。
+
+**RAS 为空时又怎么办？**
+
+如果遇到 Return，但 RAS 没有有效表项，这就是 RAS Underflow。
+
+一种简单的处理策略：
+
+- 如果 BTB 中有，就用 BTB 的预测地址，当然**也需要在 ID 阶段做比对**；
+- 如果 BTB 也没有，直接取指：`PC + 4`，等待 Flush。
+
+这些都是微架构策略，并非 ISA 强制规定。
+
+需要注意：BTB 即使对 Return 不能始终准确预测，也**不意味着它完全不能预测 Return**。假如**同一条 `ret` 连续多次返回相同 Call Site**，BTB 记录的历史 Target 仍然可能正确。只有当实际目标发生变化时，BTB 才容易失效，而 RAS 对符合 LIFO 规律的多个 Call Site 更有优势。
+
+**因此，RAS 是对 BTB 的增强，并不是对 BTB 的完全替代**。
+
+##### 硬件如何知道当前指令是 Call / Return？
+
+1. IF 阶段还没拿到指令，怎么判断它是 Call / Return？
+    - 解决方法之一就是：BTB 的表项除了存储 Target Address，还**可以存储 Branch Type**。对于已经训练过的指令，IF 阶段只需要**用 PC 查询 BTB**，就可以得知这条指令是否是：`call` / `ret`。
+2. **冷启动时**，BTB 还不知道它是 Call，怎么办？
+    - 采用之前普通分支指令那样的策略：从 ID 阶段转发的结果学习 Branch Tpye, Branch Target, Branch Direction 等信息，更新 BTB 表项。下一次遇到同一条指令时，IF 阶段就可以直接从 BTB 得知它是 Call / Return。**因此，BTB 需要学习 `Call`/`Return` 的指令类型，但 RAS 本身并不需要像 BHT 那样训练一个预测计数器**。
