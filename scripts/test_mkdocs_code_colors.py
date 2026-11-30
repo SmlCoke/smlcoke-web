@@ -65,10 +65,41 @@ class CodeColorTests(unittest.TestCase):
 
     def test_quotes_and_entity_names_in_target_are_literal(self):
         code = 'print("&not;", "<&>")'
-        source = f"{FENCE}python {{data-red-text='1:\"&not;\"'}}\n{code}\n{FENCE}"
+        for color in ["red", "green", "sky", "purple"]:
+            with self.subTest(color=color):
+                source = f"{FENCE}python {{data-{color}-text='1:\"&not;\"'}}\n{code}\n{FENCE}"
+                output = render(source)
+                marks = ET.fromstring(output).findall(f'.//span[@class="code-color-{color}"]')
+                self.assertEqual("".join(mark.text for mark in marks), '"&not;"')
+                self.assertEqual(code_text(output), code + "\n")
+
+    def test_multicolor_lines_and_ranges_preserve_copy_text(self):
+        code = "one\ntwo\nthree\nfour\nfive\nsix"
+        source = (
+            f'{FENCE}text {{data-red-lines="1 3-4" data-green-lines="2" '
+            f'data-sky-lines="5" data-purple-lines="6"}}\n{code}\n{FENCE}'
+        )
         output = render(source)
-        marks = ET.fromstring(output).findall('.//span[@class="code-color-red"]')
-        self.assertEqual("".join(mark.text for mark in marks), '"&not;"')
+        rows = ET.fromstring(output).find(".//code").findall("span")
+        self.assertEqual([row.get("class") for row in rows], [
+            f"code-line-color code-color-{color}"
+            for color in ["red", "green", "red", "red", "sky", "purple"]
+        ])
+        self.assertEqual(code_text(output), code + "\n")
+
+    def test_multicolor_fragments_and_json_lists_on_one_colored_line(self):
+        code = "F0 F6 F10 F14 #-32"
+        source = (
+            f'{FENCE}text {{data-green-lines="1" data-red-text=\'["1:F0", "1:#-32"]\' '
+            f'data-green-text="1:F6" data-sky-text="1:F10" data-purple-text="1:F14"}}\n{code}\n{FENCE}'
+        )
+        output = render(source)
+        row = ET.fromstring(output).find(".//code/span")
+        self.assertEqual(row.get("class"), "code-line-color code-color-green")
+        for color, expected in [("red", ["F0", "#-32"]), ("green", ["F6"]),
+                                ("sky", ["F10"]), ("purple", ["F14"])]:
+            marks = row.findall(f'.//span[@class="code-color-{color}"]')
+            self.assertEqual([mark.text for mark in marks], expected)
         self.assertEqual(code_text(output), code + "\n")
 
     def test_multiple_blocks_nesting_and_line_number_start(self):
@@ -107,6 +138,19 @@ print("example")
             with self.subTest(rule=rule), self.assertRaisesRegex(PluginError, "data-red-text"):
                 render(f'{FENCE}text {{data-red-text="{rule}"}}\nx\n{FENCE}')
 
+    def test_invalid_ranges_lists_and_conflicting_colors_stop_rendering(self):
+        headers = [
+            'data-green-lines=""', 'data-sky-lines="0"', 'data-purple-lines="2-1"',
+            'data-red-lines="1-999999999"', 'data-green-text="[]"',
+            'data-green-text="[broken"', 'data-purple-text="[1]"',
+            'data-purple-text="2:x"', 'data-sky-text="1:missing"',
+            'data-red-lines="1" data-green-lines="1"',
+            'data-green-text="1:xy" data-purple-text="1:y"',
+        ]
+        for header in headers:
+            with self.subTest(header=header), self.assertRaises(PluginError):
+                render(f'{FENCE}text {{{header}}}\nxy\n{FENCE}')
+
     def test_config_reload_registers_only_once(self):
         config = SimpleNamespace(markdown_extensions=["attr_list"])
         on_config(config)
@@ -122,7 +166,8 @@ print("example")
             (root / "docs/blog/index.md").write_text("# Blog\n", encoding="utf-8")
             (posts / "example.md").write_text(
                 f'---\ndate: 2026-11-30\n---\n\n# Example\n\n'
-                f'{FENCE}python {{data-red-text="1:print"}}\nprint(1)\n{FENCE}\n',
+                f'{FENCE}python {{data-red-text="1:print" data-purple-lines="1" '
+                f'data-sky-text="1:1"}}\nprint(1)\n{FENCE}\n',
                 encoding="utf-8",
             )
             config = root / "mkdocs.yml"
@@ -145,6 +190,9 @@ print("example")
             post = (root / "site/blog/2026/11/30/example/index.html").read_text(encoding="utf-8")
             self.assertIn('class="code-color-red">print</span>', excerpt)
             self.assertIn('class="code-color-red">print</span>', post)
+            for output in [excerpt, post]:
+                self.assertIn('class="code-line-color code-color-purple"', output)
+                self.assertIn('class="code-color-sky">1</span>', output)
 
 
 if __name__ == "__main__":
