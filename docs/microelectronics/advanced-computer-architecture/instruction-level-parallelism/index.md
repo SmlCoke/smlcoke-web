@@ -1381,3 +1381,433 @@ A -> 可能预测错误
 ![alt text](assets/image-18.webp)
 
 ## IV. Software Scheduling
+
+### 4.1 Introduction
+
+
+Software Scheduling 的目标：**寻找互不依赖的指令，减少流水线空闲周期（Stalls）**。
+
+- 调度必须考虑两个方面：
+    - 程序**本身可利用的 ILP**（Software 视角）
+    - 以及目标微架构中**各功能单元的 Latency**（Hardware 视角）
+
+核心处理策略就是：**Pipeline Scheduling + Loop Unrolling**：
+
+- Pipeline Scheduling：在编译器里重新排列指令顺序，在不改变指令数量的前提下，通过**合法的指令重排填充流水线的 Stall**。
+    - 核心方法：将 **dependent 指令**与 **source 指令**隔开，间隔长度应等于**source 指令的流水线延迟**。 
+- Loop Unrolling：复制循环体，减少循环控制开销，同时暴露更多跨迭代的 ILP。
+- 联合优化：Combined = Pipeline Scheduling + Loop Unrolling。**先通过展开暴露独立指令，再通过调度将它们安排到合适的执行周期**。
+
+本节中，我们将对如下案例进行分析，探讨 Pipeline Scheduling 和 Loop Unrolling 两种（及其联合）策略在其上的优化效果。
+
+**C code**:
+
+```c
+for (i = 999; i >= 0; i = i-1)
+    x[i] = x[i] + s;
+```
+
+Assembly (MIPS):
+
+```assembly
+Loop: L.D F0, 0(R1)      ; F0=x[]
+      ADD.D F4, F0, F2   ; F2=s
+      S.D F4, 0(R1)
+      DADDUI R1, R1, #-8 ; 8B DW
+      BNE R1, R2, Loop   ; low addr
+```
+
+我们**考虑如下“数据产生-使用”延迟**：
+
+| Instruction producing result | Instruction using result | Latency in clock cycles |
+| :--- | :--- | :---: |
+| FP ALU op | Another FP ALU op | 3 |
+| FP ALU op | Store double | 2 |
+| Load double | FP ALU op | 1 |
+| Load double | Store double | 0 |
+
+根据以上指令间隔表，我们可以推导出未经优化的指令执行序列：
+
+```assembly {.code-red hl_lines="2 4 5"}
+Loop: L.D F0, 0(R1)
+      stall                ; Load -> FP ALU
+      ADD.D F4, F0, F2
+      stall                ; FP ALU -> Store
+      stall                ; FP ALU -> Store
+      S.D F4, 0(R1)
+      DADDUI R1, R1, #-8
+      stall 
+      BNE R1, R2, Loop
+```
+
+> 这里 `DADDUI` 指令和 `BNE` 指令之间的那个 Stall 出现的原因是：**整数指令的 source-use 延迟**。具体来说：
+>
+> - `DADDUI R1, R1, #-8`: 在 **EX 阶段（第 3 级）** 才通过 ALU 计算出新的 `R1` 值，并在该周期结束时把结果锁存到 EX/MEM 流水线寄存器中。
+> - `BNE R1, R2, Loop`: 在 **ID 阶段（第 2 级）** 就需要读取 `R1` 的值作为 source operand。由于 `DADDUI` 此时正位于 EX 阶段进行计算，因此只能等到下一个周期通过旁路转发得到 `R1` 的新值。
+> 
+> 因此在 `DADDUI` 和 `BNE` 之间产生了一个 Stall。
+
+在未进行任何优化的情况下，**一次循环迭代需要消耗 9 个 Cycles，其中有 4 个都是 Stall Cycles**。
+
+### 4.2 Pipeline Scheduling
+
+我们对上述指令流序列施以指令重排，尝试把 Stall Cycles 填满。
+
+```assembly {.code-red hl_lines="4 5"}
+Loop: L.D F0,0(R1)
+      DADDUI R1,R1,#-8
+      ADD.D F4,F0,F2
+      stall
+      stall
+      S.D F4,8(R1)
+      BNE R1,R2,Loop
+```
+
+我们将与 `L.D F0, 0(R1)` 不存在 RAW 依赖的指令 `DADDUI R1, R1, #-8` 提前到 `L.D` 之后执行，这样就可以在 `L.D` 的 **Load 延迟期间计算出新的 `R1` 值**，从而减少了 Stall。对于后续的结果写回 `S.D`，我们只需要修改一下立即数即可。
+
+这样就能省掉 2 个 Stall Cycles，**每次循环迭代只需要 7 个 Cycles**。但是目前这 7 个 Cycles 里:
+
+- 仍然有 2 个 Stall Cycles
+- 还有两条循环控制指令：`DADDUI` 和 `BNE`
+
+也就是说真正用于执行任务计算逻辑的只有 3 个 Cycles。
+
+但是目前已经没有更多指令可以用于填充剩下的 2 个 Stall 了。如果我们还想塞入更多有效指令填充 Stall，可以采用下面介绍的 **Loop Unrolling** 方法。
+
+### 4.3 Loop Unrolling
+
+Loop Unrolling 的核心思想是：**把循环体展开多次，减少循环控制开销，同时暴露更多的独立指令**。
+
+#### Step 1. Loop Unrolling
+
+我们**将原始循环展开四次**：
+
+```assembly {.code-red hl_lines="2 4 5 8 10 11 14 16 17 20 22 23 26"}
+Loop: L.D F0,0(R1)
+      stall
+      ADD.D F4,F0,F2
+      stall
+      stall
+      S.D F4,0(R1)       ; drop DADDUI & BNE
+      L.D F6,-8(R1)
+      stall
+      ADD.D F8,F6,F2
+      stall
+      stall
+      S.D F8,-8(R1)      ; drop DADDUI & BNE
+      L.D F10,-16(R1)
+      stall
+      ADD.D F12,F10,F2
+      stall
+      stall
+      S.D F12,-16(R1)    ; drop DADDUI & BNE
+      L.D F14,-24(R1)
+      stall
+      ADD.D F16,F14,F2
+      stall
+      stall
+      S.D F16,-24(R1)
+      DADDUI R1,R1,#-32
+      stall
+      BNE R1,R2,Loop
+```
+
+此时需要消耗 27 个 Cycles 来完成 4 次循环迭代，平均**每个元素计算需要消耗 6.75 个 Cycles**。相比于原始的 9 个 Cycles，有一定提升（**主要是循环控制指令的合并**），不过提升不算太大。但是 Loop Unrolling 的真正价值在于**暴露了更多的 ILP 空间**，从而**为后续进一步施加 Pipeline Scheduling 提供了更多的优化空间**。
+
+#### Step 2. Pipeline Scheduling
+
+我们对循环展开后的指令流序列进行合适的重排调度，得到了如下优化后的指令流：
+
+```assembly {data-green-lines="2 6 10" data-sky-lines="3 7 12" data-purple-lines="4 8 13" data-red-lines="11 14"}
+Loop: L.D F0,0(R1)
+      L.D F6,-8(R1)
+      L.D F10,-16(R1)
+      L.D F14,-24(R1)
+      ADD.D F4,F0,F2
+      ADD.D F8,F6,F2
+      ADD.D F12,F10,F2
+      ADD.D F16,F14,F2
+      S.D F4,0(R1)
+      S.D F8,-8(R1)
+      DADDUI R1,R1,#-32
+      S.D F12,16(R1)
+      S.D F16,8(R1)
+      BNE R1,R2,Loop
+```
+
+可以发现，我们通过适当的指令重排，**完美消除了原来所有的 Stall Cycles，填满了有效指令！**。
+
+现在，**每次循环迭代只需要 13 个 Cycles**，平均**每个元素计算只需要消耗 3.25 个 Cycles**。相比于原始的 9 个 Cycles，**有了显著提升**。
+
+但是循环展开也不是没有代价的，它的问题在于**大幅增加了寄存器的使用开销**：原循环同时活跃的浮点寄存器只有 3 个（F0, F4, F2），**展开 4 倍后暴涨到 9 个**（F0, F4, F6, F8, F10, F12, F14, F16, F2）。这也是为什么展开因子不能无限增大的原因——一旦超出 ISA 提供的架构寄存器上限，就会**触发寄存器溢出**，被迫把**临时变量存回内存**，性能反而会雪崩。
+
+### 4.4 Strip Mining
+
+前面的例子写死了 `for (i = 999; i >= 0; i--)`，循环次数恰好是 $n = 1000$，能被展开因子 $k = 4$ 整除。
+但在实际工程中，**循环次数 $n$ 往往在编译期是未知的**（比如传进函数的一个变量 `n`），或者 $n$ 不能被 $k$ 整除（比如 $n = 1003$）。如果直接用展开 4 倍的循环，就会多算或少算几个元素，导致程序出错或内存越界。
+
+核心解法就是 **Strip Mining**。它的思想非常简单实用，就是把原来的一个循环拆成前后两个串行循环：
+
+1. **第一个循环（余数循环 / 预处理循环）**：以**未展开**的原始形态运行 **$n \bmod k$** 次，先把“零头”处理掉（例如 $1003 \bmod 4 = 3$ 次）。
+2. **第二个循环（主循环）**：运行**展开 $k$ 倍并深度调度优化后**的高效代码，执行 **$\lfloor n / k \rfloor$** 次（例如 $\lfloor 1003 / 4 \rfloor = 250$ 次，每次处理 4 个元素，共 1000 个元素）。
+
+> *注：在工程中，有时也会把余数循环放在主循环后面作为收尾 Epilogue loop，效果一样。此外，在向量处理器 Vector / SIMD 指令集时，当数组长度不是向量寄存器宽度的整数倍时，用的也是完全相同的 Strip Mining 思想。*
+
+
+### 4.5 Summary
+
+关于 Loop Unrolling + Pipeline Scheduling，**Compiler 需要做的决策和变换**需要包括：
+
+1. **Independent loop**：编译器必须先做依赖分析，确认不同迭代之间**没有循环携带依赖**。如果代码是 `x[i] = x[i+1] + s`，第 $i$ 次迭代依赖第 $i+1$ 次的结果，就不能随意并行重排。
+2. **Use different registers**：通过**静态寄存器重命名**（`F0/F4` $\rightarrow$ `F6/F8`...），消除因复用寄存器导致的假依赖（WAR / WAW 名相关）。
+3. **Eliminate extra test and branch instructions（消除多余的测试和跳转）**：合并指针步进（`#-32`），删掉中间冗余的 `DADDUI` 和 `BNE`，直接压低控制开销。
+4. **通过内存地址分析重排 Load 和 Store**：这是静态调度里技术难度极高的一步！上述案例中，第 2 次迭代的 `L.D F6, -8(R1)` 被提前到了第 1 次迭代的 `S.D F4, 0(R1)` **之前**。编译器必须通过**符号地址分析**，百分之百证明 `0(R1)` 和 `-8(R1)` 绝不可能指向同一块内存地址，否则就会发生**内存 RAW 错误**！
+5. **Schedule the code**：根据目标微架构的流水线延迟表，调整指令发射顺序以填满所有 Stall。
+
+#### 静态调度的三大局限性
+
+1. **代码膨胀与 I-Cache Miss**：展开 $k$ 倍意味着循环体指令数量近似膨胀 $k$ 倍。如果展开后的代码体积超出了 L1 I-Cache的容量或导致冲突缺失，**频繁的 I-Cache Miss 惩罚（几十上百个周期）会瞬间把静态调度省下的几个周期吞噬殆尽**。
+2. **寄存器短缺**：循环展开需要大量的物理/架构寄存器来做静态重命名。在 RISC-V 或 MIPS 中只有 32 个浮点寄存器，对于复杂循环体（比如矩阵乘法内层循环），**展开几倍就会把寄存器耗光**。一旦寄存器不够用，编译器**被迫插入栈存取指令（Register Spilling，寄存器溢出）**，性能会不升反降。
+3. **Compiler complexity**：
+    * 在 C/C++ 等带有指针的语言里，很多时候编译期根本无法判断两个指针 `p[i]` 和 `q[j]` 是否指向同一块内存，编译器为了保命只能放弃重排。
+    * 静态调度**高度绑定特定处理器**的流水线延迟（比如绑定了 `ADD.D -> S.D` 延迟为 2）。如果代码拿到下一代微架构上运行，**延迟变了或者发射宽度变了，编译好的静态序列就不再最优**。
+    * 静态调度还无法应对运行时的动态突发事件（例如某次 `L.D` 发生了 **D-Cache Miss**，需要等上百个周期，**静态排好的序列照样死锁**）。
+
+## V. Dynamic Scheduling
+
+### 5.1 Introduction
+
+#### 5.1.1 Motivation
+
+观察如下 Simple Pipeline 中的指令流序列：
+
+```assembly
+DIV.D F0, F2, F4       ; 浮点除法极慢（比如要 20~40 个周期）
+ADD.D F10, F0, F8      ; 依赖 F0（RAW 真依赖），必须等 DIV.D 算完
+SUB.D F12, F8, F14     ; 和前面两条完全无关！← 却被迫一起堵死
+```
+
+在例如 RISC-V 经典五级流水线等简单流水线中，ID 阶段集成了“译码 + 冒险检测 + 读操作数 + 发射到执行单元”所有功能。
+如果不考虑额外旁路转发，当 `ADD.D` 因为缺少 `F0` 停在 ID 阶段时，它就只能被迫 Stall，**把后面完全独立的 `SUB.D` 也死死堵在了 IF/ID 阶段**，导致**浮点减法器明明闲着却拿不到指令去干活**。
+
+又如，**Compiler 在编译时，不知道运行时的突发状况**：
+
+- 比如某条 `load` 指令突然遇到了 Cache Miss
+- 在执行时遇到了中断
+- `ld x5 0(x7)` -> `sd x6 0(x8)` 编译器无法确定是否指向同一块内存，因此无法执行重排调度。
+
+这时候，**因为代码顺序早就定死了**，Pipeline 只能 Stall——**这种问题是 Software Scheduling 无法解决的**。
+
+**Dynamic Scheduling（动态调度） 被引入以解决这一问题**。核心思想：**打通超车通道——In-order issue, OOO execution & completion**
+
+动态调度的本质就是**硬件在运行时重新安排指令的执行顺序**，例如，对于上述代码，如果我们将 `ID` 阶段拆成两步：
+
+1. **Issue（顺序发射）**：按程序顺序译码，只检查**结构冒险**（比如对应的功能部件缓冲区还有没有空位）。只要有空位，哪怕操作数还没准备好，也先让指令进场到缓冲区里“坐着等”，**不要占着车道堵住后面的指令**。
+2. **Execute（乱序执行）**：缓冲区里的指令各自盯着自己需要的操作数。一旦某条指令的操作数齐了，它就立刻发射到功能单元开始算。
+
+于是流水线变成了：**顺序发射（In-order issue）$\rightarrow$ 乱序执行（OOO execution）$\rightarrow$ 乱序完成（OOO completion）**。
+
+在上面的例子里，`DIV.D` 正在计算，`ADD.D` 进缓冲区里等着 `F0`，而 `SUB.D` 紧跟着进来发现 `F8, F14` 都是现成的，**立刻超车算完并写回结果**！
+
+> **提前埋个伏笔**：
+> 注意这里写的是 `OOO Completion`。如果允许指令“乱序完成并直接修改寄存器”，万一中间某条指令发生异常（比如缺页、除零）或者前面的分支预测错了，后面的指令已经把寄存器改掉了，现场就彻底乱了（即**非精确异常 Imprecise Exception**）。这正是后面引入 **ROB（Reorder Buffer，重排序缓冲区）** 把“完成”改成**顺序提交（In-order Commit）**的原因。
+
+#### 5.1.2 Data Hazards
+
+在简单顺序流水线里，我们主要只用防备 **RAW（真相关）**，**WAR 和 WAW 几乎不会发生**，因为指令流队列按照规矩排队读、排队写。
+
+但一旦允许“超车乱序”，**WAR (Anti-dependence)** 和 **WAW (Anti-dependence)** 就会瞬间变成致命的 Bug。
+
+观察如下指令流队列：
+
+![alt text](assets/image-19.webp)
+
+除了三处 True Dependence：
+
+* `F0`: `1. DIV.D` $\rightarrow$ `2. ADD.D`
+* `F6`: `2. ADD.D` $\rightarrow$ `3. S.D`
+* `F8`: `4. SUB.D` $\rightarrow$ `5. MUL.D`
+
+还隐藏着 **3 个由“寄存器名字不够用/重复使用”导致的假依赖（Name Dependences）**：
+
+1. **Anti-dependence (`F8`)（WAR）**：`2. ADD.D` 要读旧 `F8`，`4. SUB.D` 要写新 `F8`。如果 `4. SUB.D` 趁着 `2. ADD.D` 还在等 `F0` 时超车算完并覆盖了 `F8`，那 `2. ADD.D` 之后读到的 `F8` 就错了！
+2. **Anti-dependence (`F6`)（WAR）**：`3. S.D` 要读 `2. ADD.D` 算出的 `F6`，`5. MUL.D` 要写新 `F6`。如果 `5. MUL.D` 跑在 `3. S.D` 前面覆盖了 `F6`，存入内存的数据就错了！
+3. **Name dependence (`F6`)（WAW）**：`2. ADD.D` 和 `5. MUL.D` 都要写 `F6`。按程序顺序，最终 `F6` 里应该留的是 `5. MUL.D` 的结果。但如果 `5. MUL.D` 比 `2. ADD.D` 先算完先写，`2. ADD.D` 后来再写一次，就会把正确结果覆盖掉！
+
+但是事实上，它们之间并没有存在真正的数据依赖关系，只是**因为它们读/写的寄存器刚好是同一个名字**——只要我们换成其他寄存器名字分隔开就好了。
+
+这就是**寄存器重命名（Register Renaming）**的核心思想：**把 WAR 和 WAW 的假依赖消灭掉，让指令流里只剩下真正的 RAW 真依赖**。
+
+上图下半部分就是施加了寄存器重命名之后的指令流队列，结果便是：
+
+* 所有的 WAR 和 WAW **全部灰飞烟灭**！
+* 整个代码块分裂成了两条互不干扰的纯数据流：`DIV.D -> ADD.D -> S.D` 和 `SUB.D -> MUL.D`，后者 `SUB.D -> MUL.D` 可以完全不管前面慢吞吞的 `DIV.D` 直接发射执行！
+
+> 在之前的 Software Scheduling 里，重命名是由 Compiler 在展开循环时**手动改名字**（`F0/F4 -> F6/F8`）实现的。而在 Dynamic Scheduling 里，这由**硬件在运行时自动完成**，哪怕遇到静态编译解决不了的分支、无需重新编译旧二进制程序也能生效！
+
+### 5.2 Tomasulo Algorithm Microarchitecture
+
+#### 5.2.1 Hardware Microarchitecture
+
+观察如下硬件架构图：
+
+![alt text](assets/image-20.webp)
+
+各硬件单元的定位与互连关系如下：
+
+##### ① Instruction Queue & Buses
+
+* **Instruction Queue（指令队列，FIFO）**：接收来自取指单元（Instruction Unit）已取指/初步译码的指令，严格保持 **程序顺序（In-order）** 先进先出。它取代了简单流水线中单一的 `IF/ID` 流水线寄存器，将前端取指与后端发射解耦。
+* **分流路径**：
+    * **Load/Store 操作** $\rightarrow$ 送往 **Address Unit（地址计算单元）**，随后进入 **Load Buffers** 或 **Store Buffers**。
+    * **Floating-point 操作** $\rightarrow$ 通过 **Operation Bus（操作总线）** 送往对应功能单元前端的 **Reservation Stations（保留站）**。
+##### ② FP Registers & Operand Buses
+
+* **FP Registers**：即体系结构浮点寄存器堆，其内部/旁侧附带了 **Register Status 表（`Qi` 字段）**。
+* **Operand Buses（操作数总线）**：将 FP Registers 中当前有效的数据读出，送往：
+    1. 各个 **Reservation Stations**（作为算术指令的**源操作数**）；
+    2. **Store Buffers**（作为 `S.D` 指令待写入内存的**源数据**）。
+
+##### ③ Reservation Stations & Load/Store Buffers
+
+* **Reservation Stations**：
+    * 分别挂载在 **FP Adders**（图中 3 个槽位：`Add1, Add2, Add3`）和 **FP Multipliers**（图中 2 个槽位：`Mult1, Mult2`，同时处理乘除法）之前。
+    * **核心作用**：作为指令等待操作数就绪的“暂存与**监听缓冲区**”，同时其自身编号（Tag）在硬件上充当了**隐式重命名寄存器**。
+* **Address Unit、Load Buffers 与 Store Buffers**：
+    * **Address Unit**：负责计算访存指令的有效地址（`Base Reg + Immediate Offset`）。
+    * **Load Buffers / Store Buffers**：本质上是 **Memory Unit 专用的保留站**。
+        * **Load Buffers**：保存待执行读内存操作的有效地址，从 Memory Unit 读出数据后直接**输出到 CDB**。
+        * **Store Buffers**：需要保存两项信息——**有效地址**（来自 Address Unit）和**待写入的数据**（若发射时已就绪，来自 Operand Buses；若未就绪，则监听 CDB 捕获）。就绪后直接向 Memory Unit 的 `Address` 和 `Data` 端口发起写请求。
+
+##### ④ Functional Units & Common Data Bus (CDB)
+
+* **Functional Units（功能单元）**：包括 `Memory unit`、`FP adders`、`FP multipliers`。它们在内部可以是**多周期流水化**的，也可以是**非流水化**的，彼此**独立并行**工作。
+* **Common Data Bus（公共数据总线，图中下红框）**：
+    * **信号源（驱动端）**：连接 `Memory unit`（仅 **Load** 结果）、`FP adders`、`FP multipliers` 的输出端口。
+        
+        > **Store 操作不产生寄存器结果，因此 Store Buffers 不连接至 CDB 输出端**。
+
+    * **信号宿（接收端，三大去向）**：CDB 采用单周期广播机制，同时连回三个位置：
+        1. **FP Registers**：更新对应的**体系结构寄存器**；
+        2. **Reservation Stations**：唤醒正在等待该结果的**后续算术指令**；
+        3. **Store Buffers**：唤醒正在等待该数据写入内存的 **Store** 指令。
+
+> *(注：传统基础模型假设只有一条 CDB，若同一周期有多个功能单元同时计算完成，必须通过总线仲裁机制决定谁先占用 CDB，其余单元延迟一周期写回。)*
+
+---
+
+#### 5.2.2 Symbol "Protocol"
+
+Tomasulo 算法的所有控制逻辑完全依赖以下两张硬件表的字段维护：
+
+##### ① Reservation Station 字段
+
+* **`Busy`**：1-bit 状态位，表示该保留站槽位当前是否被一条**尚未完成**（Write Result 未完成）的指令占用。
+* **`Op`**：该保留站内指令需要执行的操作码（如 `ADD`, `SUB`, `MULT`, `DIV`, `Load`, `Store`）。
+* **`Vj, Vk`**：两个源操作数的**实际数值（Value）**。
+* **`Qj, Qk`**：两个源操作数的**来源标签（Tag）**，即将会产生该操作数的保留站或 Load Buffer 的编号（如 `Mult1`, `Load2`）。
+    * **互斥不变量**：对于任意一个源操作数（$j$ 或 $k$），**`V` 字段和 `Q` 字段有且仅有一个有效**。也就是说：
+        * 当操作数**已就绪**（或该指令不需要第二个操作数）时，`Q = 0` 无效，有效值存放在 `V` 中；
+        * 当操作数尚**未产生**时，`V` 无效，`Q` 存放生产者**保留站的 Tag**。
+* **`A`**：专门用于 Load / Store 缓冲器的地址字段。指令发射时暂存指令中的立即数偏移量；经过 Address Unit 计算后，更新为**有效地址**。
+
+##### ② Register File Status（寄存器状态表）
+
+* **`Qi`**：每个体系结构浮点寄存器（`F0, F2, ..., F30`）均对应一个 `Qi` 字段。
+    * 若 `Qi[Fx] != 0`：表示当前流水线中有一条尚未写回结果的指令将会修改 `Fx`，且产生最新结果的保留站编号为 `Qi[Fx]`；此时寄存器堆中 `Fx` 存放的是**过期旧值**，后续指令不可直接读取。
+    * 若 `Qi[Fx] == 0`（表中留空）：表示当前**没有 in-flight 的指令**会写 `Fx`，寄存器堆中的数值即是**最新有效值**。
+
+---
+
+#### 5.2.3 "Issue" → "Execute" → "Write Result" Control Flow
+
+Tomasulo 将指令生命周期严格划分为 **Issue $\rightarrow$ Execute $\rightarrow$ Write Result** 三个阶段：
+
+##### ① Issue（发射阶段：严格按程序顺序）
+
+从 **Instruction Queue 队头取出下一条指令**。进行如下操作：
+
+* **结构冒险检测**：检查对应类型功能单元的 Reserve Station**s** (or Load/Store Buffer) 是否存在 `Busy == No` 的 **Reserve Station (RS)**。
+    * 若已满，发生**结构冒险**，暂停发射，**阻塞**队列后续指令。
+    * 若有空闲槽位，见下：
+* **分配保留站与硬件重命名**（设分配到的 **RS 编号为 $r$**，$r$ 是一个**单独 RS 的编号**，并非 Reserve Stations 整体编号）：
+    1. 置 `Busy[r] = Yes`，写入 `Op[r]`。
+    2. **读取源操作数或依赖标签**：对源寄存器 $S_1, S_2$ 查询 `Qi` 表：
+        * 若 `Qi[S_1/2] == 0`：说明 RF 中数据**已是最新**，直接从 FP Registers 读取实际数值写入 `Vj[r]`，置 `Qj[r] = 0`。
+        * 若 `Qi[S_1/2] != 0`：说明 RF 中数据**不是最新**，直接**将标签复制给保留站**，即 `Qj[r] = Qi[S_1/2]`（**动态重命名建立联系**）。
+    3. **更新目的寄存器状态（WAW 消除的关键）**：对目的寄存器 $D$，令 `Qi[D] = r`。
+        * 硬件电路上必须先完成步骤 2 读取源操作数的 `Qi`，再执行步骤 3 覆盖目的寄存器的 `Qi`，以正确处理如 `ADD.D F0, F0, F2` 这类源与目的寄存器相同的指令。
+        * 如果写 `Qi[D]` 时发现 `Qi[D] != 0`，**直接覆盖**——这里是**无条件写，避免出现 `WAW` 假依赖**。
+    4. **Load/Store 特殊处理**：将偏移量存入 `A[r]`。对于 Store 指令，同时按上述规则检查待存储数据寄存器的 `Qi` 并写入其值或标签。
+
+##### ② Execute（执行阶段 — 乱序数据流驱动）
+
+* **操作数监听与就绪**：所有仍在等待操作数的保留站（`Qj != 0` 或 `Qk != 0`）**持续监听 CDB**。一旦**检测到** CDB 广播的 Tag 与自身的 `Qj` 或 `Qk` 匹配，立即将 CDB 上的数据锁存进 `Vj` 或 `Vk`，并将对应的 `Qj` 或 `Qk` 清零。
+* **发起执行**：当**检测到**某个保留站满足 `Qj == 0` 且 `Qk == 0`（且对应的功能单元空闲）时，向功能单元发起执行。
+
+**基础 Tomasulo 的两项严格执行约束**：
+1. **访存保序约束**：与寄存器不同，内存地址在 Issue 阶段尚未知晓，因此不能仅靠保留站标签解决内存数据冒险。
+    * Load/Store 第一步先通过 Address Unit 计算出有效地址并存入 `A`。
+    * **内存消歧规则**：一条 Load 在进入 Memory Unit 读数据前，必须确保所有**在程序顺序上早于它**且仍处于活跃状态的 Store 已经算完有效地址，且**没有地址冲突**（否则需等待该 Store 完成后才能读，防止内存 RAW 冒险）。同理，一条 Store 必须等早于它的同地址 Load/Store 全部完成后才能写内存（防止内存 WAR/WAW 冒险）。
+2. **分支控制边界约束**：
+    * **原因**：在**无 ROB** 的基础 Tomasulo 架构中，指令执行完毕后直接修改体系结构寄存器和内存，**没有任何回滚撤销机制**。因此，基础 Tomasulo 允许分支之后的指令提前 **Issue** 进保留站等待，但**严禁它们在先前的分支指令彻底解析完成前启动执行（Initiate Execution）**。否则一旦执行了错误指令，无法回滚将导致错误。后续引入 ROB 后，这一性能瓶颈将被打破。
+
+##### 3. Write Result（写回阶段 — 广播唤醒与状态清理）
+
+当功能单元（或 Load Buffer）计算完成并仲裁获得 **CDB** 使用权后，立即将二元组 `(Tag = r, Value = Result)` 广播到 CDB 上：
+
+1. **更新等待中的保留站与 Store Buffer**：所有 `Qj == r`、`Qk == r` 的保留站及等待 `r` 的 Store Buffer 同步捕获 `Result` 并清除对应 `Q` 标签。
+2. **条件性更新寄存器堆（彻底解决 WAW）**：FP Registers 检查所有寄存器的 `Qi` 字段。**仅当 `Qi[Fx] == r` 时**，才将 `Result` 写入 `Fx` 并将 `Qi[Fx]` 清零。
+    * *为什么这能安全解决 WAW？* 假设指令 A（位于 `r1`）和更晚的指令 B（位于 `r2`）都要写 `F6`，此时 `Qi[F6]` 早已被指令 B 覆盖成了 `r2`。如果指令 A 比指令 B 晚完成并广播 `(r1, Result_A)`，寄存器堆发现 `Qi[F6] == r2 != r1`，会**直接忽略指令 A 对 `F6` 的写操作**，从而保证 `F6` 不会被老指令的迟到写回覆盖！同时，真正依赖指令 A 结果的中间指令早就在 Issue 时复制了 `r1` 标签，依然能正常**从 CDB 拿到 `Result_A`**。
+3. **释放保留站 / Store Buffer**：置 `Busy[r] = No`。
+
+
+---
+
+#### 5.2.4 状态快照实例验证
+
+我们可以直接用上面梳理的规则，检验下图给出的的运行瞬间快照表：
+
+![alt text](assets/image-21.webp)
+
+* `L.D F6, 32(R2)`：已完成 `Write Result`，因此其占用的 `Load1` 已被释放（`Busy = No`）。它的数据 `Mem[32 + Regs[R2]]` 已经通过 CDB 广播送入了 `Add1` 的 `Vk` 和 `Mult2` 的 `Vk`。
+* `L.D F2, 44(R3)`：已算出有效地址 `A = 44 + Regs[R3]`，正在 Memory Unit 中执行读取（`Load2: Busy = Yes`）。
+* `MUL.D F0, F2, F4`：占据 `Mult1`，已读取寄存器 `F4` 放入 `Vk`，因 `F2` 尚未就绪（`Qi[F2] = Load2`），故 `Qj = Load2`；同时将寄存器状态 `Qi[F0]` 更新为 `Mult1`。
+* `SUB.D F8, F2, F6`：占据 `Add1`，在 `F6` **被后续指令改写前已提前拿到** `L.D F6` 广播的值放入 `Vk`，`Qj = Load2`；更新 `Qi[F8] = Add1`。
+* `DIV.D F10, F0, F6`：占据 `Mult2`，等待 `MUL.D` 产生 `F0`（`Qj = Mult1`），同时已拿到 `F6` 放入 `Vk`；更新 `Qi[F10] = Mult2`。
+* `ADD.D F6, F8, F2`：占据 `Add2`，两个操作数均未就绪（`Qj = Add1`, `Qk = Load2`）；更新 `Qi[F6] = Add2`。
+
+**WAR/WAW 消除验证**：注意此时 `Qi[F6]` 已经指向 `Add2`，但 `SUB.D` 和 `DIV.D` 在 `Add1`/`Mult2` 中**早已安全持有旧 `F6` 的真实数据**，后续 `ADD.D` 无论何时完成写回 `F6`，都**绝不会破坏前面指令的读取结果**。为什么能够做到这种消除而不像简单流水线那样存在**千丝万缕的耦合**？本质就是这里多了 Reserve Station 中实打实的寄存器资源用来存旧数据，起到一个缓冲和“**隐式寄存器重命名**”的作用。
+
+我们再来看个例子，分析一下 WAW 是怎么在不知者不觉间就没了的：
+
+考虑如下指令流：
+
+```assembly
+I0: MUL.D F5, F4, F3
+I1: MUL.D F5, F3, F2
+I2: ADD.D F8, F5, F9
+```
+
+- **Q1**: `I0` 的 Issue 阶段往 `Qi[F5]` 写什么？
+    - `I0` 往 `Qi[F5]` 中写入的是它所分配到的**全局唯一保留站槽位编号**，例如 **`Mult1`**。
+- **Q2**: `I1` 的 Issue 阶段发现 `Qi[F5]` 不为 0，已经是 `Mult1`，还会继续往里写吗？
+    - **答案是：不仅要继续写，而且是“无条件直接覆盖写入 `Mult2`”，绝不因为 WAW 而停顿！**
+
+让我们严谨验证为什么“直接覆盖”在**任何乱序完成顺序**下都是 100% 正确的：
+
+1. **首先，为什么必须覆盖？**
+    - `Qi[F5]` 的物理语义是：**“按当前已发射的程序顺序，最后一条将会写 `F5` 的 in-flight 指令是谁”**。从 `I1` 发射这一刻起，后面紧接着发射的 `I2`（需要读 `F5`）必须拿到 `I1` 的结果，而不是 `I0` 的结果。所以 `Qi[F5]` 必须更新为 **`Mult2`**。
+2. **其次，覆盖会不会破坏夹在 `I0` 和 `I1` 之间的指令？**
+    - 假设在 `I0` 和 `I1` 之间其实还有一条读 `F5` 的指令 `I0.5`：由于 **Issue 阶段是严格按程序顺序进行的**，`I0.5` 一定早在 `I1` 之前就完成了 Issue，它早已经把 **CDB 上的 `Mult2`** 复制进了自己的 `Qj/Qk` 里。因此 `I1` 后来覆盖 `Qi[F5]`，根本不会影响 `I0.5` 的数据依赖！
+3. **最后，当 `I0` 和 `I1` 乱序完成时，`F5` 寄存器里的值会不会乱？**
+    - 我们来验证两种写回顺序：
+    * **情况 A：`I1` 比 `I0` 先算完（乱序完成，发生了 WAW 潜在威胁）**
+        1. `I1` 先广播 `(Mult2, Val_1)`：寄存器堆检查 `Qi[F5] == Mult2`（匹配！），将 `Val_1` 写入 `F5`，并将 `Qi[F5]` 清零（`0`）。
+        2. `I0` 后广播 `(Mult1, Val_0)`：寄存器堆检查 `Qi[F5]`，发现当前是 `0`（不等于 `Mult1`！），**直接丢弃/禁止对 `F5` 的写使能**！最终 `F5` 保留了正确的 `Val_1`。
+    * **情况 B：`I0` 比 `I1` 先算完（正常顺序完成）**
+        1. `I0` 先广播 `(Mult1, Val_0)`：寄存器堆检查 `Qi[F5]`，发现当前是 `Mult2`（不等于 `Mult1`！），**同样禁止写入 `F5`**，`Qi[F5]` 保持 `Mult2` 不变。若中间有 `I0.5` 在等 `Mult1`，它会直接**从 CDB 拿走 `Val_0`**，根本无需经过寄存器堆！
+        2. `I1` 后广播 `(Mult2, Val_1)`：寄存器堆检查 `Qi[F5] == Mult2`（匹配！），将 `Val_1` 写入 `F5`，并将 `Qi[F5]` 清零。
+
+> **RTL 电路级补充细节**：如果 `I1` 的源操作数里自己也用到了 `F5`（例如 `MUL.D F5, F5, F2`）怎么办？
+> 在同步数字电路中，`Qi[F5]` 是由时钟边沿触发的寄存器（Flip-Flop）。在 `I1` 的 Issue 周期内，读取 `Qi[F5]` 送往 `Mult2.Qj` 连的是寄存器**当前 Q 端输出**（即旧值 `Mult1`），而写入新值 `Mult2` 连的是寄存器 **D 端输入**，直到该周期结束的**下一个时钟上升沿才锁存生效**。因此在同一个周期内“先读后覆写”在硬件上天然无冲突。
