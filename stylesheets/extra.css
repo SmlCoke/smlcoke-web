@@ -889,6 +889,51 @@ body.reader-sidebar-resizing .reader-sidebar-resizer {
   color: #f44747;
 }
 
+/* Opt-in text colors for individual code blocks and matched fragments. */
+.md-typeset .highlight.code-red {
+  --code-hl-color: #dc2626;
+}
+
+.md-typeset .highlight.code-green {
+  --code-hl-color: #2f7548;
+}
+
+.md-typeset .highlight.code-sky {
+  --code-hl-color: #286b8a;
+}
+
+.md-typeset .highlight.code-purple {
+  --code-hl-color: #704a8a;
+}
+
+.md-typeset .highlight:where(.code-red, .code-green, .code-sky, .code-purple) .hll {
+  background-color: transparent;
+  box-shadow: none;
+  color: var(--code-hl-color);
+}
+
+.md-typeset .highlight:where(.code-red, .code-green, .code-sky, .code-purple) .hll *,
+.md-typeset .highlight .code-line-color *,
+.md-typeset .highlight .code-line-color .hll {
+  color: inherit;
+}
+
+.md-typeset .highlight .code-color-red {
+  color: #dc2626;
+}
+
+.md-typeset .highlight .code-color-green {
+  color: #2f7548;
+}
+
+.md-typeset .highlight .code-color-sky {
+  color: #286b8a;
+}
+
+.md-typeset .highlight .code-color-purple {
+  color: #704a8a;
+}
+
 .md-typeset .highlighttable {
   background: transparent;
 }
