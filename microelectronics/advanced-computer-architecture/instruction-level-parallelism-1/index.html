@@ -10,13 +10,13 @@
         <meta name="author" content="SmlCoke">
       
       
-        <link rel="canonical" href="https://smlcoke.com/microelectronics/advanced-computer-architecture/instruction-level-parallelism/">
+        <link rel="canonical" href="https://smlcoke.com/microelectronics/advanced-computer-architecture/instruction-level-parallelism-1/">
       
       
         <link rel="prev" href="../memory-hierarchy/">
       
       
-        <link rel="next" href="../../soc/">
+        <link rel="next" href="../instruction-level-parallelism-2/">
       
       
         
@@ -27,7 +27,7 @@
     
     
       
-        <title>Instruction-Level Parallelism (ILP) and Its Exploration - SmlCoke Home</title>
+        <title>Part 1 - SmlCoke Home</title>
       
     
     
@@ -89,7 +89,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#instruction-level-parallelism-ilp-and-its-exploration" class="md-skip">
+        <a href="#instruction-level-parallelism-ilp-and-its-exploration-part-1" class="md-skip">
           跳转至
         </a>
       
@@ -125,7 +125,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Instruction-Level Parallelism (ILP) and Its Exploration
+              Part 1
             
           </span>
         </div>
@@ -4822,6 +4822,8 @@
           
         
       
+        
+      
     
     
     
@@ -4854,6 +4856,11 @@
 
             </a>
             
+              
+              <label class="md-nav__link md-nav__link--active" for="__nav_2_5_4" id="__nav_2_5_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
           </div>
         
         <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_5_4_label" aria-expanded="true">
@@ -4867,6 +4874,34 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../instruction-level-parallelism-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
               
             
           </ul>
@@ -13579,56 +13614,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#v-dynamic-scheduling" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        V. Dynamic Scheduling
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="V. Dynamic Scheduling">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#51-introduction" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5.1 Introduction
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#52-tomasulo-algorithm-microarchitecture" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5.2 Tomasulo Algorithm Microarchitecture
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#53-tomasulo-algorithm-example" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5.3 Tomasulo Algorithm Example
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -13646,7 +13631,7 @@
 
 
 
-<h1 id="instruction-level-parallelism-ilp-and-its-exploration">Instruction-Level Parallelism (ILP) and Its Exploration<a class="headerlink" href="#instruction-level-parallelism-ilp-and-its-exploration" title="Permanent link">&para;</a></h1>
+<h1 id="instruction-level-parallelism-ilp-and-its-exploration-part-1">Instruction-Level Parallelism (ILP) and Its Exploration (Part 1)<a class="headerlink" href="#instruction-level-parallelism-ilp-and-its-exploration-part-1" title="Permanent link">&para;</a></h1>
 <blockquote>
 <p>前序笔记参考：</p>
 <ul>
@@ -15223,272 +15208,6 @@ B1 执行时，又可能推动同一个计数器向 Strongly Not Taken 变化；
 </ul>
 </li>
 </ol>
-<h2 id="v-dynamic-scheduling">V. Dynamic Scheduling<a class="headerlink" href="#v-dynamic-scheduling" title="Permanent link">&para;</a></h2>
-<h3 id="51-introduction">5.1 Introduction<a class="headerlink" href="#51-introduction" title="Permanent link">&para;</a></h3>
-<h4 id="511-motivation">5.1.1 Motivation<a class="headerlink" href="#511-motivation" title="Permanent link">&para;</a></h4>
-<p>观察如下 Simple Pipeline 中的指令流序列：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>DIV.D F0, F2, F4       ; 浮点除法极慢（比如要 20~40 个周期）
-</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>ADD.D F10, F0, F8      ; 依赖 F0（RAW 真依赖），必须等 DIV.D 算完
-</span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a>SUB.D F12, F8, F14     ; 和前面两条完全无关！← 却被迫一起堵死
-</span></code></pre></div>
-<p>在例如 RISC-V 经典五级流水线等简单流水线中，ID 阶段集成了“译码 + 冒险检测 + 读操作数 + 发射到执行单元”所有功能。<br />
-如果不考虑额外旁路转发，当 <code>ADD.D</code> 因为缺少 <code>F0</code> 停在 ID 阶段时，它就只能被迫 Stall，<strong>把后面完全独立的 <code>SUB.D</code> 也死死堵在了 IF/ID 阶段</strong>，导致<strong>浮点减法器明明闲着却拿不到指令去干活</strong>。</p>
-<p>又如，<strong>Compiler 在编译时，不知道运行时的突发状况</strong>：</p>
-<ul>
-<li>比如某条 <code>load</code> 指令突然遇到了 Cache Miss</li>
-<li>在执行时遇到了中断</li>
-<li><code>ld x5 0(x7)</code> -&gt; <code>sd x6 0(x8)</code> 编译器无法确定是否指向同一块内存，因此无法执行重排调度。</li>
-</ul>
-<p>这时候，<strong>因为代码顺序早就定死了</strong>，Pipeline 只能 Stall——<strong>这种问题是 Software Scheduling 无法解决的</strong>。</p>
-<p><strong>Dynamic Scheduling（动态调度）被引入以解决这一问题</strong>。核心思想：<strong>打通超车通道——In-order issue, OOO execution &amp; completion</strong></p>
-<p>动态调度的本质就是<strong>硬件在运行时重新安排指令的执行顺序</strong>，例如，对于上述代码，如果我们将 <code>ID</code> 阶段拆成两步：</p>
-<ol>
-<li><strong>Issue（顺序发射）</strong>：按程序顺序译码，只检查<strong>结构冒险</strong>（比如对应的功能部件缓冲区还有没有空位）。只要有空位，哪怕操作数还没准备好，也先让指令进场到缓冲区里“坐着等”，<strong>不要占着车道堵住后面的指令</strong>。</li>
-<li><strong>Execute（乱序执行）</strong>：缓冲区里的指令各自盯着自己需要的操作数。一旦某条指令的操作数齐了，它就立刻发射到功能单元开始算。</li>
-</ol>
-<p>于是流水线变成了：<strong>顺序发射（In-order issue）<span class="arithmatex">\(\rightarrow\)</span> 乱序执行（OOO execution）<span class="arithmatex">\(\rightarrow\)</span> 乱序完成（OOO completion）</strong>。</p>
-<p>在上面的例子里，<code>DIV.D</code> 正在计算，<code>ADD.D</code> 进缓冲区里等着 <code>F0</code>，而 <code>SUB.D</code> 紧跟着进来发现 <code>F8, F14</code> 都是现成的，<strong>立刻超车算完并写回结果</strong>！</p>
-<blockquote>
-<p><strong>提前埋个伏笔</strong>：<br />
-注意这里写的是 <code>OOO Completion</code>。如果允许指令“乱序完成并直接修改寄存器”，万一中间某条指令发生异常（比如缺页、除零）或者前面的分支预测错了，后面的指令已经把寄存器改掉了，现场就彻底乱了（即<strong>非精确异常 Imprecise Exception</strong>）。这正是后面引入 <strong>ROB（Reorder Buffer，重排序缓冲区）</strong> 把“完成”改成<strong>顺序提交（In-order Commit）</strong>的原因。</p>
-</blockquote>
-<h4 id="512-data-hazards">5.1.2 Data Hazards<a class="headerlink" href="#512-data-hazards" title="Permanent link">&para;</a></h4>
-<p>在简单顺序流水线里，我们主要只用防备 <strong>RAW（真相关）</strong>，<strong>WAR 和 WAW 几乎不会发生</strong>，因为指令流队列按照规矩排队读、排队写。</p>
-<p>但一旦允许“超车乱序”，<strong>WAR (Anti-dependence)</strong> 和 <strong>WAW (Anti-dependence)</strong> 就会瞬间变成致命的 Bug。</p>
-<p>观察如下指令流队列：</p>
-<p><img alt="alt text" src="assets/image-19.webp" /></p>
-<p>除了三处 True Dependence：</p>
-<ul>
-<li><code>F0</code>: <code>1. DIV.D</code> <span class="arithmatex">\(\rightarrow\)</span> <code>2. ADD.D</code></li>
-<li><code>F6</code>: <code>2. ADD.D</code> <span class="arithmatex">\(\rightarrow\)</span> <code>3. S.D</code></li>
-<li><code>F8</code>: <code>4. SUB.D</code> <span class="arithmatex">\(\rightarrow\)</span> <code>5. MUL.D</code></li>
-</ul>
-<p>还隐藏着 <strong>3 个由“寄存器名字不够用/重复使用”导致的假依赖（Name Dependences）</strong>：</p>
-<ol>
-<li><strong>Anti-dependence (<code>F8</code>)（WAR）</strong>：<code>2. ADD.D</code> 要读旧 <code>F8</code>，<code>4. SUB.D</code> 要写新 <code>F8</code>。如果 <code>4. SUB.D</code> 趁着 <code>2. ADD.D</code> 还在等 <code>F0</code> 时超车算完并覆盖了 <code>F8</code>，那 <code>2. ADD.D</code> 之后读到的 <code>F8</code> 就错了！</li>
-<li><strong>Anti-dependence (<code>F6</code>)（WAR）</strong>：<code>3. S.D</code> 要读 <code>2. ADD.D</code> 算出的 <code>F6</code>，<code>5. MUL.D</code> 要写新 <code>F6</code>。如果 <code>5. MUL.D</code> 跑在 <code>3. S.D</code> 前面覆盖了 <code>F6</code>，存入内存的数据就错了！</li>
-<li><strong>Name dependence (<code>F6</code>)（WAW）</strong>：<code>2. ADD.D</code> 和 <code>5. MUL.D</code> 都要写 <code>F6</code>。按程序顺序，最终 <code>F6</code> 里应该留的是 <code>5. MUL.D</code> 的结果。但如果 <code>5. MUL.D</code> 比 <code>2. ADD.D</code> 先算完先写，<code>2. ADD.D</code> 后来再写一次，就会把正确结果覆盖掉！</li>
-</ol>
-<p>但是事实上，它们之间并没有存在真正的数据依赖关系，只是<strong>因为它们读/写的寄存器刚好是同一个名字</strong>——只要我们换成其他寄存器名字分隔开就好了。</p>
-<p>这就是<strong>寄存器重命名（Register Renaming）</strong>的核心思想：<strong>把 WAR 和 WAW 的假依赖消灭掉，让指令流里只剩下真正的 RAW 真依赖</strong>。</p>
-<p>上图下半部分就是施加了寄存器重命名之后的指令流队列，结果便是：</p>
-<ul>
-<li>所有的 WAR 和 WAW <strong>全部灰飞烟灭</strong>！</li>
-<li>整个代码块分裂成了两条互不干扰的纯数据流：<code>DIV.D -&gt; ADD.D -&gt; S.D</code> 和 <code>SUB.D -&gt; MUL.D</code>，后者 <code>SUB.D -&gt; MUL.D</code> 可以完全不管前面慢吞吞的 <code>DIV.D</code> 直接发射执行！</li>
-</ul>
-<blockquote>
-<p>在之前的 Software Scheduling 里，重命名是由 Compiler 在展开循环时<strong>手动改名字</strong>（<code>F0/F4 -&gt; F6/F8</code>）实现的。而在 Dynamic Scheduling 里，这由<strong>硬件在运行时自动完成</strong>，哪怕遇到静态编译解决不了的分支、无需重新编译旧二进制程序也能生效！</p>
-</blockquote>
-<h3 id="52-tomasulo-algorithm-microarchitecture">5.2 Tomasulo Algorithm Microarchitecture<a class="headerlink" href="#52-tomasulo-algorithm-microarchitecture" title="Permanent link">&para;</a></h3>
-<h4 id="521-hardware-microarchitecture">5.2.1 Hardware Microarchitecture<a class="headerlink" href="#521-hardware-microarchitecture" title="Permanent link">&para;</a></h4>
-<p>观察如下硬件架构图：</p>
-<p><img alt="alt text" src="assets/image-20.webp" /></p>
-<p>各硬件单元的定位与互连关系如下：</p>
-<h5 id="①-instruction-queue-buses">① Instruction Queue &amp; Buses<a class="headerlink" href="#①-instruction-queue-buses" title="Permanent link">&para;</a></h5>
-<ul>
-<li><strong>Instruction Queue（指令队列，FIFO）</strong>：接收来自取指单元（Instruction Unit）已取指/初步译码的指令，严格保持 <strong>程序顺序（In-order）</strong> 先进先出。它取代了简单流水线中单一的 <code>IF/ID</code> 流水线寄存器，将前端取指与后端发射解耦。</li>
-<li><strong>分流路径</strong>：<ul>
-<li><strong>Load/Store 操作</strong> <span class="arithmatex">\(\rightarrow\)</span> 送往 <strong>Address Unit（地址计算单元）</strong>，随后进入 <strong>Load Buffers</strong> 或 <strong>Store Buffers</strong>。</li>
-<li><strong>Floating-point 操作</strong> <span class="arithmatex">\(\rightarrow\)</span> 通过 <strong>Operation Bus（操作总线）</strong> 送往对应功能单元前端的 <strong>Reservation Stations（保留站）</strong>。</li>
-</ul>
-</li>
-</ul>
-<h5 id="②-fp-registers-operand-buses">② FP Registers &amp; Operand Buses<a class="headerlink" href="#②-fp-registers-operand-buses" title="Permanent link">&para;</a></h5>
-<ul>
-<li><strong>FP Registers</strong>：即体系结构浮点寄存器堆，其内部/旁侧附带了 <strong>Register Status 表（<code>Qi</code> 字段）</strong>。</li>
-<li><strong>Operand Buses（操作数总线）</strong>：将 FP Registers 中当前有效的数据读出，送往：<ol>
-<li>各个 <strong>Reservation Stations</strong>（作为算术指令的<strong>源操作数</strong>）；</li>
-<li><strong>Store Buffers</strong>（作为 <code>S.D</code> 指令待写入内存的<strong>源数据</strong>）。</li>
-</ol>
-</li>
-</ul>
-<h5 id="③-reservation-stations-loadstore-buffers">③ Reservation Stations &amp; Load/Store Buffers<a class="headerlink" href="#③-reservation-stations-loadstore-buffers" title="Permanent link">&para;</a></h5>
-<ul>
-<li><strong>Reservation Stations</strong>：<ul>
-<li>分别挂载在 <strong>FP Adders</strong>（图中 3 个槽位：<code>Add1, Add2, Add3</code>）和 <strong>FP Multipliers</strong>（图中 2 个槽位：<code>Mult1, Mult2</code>，同时处理乘除法）之前。</li>
-<li><strong>核心作用</strong>：作为指令等待操作数就绪的“暂存与<strong>监听缓冲区</strong>”，同时其自身编号（Tag）在硬件上充当了<strong>隐式重命名寄存器</strong>。</li>
-</ul>
-</li>
-<li><strong>Address Unit、Load Buffers 与 Store Buffers</strong>：<ul>
-<li><strong>Address Unit</strong>：负责计算访存指令的有效地址（<code>Base Reg + Immediate Offset</code>）。</li>
-<li><strong>Load Buffers / Store Buffers</strong>：本质上是 <strong>Memory Unit 专用的保留站</strong>。<ul>
-<li><strong>Load Buffers</strong>：保存待执行读内存操作的有效地址，从 Memory Unit 读出数据后直接<strong>输出到 CDB</strong>。</li>
-<li><strong>Store Buffers</strong>：需要保存两项信息——<strong>有效地址</strong>（来自 Address Unit）和<strong>待写入的数据</strong>（若发射时已就绪，来自 Operand Buses；若未就绪，则监听 CDB 捕获）。就绪后直接向 Memory Unit 的 <code>Address</code> 和 <code>Data</code> 端口发起写请求。</li>
-</ul>
-</li>
-</ul>
-</li>
-</ul>
-<h5 id="④-functional-units-common-data-bus-cdb">④ Functional Units &amp; Common Data Bus (CDB)<a class="headerlink" href="#④-functional-units-common-data-bus-cdb" title="Permanent link">&para;</a></h5>
-<ul>
-<li><strong>Functional Units（功能单元）</strong>：包括 <code>Memory unit</code>、<code>FP adders</code>、<code>FP multipliers</code>。它们在内部可以是<strong>多周期流水化</strong>的，也可以是<strong>非流水化</strong>的，彼此<strong>独立并行</strong>工作。</li>
-<li>
-<p><strong>Common Data Bus（公共数据总线，图中下红框）</strong>：</p>
-<ul>
-<li>
-<p><strong>信号源（驱动端）</strong>：连接 <code>Memory unit</code>（仅 <strong>Load</strong> 结果）、<code>FP adders</code>、<code>FP multipliers</code> 的输出端口。</p>
-<blockquote>
-<p><strong>Store 操作不产生寄存器结果，因此 Store Buffers 不连接至 CDB 输出端</strong>。</p>
-</blockquote>
-</li>
-<li>
-<p><strong>信号宿（接收端，三大去向）</strong>：CDB 采用单周期广播机制，同时连回三个位置：</p>
-<ol>
-<li><strong>FP Registers</strong>：更新对应的<strong>体系结构寄存器</strong>；</li>
-<li><strong>Reservation Stations</strong>：唤醒正在等待该结果的<strong>后续算术指令</strong>；</li>
-<li><strong>Store Buffers</strong>：唤醒正在等待该数据写入内存的 <strong>Store</strong> 指令。</li>
-</ol>
-</li>
-</ul>
-</li>
-</ul>
-<blockquote>
-<p><em>(注：传统基础模型假设只有一条 CDB，若同一周期有多个功能单元同时计算完成，必须通过总线仲裁机制决定谁先占用 CDB，其余单元延迟一周期写回。)</em></p>
-</blockquote>
-<hr />
-<h4 id="522-symbol-protocol">5.2.2 Symbol "Protocol"<a class="headerlink" href="#522-symbol-protocol" title="Permanent link">&para;</a></h4>
-<p>Tomasulo 算法的所有控制逻辑完全依赖以下两张硬件表的字段维护：</p>
-<h5 id="①-reservation-station-字段">① Reservation Station 字段<a class="headerlink" href="#①-reservation-station-字段" title="Permanent link">&para;</a></h5>
-<ul>
-<li><strong><code>Busy</code></strong>：1-bit 状态位，表示该保留站槽位当前是否被一条<strong>尚未完成</strong>（Write Result 未完成）的指令占用。</li>
-<li><strong><code>Op</code></strong>：该保留站内指令需要执行的操作码（如 <code>ADD</code>, <code>SUB</code>, <code>MULT</code>, <code>DIV</code>, <code>Load</code>, <code>Store</code>）。</li>
-<li><strong><code>Vj, Vk</code></strong>：两个源操作数的<strong>实际数值（Value）</strong>。</li>
-<li><strong><code>Qj, Qk</code></strong>：两个源操作数的<strong>来源标签（Tag）</strong>，即将会产生该操作数的保留站或 Load Buffer 的编号（如 <code>Mult1</code>, <code>Load2</code>）。<ul>
-<li><strong>互斥不变量</strong>：对于任意一个源操作数（<span class="arithmatex">\(j\)</span> 或 <span class="arithmatex">\(k\)</span>），<strong><code>V</code> 字段和 <code>Q</code> 字段有且仅有一个有效</strong>。也就是说：<ul>
-<li>当操作数<strong>已就绪</strong>（或该指令不需要第二个操作数）时，<code>Q = 0</code> 无效，有效值存放在 <code>V</code> 中；</li>
-<li>当操作数尚<strong>未产生</strong>时，<code>V</code> 无效，<code>Q</code> 存放生产者<strong>保留站的 Tag</strong>。</li>
-</ul>
-</li>
-</ul>
-</li>
-<li><strong><code>A</code></strong>：专门用于 Load / Store 缓冲器的地址字段。指令发射时暂存指令中的立即数偏移量；经过 Address Unit 计算后，更新为<strong>有效地址</strong>。</li>
-</ul>
-<h5 id="②-register-file-status寄存器状态表">② Register File Status（寄存器状态表）<a class="headerlink" href="#②-register-file-status寄存器状态表" title="Permanent link">&para;</a></h5>
-<ul>
-<li><strong><code>Qi</code></strong>：每个体系结构浮点寄存器（<code>F0, F2, ..., F30</code>）均对应一个 <code>Qi</code> 字段。<ul>
-<li>若 <code>Qi[Fx] != 0</code>：表示当前流水线中有一条尚未写回结果的指令将会修改 <code>Fx</code>，且产生最新结果的保留站编号为 <code>Qi[Fx]</code>；此时寄存器堆中 <code>Fx</code> 存放的是<strong>过期旧值</strong>，后续指令不可直接读取。</li>
-<li>若 <code>Qi[Fx] == 0</code>（表中留空）：表示当前<strong>没有 in-flight 的指令</strong>会写 <code>Fx</code>，寄存器堆中的数值即是<strong>最新有效值</strong>。</li>
-</ul>
-</li>
-</ul>
-<hr />
-<h4 id="523-issue-execute-write-result-control-flow">5.2.3 "Issue" → "Execute" → "Write Result" Control Flow<a class="headerlink" href="#523-issue-execute-write-result-control-flow" title="Permanent link">&para;</a></h4>
-<p>Tomasulo 将指令生命周期严格划分为 <strong>Issue <span class="arithmatex">\(\rightarrow\)</span> Execute <span class="arithmatex">\(\rightarrow\)</span> Write Result</strong> 三个阶段：</p>
-<h5 id="①-issue发射阶段严格按程序顺序">① Issue（发射阶段：严格按程序顺序）<a class="headerlink" href="#①-issue发射阶段严格按程序顺序" title="Permanent link">&para;</a></h5>
-<p>从 <strong>Instruction Queue 队头取出下一条指令</strong>。进行如下操作：</p>
-<ul>
-<li><strong>结构冒险检测</strong>：检查对应类型功能单元的 Reserve Station<strong>s</strong> (or Load/Store Buffer) 是否存在 <code>Busy == No</code> 的 <strong>Reserve Station (RS)</strong>。<ul>
-<li>若已满，发生<strong>结构冒险</strong>，暂停发射，<strong>阻塞</strong>队列后续指令。</li>
-<li>若有空闲槽位，见下：</li>
-</ul>
-</li>
-<li><strong>分配保留站与硬件重命名</strong>（设分配到的 <strong>RS 编号为 <span class="arithmatex">\(r\)</span></strong>，<span class="arithmatex">\(r\)</span> 是一个<strong>单独 RS 的编号</strong>，并非 Reserve Stations 整体编号）：<ol>
-<li>置 <code>Busy[r] = Yes</code>，写入 <code>Op[r]</code>。</li>
-<li><strong>读取源操作数或依赖标签</strong>：对源寄存器 <span class="arithmatex">\(S_1, S_2\)</span> 查询 <code>Qi</code> 表：<ul>
-<li>若 <code>Qi[S_1/2] == 0</code>：说明 RF 中数据<strong>已是最新</strong>，直接从 FP Registers 读取实际数值写入 <code>Vj[r]</code>，置 <code>Qj[r] = 0</code>。</li>
-<li>若 <code>Qi[S_1/2] != 0</code>：说明 RF 中数据<strong>不是最新</strong>，直接<strong>将标签复制给保留站</strong>，即 <code>Qj[r] = Qi[S_1/2]</code>（<strong>动态重命名建立联系</strong>）。</li>
-</ul>
-</li>
-<li><strong>更新目的寄存器状态（WAW 消除的关键）</strong>：对目的寄存器 <span class="arithmatex">\(D\)</span>，令 <code>Qi[D] = r</code>。<ul>
-<li>硬件电路上必须先完成步骤 2 读取源操作数的 <code>Qi</code>，再执行步骤 3 覆盖目的寄存器的 <code>Qi</code>，以正确处理如 <code>ADD.D F0, F0, F2</code> 这类源与目的寄存器相同的指令。</li>
-<li>如果写 <code>Qi[D]</code> 时发现 <code>Qi[D] != 0</code>，<strong>直接覆盖</strong>——这里是<strong>无条件写，避免出现 <code>WAW</code> 假依赖</strong>。</li>
-</ul>
-</li>
-<li><strong>Load/Store 特殊处理</strong>：将偏移量存入 <code>A[r]</code>。对于 Store 指令，同时按上述规则检查待存储数据寄存器的 <code>Qi</code> 并写入其值或标签。</li>
-</ol>
-</li>
-</ul>
-<h5 id="②-execute执行阶段乱序数据流驱动">② Execute（执行阶段—乱序数据流驱动）<a class="headerlink" href="#②-execute执行阶段乱序数据流驱动" title="Permanent link">&para;</a></h5>
-<ul>
-<li><strong>操作数监听与就绪</strong>：所有仍在等待操作数的保留站（<code>Qj != 0</code> 或 <code>Qk != 0</code>）<strong>持续监听 CDB</strong>。一旦<strong>检测到</strong> CDB 广播的 Tag 与自身的 <code>Qj</code> 或 <code>Qk</code> 匹配，立即将 CDB 上的数据锁存进 <code>Vj</code> 或 <code>Vk</code>，并将对应的 <code>Qj</code> 或 <code>Qk</code> 清零。</li>
-<li><strong>发起执行</strong>：当<strong>检测到</strong>某个保留站满足 <code>Qj == 0</code> 且 <code>Qk == 0</code>（且对应的功能单元空闲）时，向功能单元发起执行。</li>
-</ul>
-<p><strong>基础 Tomasulo 的两项严格执行约束</strong>：</p>
-<ol>
-<li><strong>访存保序约束</strong>：与寄存器不同，内存地址在 Issue 阶段尚未知晓，因此不能仅靠保留站标签解决内存数据冒险。<ul>
-<li>Load/Store 第一步先通过 Address Unit 计算出有效地址并存入 <code>A</code>。</li>
-<li><strong>内存消歧规则</strong>：一条 Load 在进入 Memory Unit 读数据前，必须确保所有<strong>在程序顺序上早于它</strong>且仍处于活跃状态的 Store 已经算完有效地址，且<strong>没有地址冲突</strong>（否则需等待该 Store 完成后才能读，防止内存 RAW 冒险）。同理，一条 Store 必须等早于它的同地址 Load/Store 全部完成后才能写内存（防止内存 WAR/WAW 冒险）。</li>
-</ul>
-</li>
-<li><strong>分支控制边界约束</strong>：<ul>
-<li><strong>原因</strong>：在<strong>无 ROB</strong> 的基础 Tomasulo 架构中，指令执行完毕后直接修改体系结构寄存器和内存，<strong>没有任何回滚撤销机制</strong>。因此，基础 Tomasulo 允许分支之后的指令提前 <strong>Issue</strong> 进保留站等待，但<strong>严禁它们在先前的分支指令彻底解析完成前启动执行（Initiate Execution）</strong>。否则一旦执行了错误指令，无法回滚将导致错误。后续引入 ROB 后，这一性能瓶颈将被打破。</li>
-</ul>
-</li>
-</ol>
-<h5 id="3-write-result写回阶段广播唤醒与状态清理">3. Write Result（写回阶段—广播唤醒与状态清理）<a class="headerlink" href="#3-write-result写回阶段广播唤醒与状态清理" title="Permanent link">&para;</a></h5>
-<p>当功能单元（或 Load Buffer）计算完成并仲裁获得 <strong>CDB</strong> 使用权后，立即将二元组 <code>(Tag = r, Value = Result)</code> 广播到 CDB 上：</p>
-<ol>
-<li><strong>更新等待中的保留站与 Store Buffer</strong>：所有 <code>Qj == r</code>、<code>Qk == r</code> 的保留站及等待 <code>r</code> 的 Store Buffer 同步捕获 <code>Result</code> 并清除对应 <code>Q</code> 标签。</li>
-<li><strong>条件性更新寄存器堆（彻底解决 WAW）</strong>：FP Registers 检查所有寄存器的 <code>Qi</code> 字段。<strong>仅当 <code>Qi[Fx] == r</code> 时</strong>，才将 <code>Result</code> 写入 <code>Fx</code> 并将 <code>Qi[Fx]</code> 清零。<ul>
-<li><em>为什么这能安全解决 WAW？</em> 假设指令 A（位于 <code>r1</code>）和更晚的指令 B（位于 <code>r2</code>）都要写 <code>F6</code>，此时 <code>Qi[F6]</code> 早已被指令 B 覆盖成了 <code>r2</code>。如果指令 A 比指令 B 晚完成并广播 <code>(r1, Result_A)</code>，寄存器堆发现 <code>Qi[F6] == r2 != r1</code>，会<strong>直接忽略指令 A 对 <code>F6</code> 的写操作</strong>，从而保证 <code>F6</code> 不会被老指令的迟到写回覆盖！同时，真正依赖指令 A 结果的中间指令早就在 Issue 时复制了 <code>r1</code> 标签，依然能正常<strong>从 CDB 拿到 <code>Result_A</code></strong>。</li>
-</ul>
-</li>
-<li><strong>释放保留站 / Store Buffer</strong>：置 <code>Busy[r] = No</code>。</li>
-</ol>
-<hr />
-<h4 id="524-状态快照实例验证">5.2.4 状态快照实例验证<a class="headerlink" href="#524-状态快照实例验证" title="Permanent link">&para;</a></h4>
-<p>我们可以直接用上面梳理的规则，检验下图给出的的运行瞬间快照表：</p>
-<p><img alt="alt text" src="assets/image-21.webp" /></p>
-<ul>
-<li><code>L.D F6, 32(R2)</code>：已完成 <code>Write Result</code>，因此其占用的 <code>Load1</code> 已被释放（<code>Busy = No</code>）。它的数据 <code>Mem[32 + Regs[R2]]</code> 已经通过 CDB 广播送入了 <code>Add1</code> 的 <code>Vk</code> 和 <code>Mult2</code> 的 <code>Vk</code>。</li>
-<li><code>L.D F2, 44(R3)</code>：已算出有效地址 <code>A = 44 + Regs[R3]</code>，正在 Memory Unit 中执行读取（<code>Load2: Busy = Yes</code>）。</li>
-<li><code>MUL.D F0, F2, F4</code>：占据 <code>Mult1</code>，已读取寄存器 <code>F4</code> 放入 <code>Vk</code>，因 <code>F2</code> 尚未就绪（<code>Qi[F2] = Load2</code>），故 <code>Qj = Load2</code>；同时将寄存器状态 <code>Qi[F0]</code> 更新为 <code>Mult1</code>。</li>
-<li><code>SUB.D F8, F2, F6</code>：占据 <code>Add1</code>，在 <code>F6</code> <strong>被后续指令改写前已提前拿到</strong> <code>L.D F6</code> 广播的值放入 <code>Vk</code>，<code>Qj = Load2</code>；更新 <code>Qi[F8] = Add1</code>。</li>
-<li><code>DIV.D F10, F0, F6</code>：占据 <code>Mult2</code>，等待 <code>MUL.D</code> 产生 <code>F0</code>（<code>Qj = Mult1</code>），同时已拿到 <code>F6</code> 放入 <code>Vk</code>；更新 <code>Qi[F10] = Mult2</code>。</li>
-<li><code>ADD.D F6, F8, F2</code>：占据 <code>Add2</code>，两个操作数均未就绪（<code>Qj = Add1</code>, <code>Qk = Load2</code>）；更新 <code>Qi[F6] = Add2</code>。</li>
-</ul>
-<p><strong>WAR/WAW 消除验证</strong>：注意此时 <code>Qi[F6]</code> 已经指向 <code>Add2</code>，但 <code>SUB.D</code> 和 <code>DIV.D</code> 在 <code>Add1</code>/<code>Mult2</code> 中<strong>早已安全持有旧 <code>F6</code> 的真实数据</strong>，后续 <code>ADD.D</code> 无论何时完成写回 <code>F6</code>，都<strong>绝不会破坏前面指令的读取结果</strong>。为什么能够做到这种消除而不像简单流水线那样存在<strong>千丝万缕的耦合</strong>？本质就是这里多了 Reserve Station 中实打实的寄存器资源用来存旧数据，起到一个缓冲和“<strong>隐式寄存器重命名</strong>”的作用。</p>
-<p>我们再来看个例子，分析一下 WAW 是怎么在不知者不觉间就没了的：</p>
-<p>考虑如下指令流：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>I0: MUL.D F5, F4, F3
-</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a>I1: MUL.D F5, F3, F2
-</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a>I2: ADD.D F8, F5, F9
-</span></code></pre></div>
-<ul>
-<li><strong>Q1</strong>: <code>I0</code> 的 Issue 阶段往 <code>Qi[F5]</code> 写什么？<ul>
-<li><code>I0</code> 往 <code>Qi[F5]</code> 中写入的是它所分配到的<strong>全局唯一保留站槽位编号</strong>，例如 <strong><code>Mult1</code></strong>。</li>
-</ul>
-</li>
-<li><strong>Q2</strong>: <code>I1</code> 的 Issue 阶段发现 <code>Qi[F5]</code> 不为 0，已经是 <code>Mult1</code>，还会继续往里写吗？<ul>
-<li><strong>答案是：不仅要继续写，而且是“无条件直接覆盖写入 <code>Mult2</code>”，绝不因为 WAW 而停顿！</strong></li>
-</ul>
-</li>
-</ul>
-<p>让我们严谨验证为什么“直接覆盖”在<strong>任何乱序完成顺序</strong>下都是 100% 正确的：</p>
-<ol>
-<li><strong>首先，为什么必须覆盖？</strong><ul>
-<li><code>Qi[F5]</code> 的物理语义是：<strong>“按当前已发射的程序顺序，最后一条将会写 <code>F5</code> 的 in-flight 指令是谁”</strong>。从 <code>I1</code> 发射这一刻起，后面紧接着发射的 <code>I2</code>（需要读 <code>F5</code>）必须拿到 <code>I1</code> 的结果，而不是 <code>I0</code> 的结果。所以 <code>Qi[F5]</code> 必须更新为 <strong><code>Mult2</code></strong>。</li>
-</ul>
-</li>
-<li><strong>其次，覆盖会不会破坏夹在 <code>I0</code> 和 <code>I1</code> 之间的指令？</strong><ul>
-<li>假设在 <code>I0</code> 和 <code>I1</code> 之间其实还有一条读 <code>F5</code> 的指令 <code>I0.5</code>：由于 <strong>Issue 阶段是严格按程序顺序进行的</strong>，<code>I0.5</code> 一定早在 <code>I1</code> 之前就完成了 Issue，它早已经把 <strong>CDB 上的 <code>Mult2</code></strong> 复制进了自己的 <code>Qj/Qk</code> 里。因此 <code>I1</code> 后来覆盖 <code>Qi[F5]</code>，根本不会影响 <code>I0.5</code> 的数据依赖！</li>
-</ul>
-</li>
-<li><strong>最后，当 <code>I0</code> 和 <code>I1</code> 乱序完成时，<code>F5</code> 寄存器里的值会不会乱？</strong><ul>
-<li>我们来验证两种写回顺序：</li>
-<li><strong>情况 A：<code>I1</code> 比 <code>I0</code> 先算完（乱序完成，发生了 WAW 潜在威胁）</strong><ol>
-<li><code>I1</code> 先广播 <code>(Mult2, Val_1)</code>：寄存器堆检查 <code>Qi[F5] == Mult2</code>（匹配！），将 <code>Val_1</code> 写入 <code>F5</code>，并将 <code>Qi[F5]</code> 清零（<code>0</code>）。</li>
-<li><code>I0</code> 后广播 <code>(Mult1, Val_0)</code>：寄存器堆检查 <code>Qi[F5]</code>，发现当前是 <code>0</code>（不等于 <code>Mult1</code>！），<strong>直接丢弃/禁止对 <code>F5</code> 的写使能</strong>！最终 <code>F5</code> 保留了正确的 <code>Val_1</code>。</li>
-</ol>
-</li>
-<li><strong>情况 B：<code>I0</code> 比 <code>I1</code> 先算完（正常顺序完成）</strong><ol>
-<li><code>I0</code> 先广播 <code>(Mult1, Val_0)</code>：寄存器堆检查 <code>Qi[F5]</code>，发现当前是 <code>Mult2</code>（不等于 <code>Mult1</code>！），<strong>同样禁止写入 <code>F5</code></strong>，<code>Qi[F5]</code> 保持 <code>Mult2</code> 不变。若中间有 <code>I0.5</code> 在等 <code>Mult1</code>，它会直接<strong>从 CDB 拿走 <code>Val_0</code></strong>，根本无需经过寄存器堆！</li>
-<li><code>I1</code> 后广播 <code>(Mult2, Val_1)</code>：寄存器堆检查 <code>Qi[F5] == Mult2</code>（匹配！），将 <code>Val_1</code> 写入 <code>F5</code>，并将 <code>Qi[F5]</code> 清零。</li>
-</ol>
-</li>
-</ul>
-</li>
-</ol>
-<blockquote>
-<p><strong>RTL 电路级补充细节</strong>：如果 <code>I1</code> 的源操作数里自己也用到了 <code>F5</code>（例如 <code>MUL.D F5, F5, F2</code>）怎么办？<br />
-在同步数字电路中，<code>Qi[F5]</code> 是由时钟边沿触发的寄存器（Flip-Flop）。在 <code>I1</code> 的 Issue 周期内，读取 <code>Qi[F5]</code> 送往 <code>Mult2.Qj</code> 连的是寄存器<strong>当前 Q 端输出</strong>（即旧值 <code>Mult1</code>），而写入新值 <code>Mult2</code> 连的是寄存器 <strong>D 端输入</strong>，直到该周期结束的<strong>下一个时钟上升沿才锁存生效</strong>。因此在同一个周期内“先读后覆写”在硬件上天然无冲突。</p>
-</blockquote>
-<h3 id="53-tomasulo-algorithm-example">5.3 Tomasulo Algorithm Example<a class="headerlink" href="#53-tomasulo-algorithm-example" title="Permanent link">&para;</a></h3>
-<iframe src="./viewer/tomasulo-example/index.html" title="Tomasulo 算法逐 Cycle 示例" loading="lazy" style="display: block; width: 100%; aspect-ratio: 1288 / 1000; border: 0;"></iframe>
-
-<blockquote>
-<p><a href="viewer/tomasulo-example/" rel="noopener" target="_blank">在独立页面查看</a></p>
-</blockquote>
 
 
 
