@@ -704,3 +704,19 @@ Tomasulo 集成 ROB 前后的微架构对比：
     > *注：这也是为什么在功耗极度受限的早期嵌入式核、或以吞吐为王的 GPU/DSP 中，往往刻意舍弃复杂乱序调度，转而回归简单顺序流水线或编译器静态调度的原因。*
 
 2. **Complicates exceptions**：不加 ROB 时会引发 Inprecise Exception。即便加了 ROB，为了支持在任意投机深度下发生异常或分支误预测时的精准现场还原与回滚，**硬件控制状态机依然非常庞杂**。
+
+## VI. Multiple Issue
+
+### 6.1 Introduction
+
+之前的 Software Scheduling 和 Hardware Dynamic Scheduling 在介绍时，都是假设**每周期只发射一条指令**。然而，现代处理器为了进一步提升吞吐量，实现 $\text{CPI} < 1$，往往在每个时钟周期内**同时发射多条指令**，这就是所谓的 **Multiple Issue**。
+
+实现方式：
+
+- VLIW Processor: Very Long Instruction Word，**超长指令字**。每个指令字包含多个指令槽位，每个槽位对应一个功能单元。**编译器在编译期就将指令打包成一个指令字，硬件只需顺序发射即可**。对应**静态多发射**。
+- Superscalar Processor: 超标量处理器。每个时钟周期内，硬件**动态调度**多条指令发射到多个功能单元。**编译器不需要知道底层微架构的功能单元数量和延迟**，只需按顺序生成普通指令流即可。对应**动态多发射**。
+
+### 6.2 Static Multiple Issue: VLIW
+
+
+
