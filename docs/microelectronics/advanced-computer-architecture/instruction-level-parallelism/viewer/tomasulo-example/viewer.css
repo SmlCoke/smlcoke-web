@@ -1,0 +1,168 @@
+:root {
+  color-scheme: light dark;
+  font: 16px/1.4 system-ui, sans-serif;
+  --page: #f4f6fa;
+  --control: #fff;
+  --ink: #19396e;
+  --border: #abb9cd;
+  --hover: #e8effa;
+  --focus: #1c64ce;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #191d26;
+    --control: #222b3c;
+    --ink: #e1ecff;
+    --border: #6f83a2;
+    --hover: #304360;
+    --focus: #81b4ff;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+}
+
+.viewer {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "previous snapshot next"
+    "controls controls controls";
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 1376px;
+  margin-inline: auto;
+  padding: 0.75rem;
+}
+
+:root[data-embedded] {
+  overflow: hidden;
+}
+
+:root[data-embedded] body {
+  background: transparent;
+}
+
+:root[data-embedded] .viewer {
+  padding: 0.25rem;
+}
+
+.stage {
+  grid-area: snapshot;
+  min-width: 0;
+}
+
+.stage.full-size {
+  max-height: 75vh;
+  overflow: auto;
+}
+
+.snapshot {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.stage.full-size .snapshot {
+  width: auto;
+}
+
+.previous {
+  grid-area: previous;
+}
+
+.next {
+  grid-area: next;
+}
+
+.viewer button,
+.viewer select {
+  min-height: 2.75rem;
+  box-sizing: border-box;
+  border: 1px solid var(--border);
+  border-radius: 0.45rem;
+  background: var(--control);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.viewer button {
+  width: 2.75rem;
+  padding: 0;
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.viewer button[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.viewer button:not([aria-disabled="true"]):hover,
+.viewer select:hover {
+  background: var(--hover);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.viewer:focus-visible {
+  outline-offset: -2px;
+}
+
+.cycle-controls {
+  grid-area: controls;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.cycle-controls label {
+  padding-inline: 0.4rem;
+  border-radius: 0.25rem;
+  background: var(--control);
+  font-weight: 600;
+}
+
+.cycle-controls select {
+  min-width: 4.25rem;
+  padding-inline: 0.5rem;
+}
+
+.viewer .zoom {
+  width: auto;
+  padding-inline: 0.6rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.viewer .zoom[aria-pressed="true"] {
+  background: var(--hover);
+}
+
+.cycle-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 40rem) {
+  .viewer {
+    grid-template-areas:
+      "snapshot snapshot snapshot"
+      "previous controls next";
+  }
+}

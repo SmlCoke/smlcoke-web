@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tomasulo Algorithm Example</title>
+  <link rel="stylesheet" href="./viewer.css">
+  <script src="./viewer.js" defer></script>
+</head>
+<body>
+  <main class="viewer" tabindex="0" aria-label="Tomasulo 算法示例">
+    <div class="stage">
+      <img class="snapshot" src="./frames/cycle-00.webp" width="1288" height="894"
+           alt="Cycle 0 的指令、保留站与寄存器状态" draggable="false">
+    </div>
+    <button class="previous" type="button" aria-label="上一页" aria-disabled="true" title="上一页（←）">‹</button>
+    <button class="next" type="button" aria-label="下一页" title="下一页（→）">›</button>
+    <div class="cycle-controls">
+      <label for="cycle">Cycle</label>
+      <select id="cycle">
+        <option>0</option>
+        <option>1</option>
+        <option>2</option>
+        <option>3</option>
+        <option>4</option>
+        <option>5</option>
+        <option>6</option>
+        <option>7</option>
+        <option>8</option>
+        <option>9</option>
+        <option>10</option>
+        <option>11</option>
+        <option>12</option>
+        <option>15</option>
+        <option>16</option>
+        <option>56</option>
+        <option>57</option>
+      </select>
+      <button class="zoom" type="button" aria-pressed="false" hidden>原尺寸</button>
+    </div>
+    <span class="cycle-status" role="status"></span>
+  </main>
+</body>
+</html>

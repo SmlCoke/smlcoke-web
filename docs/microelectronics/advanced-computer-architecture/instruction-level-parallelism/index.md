@@ -1200,7 +1200,7 @@ $$PC.\text{Q 端} \rightarrow BTB/BP\rightarrow NextPC\ MUX \rightarrow PC.\text
 - **sp(Stack Pointer)**：栈指针寄存器
     - 映射为 RISC-V 架构的 `x2` 寄存器。
     - **使命**：栈指针。永远指向当前栈顶的位置。
-    - **工作原理**：如果想在内存里开辟空间（比如存几个局部变量），你就要把 `sp` **减去一个数值**（因为 RISC-V 的栈是由高地址向低地址生长的）。用完后，再把 `sp` 加回去。
+    - **工作原理**：如果想在内存里开辟空间（比如存几个局部变量），就要把 `sp` **减去一个数值**（因为 RISC-V 的栈是由高地址向低地址生长的）。用完后，再把 `sp` 加回去。
 
 在进行函数调用（尤其是嵌套函数调用）时，关于这两个寄存器，最重要的行为是（例如我们要调用函数 A）：
 
@@ -1815,4 +1815,8 @@ I2: ADD.D F8, F5, F9
 > 在同步数字电路中，`Qi[F5]` 是由时钟边沿触发的寄存器（Flip-Flop）。在 `I1` 的 Issue 周期内，读取 `Qi[F5]` 送往 `Mult2.Qj` 连的是寄存器**当前 Q 端输出**（即旧值 `Mult1`），而写入新值 `Mult2` 连的是寄存器 **D 端输入**，直到该周期结束的**下一个时钟上升沿才锁存生效**。因此在同一个周期内“先读后覆写”在硬件上天然无冲突。
 
 ### 5.3 Tomasulo Algorithm Example
+
+<iframe src="./viewer/tomasulo-example/index.html" title="Tomasulo 算法逐 Cycle 示例" loading="lazy" style="display: block; width: 100%; aspect-ratio: 1288 / 1000; border: 0;"></iframe>
+
+> [在独立页面查看](viewer/tomasulo-example/index.html){ target="_blank" rel="noopener" }
 
