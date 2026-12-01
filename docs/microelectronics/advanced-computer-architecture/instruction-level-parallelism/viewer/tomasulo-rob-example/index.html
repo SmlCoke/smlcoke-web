@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tomasulo + ROB Example</title>
+  <link rel="stylesheet" href="../tomasulo-example/viewer.css">
+  <style>
+    .stage.full-size .snapshot { width: 1400px; }
+    .stage:empty { aspect-ratio: 1400 / 932; }
+  </style>
+  <script src="./viewer.js" type="module"></script>
+</head>
+<body>
+  <main class="viewer" tabindex="0" aria-label="Tomasulo + ROB 逐周期示例">
+    <div class="stage" aria-busy="true"></div>
+    <button class="previous" type="button" aria-label="上一页" title="上一页（←）" aria-disabled="true">‹</button>
+    <button class="next" type="button" aria-label="下一页" title="下一页（→）" aria-disabled="true">›</button>
+    <div class="cycle-controls">
+      <label for="cycle">Cycle</label>
+      <select id="cycle" disabled></select>
+      <button class="zoom" type="button" aria-pressed="false" hidden>原尺寸</button>
+    </div>
+    <span class="cycle-status" role="status"></span>
+  </main>
+</body>
+</html>

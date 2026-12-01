@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="932" viewBox="0 0 1400 932" role="img" aria-labelledby="trace-title trace-description">
+  <title id="trace-title">Tomasulo + ROB</title>
+  <desc id="trace-description">指令、ROB、保留站、Load Buffer、分支、队列、寄存器和内存的逐周期状态。</desc>
+  <style>
+    text { font-family: Arial, sans-serif; fill: #17283c; }
+    .title { font-size: 42px; font-weight: 700; fill: #183b75; }
+    .cycle-number { fill: #ad2d38; }
+    .section { font-size: 21px; font-weight: 700; fill: #153764; }
+    .column { font-size: 17px; font-weight: 700; fill: #354b63; }
+    .cell { font: 19px Consolas, 'Liberation Mono', monospace; dominant-baseline: central; }
+    .event-label { font-size: 15px; font-weight: 700; fill: #415777; }
+    .event-value { font-size: 20px; font-weight: 600; dominant-baseline: central; }
+    .pointer { font: 17px Consolas, 'Liberation Mono', monospace; fill: #234e83; }
+    .tag { font-weight: 700; fill: #1b5193; }
+    .muted { fill: #5c7087; }
+    .commit { fill: #21623c; }
+    .flush { fill: #a12633; }
+    .fill-active { fill: #fff0ad; }
+    .fill-cdb { fill: #dcecff; }
+    .fill-commit { fill: #d9f1e2; }
+    .fill-flush { fill: #f9dce0; }
+  </style>
+  <rect width="1400" height="932" fill="#f7f9fc"/>
+  <text class="title" x="28" y="58">Tomasulo + ROB</text>
+  <text class="title" x="1371" y="58" text-anchor="end">Cycle <tspan class="cycle-number" id="cycle-number">0</tspan></text>
+  <g id="event-issue">
+    <rect x="28" y="80" width="436" height="58" rx="5" fill="#eaf0f7" stroke="#c7d4e3"/>
+    <text class="event-label" x="41" y="101">Issue / Operands</text>
+    <text class="event-value" x="41" y="121">—</text>
+  </g>
+  <g id="event-execute">
+    <rect x="482" y="80" width="436" height="58" rx="5" fill="#eaf0f7" stroke="#c7d4e3"/>
+    <text class="event-label" x="495" y="101">Execute / Write Result</text>
+    <text class="event-value" x="495" y="121">—</text>
+  </g>
+  <g id="event-commit">
+    <rect x="936" y="80" width="436" height="58" rx="5" fill="#eaf0f7" stroke="#c7d4e3"/>
+    <text class="event-label" x="949" y="101">Commit / Redirect</text>
+    <text class="event-value" x="949" y="121">—</text>
+  </g>
+  <g id="instructions">
+    <rect x="28" y="156" width="724" height="394" fill="#fff"/>
+    <rect x="28" y="156" width="724" height="30" fill="#e0eaf6"/>
+    <rect x="28" y="186" width="724" height="28" fill="#eff4fa"/>
+    <rect x="28" y="242" width="724" height="28" fill="#f7faff"/>
+    <rect x="28" y="298" width="724" height="28" fill="#f7faff"/>
+    <rect x="28" y="354" width="724" height="28" fill="#f7faff"/>
+    <rect x="28" y="410" width="724" height="28" fill="#f7faff"/>
+    <rect x="28" y="466" width="724" height="28" fill="#f7faff"/>
+    <rect x="28" y="522" width="724" height="28" fill="#f7faff"/>
+    <text class="section" x="39" y="178">Instruction Status</text>
+    <text class="column" x="68" y="206" text-anchor="middle">PC</text>
+    <text class="column" x="120" y="206">Instruction</text>
+    <text class="column" x="427" y="206" text-anchor="middle">Issue</text>
+    <text class="column" x="508.5" y="206" text-anchor="middle">EXE</text>
+    <text class="column" x="591.5" y="206" text-anchor="middle">Write</text>
+    <text class="column" x="689" y="206" text-anchor="middle">Commit</text>
+    <path d="M28 186H752 M28 214H752 M28 242H752 M28 270H752 M28 298H752 M28 326H752 M28 354H752 M28 382H752 M28 410H752 M28 438H752 M28 466H752 M28 494H752 M28 522H752 M108 186V550 M394 186V550 M460 186V550 M557 186V550 M626 186V550" fill="none" stroke="#cbd8e6"/>
+    <rect x="28" y="156" width="724" height="394" fill="none" stroke="#bbcbdc"/>
+    <g data-table="instructions" data-columns="28 108 394 460 557 626 752" data-top="214" data-row-height="28" data-left="1"/>
+  </g>
+  <g id="queue">
+    <rect x="28" y="566" width="724" height="116" fill="#fff"/>
+    <rect x="28" y="566" width="724" height="30" fill="#e0eaf6"/>
+    <rect x="28" y="596" width="724" height="28" fill="#eff4fa"/>
+    <rect x="28" y="653" width="724" height="29" fill="#f7faff"/>
+    <text class="section" x="39" y="588">Instruction Queue</text>
+    <text class="pointer" id="queue-pc" x="740" y="587" text-anchor="end"/>
+    <text class="column" x="68" y="616" text-anchor="middle">PC</text>
+    <text class="column" x="120" y="616">Instruction</text>
+    <text class="column" x="573" y="616" text-anchor="middle">Path</text>
+    <path d="M28 596H752 M28 624H752 M28 653H752 M108 596V682 M394 596V682" fill="none" stroke="#cbd8e6"/>
+    <rect x="28" y="566" width="724" height="116" fill="none" stroke="#bbcbdc"/>
+    <g data-table="queue" data-columns="28 108 394 752" data-top="624" data-row-height="29" data-left="1"/>
+  </g>
+  <g id="registers">
+    <rect x="28" y="698" width="724" height="114" fill="#fff"/>
+    <rect x="28" y="698" width="724" height="30" fill="#e0eaf6"/>
+    <rect x="28" y="728" width="724" height="28" fill="#eff4fa"/>
+    <rect x="28" y="784" width="724" height="28" fill="#f7faff"/>
+    <text class="section" x="39" y="720">Register Result Status</text>
+    <text class="column" x="68" y="748" text-anchor="middle"></text>
+    <text class="column" x="148" y="748" text-anchor="middle">X5</text>
+    <text class="column" x="228" y="748" text-anchor="middle">F0</text>
+    <text class="column" x="308" y="748" text-anchor="middle">F6</text>
+    <text class="column" x="388" y="748" text-anchor="middle">F8</text>
+    <text class="column" x="468" y="748" text-anchor="middle">F10</text>
+    <text class="column" x="548" y="748" text-anchor="middle">F12</text>
+    <text class="column" x="628" y="748" text-anchor="middle">F14</text>
+    <text class="column" x="710" y="748" text-anchor="middle">F16</text>
+    <path d="M28 728H752 M28 756H752 M28 784H752 M108 728V812 M188 728V812 M268 728V812 M348 728V812 M428 728V812 M508 728V812 M588 728V812 M668 728V812" fill="none" stroke="#cbd8e6"/>
+    <rect x="28" y="698" width="724" height="114" fill="none" stroke="#bbcbdc"/>
+    <g data-table="registers" data-columns="28 108 188 268 348 428 508 588 668 752" data-top="756" data-row-height="28" data-left=""/>
+  </g>
+  <g id="memory">
+    <rect x="28" y="830" width="724" height="86" fill="#fff"/>
+    <rect x="28" y="830" width="724" height="30" fill="#e0eaf6"/>
+    <rect x="28" y="860" width="724" height="28" fill="#eff4fa"/>
+    <text class="section" x="39" y="852">Memory</text>
+    <text class="column" x="123" y="880" text-anchor="middle"></text>
+    <text class="column" x="351.5" y="880" text-anchor="middle">[0x200]</text>
+    <text class="column" x="618.5" y="880" text-anchor="middle">[0x208]</text>
+    <path d="M28 860H752 M28 888H752 M218 860V916 M485 860V916" fill="none" stroke="#cbd8e6"/>
+    <rect x="28" y="830" width="724" height="86" fill="none" stroke="#bbcbdc"/>
+    <g data-table="memory" data-columns="28 218 485 752" data-top="888" data-row-height="28" data-left=""/>
+  </g>
+  <g id="rob">
+    <rect x="774" y="156" width="598" height="282" fill="#fff"/>
+    <rect x="774" y="156" width="598" height="30" fill="#e0eaf6"/>
+    <rect x="774" y="186" width="598" height="28" fill="#eff4fa"/>
+    <rect x="774" y="242" width="598" height="28" fill="#f7faff"/>
+    <rect x="774" y="298" width="598" height="28" fill="#f7faff"/>
+    <rect x="774" y="354" width="598" height="28" fill="#f7faff"/>
+    <rect x="774" y="410" width="598" height="28" fill="#f7faff"/>
+    <text class="section" x="785" y="178">Reorder Buffer</text>
+    <text class="pointer" id="rob-pointers" x="1360" y="177" text-anchor="end"/>
+    <text class="column" x="800.5" y="206" text-anchor="middle">ROB</text>
+    <text class="column" x="862.5" y="206" text-anchor="middle">PC</text>
+    <text class="column" x="924" y="206" text-anchor="middle">Busy</text>
+    <text class="column" x="1000.5" y="206" text-anchor="middle">Type</text>
+    <text class="column" x="1089.5" y="206" text-anchor="middle">Dest</text>
+    <text class="column" x="1174" y="206" text-anchor="middle">Value</text>
+    <text class="column" x="1256.5" y="206" text-anchor="middle">Qdata</text>
+    <text class="column" x="1332.5" y="206" text-anchor="middle">Ready</text>
+    <path d="M774 186H1372 M774 214H1372 M774 242H1372 M774 270H1372 M774 298H1372 M774 326H1372 M774 354H1372 M774 382H1372 M774 410H1372 M827 186V438 M898 186V438 M950 186V438 M1051 186V438 M1128 186V438 M1220 186V438 M1293 186V438" fill="none" stroke="#cbd8e6"/>
+    <rect x="774" y="156" width="598" height="282" fill="none" stroke="#bbcbdc"/>
+    <g data-table="rob" data-columns="774 827 898 950 1051 1128 1220 1293 1372" data-top="214" data-row-height="28" data-left=""/>
+  </g>
+  <g id="stations">
+    <rect x="774" y="454" width="598" height="226" fill="#fff"/>
+    <rect x="774" y="454" width="598" height="30" fill="#e0eaf6"/>
+    <rect x="774" y="484" width="598" height="28" fill="#eff4fa"/>
+    <rect x="774" y="540" width="598" height="28" fill="#f7faff"/>
+    <rect x="774" y="596" width="598" height="28" fill="#f7faff"/>
+    <rect x="774" y="652" width="598" height="28" fill="#f7faff"/>
+    <text class="section" x="785" y="476">Reservation Stations</text>
+    <text class="column" x="817.5" y="504" text-anchor="middle">Slot</text>
+    <text class="column" x="896" y="504" text-anchor="middle">Dest</text>
+    <text class="column" x="979.5" y="504" text-anchor="middle">Op</text>
+    <text class="column" x="1065" y="504" text-anchor="middle">Vj</text>
+    <text class="column" x="1139" y="504" text-anchor="middle">Vk</text>
+    <text class="column" x="1208" y="504" text-anchor="middle">Qj</text>
+    <text class="column" x="1272" y="504" text-anchor="middle">Qk</text>
+    <text class="column" x="1338" y="504" text-anchor="middle">State</text>
+    <path d="M774 484H1372 M774 512H1372 M774 540H1372 M774 568H1372 M774 596H1372 M774 624H1372 M774 652H1372 M861 484V680 M931 484V680 M1028 484V680 M1102 484V680 M1176 484V680 M1240 484V680 M1304 484V680" fill="none" stroke="#cbd8e6"/>
+    <rect x="774" y="454" width="598" height="226" fill="none" stroke="#bbcbdc"/>
+    <g data-table="stations" data-columns="774 861 931 1028 1102 1176 1240 1304 1372" data-top="512" data-row-height="28" data-left=""/>
+  </g>
+  <g id="loads">
+    <rect x="774" y="696" width="598" height="114" fill="#fff"/>
+    <rect x="774" y="696" width="598" height="30" fill="#e0eaf6"/>
+    <rect x="774" y="726" width="598" height="28" fill="#eff4fa"/>
+    <rect x="774" y="782" width="598" height="28" fill="#f7faff"/>
+    <text class="section" x="785" y="718">Load Buffers</text>
+    <text class="column" x="829.5" y="746" text-anchor="middle">Slot</text>
+    <text class="column" x="935" y="746" text-anchor="middle">Dest</text>
+    <text class="column" x="1051" y="746" text-anchor="middle">Address</text>
+    <text class="column" x="1244.5" y="746" text-anchor="middle">State</text>
+    <path d="M774 726H1372 M774 754H1372 M774 782H1372 M885 726V810 M985 726V810 M1117 726V810" fill="none" stroke="#cbd8e6"/>
+    <rect x="774" y="696" width="598" height="114" fill="none" stroke="#bbcbdc"/>
+    <g data-table="loads" data-columns="774 885 985 1117 1372" data-top="754" data-row-height="28" data-left=""/>
+  </g>
+  <g id="branch">
+    <rect x="774" y="830" width="598" height="86" fill="#fff"/>
+    <rect x="774" y="830" width="598" height="30" fill="#e0eaf6"/>
+    <rect x="774" y="860" width="598" height="28" fill="#eff4fa"/>
+    <text class="section" x="785" y="852">Branch</text>
+    <text class="column" x="831.5" y="880" text-anchor="middle">PC</text>
+    <text class="column" x="940.5" y="880" text-anchor="middle">Predicted</text>
+    <text class="column" x="1045" y="880" text-anchor="middle">Actual</text>
+    <text class="column" x="1163" y="880" text-anchor="middle">Target</text>
+    <text class="column" x="1300" y="880" text-anchor="middle">Result</text>
+    <path d="M774 860H1372 M774 888H1372 M889 860V916 M992 860V916 M1098 860V916 M1228 860V916" fill="none" stroke="#cbd8e6"/>
+    <rect x="774" y="830" width="598" height="86" fill="none" stroke="#bbcbdc"/>
+    <g data-table="branch" data-columns="774 889 992 1098 1228 1372" data-top="888" data-row-height="28" data-left=""/>
+  </g>
+</svg>

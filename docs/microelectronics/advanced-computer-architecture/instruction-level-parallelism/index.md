@@ -2108,6 +2108,76 @@ Tomasulo 集成 ROB 前后的微架构对比：
 
 #### 5.4.5 Tomasulo + ROB Example
 
+本例采用 **8 项环形 ROB** 和 **Commit-time Flush**。每周期最多发射一条指令、通过 CDB 广播一个结果、提交一条指令。图中每一帧展示该 Cycle 结束时的状态，`#n` 表示 ROB 表项编号。
+
+**指令流与初始状态：**
+
+```asm
+# 分支之前及分支本身
+0x100: FMUL.D F0, F2, F4
+0x104: MUL    X5, X6, X7
+0x108: BNE    X5, X0, 0x140
+
+# 预测路径
+0x10C: FLD    F6, 0(X1)
+0x110: FADD.D F8, F6, F2
+0x114: FSD    F6, 8(X1)
+0x118: FMUL.D F10, F0, F2
+0x11C: FSUB.D F12, F6, F4
+0x120: FLD    F14, 16(X1)   # 留在 Instruction Queue，未 Issue
+0x124: FADD.D F16, F4, F2   # 留在 Instruction Queue，未 Issue
+
+# 正确路径
+0x140: FADD.D F10, F0, F2
+0x144: FSD    F0, 8(X1)
+0x148: FLD    F14, 8(X1)
+0x14C: FADD.D F16, F14, F2
+```
+
+初始时，`X0 = 0`，`X1 = 0x200`，`X5 = 0`，`X6 = 2`，`X7 = 3`。浮点寄存器中，`F0 = 2`，`F2 = 3`，`F4 = 4`，`F6 = 1`，图中其余浮点寄存器初值为 `0`。内存初值为 `M[0x200] = 8`、`M[0x208] = 99`。
+
+`BNE` 预测为 **Not Taken**，因此前端沿 `0x10C` 继续取指。分支依赖整数乘法产生的 `X5`。实际结果为 `X5 = 6`，因此分支 **Taken**，应跳转到 `0x140`。
+
+**EXE 延迟：**
+
+| 指令 | EXE 周期数 |
+| --- | --- |
+| `FMUL.D` | 10 |
+| `MUL` | 6 |
+| `FADD.D`、`FSUB.D` | 2 |
+| `FLD` | 2 |
+| `FSD` | 1 |
+| `BNE` | 1 |
+
+`EXE` 区间的起止 Cycle 均计入。
+
+交互示例：
+
+<iframe src="./viewer/tomasulo-rob-example/index.html" title="Tomasulo + ROB 逐 Cycle 示例" loading="lazy" style="display: block; width: 100%; aspect-ratio: 1400 / 1040; border: 0;"></iframe>
+
+> [在独立页面查看](viewer/tomasulo-rob-example/index.html){ target="_blank" rel="noopener" }
+
+!!! Note "关键帧分析"
+    1. **Cycle 5–7: Register RAW 与 CDB 唤醒**
+        - **Cycle 5** 发射的 `FADD.D` 发现 `Qi[F6] = #4`，而 Load 的 ROB 表项尚未就绪，因此记下 `Add1.Qj = #4`。
+        - **Cycle 6** 发射的 Store 同样在 `Qdata` 记下 `#4`。
+        - **Cycle 7**，Load 通过 CDB 广播 `(#4, 8)`，写入 `ROB[#4].Value`、释放 `Load1`，并同时填入 `Add1.Vj` 和 Store 的数据字段，清零两个等待标签。此时体系结构寄存器中的 `F6` 仍为 `1`。
+    2. **Cycle 8–9: 直接从 ROB 取值，队头阻塞提交**
+        - **Cycle 8** 发射 `FSUB.D` 时，`Qi[F6]` 仍指向 `#4`，但 `ROB[#4].Ready = Yes`，所以直接读出 `8`，填入 `Add2.Vj`，`Qj = 0`。此时 ROB 已满，`Head` 与 `Tail` 都是 `#1`，占用数为 `8/8`。
+        - **Cycle 9**，整数乘法先广播 `(#2, 6)`，唤醒分支。队头的浮点乘法仍未就绪，故 `#2` 继续等待提交。
+    3. **Cycle 10–14: 识别误预测，老指令按序提交**
+        - 分支在 **Cycle 10** 用收到的 `X5 = 6` 判定实际跳转；
+        - **Cycle 11** 将误预测结果记入 `ROB[#3]`。检测到误预测后，暂停新指令发射，已发射的指令继续执行。
+        - **Cycle 12**，`#1` 和 `#8` 都等待 CDB，老指令 `#1` 先广播，`#8` 到 **Cycle 13** 才广播。最终，`#1` 与 `#2` 分别在 **Cycle 13**、**14** 将 `F0 = 12` 和 `X5 = 6` 提交到 RF，分支进入队头。
+    4. **Cycle 15–16: Commit-time Flush 与重定向**
+        - **Cycle 15**，队头分支触发 Flush。ROB、保留站、Load Buffers 和前端队列全部清空，仍在执行的 `Mul2` 被终止，`Qi` 归零。已提交的 `F0 = 12` 和 `X5 = 6` 保留，错路径 Store 的数据未提交，`M[0x208]` 仍为 `99`。前端重定向到 `0x140`。
+        - **Cycle 16**，正确路径首条指令重新分配到 `ROB #1`。
+    5. **Cycle 18–25: Memory RAW 与 Store-to-Load Forwarding**
+        - **Cycle 18**，正确路径的 Store 得到地址 `0x208`
+        - **Cycle 19** 将 `ROB[#2]` 标记为就绪，待存数据为 `12`。年轻的 Load 在 Cycle 19 算出同一地址，Cycle 20 从较老的 Store 表项转发取得 `12`，此时 `M[0x208]` 仍为 `99`。
+        - **Cycle 21**，Store 提交后内存才更新为 `12`。同一周期，Load 广播 `(#3, 12)`，唤醒最后一条 `FADD.D`。
+        - **Cycle 22**，Load 提交 `F14 = 12`，加法在 Cycle 25 提交 `F16 = 15`。
+
 ### 5.5 Summary
 
 #### 5.5.1 Register WAW, WAR, RAW 的消除
