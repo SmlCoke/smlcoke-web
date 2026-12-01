@@ -1816,7 +1816,294 @@ I2: ADD.D F8, F5, F9
 
 ### 5.3 Tomasulo Algorithm Example
 
+假设不同指令的 EXE 执行周期数满足下表：
+
+| 指令类型 | EXE 执行周期数 |
+| --- | --- |
+| Load | 2 |
+| ADD | 2 |
+| SUB | 2 |
+| MUL | 10 |
+| DIV | 40 |
+
 <iframe src="./viewer/tomasulo-example/index.html" title="Tomasulo 算法逐 Cycle 示例" loading="lazy" style="display: block; width: 100%; aspect-ratio: 1288 / 1000; border: 0;"></iframe>
 
 > [在独立页面查看](viewer/tomasulo-example/index.html){ target="_blank" rel="noopener" }
 
+### 5.4 Hardware-Based Speculation and ROB
+
+> 这一部分是现代超标量乱序处理器（Out-of-Order Superscalar）架构设计的核心转折点：它把的 Dynamic Branch Prediction 和 Tomasulo 融合在了一起，形成了现代 CPU 后端微架构的完全体——基于硬件投机的乱序执行、顺序提交微架构（OOO Execution, In-order Commit）。
+
+
+#### 5.4.1 Shortcomings of Tomasulo without Speculation
+
+在上一节我们介绍的**基础版 Tomasulo 算法**中，指令一旦在 `Write Result` 阶段广播到 CDB，就会**直接修改体系结构寄存器堆**，Store 指令也会直接写入 **Memory Unit**。
+
+这种“乱序完成并直接修改体系结构状态”的机制，在微架构上存在两个无法回避的结构性缺陷：
+
+1. **跨 Basic Block 的 ILP 被控制冒险死死锁住**
+    由于没有状态回滚机制，基础 Tomasulo **不允许越过未解析的分支去执行指令**。也就是说一旦遇到分支指令，必须**等待分支指令解析完毕，确定出跳转地址后，才能继续执行后续指令**。然而在真实程序中，平均每 **4~7 条指令**就会遇到一个条件分支。如果每次遇到分支都要卡住后续所有指令的执行，直到分支计算完才能启动，那么再强大的 RS 和多发射功能单元也会长期处于空闲状态，挖掘出的 ILP 非常有限。
+2. **乱序完成导致 Imprecise Exceptions**
+    即使不考虑分支，假设第 1 条慢指令 `DIV.D` 在第 20 周期才触发“除零异常”或“缺页异常”，而排在它后面的第 2 条快指令 `ADD.D` 在第 5 周期就已经算完并把结果写进了 `F0`。当第 20 周期处理器停下来处理异常时，体系结构状态已经包含了“本不该被执行的第 2 条指令”的副作用，**操作系统无法恢复现场并重入执行**。
+
+那么什么是 Hardware-Based Speculation？核心就是：
+
+**Dynamic Branch Prediction** $+$ **Dynamic Scheduling** $->$ **Speculation**。
+
+它的核心思想是：
+
+1. 不仅**越过未解析**的分支去取指和 Issue，而且直接沿着预测路径投机地启动执行（Speculative Execution）甚至算出结果；
+2. 但**严禁**在分支**被证实预测正确之前**，对体系结构状态做任何**不可撤销的修改**（Irrevocable actions，即写寄存器、写内存、触发异常）。
+
+为此，必须在指令生命周期的最后强行拆出第 4 个阶段——**`Commit（提交）`**：
+
+1. **执行可以乱序（OOO execution）**，算出结果后先存放在一个临时硬件缓冲中；
+2. **提交必须严格按程序顺序（In-order commit）**：只有当指令排在程序最前端（所有**更早的分支均已解析且预测正确、更早的指令均无异常**）时，才允许它把结果正式提交到寄存器或内存。如果预测错了，只需**清空临时缓冲里这条分支之后的所有 Speculation 结果**并重启取指即可。
+
+
+#### 5.4.2 Reorder Buffer (ROB)
+
+**Reorder Buffer（ROB，重排缓冲）** 是实现上述 "OoO Execution, In-order Commit" 或者说 Speculation Execution 的核心硬件单元。
+
+ROB 本质上是一个**按程序顺序（FIFO）分配与释放的硬件环形队列**：每条指令在 `Issue` 阶段按顺序进入 ROB 队尾，在 `Commit` 阶段从 ROB 队头按顺序退出。
+
+在微架构中，ROB 同时承担两项核心职责：
+
+1. **秩序维持与状态隔离缓冲**：隔离“执行完成（`Write Result`）”与“架构状态更新（`Commit`）”，支撑分支预测失败的**快速 Flush 回滚**，以及**精确异常的顺序触发**。
+2. **临时寄存器重命名载体与操作数供应商**：
+   * 在基础 Tomasulo 中，由保留站（RS）充当重命名载体，RS 必须一直占用到写回为止。
+   * 引入 ROB 后，指令在 `Write Result` 阶段就把结果写进自己对应的 **ROB 表项**，**RS 在此时即可立即释放**供新指令复用！而在 "Write Result" → "Commit" 这段时间窗口内，该指令的结果尚未进入体系结构寄存器，因此 **ROB 必须取代 RS，充当这期间新发射指令的操作数供应商**。
+
+**ROB Entry** 的四大核心字段如下：
+
+1. **`Instruction type`**：标明该指令是 `Branch`、`Store`还是 `Register`（ALU 运算或 Load）。
+2. **`Destination`**：
+    * 对于 `Register` 类型：存放目的**体系结构寄存器编号**（如 `F0`, `F6`）；
+    * 对于 `Store` 类型：存放计算出的**有效内存地址**；
+    * 对于 `Branch` 类型：通常不用（或辅助记录跳转信息）。
+3. **`Value`（结果值）**：存放指令执行完成后的输出结果，直到 Commit 阶段才从这里搬运到寄存器或内存：
+    * 对于 `Register` 指令是计算/Load 值；
+    * 对于 `Store` 指令是待写入内存的数据；
+    * 对于 `Branch` 指令可用于记录分支判定结果
+4. **`Ready`**：标识该指令是否已经完成执行且其 `Value` 已就绪。只有当 ROB 队头表项的 `Ready == Yes` 时，才允许进行 `Commit`。
+
+
+
+#### 5.4.3 Tomasulo + ROB Microarchitecture
+
+如下是增加了 ROB 后的 Tomasulo microarchitecture 示意图：
+
+![alt text](assets/image-22.png)
+
+##### ① `Reorder Buffer` 串联在 CDB 与 `FP Registers` 之间
+
+* **基础 Tomasulo**：CDB 广播线直接连回 `FP Registers` 写入口。
+* **Tomasulo + ROB**：CDB 广播线**不再直连 `FP Registers`**，而是改接到右上角的 **`Reorder Buffer`**。
+
+**Commit 通路**：`Reorder Buffer` 下方引出 **`Reg #`（来自 `Destination` 字段）** 和 **`Data`（来自 `Value` 字段）** 两条总线，接入 `FP Registers`。只有当队头指令 Commit 时，ROB 才驱动这两条总线正式改写 `FP Registers`。
+
+**Issue 分配通路**：`From instruction unit` 在将指令发往 RS / Address Unit 的同时，必须同步向 `Reorder Buffer` 队尾分配一个表项。
+
+---
+
+##### ② 重命名 Tag 体系切换 & 操作数双源读取
+
+观察图中 `Operand buses` 的源头，以及 `Reorder Buffer` 向下延伸至保留站和 Load/Store 的红色指示通路：
+
+* **Tag 体系切换**：现在寄存器状态表 `Qi[Fx]`、以及保留站里的 `Qj / Qk` 所存放的标签，**不再是保留站编号（如 `Mult1`），而是生产者指令对应的 `ROB 表项编号`（如 `#1, #2, ...`）**！每个保留站内部也增加了一个 `Dest` 字段，用来记住自己算完后要把结果广播给哪个 ROB 编号。
+* **Issue 阶段操作数读取的三种情况**：当新指令在 Issue 阶段读取源操作数 `Fx` 时，先查询 `Qi[Fx]`（现指向 ROB 编号 `b`）：
+    1. **情况 A（无 in-flight 写者，`Qi[Fx]` 为空）**：直接从 **`FP Registers`** 经 `Operand buses` 读取已提交的稳定值存入 `Vj/Vk`。
+    2. **情况 B（in-flight 但已算完，`Qi[Fx] = b` 且 `ROB[b].Ready == Yes`）**：说明生产者已经完成了 `Write Result` 但还没到 `Commit`！此时直接由 **`Reorder Buffer`** 将 `ROB[b].Value` 送到 `Operand buses` 上（图中红色箭头所指通路），写入新指令的 `Vj/Vk`，并置 `Qj/Qk = 0`。
+    3. **情况 C（仍在执行未算完，`Qi[Fx] = b` 且 `ROB[b].Ready == No`）**：将 ROB 标签 `b` 写入新指令保留站的 `Qj/Qk`，等待 CDB 广播 `(ROB_tag = b, Value)`。
+
+Issue 阶段，指令随便读取操作数，即便它看到了：
+
+- `Qi[Fx] =b`，`ROB[b].Ready = Yes`，即生产者已经算完了结果，但还没 Commit；
+- 该指令属于的分支实际上是错的，但是结果已经出来了
+
+也无妨，捅破了天也没关系，因为这些结果只是位于 ROB 中，还没有执行 Commit，到时候只要正确冲刷掉就行。
+
+---
+
+##### ③`Store Buffers` 被撤销并入 `ROB`
+
+基本 Tomasulo 微架构中原本并排的 `Store buffers` 和 `Load buffers`，现在**只剩下了 `Load buffers`**，`Store buffers` 完全消失了。
+
+**为什么要合并？** 因为ROB 表项天然拥有 `Destination` 和 `Value` 字段，功能上**完全覆盖了原 Store Buffer**，若再保留独立 Store Buffer 属于硬件冗余（且难以和 ROB 队头同步保序）。
+
+这里我们不妨理一理 **Store 指令的数据通路**：
+
+1. **地址流**：`Instruction queue` $\rightarrow$ `Address unit` 计算出有效地址 $\rightarrow$ ，并且写入 `Reorder buffer` 对应表项的 `Destination` 字段。
+2. **数据流**：
+    * 在 Issue 时，从 RF 或 ROB 进入 ROB Entry
+    * 或在 EXE 期间，监听 **CDB** 直接写入 ROB Entry
+3. **Commit 写内存流**：当该 Store 指令到达 ROB 队头且**地址与数据均就绪**时，ROB 将 `address` 与 `data` 直接送入 `Memory unit` 完成最终写内存操作。
+
+---
+
+> 注：
+> 
+> - *Load 指令依然保留在 `Load buffers` 中，地址由 `Address unit` 送入 `Load buffers`，从 `Memory unit` 读出 `Load data` 后送往 `CDB`，再写入 `ROB` 等待 Commit；*
+> - *同时，为了防止内存 RAW 冒险，Load 在执行前仍需检查 ROB 中所有排在它之前的 Store 表项的 `Destination` 地址是否冲突。*
+
+Tomasulo 集成 ROB 前后的微架构对比：
+
+| 对比维度 | 基础 Tomasulo（无 ROB） | Tomasulo + ROB（Hardware Speculation） |
+| :--- | :--- | :--- |
+| **执行顺序** | 顺序发射 $\rightarrow$ 乱序执行 $\rightarrow$ **乱序完成** | 顺序发射 $\rightarrow$ 乱序执行 $\rightarrow$ **顺序提交** |
+| **分支越界执行** | 禁止在先前分支解析前**启动执行** | 允许沿预测路径**完全执行并算出结果** |
+| **异常模型** | **非精确异常** | **精确异常** |
+| **重命名 Tag 来源** | 保留站编号（`Add1, Mult1, Load2`） | **ROB 表项编号**（`#1, #2, #3...`） |
+| **保留站释放时机** | `Write Result`（写回 RF 后释放） | `Write Result`（写回 ROB 后释放） |
+| **结果写回目的地** | CDB $\rightarrow$ `FP Registers` + RS + Store Buffer | CDB $\rightarrow$ **`ROB`** + RS |
+| **Store 处理单元** | 独立的 `Store Buffers` | **合并入 `ROB`**，仅保留 `Load Buffers` |
+
+---
+
+#### 5.4.4 "Issue" → "Execute" → "Commit" Control Flow
+
+引入 ROB 之后，Tomasulo 算法的指令生命周期由原来的 3 阶段正式扩展为 **4 阶段**：
+
+**`In-order Issue` $\rightarrow$ `OoO Execute` $\rightarrow$ `Write Result` $\rightarrow$ `In-order Commit`**。
+
+> 阅读如下的执行流程时，重点关注：
+>
+> - 消费者的操作数来源
+> - 生产者的结果去向
+> - R 型、Load、Store、Branch 四类指令的各阶段差异
+> - 分支预测错误时的 Flush 机制
+
+##### ① In-order Issue
+
+我们省略取指前端（I-Cache + Branch Direction Preidiction + BTB），从 Issue 阶段开始讲起。
+
+硬件从 Instruction Queue 队头**严格按程序顺序**取出一条指令，根据指令类型不同完成如下事务：
+
+1. **普通 R 型指令（Base）**：必须同时满足两个条件才能发射，缺一不可：
+    1. 对应功能单元有空闲的**保留站槽位 `r`**（`RS[r].Busy == No`）；
+    2. **ROB 队尾有空闲表项 `b`**（`ROB[b].Busy == No`）。
+    
+    **填写 RS 和 ROB**：置 `RS[r].Busy = Yes`、`ROB[b].Busy = Yes`，并在 `ROB[b]` 中写入 `Type = Register`、`Dest = 目的寄存器号 rd`、`Ready = No`；同时在保留站内记录 **`RS[r].Dest = b`**，记住自己将来要向哪个 ROB 表项汇报结果。
+
+    **隐式寄存器重命名**：在读取完所有源操作数状态后，更新寄存器状态表 **`Qi[rd] = b`**，指向自己的 ROB 编号 `b`。
+
+2. **Load 指令**：同 R 型，需要有空闲的 **Load Buffer 槽位 `l`** 和 **ROB 表项 `b`**。`ROB[b]` 记录 `Type = Register`、`Dest = 目的寄存器号 rt`、`Ready = No`。同时更新寄存器状态表 **`Qi[rd] = b`**，指向自己的 ROB 编号 `b`。
+3. **Store 指令**：由于原 Store Buffers 已并入 ROB，发射时**只需检查 ROB 队尾有空闲表项 `b`**。`ROB[b]` 记录 `Type = Store`、`Ready = No`，此时 Address 与 Data 均待填充。
+4. **Branch 指令**：需要分配 **ROB 表项 `b`**，以及分支保留站/分支队列槽位（视具体微架构而定）。`ROB[b]` 记录 `Type = Branch`、`Ready = No`，同时记录取指阶段预测的方向与目标地址以供后续核对。
+
+> *注*：
+> 
+> * *分支指令的预测结果在取指前端已经完成获取，不是在 Issue 阶段获取的。*
+> * *仅 R 型和 Load 指令会修改架构寄存器，更新 `Qi`。Store 和 Branch 指令不修改架构寄存器，也就不会更新 `Qi`。*
+
+**操作数来源填写**单独见下方卡片：
+
+!!! Attention "操作数来源"
+    对于指令的每一个源寄存器 $S$:
+
+    - R 型指令有两个源寄存器 $S_1, S_2$；
+    - Load 只需基址整数寄存器；
+    - Store 需要基址寄存器与待存数据寄存器 $F_{src}$；
+    - Branch 需要比较源寄存器
+    
+    硬件首先查询寄存器状态表 **`Qi[S]`**：
+
+    * **来源 1：RF（`Qi[S]` 为空）**：说明当前 ROB 中没有任何尚未提交的指令会修改 $S$。硬件直接从 `FP Registers[S]` 经 `Operand buses` 读出稳定值，写入 `RS[r].Vj/Vk`
+        * 注：对于 Store 的待存数据，则写入 Store 对应的临时数据字段或 `ROB[b].Value`），置 `Q = 0`。
+    * **来源 2：ROB（`Qi[S] = h`，且 `ROB[h].Ready == Yes`）**：说明较早的指令 `h` **已经完成了 `Write Result` 但尚未到达 `Commit`**，结果正停留在 ROB 里。硬件不读寄存器堆里的过时旧值，而是直接从 **`ROB[h].Value`** 经 `Operand buses` 读取最新结果，写入 `RS[r].Vj/Vk`，置 `Qj/Qk = 0`。
+    * **来源 3：CDB 广播（`Qi[S] = h`，且 `ROB[h].Ready == No`）**：说明生产者指令 `h` 仍在执行中。硬件将 **ROB 编号 `h`** 写入 `RS[r].Qj/Qk`
+        * 注：若为 Store 的数据未就绪，则在 ROB 表项或对应数据等待逻辑中记录等待标签 `h`，后续在 Execute 阶段监听 CDB。
+
+---
+
+##### ② OoO Execute
+
+**核心变化**：与基础 Tomasulo 不同，**即使这条指令前面还有尚未解析完成的 Branch 指令，只要其操作数就绪，就允许立刻启动执行，即 Speculative Execution**。
+
+1. **普通 R 型指令**
+    1. **操作数唤醒**：若 `Qj != 0` 或 `Qk != 0`，保留站 `RS[r]` 持续监听 CDB。一旦捕获到匹配标签 `h` 的广播 `(Tag = h, Value)`，立即锁存至 `Vj/Vk` 并清零 `Qj/Qk`。这一事务需要一次时钟边沿触发。
+    2. **运算执行**：当 `Qj == 0 && Qk == 0` 且对应功能单元（FP Adder / Multiplier）空闲时，启动运算（需若干周期）。这一事务同样需要一次时钟边沿触发。
+2. **Load 指令**
+    1. **地址计算**：当基址寄存器就绪后，通过 **Address Unit** 计算有效地址 `EA = Base + Imm`，存入 **`LoadBuffer[l].A`**。
+    2. **内存消歧与读内存**：在向 Memory Unit 发起读请求之前，硬件必须扫描 **ROB 中所有排在 `b` 之前（即程序顺序更早）的活跃 Store 表项**：
+        * **有冲突（RAW）**：若存在任何更早的 Store **尚未算出有效地址**，或者其有效地址 **`ROB[earlier].Dest == LoadBuffer[l].A`**：Load 必须等待！若该更早的 Store 不仅地址匹配且待存数据已就绪，硬件也可直接将 `ROB[earlier].Value` 旁路转发给 Load。
+        * **无冲突**：向 Memory Unit 发送 `Mem[EA]` 读请求。
+3. **Store 指令（仅地址计算，绝不写内存！）**
+    * 当基址寄存器就绪后，通过 **Address Unit** 计算有效地址 `EA = Base + Imm`，写入 **`ROB[b].Dest`**。
+    * **关键区别**：Store 在 Execute 阶段**绝不能向 Memory Unit 发起请求**！因为此时 Store 可能**处于预测错误的分支路径上，写内存属于不可撤销操作**，必须推迟到 Commit 阶段。而 Load 指令可以在 EXE 阶段正常发起请求，因为有 ROB 保护。
+4. **Branch 指令**
+    1. **前端预测（Fetch / Issue 阶段完成）**：当取指单元遇到分支指令时，**Branch Direction Predictor（如 TAGE/BHT）** 预测跳转方向，**BTB** 提供预测的目标 PC，**RAS** 处理函数返回地址。流水线不停顿，直接沿着预测 PC 继续取指，并将后续指令送入 Instruction Queue 与 ROB。
+    2. **后端执行解析（Execute 阶段完成）**：在 Branch 的操作数就绪后，执行单元计算真实的分支条件（Taken / Not Taken）和真实的跳转目标地址，并与取指时记录的预测结果比对，得出 **`Predicted Correct`（预测命中）** 或 **`Mispredicted`（预测错误）** 结论。
+
+---
+
+##### ③ Write Result
+
+当功能单元或 Load Buffer 计算完成后，进入 Write Result 阶段。这里写的是 ROB。
+
+1. **普通 R 型指令 & Load 指令**：
+    1. 仲裁获得 **CDB** 使用权，在 CDB 上广播二元组：**`(ROB_Tag = b, Value = Result)`**。
+       * **写入目标 1 — ROB**：`ROB[b].Value <= Result`，置 **`ROB[b].Ready <= Yes`**。（若有异常发生，仅在 `ROB[b]` 中标记异常标志位）
+       * **写入目标 2 — 监听中的 RS 与 Store**：所有 `Qj == b` 或 `Qk == b` 的RS，以及正在等待标签 `b` 的 ROB 中 Store Entry，同步捕获 `Result`。
+    2. **立即释放保留站 / Load Buffer**：置 `RS[r].Busy = No` 或 `LoadBuffer[l].Busy = No`。此时结果已经**安全转移到 ROB 中**。
+2. **Store 指令**：
+    * Store **不占用 CDB**。当其有效地址（`ROB[b].Dest`）和待写数据（`ROB[b].Value` 双双就绪时，置 **`ROB[b].Ready = Yes`**，**等待 Commit**。
+* **Branch 指令**：
+  * Branch **不通过 CDB 广播数值**。计算完成后直接更新 `ROB[b]` 的分支结果与**是否预测错误标志**，并置 **`ROB[b].Ready = Yes`**。
+
+---
+
+##### ④ In-oreder Commit
+
+硬件持续监视 **ROB 队头指针 `head`** 所指向的指令 `ROB[head]`。只有当 **`ROB[head].Ready == Yes`** 时，才允许该指令提交（意味着排在它前面的一切指令都已安全提交，它不再是投机状态）。
+
+**最高优先级：Precise Exeption 检查**
+若 `ROB[head]` 带有异常标志，硬件**清空整个 ROB**，复位 `Qi` 表，保存 `ROB[head]` 的 PC 并跳转至操作系统异常处理程序——实现**精确异常**。
+
+然后，才是分类提交逻辑:
+
+1. **普通 R 型指令 & Load 指令**：
+    1. 将 **`ROB[head].Value`** 正式写入 **`FP Registers[ROB[head].Dest]`**（对应图上的 `Reg #` 与 `Data` 端口）。
+    2. **更新 `Qi` 状态表**：检查是否满足 **`Qi[rd] == head`**。
+        * **若相等**：说明 ROB 中没有更年轻的指令要写同一个 `rd`，将 `Qi[rd]` 清零（`0`），表示最新值已落盘至 `FP Registers`。
+        * **若不相等**：说明已有更年轻的指令把 `Qi[rd]` 改成了更年轻的 ROB 编号，因此**保持 `Qi[rd]` 不变**。
+    3. 释放 `ROB[head]`（`Busy = No`），`head` 指针前移一格。
+2. **Store 指令**：
+    1. 将 **`ROB[head].Value`** 和 **`ROB[head].Dest`** 分别通过 `Store data` 和 `Store address` 端口送入 **`Memory Unit`**，**正式写入内存/D-Cache**。
+    2. 释放 `ROB[head]`，`head` 指针前移。
+3. **Branch 指令**：
+    * **预测正确**：更新分支预测器（加固 BHT/TAGE 计数器），直接释放 `ROB[head]`，`head` 指针前移。
+    * **预测错误（ROB Flush 策略）**：触发投机失败恢复！见下方
+
+!!! Attention "分支预测错误的 ROB Flush"
+    **标准策略（Commit-time Flush）**
+    
+    **时机**：等到预测错误的分支指令到达 **ROB 队头（`head`）准备 Commit 时**，才触发 Flush。此时分支之前的所有老指令早已全部 Commit 完毕，**`FP Registers` 里保存的正是该分支点 100% 精确的体系结构状态**！操作非常干净：
+    
+    1. 硬件粗暴地**清空整个 ROB、清空所有 RS、清空所有 Load Buffers、清空前端 Instruction Queue**；
+    2. 同时将整个寄存器状态表 **`Qi` 全部清零**。因为没有任何老指令留在 ROB 里了，所有寄存器最新值都在 `FP Registers` 中，ROB 中的之前的值全是错误分支的值；
+    3. 更新分支预测器/BTB，将取指 PC 重定向到**正确的分支目标地址**，重新开始取指发射。
+    
+    **缺点**：如果分支指令在 Execute 阶段第 5 周期就算错了，但它前面还有一条慢速 `DIV.D` 要第 30 周期才 Commit，**必须等这条 `DIV.D` 指令提交后，才能轮到分支指令 Commit**。硬件白白空等了 25 个周期才开始重启正确路径。
+
+    ---
+
+    **现代真实 OoO 处理器策略（Early Flush + Checkpoint）**
+
+    **时机**：分支指令一在 **Execute 阶段** 发现预测错误，**不等到达 ROB 队头，立刻触发局部 Flush**！
+    
+    1. 保留 ROB 中排在该分支之前的老指令（`head` 到分支之间），仅把**分支之后（年轻于分支）的 ROB 表项、RS 槽位、Load Buffer 槽位及前端队列全部作废清空**；
+    2. **关键难点——`Qi`（重命名映射表 RAT）不能直接清零**：因为此时分支前面还有老指令在 ROB 里没提交，如果清零 `Qi`，老指令的映射就丢了！为此，现代处理器在分支指令 **Issue** 时会顺手拍一张 `Qi` 表的**快照**，或从 ROB 尾部**逆向回滚修复** `Qi`。一旦发生 Early Flush，直接用该分支对应的快照覆盖恢复 `Qi` 表，并立即从正确 PC 重启取指。
+
+---
+
+##### Flow Summary
+
+| 阶段 | 普通 R 型指令 | Load 指令 | Store 指令 | Branch 指令 |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. Issue** | 占 RS + ROB；读 RF/ROB 或记 ROB Tag；改 `Qi[rd] = b` | 占 LoadBuf + ROB；读基址寄存器或记 Tag；改 `Qi[rt] = b` | **仅占 ROB**；读基址与待存数据或记 Tag；不改 `Qi` | 占 ROB 及分支槽位；读源操作数或记 Tag；记录预测结果 |
+| **2. Execute** | 等 `Qj=Qk=0`，在 FP FU 中计算 | 算 EA 存 LoadBuf；**内存消歧**后读内存 | 算 EA 存入 **`ROB[b].Dest`**；**不写内存** | 比较源操作数，得出真实方向与目标，**判定是否命中** |
+| **3. Write Result** | **CDB 广播 `(b, val)`** $\rightarrow$ 写 **`ROB[b].Value`** & 唤醒 RS/Store；**释放 RS**；| **CDB 广播 `(b, val)`** $\rightarrow$ 写 **`ROB[b].Value`** & 唤醒 RS/Store；**释放 LoadBuf**；| EA 与数据皆就绪后置 `ROB[b].Ready = Yes` | 记录预测正误标志，置 `ROB[b].Ready = Yes` |
+| **4. Commit** | 写 `ROB.Value` $\rightarrow$ **`FP Regs[rd]`**；若 `Qi[rd]==head` 则清零 `Qi[rd]` | 写 `ROB.Value` $\rightarrow$ **`FP Regs[rt]`**；若 `Qi[rt]==head` 则清零 `Qi[rt]` | 写 `ROB.Value` $\rightarrow$ **`Memory[ROB.Dest]`** | 命中：直接释放；**错预测：Flush ROB/RS/Qi 并重定向 PC** |
+
+#### 5.4.5 Tomasulo + ROB Example
