@@ -28,9 +28,15 @@ hide:
     <p class="card-desc">存储架构中的高级技术</p>
   </a>
 
-  <a class="note-card teal" href="instruction-level-parallelism/">
+  <a class="note-card teal" href="instruction-level-parallelism-1/">
     <span class="card-icon" aria-hidden="true">⚡</span>
-    <div class="card-title">Instruction-Level Parallelism</div>
-    <p class="card-desc">指令级并行技术</p>
+    <div class="card-title">Instruction-Level Parallelism (Part 1)</div>
+    <p class="card-desc">流水线、分支预测与软件调度</p>
+  </a>
+
+  <a class="note-card teal" href="instruction-level-parallelism-2/">
+    <span class="card-icon" aria-hidden="true">⚡</span>
+    <div class="card-title">Instruction-Level Parallelism (Part 2)</div>
+    <p class="card-desc">动态调度、Tomasulo 与 ROB</p>
   </a>
 </div>

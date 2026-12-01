@@ -226,7 +226,8 @@ nav:
     - Ch2. Memory Hierarchy:
       - microelectronics/advanced-computer-architecture/memory-hierarchy/index.md
     - Ch3. Instruction-Level Parallelism:
-      - microelectronics/advanced-computer-architecture/instruction-level-parallelism/index.md
+      - Part 1: microelectronics/advanced-computer-architecture/instruction-level-parallelism-1/index.md
+      - Part 2: microelectronics/advanced-computer-architecture/instruction-level-parallelism-2/index.md
   - SoC:
     - microelectronics/soc/index.md
     - Introduction:
