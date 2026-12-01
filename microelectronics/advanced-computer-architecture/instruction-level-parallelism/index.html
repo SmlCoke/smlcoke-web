@@ -13613,6 +13613,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#53-tomasulo-algorithm-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Tomasulo Algorithm Example
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -14864,7 +14875,7 @@ B1 执行时，又可能推动同一个计数器向 Strongly Not Taken 变化；
 <li><strong>sp(Stack Pointer)</strong>：栈指针寄存器<ul>
 <li>映射为 RISC-V 架构的 <code>x2</code> 寄存器。</li>
 <li><strong>使命</strong>：栈指针。永远指向当前栈顶的位置。</li>
-<li><strong>工作原理</strong>：如果想在内存里开辟空间（比如存几个局部变量），你就要把 <code>sp</code> <strong>减去一个数值</strong>（因为 RISC-V 的栈是由高地址向低地址生长的）。用完后，再把 <code>sp</code> 加回去。</li>
+<li><strong>工作原理</strong>：如果想在内存里开辟空间（比如存几个局部变量），就要把 <code>sp</code> <strong>减去一个数值</strong>（因为 RISC-V 的栈是由高地址向低地址生长的）。用完后，再把 <code>sp</code> 加回去。</li>
 </ul>
 </li>
 </ul>
@@ -15229,7 +15240,7 @@ B1 执行时，又可能推动同一个计数器向 Strongly Not Taken 变化；
 <li><code>ld x5 0(x7)</code> -&gt; <code>sd x6 0(x8)</code> 编译器无法确定是否指向同一块内存，因此无法执行重排调度。</li>
 </ul>
 <p>这时候，<strong>因为代码顺序早就定死了</strong>，Pipeline 只能 Stall——<strong>这种问题是 Software Scheduling 无法解决的</strong>。</p>
-<p><strong>Dynamic Scheduling（动态调度） 被引入以解决这一问题</strong>。核心思想：<strong>打通超车通道——In-order issue, OOO execution &amp; completion</strong></p>
+<p><strong>Dynamic Scheduling（动态调度）被引入以解决这一问题</strong>。核心思想：<strong>打通超车通道——In-order issue, OOO execution &amp; completion</strong></p>
 <p>动态调度的本质就是<strong>硬件在运行时重新安排指令的执行顺序</strong>，例如，对于上述代码，如果我们将 <code>ID</code> 阶段拆成两步：</p>
 <ol>
 <li><strong>Issue（顺序发射）</strong>：按程序顺序译码，只检查<strong>结构冒险</strong>（比如对应的功能部件缓冲区还有没有空位）。只要有空位，哪怕操作数还没准备好，也先让指令进场到缓冲区里“坐着等”，<strong>不要占着车道堵住后面的指令</strong>。</li>
@@ -15387,18 +15398,24 @@ B1 执行时，又可能推动同一个计数器向 Strongly Not Taken 变化；
 </ol>
 </li>
 </ul>
-<h5 id="②-execute执行阶段-乱序数据流驱动">② Execute（执行阶段 — 乱序数据流驱动）<a class="headerlink" href="#②-execute执行阶段-乱序数据流驱动" title="Permanent link">&para;</a></h5>
+<h5 id="②-execute执行阶段乱序数据流驱动">② Execute（执行阶段—乱序数据流驱动）<a class="headerlink" href="#②-execute执行阶段乱序数据流驱动" title="Permanent link">&para;</a></h5>
 <ul>
 <li><strong>操作数监听与就绪</strong>：所有仍在等待操作数的保留站（<code>Qj != 0</code> 或 <code>Qk != 0</code>）<strong>持续监听 CDB</strong>。一旦<strong>检测到</strong> CDB 广播的 Tag 与自身的 <code>Qj</code> 或 <code>Qk</code> 匹配，立即将 CDB 上的数据锁存进 <code>Vj</code> 或 <code>Vk</code>，并将对应的 <code>Qj</code> 或 <code>Qk</code> 清零。</li>
 <li><strong>发起执行</strong>：当<strong>检测到</strong>某个保留站满足 <code>Qj == 0</code> 且 <code>Qk == 0</code>（且对应的功能单元空闲）时，向功能单元发起执行。</li>
 </ul>
-<p><strong>基础 Tomasulo 的两项严格执行约束</strong>：<br />
-1. <strong>访存保序约束</strong>：与寄存器不同，内存地址在 Issue 阶段尚未知晓，因此不能仅靠保留站标签解决内存数据冒险。<br />
-    * Load/Store 第一步先通过 Address Unit 计算出有效地址并存入 <code>A</code>。<br />
-    * <strong>内存消歧规则</strong>：一条 Load 在进入 Memory Unit 读数据前，必须确保所有<strong>在程序顺序上早于它</strong>且仍处于活跃状态的 Store 已经算完有效地址，且<strong>没有地址冲突</strong>（否则需等待该 Store 完成后才能读，防止内存 RAW 冒险）。同理，一条 Store 必须等早于它的同地址 Load/Store 全部完成后才能写内存（防止内存 WAR/WAW 冒险）。<br />
-2. <strong>分支控制边界约束</strong>：<br />
-    * <strong>原因</strong>：在<strong>无 ROB</strong> 的基础 Tomasulo 架构中，指令执行完毕后直接修改体系结构寄存器和内存，<strong>没有任何回滚撤销机制</strong>。因此，基础 Tomasulo 允许分支之后的指令提前 <strong>Issue</strong> 进保留站等待，但<strong>严禁它们在先前的分支指令彻底解析完成前启动执行（Initiate Execution）</strong>。否则一旦执行了错误指令，无法回滚将导致错误。后续引入 ROB 后，这一性能瓶颈将被打破。</p>
-<h5 id="3-write-result写回阶段-广播唤醒与状态清理">3. Write Result（写回阶段 — 广播唤醒与状态清理）<a class="headerlink" href="#3-write-result写回阶段-广播唤醒与状态清理" title="Permanent link">&para;</a></h5>
+<p><strong>基础 Tomasulo 的两项严格执行约束</strong>：</p>
+<ol>
+<li><strong>访存保序约束</strong>：与寄存器不同，内存地址在 Issue 阶段尚未知晓，因此不能仅靠保留站标签解决内存数据冒险。<ul>
+<li>Load/Store 第一步先通过 Address Unit 计算出有效地址并存入 <code>A</code>。</li>
+<li><strong>内存消歧规则</strong>：一条 Load 在进入 Memory Unit 读数据前，必须确保所有<strong>在程序顺序上早于它</strong>且仍处于活跃状态的 Store 已经算完有效地址，且<strong>没有地址冲突</strong>（否则需等待该 Store 完成后才能读，防止内存 RAW 冒险）。同理，一条 Store 必须等早于它的同地址 Load/Store 全部完成后才能写内存（防止内存 WAR/WAW 冒险）。</li>
+</ul>
+</li>
+<li><strong>分支控制边界约束</strong>：<ul>
+<li><strong>原因</strong>：在<strong>无 ROB</strong> 的基础 Tomasulo 架构中，指令执行完毕后直接修改体系结构寄存器和内存，<strong>没有任何回滚撤销机制</strong>。因此，基础 Tomasulo 允许分支之后的指令提前 <strong>Issue</strong> 进保留站等待，但<strong>严禁它们在先前的分支指令彻底解析完成前启动执行（Initiate Execution）</strong>。否则一旦执行了错误指令，无法回滚将导致错误。后续引入 ROB 后，这一性能瓶颈将被打破。</li>
+</ul>
+</li>
+</ol>
+<h5 id="3-write-result写回阶段广播唤醒与状态清理">3. Write Result（写回阶段—广播唤醒与状态清理）<a class="headerlink" href="#3-write-result写回阶段广播唤醒与状态清理" title="Permanent link">&para;</a></h5>
 <p>当功能单元（或 Load Buffer）计算完成并仲裁获得 <strong>CDB</strong> 使用权后，立即将二元组 <code>(Tag = r, Value = Result)</code> 广播到 CDB 上：</p>
 <ol>
 <li><strong>更新等待中的保留站与 Store Buffer</strong>：所有 <code>Qj == r</code>、<code>Qk == r</code> 的保留站及等待 <code>r</code> 的 Store Buffer 同步捕获 <code>Result</code> 并清除对应 <code>Q</code> 标签。</li>
@@ -15465,6 +15482,12 @@ B1 执行时，又可能推动同一个计数器向 Strongly Not Taken 变化；
 <blockquote>
 <p><strong>RTL 电路级补充细节</strong>：如果 <code>I1</code> 的源操作数里自己也用到了 <code>F5</code>（例如 <code>MUL.D F5, F5, F2</code>）怎么办？<br />
 在同步数字电路中，<code>Qi[F5]</code> 是由时钟边沿触发的寄存器（Flip-Flop）。在 <code>I1</code> 的 Issue 周期内，读取 <code>Qi[F5]</code> 送往 <code>Mult2.Qj</code> 连的是寄存器<strong>当前 Q 端输出</strong>（即旧值 <code>Mult1</code>），而写入新值 <code>Mult2</code> 连的是寄存器 <strong>D 端输入</strong>，直到该周期结束的<strong>下一个时钟上升沿才锁存生效</strong>。因此在同一个周期内“先读后覆写”在硬件上天然无冲突。</p>
+</blockquote>
+<h3 id="53-tomasulo-algorithm-example">5.3 Tomasulo Algorithm Example<a class="headerlink" href="#53-tomasulo-algorithm-example" title="Permanent link">&para;</a></h3>
+<iframe src="./viewer/tomasulo-example/index.html" title="Tomasulo 算法逐 Cycle 示例" loading="lazy" style="display: block; width: 100%; aspect-ratio: 1288 / 1000; border: 0;"></iframe>
+
+<blockquote>
+<p><a href="viewer/tomasulo-example/" rel="noopener" target="_blank">在独立页面查看</a></p>
 </blockquote>
 
 
