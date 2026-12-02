@@ -269,7 +269,7 @@ I2: ADD.D F8, F5, F9
 这种“乱序完成并直接修改体系结构状态”的机制，在微架构上存在两个无法回避的结构性缺陷：
 
 1. **跨 Basic Block 的 ILP 被控制冒险死死锁住**
-    由于没有状态回滚机制，基础 Tomasulo **不允许越过未解析的分支去执行指令**。也就是说一旦遇到分支指令，必须**等待分支指令解析完毕，确定出跳转地址后，才能继续执行后续指令**。然而在真实程序中，平均每 **4~7 条指令**就会遇到一个条件分支。如果每次遇到分支都要卡住后续所有指令的执行，直到分支计算完才能启动，那么再强大的 RS 和多发射功能单元也会长期处于空闲状态，挖掘出的 ILP 非常有限。
+    由于没有状态回滚机制，基础 Tomasulo **不允许越过未解析的分支去执行指令**。也就是说一旦遇到分支指令，必须**等待分支指令解析完毕，确定出跳转地址后，才能继续执行后续指令**。然而在真实程序中，平均每 **4~7 条指令**就会遇到一个条件分支。如果每次遇到分支都要卡住后续所有指令的执行，直到分支计算完才能启动，那么再强大的 RS 和 FU 也会长期处于空闲状态，挖掘出的 ILP 非常有限。
 2. **乱序完成导致 Imprecise Exceptions**
     即使不考虑分支，假设第 1 条慢指令 `DIV.D` 在第 20 周期才触发“除零异常”或“缺页异常”，而排在它后面的第 2 条快指令 `ADD.D` 在第 5 周期就已经算完并把结果写进了 `F0`。当第 20 周期处理器停下来处理异常时，体系结构状态已经包含了“本不该被执行的第 2 条指令”的副作用，**操作系统无法恢复现场并重入执行**。
 
@@ -808,7 +808,7 @@ VLIW 的设计哲学是 **“极简硬件 + 极强编译器”** ——把所有
 
 ![alt text](assets/image-23.png)
 
-相比我们在 [Part 1](../instruction-level-parallelism-1/index.md) 中介绍的 “单发射 Tomasulo + ROB” 微架构，引入多发射后，主要如下几个方面的变化：
+相比我们在 [Part 1](../instruction-level-parallelism-1/index.md) 中介绍的 “单发射 Tomasulo + ROB” 微架构，引入 Multiple Issue 后，主要如下几个方面的变化：
 
 1. **前端 Instruction Queue 多路出队**：不再是每个周期从队列头部只取 1 条指令，而是每个周期同时取出并并行译码/发射 **$N$ 条指令**。
 2. **加宽操作数总线（`Widen the bus` $\rightarrow$ `Operand buses` & `Operation bus`）**：每周期同时发射 $N$ 条指令，意味着同一周期最多需要从寄存器堆和 ROB 同时读出 **$2N$ 个源操作数**，**Operand Bus** 与**寄存器堆/ROB 读端口**必须按 $N$ 倍加宽。
@@ -890,3 +890,154 @@ Multiple Issue 的逻辑复杂度是 $O(~N^2)$，其中 $N$ 是发射宽度。�
 
 **Complicated in parallel!** 从前端 $O(N^2)$ 的重命名与依赖检测，到中端多 CDB 的唤醒仲裁，再到后端多端口 ROB 提交与多端口寄存器堆，动态超标量的每一倍宽度扩张，换来的都是**硬件复杂度的非线性暴涨**。
 
+---
+
+#### 6.3.6 Integrated Instruction Fetch Unit
+
+在多发射处理器中，如果每个周期要取多条指令（例如 4-wide 或 8-wide），`IF` 已经不能是简单的单周期组合/时序逻辑阶段，而需要演进为一个**独立的整体化前端子系统（Monolithic Unit）**。需要集成如下功能：
+
+* **Branch Prediction 以及 Instruction Prefetch**：Multiple Issue 下每个周期可能跨过多个预测点，取指单元必须**提前预测控制流并超前预取**，防止后端执行单元“饿死”。
+* **指令访存与缓冲（Instruction Memory Access & Buffering）：**
+    * **跨越 Cache 行**： 比如多发射、指令集支持变长指令、或者对齐问题，一次取指请求可能**跨越两个 Cache Line 甚至两个 Bank**。集成取指单元需要处理跨行拼接、对齐与多端口/交错访问。
+    * **指令缓冲队列**：作为**取指前端**与**译码/发射后端**之间的解耦缓冲，平滑分支预测气泡、Cache Miss 延迟以及后端发射带宽波动。
+
+---
+
+### 6.4 Unified Physical Register File
+
+在前面的 Tomasulo + ROB 章节中，我们可以看多存在在诸如如下一般复杂的数据搬运流：
+
+- RS 从 RF 中取操作数
+- RS 从 ROB 中取操作数
+- RS 监听 CDB
+- CDB 数据广播到 ROB
+- ROB 又会把数据提交到 RF
+- ...
+
+搬运的次数太多了，而且每次搬运的数据量还不小（例如一个寄存器数据宽度就是 32bit 或者 64bit），**在引入 Multi Issue 后带宽需求膨胀更大，CDB 和比较/多路选择器网络非常复杂，来回搬运情况更复杂**。
+
+![alt text](assets/image-24.png)
+
+上图右侧的方式采用了一种更灵活的做法——**Unified Physical Register File，统一物理寄存器堆**。它将寄存器类型分为：
+
+- **ARF**: Architectural Register File，**体系结构寄存器堆**。它是 ISA 层面定义的寄存器集合，数量有限（例如 32 个整数寄存器、32 个浮点寄存器），用于**程序员和编译器可见的寄存器操作**，属于 Software/Hardware Interface。
+- **PRF**: Physical Register File，**物理寄存器堆**。它是实际硬件中实现的寄存器集合，数量通常远比软件/Compiler 可见的 ARF 多，用于存储中间结果和暂存数据。
+
+我们会动态维护一张**寄存器映射表（Register Mapping Table, RMT）**，它**将每个 ARF 寄存器映射到一个 PRF 寄存器**，并且**动态更新和决定**每一个 ARF 寄存器的**最新值**究竟存放在哪个 PRF 寄存器中。
+
+例如如下示例：
+
+1. Decode 阶段：通过映射表（Decode Stage Register Mapping）重命名。
+2. Issue 阶段：直接从 PRF 读取操作数，送到功能单元（FU）。
+3. Completion 阶段：FU 计算完，**结果直接写回 PRF（不经过 ROB）**。
+4. Commit 阶段：**只需要修改映射表（更新 Committed Register Mapping，即提交指针）**，将**新的 PRF 映射为架构可见的状态**。原来的旧 PRF 对应的**映射被释放**，变成空闲物理寄存器（Free List）。
+
+**优点**：数据只在 PRF 和 FU 之间双向流动，**消除了数据在 ROB 和 ARF 之间的搬运**，大大降低了硬件功耗，减少了布线延迟。
+
+### 6.5 Speculation in Multiple Issue
+
+1.  **推测失败会降低性能并增加功耗**
+    *   **Flush**：在 Multiple Issue 中，如果一次取 4 条指令，推测失败就意味着要 Flush 掉流水线中的大量指令。深流水线加上宽发射，**冲刷的代价**是极其惨痛的。
+    *   **Additional misses**：Speculative EXE 时，错误路径上的 Load 指令可能会把**没用的数据**拉入 L1 Cache，甚至污染 TLB，并且白白消耗了**动态功耗**。
+    *   **Prevent speculative code from causing higher costing**：防止 Speculation **引发高代价**。例如 Speculative EXE 的 Load 指令在 L1 未命中，硬件通常**不会**让它立刻去访问 L2 或内存。因为 L2/内存的**访问延迟极长、功耗极大**。处理器会挂起这个推测访存，直到该分支被证实正确，才允许向下级存储层次发起请求。
+
+2.  **推测执行需要更多硬件资源**
+    *   **面积与功耗**：为了支持深度的乱序和推测，处理器需要巨大的 **ROB**、**PRF**、以及 **LSQ**。这会产生大容量的 SRAM 和多端口的寄存器堆，占据芯片的极大面积，增大静态漏电功耗。
+
+> 补充：跨 Branches Speculate
+>
+> - Complicates speculation **recovery**
+> - **No** processor can **resolve multiple branches** per cycle
+
+因此，推测**只有在显著提升性能时才是高能效的**。
+
+!!! Note "INT vs. FP about Speculation"
+    *   **FP（浮点计算型）**：如矩阵乘法、科学计算。代码通常是**紧密的嵌套循环**，分支极少，且**极易预测**。**推测准确率极高**，收益巨大。
+    *   **INT（整型控制型）**：如压缩、解析、图遍历。代码中包含大量 `if-else`、Pointer Chasing，分支极不规则。**推测错误率极高**。
+    
+    **设计启示**：在一些功耗受限的设备（如移动端 SoC 或边缘计算芯片）上，硬件甚至可以根据当前运行的应用程序类型，**动态关闭**高度激进的推测机制，从而省下巨额的无效翻转功耗。
+
+## VII. Multi-Threading
+
+## VII. Multi-threading
+
+### 7.1 Motivation for Multi-threading
+
+已经具备宽此前介绍的的 **Software Scheduling、Dynamic Scheduling、Multiple Issue** 等技术的 Superscalar CPU，仍可能存在大量 Idle Issue Slots。
+
+- 单线程内部存在 Data / Control Dependence，**可利用的 ILP 有上限**。
+- **Cache Miss、长延迟访存、分支预测失败**等事件可能使执行单元和 Issue Slots 长时间闲置。
+
+如下是一个 8-way Superscalar 的执行槽位利用率统计：
+
+![alt text](assets/image-25.png)
+
+> From: Tullsen, Eggers, and Levy, “Simultaneous Multithreading: Maximizing On-chip Parallelism, ISCA 1995
+
+**Multi-Threading** 的思路是引入 **Thread-Level Parallelism (TLP)**：由多个相对独立的线程提供指令流，**当一个线程因依赖或长延迟操作无法充分使用硬件时，让其他线程利用这些资源**。典型场景包括科学计算或者多个并发应用。
+
+与通常对程序员较透明的硬件 ILP 挖掘不同，**TLP 往往需要对程序员/Compiler 暴露可并行执行的线程**。
+
+### 7.2 Hardware Support for Multi-threading
+
+硬件多线程的核心是：**多个线程保留各自的执行上下文，同时共享同一处理器的部分执行资源**。
+
+- **Independent Thread Context**：每个硬件线程需要**独立的 PC、ARF**状态等。若线程属于不同地址空间，还需要能够区分各自的地址转换上下文（例如页表根信息）。
+- **Shared Resources**：多个线程可以共享 FU、流水线及部分 Memory Hierarchy。
+- **Fast Thread Switching**：处理器可在硬件层面快速选择不同线程的指令执行，避免每次切换都由软件保存、恢复全部上下文。
+
+### 7.3 Multi-threading Categories
+
+根据不同线程的指令如何占用处理器发射槽位，主要分为以下三种方式。
+
+#### ① Coarse-Grained Multithreading
+
+**仅当当前线程遇到高代价 Stall（例如 L2 Cache Miss）时，才切换到其他线程。**
+
+- **优点**：切换次数较少；当前线程正常执行时不会因轮换其他线程而降低其发射机会。
+- **缺点**：切换时可能需要**冻结或排空原流水线**，再启动另一线程。因此**不适合频繁处理短 Stall**。
+- **适用特点**：更擅长隐藏远大于流水线重新填充开销的**长延迟停顿**。
+
+#### ② Fine-Grained Multithreading
+
+**以每条指令或每个周期为粒度，在不同线程间交替选择指令流**；常见策略是 Round-Robin，并跳过暂时不可运行的线程。
+
+- **优点**：其他线程可以持续填补当前线程的空闲周期，从而隐藏短、长两类 Stall。
+- **缺点**：需要支持**周期级快速切换**；即使某个线程**本身没有 Stall**，它也可能必须等待其他线程，因此单线程执行进度可能变慢。
+- **案例**：Sun Niagara。
+
+#### ③ Simultaneous Multithreading（SMT，同时多线程）
+
+**同一个周期内，允许来自不同线程的指令共同占用多个 Issue Slots。** 它将多线程的 **TLP** 与宽发射处理器内部的 **ILP** 相结合。
+
+例如，在 4-wide Superscalar 中，若 Thread A 当前只有两条可发射指令，SMT 可以让 Thread B 的可发射指令使用剩余槽位，而不必空置。
+
+![alt text](assets/image-26.png)
+
+| 类型 | 何时切换 / 选择线程 | 同周期能否混合发射多个线程 | 主要权衡 |
+|---|---|---|---|
+| **Coarse-Grained MT** | 遇到长延迟 Stall 时切换 | 通常不能 | 切换少，但存在 Pipeline Refill 开销 |
+| **Fine-Grained MT** | 几乎每周期轮换 | 通常不能 | 更易隐藏 Stall，但会分摊单线程发射机会 |
+| **SMT** | 每周期动态选择多个线程的就绪指令 | **可以** | 提高发射槽位利用率，但资源竞争和控制逻辑更复杂 |
+
+### 7.4 Simultaneous Multithreading (SMT)
+
+#### ① Hardware Implementation
+
+SMT 可以充分利用此前介绍的 **Dynamic Scheduling + Register Renaming + Out-of-Order Execution** 硬件基础：
+
+1. **Per-Thread PC / Rename State**：不同线程**具有独立 PC、寄存器映射关系和架构状态**；即使都使用相同的 ISA 寄存器编号，也不会错误地产生跨线程的寄存器依赖。这一点**由每个 Thread 的独立 Rename Table, RMT (Register Mapping Table) 来保证**。
+2. **Shared OoO Datapath**：来自不同线程的指令进入**共享的调度与执行资源**，利用 RS、FU 和结果传输网络完成动态调度，从而填满原本闲置的 Issue Slots。
+3. **Independent Commit**：需要保证**每个线程内部**的指令按程序顺序提交。这一点可以通过为不同线程逻辑上维护**独立的 ROB** 来实现。
+
+因此，相比复制多个完整 CPU Core，SMT 的主要目标是以额外的线程状态和调度逻辑，更充分地利用已有执行资源。
+
+#### ② SMT Challenges
+
+SMT 并非没有代价，课件 P140 主要指出：
+
+- **Lager Register File**：需要容纳多个线程的独立寄存器上下文和更多 In-flight 指令状态。
+- **Issue / Commit Complexity**：需要在**更多候选指令**之间分配发射资源，并协调**不同线程的完成与提交**。这些逻辑可能影响关键路径和 Clock Cycle Time。
+- **Cache / TLB Contention**：不同线程竞争共享 Cache、TLB 等资源，可能**增加 Miss 或冲突**，甚至导致个别线程性能下降。
+
+**Summary**：ILP 主要挖掘**单个线程内部**的独立指令，而硬件多线程利用**不同线程之间**的独立性。特别是 SMT，将 ILP 与 TLP 结合，主要改善单核的**执行资源利用率和整体吞吐率**，但并不保证每个线程的执行延迟都降低。
