@@ -320,7 +320,7 @@ ROB 本质上是一个**按程序顺序（FIFO）分配与释放的硬件环形�
 
 如下是增加了 ROB 后的 Tomasulo microarchitecture 示意图：
 
-![alt text](assets/image-22.png)
+![alt text](assets/image-22.webp)
 
 ##### ① `Reorder Buffer` 串联在 CDB 与 `FP Registers` 之间
 
@@ -806,7 +806,7 @@ VLIW 的设计哲学是 **“极简硬件 + 极强编译器”** ——把所有
 
 #### 6.3.1 Superscalar Microarchitecture
 
-![alt text](assets/image-23.png)
+![alt text](assets/image-23.webp)
 
 相比我们在 [Part 1](../instruction-level-parallelism-1/index.md) 中介绍的 “单发射 Tomasulo + ROB” 微架构，引入 Multiple Issue 后，主要如下几个方面的变化：
 
@@ -916,7 +916,7 @@ Multiple Issue 的逻辑复杂度是 $O(~N^2)$，其中 $N$ 是发射宽度。�
 
 搬运的次数太多了，而且每次搬运的数据量还不小（例如一个寄存器数据宽度就是 32bit 或者 64bit），**在引入 Multi Issue 后带宽需求膨胀更大，CDB 和比较/多路选择器网络非常复杂，来回搬运情况更复杂**。
 
-![alt text](assets/image-24.png)
+![alt text](assets/image-24.webp)
 
 上图右侧的方式采用了一种更灵活的做法——**Unified Physical Register File，统一物理寄存器堆**。它将寄存器类型分为：
 
@@ -970,7 +970,7 @@ Multiple Issue 的逻辑复杂度是 $O(~N^2)$，其中 $N$ 是发射宽度。�
 
 如下是一个 8-way Superscalar 的执行槽位利用率统计：
 
-![alt text](assets/image-25.png)
+![alt text](assets/image-25.webp)
 
 > From: Tullsen, Eggers, and Levy, “Simultaneous Multithreading: Maximizing On-chip Parallelism, ISCA 1995
 
@@ -1012,7 +1012,7 @@ Multiple Issue 的逻辑复杂度是 $O(~N^2)$，其中 $N$ 是发射宽度。�
 
 例如，在 4-wide Superscalar 中，若 Thread A 当前只有两条可发射指令，SMT 可以让 Thread B 的可发射指令使用剩余槽位，而不必空置。
 
-![alt text](assets/image-26.png)
+![alt text](assets/image-26.webp)
 
 | 类型 | 何时切换 / 选择线程 | 同周期能否混合发射多个线程 | 主要权衡 |
 |---|---|---|---|
