@@ -14010,7 +14010,7 @@
 </ol>
 <h4 id="543-tomasulo-rob-microarchitecture">5.4.3 Tomasulo + ROB Microarchitecture<a class="headerlink" href="#543-tomasulo-rob-microarchitecture" title="Permanent link">&para;</a></h4>
 <p>如下是增加了 ROB 后的 Tomasulo microarchitecture 示意图：</p>
-<p><img alt="alt text" src="assets/image-22.png" /></p>
+<p><img alt="alt text" src="assets/image-22.webp" /></p>
 <h5 id="①-reorder-buffer-串联在-cdb-与-fp-registers-之间">① <code>Reorder Buffer</code> 串联在 CDB 与 <code>FP Registers</code> 之间<a class="headerlink" href="#①-reorder-buffer-串联在-cdb-与-fp-registers-之间" title="Permanent link">&para;</a></h5>
 <ul>
 <li><strong>基础 Tomasulo</strong>：CDB 广播线直接连回 <code>FP Registers</code> 写入口。</li>
@@ -14669,7 +14669,7 @@
 <h3 id="63-dynamic-multiple-issue-superscalar">6.3 Dynamic Multiple Issue: Superscalar<a class="headerlink" href="#63-dynamic-multiple-issue-superscalar" title="Permanent link">&para;</a></h3>
 <p><strong>Dynamic Multiple Issue (Superscalar)</strong>：本质上就是 <strong>多发射前端 + Tomasulo Dynamic Scheduling + ROB Speculative Execution</strong> 三者的结合体。</p>
 <h4 id="631-superscalar-microarchitecture">6.3.1 Superscalar Microarchitecture<a class="headerlink" href="#631-superscalar-microarchitecture" title="Permanent link">&para;</a></h4>
-<p><img alt="alt text" src="assets/image-23.png" /></p>
+<p><img alt="alt text" src="assets/image-23.webp" /></p>
 <p>相比我们在 <a href="../instruction-level-parallelism-1/">Part 1</a> 中介绍的 “单发射 Tomasulo + ROB” 微架构，引入 Multiple Issue 后，主要如下几个方面的变化：</p>
 <ol>
 <li><strong>前端 Instruction Queue 多路出队</strong>：不再是每个周期从队列头部只取 1 条指令，而是每个周期同时取出并并行译码/发射 <strong><span class="arithmatex">\(N\)</span> 条指令</strong>。</li>
@@ -14763,7 +14763,7 @@
 <li>...</li>
 </ul>
 <p>搬运的次数太多了，而且每次搬运的数据量还不小（例如一个寄存器数据宽度就是 32bit 或者 64bit），<strong>在引入 Multi Issue 后带宽需求膨胀更大，CDB 和比较/多路选择器网络非常复杂，来回搬运情况更复杂</strong>。</p>
-<p><img alt="alt text" src="assets/image-24.png" /></p>
+<p><img alt="alt text" src="assets/image-24.webp" /></p>
 <p>上图右侧的方式采用了一种更灵活的做法——<strong>Unified Physical Register File，统一物理寄存器堆</strong>。它将寄存器类型分为：</p>
 <ul>
 <li><strong>ARF</strong>: Architectural Register File，<strong>体系结构寄存器堆</strong>。它是 ISA 层面定义的寄存器集合，数量有限（例如 32 个整数寄存器、32 个浮点寄存器），用于<strong>程序员和编译器可见的寄存器操作</strong>，属于 Software/Hardware Interface。</li>
@@ -14820,7 +14820,7 @@
 <li><strong>Cache Miss、长延迟访存、分支预测失败</strong>等事件可能使执行单元和 Issue Slots 长时间闲置。</li>
 </ul>
 <p>如下是一个 8-way Superscalar 的执行槽位利用率统计：</p>
-<p><img alt="alt text" src="assets/image-25.png" /></p>
+<p><img alt="alt text" src="assets/image-25.webp" /></p>
 <blockquote>
 <p>From: Tullsen, Eggers, and Levy, “Simultaneous Multithreading: Maximizing On-chip Parallelism, ISCA 1995</p>
 </blockquote>
@@ -14852,7 +14852,7 @@
 <h4 id="③-simultaneous-multithreadingsmt同时多线程">③ Simultaneous Multithreading（SMT，同时多线程）<a class="headerlink" href="#③-simultaneous-multithreadingsmt同时多线程" title="Permanent link">&para;</a></h4>
 <p><strong>同一个周期内，允许来自不同线程的指令共同占用多个 Issue Slots。</strong> 它将多线程的 <strong>TLP</strong> 与宽发射处理器内部的 <strong>ILP</strong> 相结合。</p>
 <p>例如，在 4-wide Superscalar 中，若 Thread A 当前只有两条可发射指令，SMT 可以让 Thread B 的可发射指令使用剩余槽位，而不必空置。</p>
-<p><img alt="alt text" src="assets/image-26.png" /></p>
+<p><img alt="alt text" src="assets/image-26.webp" /></p>
 <table>
 <thead>
 <tr>
