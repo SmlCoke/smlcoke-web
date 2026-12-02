@@ -13542,6 +13542,100 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#64-unified-physical-register-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 Unified Physical Register File
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#65-speculation-in-multiple-issue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5 Speculation in Multiple Issue
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vii-multi-threading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VII. Multi-Threading
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vii-multi-threading_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VII. Multi-threading
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="VII. Multi-threading">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-motivation-for-multi-threading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 Motivation for Multi-threading
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-hardware-support-for-multi-threading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 Hardware Support for Multi-threading
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-multi-threading-categories" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3 Multi-threading Categories
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-simultaneous-multithreading-smt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4 Simultaneous Multithreading (SMT)
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -13871,7 +13965,7 @@
 <p>这种“乱序完成并直接修改体系结构状态”的机制，在微架构上存在两个无法回避的结构性缺陷：</p>
 <ol>
 <li><strong>跨 Basic Block 的 ILP 被控制冒险死死锁住</strong><br />
-    由于没有状态回滚机制，基础 Tomasulo <strong>不允许越过未解析的分支去执行指令</strong>。也就是说一旦遇到分支指令，必须<strong>等待分支指令解析完毕，确定出跳转地址后，才能继续执行后续指令</strong>。然而在真实程序中，平均每 <strong>4~7 条指令</strong>就会遇到一个条件分支。如果每次遇到分支都要卡住后续所有指令的执行，直到分支计算完才能启动，那么再强大的 RS 和多发射功能单元也会长期处于空闲状态，挖掘出的 ILP 非常有限。</li>
+    由于没有状态回滚机制，基础 Tomasulo <strong>不允许越过未解析的分支去执行指令</strong>。也就是说一旦遇到分支指令，必须<strong>等待分支指令解析完毕，确定出跳转地址后，才能继续执行后续指令</strong>。然而在真实程序中，平均每 <strong>4~7 条指令</strong>就会遇到一个条件分支。如果每次遇到分支都要卡住后续所有指令的执行，直到分支计算完才能启动，那么再强大的 RS 和 FU 也会长期处于空闲状态，挖掘出的 ILP 非常有限。</li>
 <li><strong>乱序完成导致 Imprecise Exceptions</strong><br />
     即使不考虑分支，假设第 1 条慢指令 <code>DIV.D</code> 在第 20 周期才触发“除零异常”或“缺页异常”，而排在它后面的第 2 条快指令 <code>ADD.D</code> 在第 5 周期就已经算完并把结果写进了 <code>F0</code>。当第 20 周期处理器停下来处理异常时，体系结构状态已经包含了“本不该被执行的第 2 条指令”的副作用，<strong>操作系统无法恢复现场并重入执行</strong>。</li>
 </ol>
@@ -14576,7 +14670,7 @@
 <p><strong>Dynamic Multiple Issue (Superscalar)</strong>：本质上就是 <strong>多发射前端 + Tomasulo Dynamic Scheduling + ROB Speculative Execution</strong> 三者的结合体。</p>
 <h4 id="631-superscalar-microarchitecture">6.3.1 Superscalar Microarchitecture<a class="headerlink" href="#631-superscalar-microarchitecture" title="Permanent link">&para;</a></h4>
 <p><img alt="alt text" src="assets/image-23.png" /></p>
-<p>相比我们在 <a href="../instruction-level-parallelism-1/">Part 1</a> 中介绍的 “单发射 Tomasulo + ROB” 微架构，引入多发射后，主要如下几个方面的变化：</p>
+<p>相比我们在 <a href="../instruction-level-parallelism-1/">Part 1</a> 中介绍的 “单发射 Tomasulo + ROB” 微架构，引入 Multiple Issue 后，主要如下几个方面的变化：</p>
 <ol>
 <li><strong>前端 Instruction Queue 多路出队</strong>：不再是每个周期从队列头部只取 1 条指令，而是每个周期同时取出并并行译码/发射 <strong><span class="arithmatex">\(N\)</span> 条指令</strong>。</li>
 <li><strong>加宽操作数总线（<code>Widen the bus</code> <span class="arithmatex">\(\rightarrow\)</span> <code>Operand buses</code> &amp; <code>Operation bus</code>）</strong>：每周期同时发射 <span class="arithmatex">\(N\)</span> 条指令，意味着同一周期最多需要从寄存器堆和 ROB 同时读出 <strong><span class="arithmatex">\(2N\)</span> 个源操作数</strong>，<strong>Operand Bus</strong> 与<strong>寄存器堆/ROB 读端口</strong>必须按 <span class="arithmatex">\(N\)</span> 倍加宽。</li>
@@ -14646,6 +14740,166 @@
 <li><strong>Multiple Commit</strong>：ROB 队头每周期不能只检查和退休 1 条指令，必须支持同时检查队头连续的 <span class="arithmatex">\(N\)</span> 个表项：是否均 <code>Ready == Yes</code>、是否含异常、是否含未解析/误预测分支？并在同一周期内<strong>提供 <span class="arithmatex">\(N\)</span> 个写端口</strong>同时更新 RF 和 Memory / D-Cache。</li>
 </ul>
 <p><strong>Complicated in parallel!</strong> 从前端 <span class="arithmatex">\(O(N^2)\)</span> 的重命名与依赖检测，到中端多 CDB 的唤醒仲裁，再到后端多端口 ROB 提交与多端口寄存器堆，动态超标量的每一倍宽度扩张，换来的都是<strong>硬件复杂度的非线性暴涨</strong>。</p>
+<hr />
+<h4 id="636-integrated-instruction-fetch-unit">6.3.6 Integrated Instruction Fetch Unit<a class="headerlink" href="#636-integrated-instruction-fetch-unit" title="Permanent link">&para;</a></h4>
+<p>在多发射处理器中，如果每个周期要取多条指令（例如 4-wide 或 8-wide），<code>IF</code> 已经不能是简单的单周期组合/时序逻辑阶段，而需要演进为一个<strong>独立的整体化前端子系统（Monolithic Unit）</strong>。需要集成如下功能：</p>
+<ul>
+<li><strong>Branch Prediction 以及 Instruction Prefetch</strong>：Multiple Issue 下每个周期可能跨过多个预测点，取指单元必须<strong>提前预测控制流并超前预取</strong>，防止后端执行单元“饿死”。</li>
+<li><strong>指令访存与缓冲（Instruction Memory Access &amp; Buffering）：</strong><ul>
+<li><strong>跨越 Cache 行</strong>： 比如多发射、指令集支持变长指令、或者对齐问题，一次取指请求可能<strong>跨越两个 Cache Line 甚至两个 Bank</strong>。集成取指单元需要处理跨行拼接、对齐与多端口/交错访问。</li>
+<li><strong>指令缓冲队列</strong>：作为<strong>取指前端</strong>与<strong>译码/发射后端</strong>之间的解耦缓冲，平滑分支预测气泡、Cache Miss 延迟以及后端发射带宽波动。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h3 id="64-unified-physical-register-file">6.4 Unified Physical Register File<a class="headerlink" href="#64-unified-physical-register-file" title="Permanent link">&para;</a></h3>
+<p>在前面的 Tomasulo + ROB 章节中，我们可以看多存在在诸如如下一般复杂的数据搬运流：</p>
+<ul>
+<li>RS 从 RF 中取操作数</li>
+<li>RS 从 ROB 中取操作数</li>
+<li>RS 监听 CDB</li>
+<li>CDB 数据广播到 ROB</li>
+<li>ROB 又会把数据提交到 RF</li>
+<li>...</li>
+</ul>
+<p>搬运的次数太多了，而且每次搬运的数据量还不小（例如一个寄存器数据宽度就是 32bit 或者 64bit），<strong>在引入 Multi Issue 后带宽需求膨胀更大，CDB 和比较/多路选择器网络非常复杂，来回搬运情况更复杂</strong>。</p>
+<p><img alt="alt text" src="assets/image-24.png" /></p>
+<p>上图右侧的方式采用了一种更灵活的做法——<strong>Unified Physical Register File，统一物理寄存器堆</strong>。它将寄存器类型分为：</p>
+<ul>
+<li><strong>ARF</strong>: Architectural Register File，<strong>体系结构寄存器堆</strong>。它是 ISA 层面定义的寄存器集合，数量有限（例如 32 个整数寄存器、32 个浮点寄存器），用于<strong>程序员和编译器可见的寄存器操作</strong>，属于 Software/Hardware Interface。</li>
+<li><strong>PRF</strong>: Physical Register File，<strong>物理寄存器堆</strong>。它是实际硬件中实现的寄存器集合，数量通常远比软件/Compiler 可见的 ARF 多，用于存储中间结果和暂存数据。</li>
+</ul>
+<p>我们会动态维护一张<strong>寄存器映射表（Register Mapping Table, RMT）</strong>，它<strong>将每个 ARF 寄存器映射到一个 PRF 寄存器</strong>，并且<strong>动态更新和决定</strong>每一个 ARF 寄存器的<strong>最新值</strong>究竟存放在哪个 PRF 寄存器中。</p>
+<p>例如如下示例：</p>
+<ol>
+<li>Decode 阶段：通过映射表（Decode Stage Register Mapping）重命名。</li>
+<li>Issue 阶段：直接从 PRF 读取操作数，送到功能单元（FU）。</li>
+<li>Completion 阶段：FU 计算完，<strong>结果直接写回 PRF（不经过 ROB）</strong>。</li>
+<li>Commit 阶段：<strong>只需要修改映射表（更新 Committed Register Mapping，即提交指针）</strong>，将<strong>新的 PRF 映射为架构可见的状态</strong>。原来的旧 PRF 对应的<strong>映射被释放</strong>，变成空闲物理寄存器（Free List）。</li>
+</ol>
+<p><strong>优点</strong>：数据只在 PRF 和 FU 之间双向流动，<strong>消除了数据在 ROB 和 ARF 之间的搬运</strong>，大大降低了硬件功耗，减少了布线延迟。</p>
+<h3 id="65-speculation-in-multiple-issue">6.5 Speculation in Multiple Issue<a class="headerlink" href="#65-speculation-in-multiple-issue" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p><strong>推测失败会降低性能并增加功耗</strong></p>
+<ul>
+<li><strong>Flush</strong>：在 Multiple Issue 中，如果一次取 4 条指令，推测失败就意味着要 Flush 掉流水线中的大量指令。深流水线加上宽发射，<strong>冲刷的代价</strong>是极其惨痛的。</li>
+<li><strong>Additional misses</strong>：Speculative EXE 时，错误路径上的 Load 指令可能会把<strong>没用的数据</strong>拉入 L1 Cache，甚至污染 TLB，并且白白消耗了<strong>动态功耗</strong>。</li>
+<li><strong>Prevent speculative code from causing higher costing</strong>：防止 Speculation <strong>引发高代价</strong>。例如 Speculative EXE 的 Load 指令在 L1 未命中，硬件通常<strong>不会</strong>让它立刻去访问 L2 或内存。因为 L2/内存的<strong>访问延迟极长、功耗极大</strong>。处理器会挂起这个推测访存，直到该分支被证实正确，才允许向下级存储层次发起请求。</li>
+</ul>
+</li>
+<li>
+<p><strong>推测执行需要更多硬件资源</strong></p>
+<ul>
+<li><strong>面积与功耗</strong>：为了支持深度的乱序和推测，处理器需要巨大的 <strong>ROB</strong>、<strong>PRF</strong>、以及 <strong>LSQ</strong>。这会产生大容量的 SRAM 和多端口的寄存器堆，占据芯片的极大面积，增大静态漏电功耗。</li>
+</ul>
+</li>
+</ol>
+<blockquote>
+<p>补充：跨 Branches Speculate</p>
+<ul>
+<li>Complicates speculation <strong>recovery</strong></li>
+<li><strong>No</strong> processor can <strong>resolve multiple branches</strong> per cycle</li>
+</ul>
+</blockquote>
+<p>因此，推测<strong>只有在显著提升性能时才是高能效的</strong>。</p>
+<div class="admonition note">
+<p class="admonition-title">INT vs. FP about Speculation</p>
+<ul>
+<li><strong>FP（浮点计算型）</strong>：如矩阵乘法、科学计算。代码通常是<strong>紧密的嵌套循环</strong>，分支极少，且<strong>极易预测</strong>。<strong>推测准确率极高</strong>，收益巨大。</li>
+<li><strong>INT（整型控制型）</strong>：如压缩、解析、图遍历。代码中包含大量 <code>if-else</code>、Pointer Chasing，分支极不规则。<strong>推测错误率极高</strong>。</li>
+</ul>
+<p><strong>设计启示</strong>：在一些功耗受限的设备（如移动端 SoC 或边缘计算芯片）上，硬件甚至可以根据当前运行的应用程序类型，<strong>动态关闭</strong>高度激进的推测机制，从而省下巨额的无效翻转功耗。</p>
+</div>
+<h2 id="vii-multi-threading">VII. Multi-Threading<a class="headerlink" href="#vii-multi-threading" title="Permanent link">&para;</a></h2>
+<h2 id="vii-multi-threading_1">VII. Multi-threading<a class="headerlink" href="#vii-multi-threading_1" title="Permanent link">&para;</a></h2>
+<h3 id="71-motivation-for-multi-threading">7.1 Motivation for Multi-threading<a class="headerlink" href="#71-motivation-for-multi-threading" title="Permanent link">&para;</a></h3>
+<p>已经具备宽此前介绍的的 <strong>Software Scheduling、Dynamic Scheduling、Multiple Issue</strong> 等技术的 Superscalar CPU，仍可能存在大量 Idle Issue Slots。</p>
+<ul>
+<li>单线程内部存在 Data / Control Dependence，<strong>可利用的 ILP 有上限</strong>。</li>
+<li><strong>Cache Miss、长延迟访存、分支预测失败</strong>等事件可能使执行单元和 Issue Slots 长时间闲置。</li>
+</ul>
+<p>如下是一个 8-way Superscalar 的执行槽位利用率统计：</p>
+<p><img alt="alt text" src="assets/image-25.png" /></p>
+<blockquote>
+<p>From: Tullsen, Eggers, and Levy, “Simultaneous Multithreading: Maximizing On-chip Parallelism, ISCA 1995</p>
+</blockquote>
+<p><strong>Multi-Threading</strong> 的思路是引入 <strong>Thread-Level Parallelism (TLP)</strong>：由多个相对独立的线程提供指令流，<strong>当一个线程因依赖或长延迟操作无法充分使用硬件时，让其他线程利用这些资源</strong>。典型场景包括科学计算或者多个并发应用。</p>
+<p>与通常对程序员较透明的硬件 ILP 挖掘不同，<strong>TLP 往往需要对程序员/Compiler 暴露可并行执行的线程</strong>。</p>
+<h3 id="72-hardware-support-for-multi-threading">7.2 Hardware Support for Multi-threading<a class="headerlink" href="#72-hardware-support-for-multi-threading" title="Permanent link">&para;</a></h3>
+<p>硬件多线程的核心是：<strong>多个线程保留各自的执行上下文，同时共享同一处理器的部分执行资源</strong>。</p>
+<ul>
+<li><strong>Independent Thread Context</strong>：每个硬件线程需要<strong>独立的 PC、ARF</strong>状态等。若线程属于不同地址空间，还需要能够区分各自的地址转换上下文（例如页表根信息）。</li>
+<li><strong>Shared Resources</strong>：多个线程可以共享 FU、流水线及部分 Memory Hierarchy。</li>
+<li><strong>Fast Thread Switching</strong>：处理器可在硬件层面快速选择不同线程的指令执行，避免每次切换都由软件保存、恢复全部上下文。</li>
+</ul>
+<h3 id="73-multi-threading-categories">7.3 Multi-threading Categories<a class="headerlink" href="#73-multi-threading-categories" title="Permanent link">&para;</a></h3>
+<p>根据不同线程的指令如何占用处理器发射槽位，主要分为以下三种方式。</p>
+<h4 id="①-coarse-grained-multithreading">① Coarse-Grained Multithreading<a class="headerlink" href="#①-coarse-grained-multithreading" title="Permanent link">&para;</a></h4>
+<p><strong>仅当当前线程遇到高代价 Stall（例如 L2 Cache Miss）时，才切换到其他线程。</strong></p>
+<ul>
+<li><strong>优点</strong>：切换次数较少；当前线程正常执行时不会因轮换其他线程而降低其发射机会。</li>
+<li><strong>缺点</strong>：切换时可能需要<strong>冻结或排空原流水线</strong>，再启动另一线程。因此<strong>不适合频繁处理短 Stall</strong>。</li>
+<li><strong>适用特点</strong>：更擅长隐藏远大于流水线重新填充开销的<strong>长延迟停顿</strong>。</li>
+</ul>
+<h4 id="②-fine-grained-multithreading">② Fine-Grained Multithreading<a class="headerlink" href="#②-fine-grained-multithreading" title="Permanent link">&para;</a></h4>
+<p><strong>以每条指令或每个周期为粒度，在不同线程间交替选择指令流</strong>；常见策略是 Round-Robin，并跳过暂时不可运行的线程。</p>
+<ul>
+<li><strong>优点</strong>：其他线程可以持续填补当前线程的空闲周期，从而隐藏短、长两类 Stall。</li>
+<li><strong>缺点</strong>：需要支持<strong>周期级快速切换</strong>；即使某个线程<strong>本身没有 Stall</strong>，它也可能必须等待其他线程，因此单线程执行进度可能变慢。</li>
+<li><strong>案例</strong>：Sun Niagara。</li>
+</ul>
+<h4 id="③-simultaneous-multithreadingsmt同时多线程">③ Simultaneous Multithreading（SMT，同时多线程）<a class="headerlink" href="#③-simultaneous-multithreadingsmt同时多线程" title="Permanent link">&para;</a></h4>
+<p><strong>同一个周期内，允许来自不同线程的指令共同占用多个 Issue Slots。</strong> 它将多线程的 <strong>TLP</strong> 与宽发射处理器内部的 <strong>ILP</strong> 相结合。</p>
+<p>例如，在 4-wide Superscalar 中，若 Thread A 当前只有两条可发射指令，SMT 可以让 Thread B 的可发射指令使用剩余槽位，而不必空置。</p>
+<p><img alt="alt text" src="assets/image-26.png" /></p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>何时切换 / 选择线程</th>
+<th>同周期能否混合发射多个线程</th>
+<th>主要权衡</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Coarse-Grained MT</strong></td>
+<td>遇到长延迟 Stall 时切换</td>
+<td>通常不能</td>
+<td>切换少，但存在 Pipeline Refill 开销</td>
+</tr>
+<tr>
+<td><strong>Fine-Grained MT</strong></td>
+<td>几乎每周期轮换</td>
+<td>通常不能</td>
+<td>更易隐藏 Stall，但会分摊单线程发射机会</td>
+</tr>
+<tr>
+<td><strong>SMT</strong></td>
+<td>每周期动态选择多个线程的就绪指令</td>
+<td><strong>可以</strong></td>
+<td>提高发射槽位利用率，但资源竞争和控制逻辑更复杂</td>
+</tr>
+</tbody>
+</table>
+<h3 id="74-simultaneous-multithreading-smt">7.4 Simultaneous Multithreading (SMT)<a class="headerlink" href="#74-simultaneous-multithreading-smt" title="Permanent link">&para;</a></h3>
+<h4 id="①-hardware-implementation">① Hardware Implementation<a class="headerlink" href="#①-hardware-implementation" title="Permanent link">&para;</a></h4>
+<p>SMT 可以充分利用此前介绍的 <strong>Dynamic Scheduling + Register Renaming + Out-of-Order Execution</strong> 硬件基础：</p>
+<ol>
+<li><strong>Per-Thread PC / Rename State</strong>：不同线程<strong>具有独立 PC、寄存器映射关系和架构状态</strong>；即使都使用相同的 ISA 寄存器编号，也不会错误地产生跨线程的寄存器依赖。这一点<strong>由每个 Thread 的独立 Rename Table, RMT (Register Mapping Table) 来保证</strong>。</li>
+<li><strong>Shared OoO Datapath</strong>：来自不同线程的指令进入<strong>共享的调度与执行资源</strong>，利用 RS、FU 和结果传输网络完成动态调度，从而填满原本闲置的 Issue Slots。</li>
+<li><strong>Independent Commit</strong>：需要保证<strong>每个线程内部</strong>的指令按程序顺序提交。这一点可以通过为不同线程逻辑上维护<strong>独立的 ROB</strong> 来实现。</li>
+</ol>
+<p>因此，相比复制多个完整 CPU Core，SMT 的主要目标是以额外的线程状态和调度逻辑，更充分地利用已有执行资源。</p>
+<h4 id="②-smt-challenges">② SMT Challenges<a class="headerlink" href="#②-smt-challenges" title="Permanent link">&para;</a></h4>
+<p>SMT 并非没有代价，课件 P140 主要指出：</p>
+<ul>
+<li><strong>Lager Register File</strong>：需要容纳多个线程的独立寄存器上下文和更多 In-flight 指令状态。</li>
+<li><strong>Issue / Commit Complexity</strong>：需要在<strong>更多候选指令</strong>之间分配发射资源，并协调<strong>不同线程的完成与提交</strong>。这些逻辑可能影响关键路径和 Clock Cycle Time。</li>
+<li><strong>Cache / TLB Contention</strong>：不同线程竞争共享 Cache、TLB 等资源，可能<strong>增加 Miss 或冲突</strong>，甚至导致个别线程性能下降。</li>
+</ul>
+<p><strong>Summary</strong>：ILP 主要挖掘<strong>单个线程内部</strong>的独立指令，而硬件多线程利用<strong>不同线程之间</strong>的独立性。特别是 SMT，将 ILP 与 TLP 结合，主要改善单核的<strong>执行资源利用率和整体吞吐率</strong>，但并不保证每个线程的执行延迟都降低。</p>
 
 
 
