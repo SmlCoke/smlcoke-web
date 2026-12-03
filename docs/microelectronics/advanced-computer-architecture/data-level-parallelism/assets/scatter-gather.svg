@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="650" viewBox="0 0 1400 650" role="img" aria-labelledby="title desc">
+<title id="title">Scatter–Gather vector memory access</title>
+<desc id="desc">Four non-contiguous 64-bit words are gathered by byte offsets 96, 24, 200, and 64 into V1, processed, and scattered back to the same memory addresses.</desc>
+<defs>
+<marker id="a0" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#27934b"/></marker>
+<marker id="a1" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#d64c50"/></marker>
+<marker id="a2" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#2878d4"/></marker>
+<marker id="a3" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#cb9009"/></marker>
+<marker id="a4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#344054"/></marker>
+</defs>
+<rect width="1400" height="650" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#182235" font-size="25">
+<text x="700" y="29" text-anchor="middle" dominant-baseline="central" font-size="25" font-weight="700" fill="#182235">V2 (byte offsets)</text>
+<text x="467" y="76" text-anchor="middle" dominant-baseline="central" font-size="27" font-weight="700" fill="#182235">R1 +</text>
+<rect x="515" y="53" width="92" height="48" rx="0" fill="#dcf3d9" stroke="#27934b" stroke-width="1.7"/>
+<text x="561" y="77" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="700" fill="#182235">96</text>
+<rect x="607" y="53" width="92" height="48" rx="0" fill="#ffe0e0" stroke="#d64c50" stroke-width="1.7"/>
+<text x="653" y="77" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="700" fill="#182235">24</text>
+<rect x="699" y="53" width="92" height="48" rx="0" fill="#dcecff" stroke="#2878d4" stroke-width="1.7"/>
+<text x="745" y="77" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="700" fill="#182235">200</text>
+<rect x="791" y="53" width="92" height="48" rx="0" fill="#fff0c7" stroke="#cb9009" stroke-width="1.7"/>
+<text x="837" y="77" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="700" fill="#182235">64</text>
+<text x="181.0" y="45" text-anchor="middle" dominant-baseline="central" font-size="29" font-weight="700" fill="#182235">Memory</text>
+<text x="181.0" y="76" text-anchor="middle" dominant-baseline="central" font-size="21" font-weight="400" fill="#556477">(before)</text>
+<text x="111" y="108" text-anchor="end" dominant-baseline="central" font-size="21" font-weight="700" fill="#556477">R1 +</text>
+<rect x="123" y="126" width="116" height="30" rx="0" fill="#f1f3f6" stroke="#a5aeb9" stroke-width="1.4"/>
+<text x="111" y="141.0" text-anchor="end" dominant-baseline="central" font-size="20" font-weight="400" fill="#475569">0</text>
+<rect x="123" y="156" width="116" height="30" rx="0" fill="#f1f3f6" stroke="#a5aeb9" stroke-width="1.4"/>
+<text x="111" y="171.0" text-anchor="end" dominant-baseline="central" font-size="20" font-weight="400" fill="#475569">8</text>
+<rect x="123" y="186" width="116" height="30" rx="0" fill="#f1f3f6" stroke="#a5aeb9" stroke-width="1.4"/>
+<text x="111" y="201.0" text-anchor="end" dominant-baseline="central" font-size="20" font-weight="400" fill="#475569">16</text>
+<rect x="123" y="216" width="116" height="30" rx="0" fill="#ffe0e0" stroke="#d64c50" stroke-width="1.4"/>
+<text x="111" y="231.0" text-anchor="end" dominant-baseline="central" font-size="20" font-weight="400" fill="#475569">24</text>
+<text x="181.0" y="231.0" text-anchor="middle" dominant-baseline="central" font-size="25" font-weight="700" fill="#182235">x1</text>
+<rect x="123" y="246" width="116" height="30" rx="0" fill="#f1f3f6" stroke="#a5aeb9" stroke-width="1.4"/>
+<text x="111" y="261.0" text-anchor="end" dominant-baseline="central" font-size="20" font-weight="400" fill="#475569">32</text>
+<rect x="123" y="276" width="116" height="30" rx="0" fill="#f1f3f6" stroke="#a5aeb9" stroke-width="1.4"/>
+<text x="111" y="291.0" text-anchor="end" dominant-baseline="central" font-size="20" font-weight="400" fill="#475569">40</text>
+<rect x="123" y="306" width="116" height="30" rx="0" fill="#f1f3f6" stroke="#a5aeb9" stroke-width="1.4"/>
+<text x="111" y="321.0" text-anchor="end" dominant-baseline="central" font-size="20" font-weight="400" fill="#475569">48</text>
+<rect x="123" y="336" width="116" height="30" rx="0" fill="#f1f3f6" stroke="#a5aeb9" stroke-width="1.4"/>
+<text x="111" y="351.0" text-anchor="end" dominant-baseline="central" font-size="20" font-weight="400" fill="#475569">56</text>
+<rect x="123" y="366" width="116" height="30" rx="0" fill="#fff0c7" stroke="#cb9009" stroke-width="1.4"/>
+<text x="111" y="381.0" text-anchor="end" dominant-baseline="central" font-size="20" font-weight="400" fill="#475569">64</text>
+<text x="181.0" y="381.0" text-anchor="middle" dominant-baseline="central" font-size="25" font-weight="700" fill="#182235">x3</text>
+<rect x="123" y="396" width="116" height="30" rx="0" fill="#f1f3f6" stroke="#a5aeb9" stroke-width="1.4"/>
+<text x="111" y="411.0" text-anchor="end" dominant-baseline="central" font-size="20" font-weight="400" fill="#475569">72</text>
+<rect x="123" y="426" width="116" height="30" rx="0" fill="#f1f3f6" stroke="#a5aeb9" stroke-width="1.4"/>
+<text x="111" y="441.0" text-anchor="end" dominant-baseline="central" font-size="20" font-weight="400" fill="#475569">80</text>
+<rect x="123" y="456" width="116" height="30" rx="0" fill="#f1f3f6" stroke="#a5aeb9" stroke-width="1.4"/>
+<text x="111" y="471.0" text-anchor="end" dominant-baseline="central" font-size="20" font-weight="400" fill="#475569">88</text>
+<rect x="123" y="486" width="116" height="30" rx="0" fill="#dcf3d9" stroke="#27934b" stroke-width="1.4"/>
+<text x="111" y="501.0" text-anchor="end" dominant-baseline="central" font-size="20" font-weight="400" fill="#475569">96</text>
+<text x="181.0" y="501.0" text-anchor="middle" dominant-baseline="central" font-size="25" font-weight="700" fill="#182235">x0</text>
+<rect x="123" y="516" width="116" height="30" rx="0" fill="#f1f3f6" stroke="#a5aeb9" stroke-width="1.4"/>
+<circle cx="181.0" cy="525.0" r="1.7" fill="#687586"/>
+<circle cx="181.0" cy="531.0" r="1.7" fill="#687586"/>
+<circle cx="181.0" cy="537.0" r="1.7" fill="#687586"/>
+<rect x="123" y="546" width="116" height="30" rx="0" fill="#dcecff" stroke="#2878d4" stroke-width="1.4"/>
+<text x="111" y="561.0" text-anchor="end" dominant-baseline="central" font-size="20" font-weight="400" fill="#475569">200</text>
+<text x="181.0" y="561.0" text-anchor="middle" dominant-baseline="central" font-size="25" font-weight="700" fill="#182235">x2</text>
+<rect x="123" y="576" width="116" height="30" rx="0" fill="#f1f3f6" stroke="#a5aeb9" stroke-width="1.4"/>
+<circle cx="181.0" cy="585.0" r="1.7" fill="#687586"/>
+<circle cx="181.0" cy="591.0" r="1.7" fill="#687586"/>
+<circle cx="181.0" cy="597.0" r="1.7" fill="#687586"/>
+<text x="1219.0" y="45" text-anchor="middle" dominant-baseline="central" font-size="29" font-weight="700" fill="#182235">Memory</text>
+<text x="1219.0" y="76" text-anchor="middle" dominant-baseline="central" font-size="21" font-weight="400" fill="#556477">(after)</text>
+<text x="1289" y="108" text-anchor="start" dominant-baseline="central" font-size="21" font-weight="700" fill="#556477">R1 +</text>
+<rect x="1161" y="126" width="116" height="30" rx="0" fill="#f1f3f6" stroke="#a5aeb9" stroke-width="1.4"/>
+<text x="1289" y="141.0" text-anchor="start" dominant-baseline="central" font-size="20" font-weight="400" fill="#475569">0</text>
+<rect x="1161" y="156" width="116" height="30" rx="0" fill="#f1f3f6" stroke="#a5aeb9" stroke-width="1.4"/>
+<text x="1289" y="171.0" text-anchor="start" dominant-baseline="central" font-size="20" font-weight="400" fill="#475569">8</text>
+<rect x="1161" y="186" width="116" height="30" rx="0" fill="#f1f3f6" stroke="#a5aeb9" stroke-width="1.4"/>
+<text x="1289" y="201.0" text-anchor="start" dominant-baseline="central" font-size="20" font-weight="400" fill="#475569">16</text>
+<rect x="1161" y="216" width="116" height="30" rx="0" fill="#ffe0e0" stroke="#d64c50" stroke-width="1.4"/>
+<text x="1289" y="231.0" text-anchor="start" dominant-baseline="central" font-size="20" font-weight="400" fill="#475569">24</text>
+<text x="1219.0" y="231.0" text-anchor="middle" dominant-baseline="central" font-size="25" font-weight="700" fill="#182235">y1</text>
+<rect x="1161" y="246" width="116" height="30" rx="0" fill="#f1f3f6" stroke="#a5aeb9" stroke-width="1.4"/>
+<text x="1289" y="261.0" text-anchor="start" dominant-baseline="central" font-size="20" font-weight="400" fill="#475569">32</text>
+<rect x="1161" y="276" width="116" height="30" rx="0" fill="#f1f3f6" stroke="#a5aeb9" stroke-width="1.4"/>
+<text x="1289" y="291.0" text-anchor="start" dominant-baseline="central" font-size="20" font-weight="400" fill="#475569">40</text>
+<rect x="1161" y="306" width="116" height="30" rx="0" fill="#f1f3f6" stroke="#a5aeb9" stroke-width="1.4"/>
+<text x="1289" y="321.0" text-anchor="start" dominant-baseline="central" font-size="20" font-weight="400" fill="#475569">48</text>
+<rect x="1161" y="336" width="116" height="30" rx="0" fill="#f1f3f6" stroke="#a5aeb9" stroke-width="1.4"/>
+<text x="1289" y="351.0" text-anchor="start" dominant-baseline="central" font-size="20" font-weight="400" fill="#475569">56</text>
+<rect x="1161" y="366" width="116" height="30" rx="0" fill="#fff0c7" stroke="#cb9009" stroke-width="1.4"/>
+<text x="1289" y="381.0" text-anchor="start" dominant-baseline="central" font-size="20" font-weight="400" fill="#475569">64</text>
+<text x="1219.0" y="381.0" text-anchor="middle" dominant-baseline="central" font-size="25" font-weight="700" fill="#182235">y3</text>
+<rect x="1161" y="396" width="116" height="30" rx="0" fill="#f1f3f6" stroke="#a5aeb9" stroke-width="1.4"/>
+<text x="1289" y="411.0" text-anchor="start" dominant-baseline="central" font-size="20" font-weight="400" fill="#475569">72</text>
+<rect x="1161" y="426" width="116" height="30" rx="0" fill="#f1f3f6" stroke="#a5aeb9" stroke-width="1.4"/>
+<text x="1289" y="441.0" text-anchor="start" dominant-baseline="central" font-size="20" font-weight="400" fill="#475569">80</text>
+<rect x="1161" y="456" width="116" height="30" rx="0" fill="#f1f3f6" stroke="#a5aeb9" stroke-width="1.4"/>
+<text x="1289" y="471.0" text-anchor="start" dominant-baseline="central" font-size="20" font-weight="400" fill="#475569">88</text>
+<rect x="1161" y="486" width="116" height="30" rx="0" fill="#dcf3d9" stroke="#27934b" stroke-width="1.4"/>
+<text x="1289" y="501.0" text-anchor="start" dominant-baseline="central" font-size="20" font-weight="400" fill="#475569">96</text>
+<text x="1219.0" y="501.0" text-anchor="middle" dominant-baseline="central" font-size="25" font-weight="700" fill="#182235">y0</text>
+<rect x="1161" y="516" width="116" height="30" rx="0" fill="#f1f3f6" stroke="#a5aeb9" stroke-width="1.4"/>
+<circle cx="1219.0" cy="525.0" r="1.7" fill="#687586"/>
+<circle cx="1219.0" cy="531.0" r="1.7" fill="#687586"/>
+<circle cx="1219.0" cy="537.0" r="1.7" fill="#687586"/>
+<rect x="1161" y="546" width="116" height="30" rx="0" fill="#dcecff" stroke="#2878d4" stroke-width="1.4"/>
+<text x="1289" y="561.0" text-anchor="start" dominant-baseline="central" font-size="20" font-weight="400" fill="#475569">200</text>
+<text x="1219.0" y="561.0" text-anchor="middle" dominant-baseline="central" font-size="25" font-weight="700" fill="#182235">y2</text>
+<rect x="1161" y="576" width="116" height="30" rx="0" fill="#f1f3f6" stroke="#a5aeb9" stroke-width="1.4"/>
+<circle cx="1219.0" cy="585.0" r="1.7" fill="#687586"/>
+<circle cx="1219.0" cy="591.0" r="1.7" fill="#687586"/>
+<circle cx="1219.0" cy="597.0" r="1.7" fill="#687586"/>
+<text x="363" y="146" text-anchor="middle" dominant-baseline="central" font-size="28" font-weight="700" fill="#182235">Gather</text>
+<text x="363" y="182" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="600" fill="#182235" font-family="Consolas, monospace">LVI V1, (R1+V2)</text>
+<text x="1037" y="146" text-anchor="middle" dominant-baseline="central" font-size="28" font-weight="700" fill="#182235">Scatter</text>
+<text x="1037" y="182" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="600" fill="#182235" font-family="Consolas, monospace">SVI (R1+V2), V1</text>
+<text x="498.0" y="259" text-anchor="middle" dominant-baseline="central" font-size="29" font-weight="700" fill="#182235">V1</text>
+<rect x="440" y="284" width="116" height="53" rx="0" fill="#dcf3d9" stroke="#27934b" stroke-width="1.8"/>
+<text x="498.0" y="310.5" text-anchor="middle" dominant-baseline="central" font-size="28" font-weight="700" fill="#182235">x0</text>
+<rect x="440" y="337" width="116" height="53" rx="0" fill="#ffe0e0" stroke="#d64c50" stroke-width="1.8"/>
+<text x="498.0" y="363.5" text-anchor="middle" dominant-baseline="central" font-size="28" font-weight="700" fill="#182235">x1</text>
+<rect x="440" y="390" width="116" height="53" rx="0" fill="#dcecff" stroke="#2878d4" stroke-width="1.8"/>
+<text x="498.0" y="416.5" text-anchor="middle" dominant-baseline="central" font-size="28" font-weight="700" fill="#182235">x2</text>
+<rect x="440" y="443" width="116" height="53" rx="0" fill="#fff0c7" stroke="#cb9009" stroke-width="1.8"/>
+<text x="498.0" y="469.5" text-anchor="middle" dominant-baseline="central" font-size="28" font-weight="700" fill="#182235">x3</text>
+<text x="902.0" y="259" text-anchor="middle" dominant-baseline="central" font-size="29" font-weight="700" fill="#182235">V1</text>
+<rect x="844" y="284" width="116" height="53" rx="0" fill="#dcf3d9" stroke="#27934b" stroke-width="1.8"/>
+<text x="902.0" y="310.5" text-anchor="middle" dominant-baseline="central" font-size="28" font-weight="700" fill="#182235">y0</text>
+<rect x="844" y="337" width="116" height="53" rx="0" fill="#ffe0e0" stroke="#d64c50" stroke-width="1.8"/>
+<text x="902.0" y="363.5" text-anchor="middle" dominant-baseline="central" font-size="28" font-weight="700" fill="#182235">y1</text>
+<rect x="844" y="390" width="116" height="53" rx="0" fill="#dcecff" stroke="#2878d4" stroke-width="1.8"/>
+<text x="902.0" y="416.5" text-anchor="middle" dominant-baseline="central" font-size="28" font-weight="700" fill="#182235">y2</text>
+<rect x="844" y="443" width="116" height="53" rx="0" fill="#fff0c7" stroke="#cb9009" stroke-width="1.8"/>
+<text x="902.0" y="469.5" text-anchor="middle" dominant-baseline="central" font-size="28" font-weight="700" fill="#182235">y3</text>
+<path d="M 239 231.0 C 319 231.0, 354 363.5, 437 363.5" fill="none" stroke="#d64c50" stroke-width="3.2" stroke-linecap="round" marker-end="url(#a1)"/>
+<path d="M 960 363.5 C 1046 363.5, 1080 231.0, 1158 231.0" fill="none" stroke="#d64c50" stroke-width="3.2" stroke-linecap="round" marker-end="url(#a1)"/>
+<path d="M 239 381.0 C 319 381.0, 354 469.5, 437 469.5" fill="none" stroke="#cb9009" stroke-width="3.2" stroke-linecap="round" marker-end="url(#a3)"/>
+<path d="M 960 469.5 C 1046 469.5, 1080 381.0, 1158 381.0" fill="none" stroke="#cb9009" stroke-width="3.2" stroke-linecap="round" marker-end="url(#a3)"/>
+<path d="M 239 501.0 C 319 501.0, 354 310.5, 437 310.5" fill="none" stroke="#27934b" stroke-width="3.2" stroke-linecap="round" marker-end="url(#a0)"/>
+<path d="M 960 310.5 C 1046 310.5, 1080 501.0, 1158 501.0" fill="none" stroke="#27934b" stroke-width="3.2" stroke-linecap="round" marker-end="url(#a0)"/>
+<path d="M 239 561.0 C 319 561.0, 354 416.5, 437 416.5" fill="none" stroke="#2878d4" stroke-width="3.2" stroke-linecap="round" marker-end="url(#a2)"/>
+<path d="M 960 416.5 C 1046 416.5, 1080 561.0, 1158 561.0" fill="none" stroke="#2878d4" stroke-width="3.2" stroke-linecap="round" marker-end="url(#a2)"/>
+<rect x="610" y="350" width="180" height="80" rx="8" fill="#f0edf8" stroke="#8a79ae" stroke-width="2"/>
+<text x="700" y="376" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="700" fill="#182235">Vector</text>
+<text x="700" y="404" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="700" fill="#182235">Operation</text>
+<path d="M 556 390 L 607 390" fill="none" stroke="#344054" stroke-width="3.2" stroke-linecap="round" marker-end="url(#a4)"/>
+<path d="M 790 390 L 841 390" fill="none" stroke="#344054" stroke-width="3.2" stroke-linecap="round" marker-end="url(#a4)"/>
+</g></svg>

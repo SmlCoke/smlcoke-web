@@ -230,6 +230,8 @@ nav:
         - microelectronics/advanced-computer-architecture/instruction-level-parallelism-1/index.md
       - Part 2: 
         - microelectronics/advanced-computer-architecture/instruction-level-parallelism-2/index.md
+    - Ch4. Data-Level Parallelism:
+      - microelectronics/advanced-computer-architecture/data-level-parallelism/index.md
   - SoC:
     - microelectronics/soc/index.md
     - Introduction:
