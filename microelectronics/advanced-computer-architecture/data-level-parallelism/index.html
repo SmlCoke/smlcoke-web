@@ -13688,10 +13688,12 @@
 </ul>
 <h2 id="ii-vector-architectures">II. Vector Architectures<a class="headerlink" href="#ii-vector-architectures" title="Permanent link">&para;</a></h2>
 <h3 id="21-introductions">2.1 Introductions<a class="headerlink" href="#21-introductions" title="Permanent link">&para;</a></h3>
-<p>始于1960年初, 基本思想：将多组数据元素读入“向量寄存器”，对这些寄存器执行运算，将结果<strong>分散</strong>写回内存<br />
-- 解决功耗瓶颈：以低复杂度实现高性能<br />
-- <strong>无需检查向量内部的 Dependence，很规整</strong><br />
-- 多样性：64b x 64 = 32b x 128 = 16b x 256 = 8b x 512——多样的向量切分方式</p>
+<p>始于1960年初, 基本思想：将多组数据元素读入“向量寄存器”，对这些寄存器执行运算，将结果<strong>分散</strong>写回内存</p>
+<ul>
+<li>解决功耗瓶颈：以低复杂度实现高性能</li>
+<li><strong>无需检查向量内部的 Dependence，很规整</strong></li>
+<li>多样性：64b x 64 = 32b x 128 = 16b x 256 = 8b x 512——多样的向量切分方式</li>
+</ul>
 <p>目的就是“<strong>将晶体管用在有用的地方</strong>”，只要存在数据级并行性 DLP。</p>
 <h3 id="22-execution-base-model-vmips-architecture">2.2 Execution Base Model: VMIPS Architecture<a class="headerlink" href="#22-execution-base-model-vmips-architecture" title="Permanent link">&para;</a></h3>
 <h4 id="221-hardware-support">2.2.1 Hardware Support<a class="headerlink" href="#221-hardware-support" title="Permanent link">&para;</a></h4>
@@ -14013,8 +14015,8 @@
 <h5 id="vector-length-register-vlr">Vector Length Register (VLR)<a class="headerlink" href="#vector-length-register-vlr" title="Permanent link">&para;</a></h5>
 <p>为了解决长度不匹配，硬件中增加了一个控制寄存器 <strong>VLR</strong>（指令集里常写作 <code>VL</code>，上文 ISA 表中的 <code>MTC1 VLR, R1</code> 和 <code>MFC1 R1, VLR</code> 指令）。</p>
 <p><strong>工作机制</strong>：每次发射向量指令（如 <code>LV</code>, <code>ADDVV.D</code>）时，硬件控制逻辑不会默认处理 <code>MVL</code> 个元素，而是只处理 <code>VLR</code> 个元素（索引 <code>0</code> 到 <code>VL - 1</code>）。</p>
-<p><strong>对性能模型（Chime）的影响</strong>：在有 <span class="arithmatex">\(p\)</span> 个 Lane 的处理器上，一个 Chime 的执行时间从固定 <span class="arithmatex">\(\lceil \text{MVL} / p \rceil\)</span> 变为：<br />
-$<span class="arithmatex">\(1 \text{ Chime} \approx \left\lceil \frac{\text{VL}}{p} \right\rceil \text{ Clock Cycles}\)</span>$</p>
+<p><strong>对性能模型（Chime）的影响</strong>：在有 <span class="arithmatex">\(p\)</span> 个 Lane 的处理器上，一个 Chime 的执行时间从固定 <span class="arithmatex">\(\lceil \text{MVL} / p \rceil\)</span> 变为：</p>
+<div class="arithmatex">\[1 \text{ Chime} \approx \left\lceil \frac{\text{VL}}{p} \right\rceil \text{ Clock Cycles}\]</div>
 <p><code>VL</code> 之后的元素根本不会进入功能单元流水线，这既节省了周期，也避免了无效翻转带来的<strong>动态功耗</strong>。</p>
 <h5 id="strip-mining">Strip Mining<a class="headerlink" href="#strip-mining" title="Permanent link">&para;</a></h5>
 <p>当 <span class="arithmatex">\(n &gt; \text{MVL}\)</span> 时，单靠 VLR 不够，需要编译器将长度为 <span class="arithmatex">\(n\)</span> 的循环切成若干个不超过 <code>MVL</code> 的“条带”，这就是 <strong>Strip Mining，条带挖掘</strong>。</p>
@@ -14057,10 +14059,12 @@ $<span class="arithmatex">\(1 \text{ Chime} \approx \left\lceil \frac{\text{VL}}
 <p>通常的硬件实现方式是：</p>
 <ol>
 <li><code>SUBVV.D</code> 依然按部就班地让所有 <span class="arithmatex">\(64\)</span> 个元素<strong>流过Pipeline</strong>。</li>
-<li>在流水线的 <strong>Write-Back（写回）或 Commit 阶段</strong>，控制逻辑读取 <code>VM[i]</code> 的值，直接将其接到目标向量寄存器（或访存单元）的 <strong>Write-Enable (WE) 写使能端</strong>：</li>
+<li>在流水线的 <strong>Write-Back（写回）或 Commit 阶段</strong>，控制逻辑读取 <code>VM[i]</code> 的值，直接将其接到目标向量寄存器（或访存单元）的 <strong>Write-Enable (WE) 写使能端</strong>：<ul>
 <li>若 <code>VM[i] == 1</code>：正常将计算结果写入 <code>V1[i]</code>（或在 <code>SV</code> 时写入内存）。</li>
 <li>若 <code>VM[i] == 0</code>：<strong>拉低写使能信号</strong>，<code>V1[i]</code> 保持原来的旧值 <code>X[i]</code> 不变。同时<strong>屏蔽该元素可能触发的异常</strong><ul>
 <li>比如如果代码是 <code>if (X[i] != 0) Y[i] = 1.0 / X[i]</code>，当 <code>X[i]==0</code> 时虽然算了除零，但因为 <code>VM[i]==0</code>，硬件必须抑制 Divide-by-Zero 异常，否则程序会崩溃。</li>
+</ul>
+</li>
 </ul>
 </li>
 </ol>
@@ -14074,7 +14078,7 @@ $<span class="arithmatex">\(1 \text{ Chime} \approx \left\lceil \frac{\text{VL}}
 <li><strong>引入了额外指令开销</strong>：为了处理 <code>if</code>，额外增加了 <code>L.D</code> 和 <code>SNEVS.D</code>，以及后续恢复用的 <code>CVM</code>。<code>SNEVS.D</code> 本身就要占用<strong>一个 Chime 的时间</strong>做比较，进一步拉低了整体 GFLOPS。</li>
 </ol>
 <h3 id="25-memory-system-support">2.5 Memory System Support<a class="headerlink" href="#25-memory-system-support" title="Permanent link">&para;</a></h3>
-<h4 id="251-needs-of-memory-system-for-vector-processor">2.5.1 Needs of Memory System  for Vector Processor<a class="headerlink" href="#251-needs-of-memory-system-for-vector-processor" title="Permanent link">&para;</a></h4>
+<h4 id="251-needs-of-memory-system-for-vector-processor">2.5.1 Needs of Memory System for Vector Processor<a class="headerlink" href="#251-needs-of-memory-system-for-vector-processor" title="Permanent link">&para;</a></h4>
 <p>普通 Superscalar 处理器和 Vector 处理器对 Memory System 的设计哲学截然不同：</p>
 <ol>
 <li><strong>关注点不同：Latency vs. Bandwidth</strong><ul>
@@ -14082,9 +14086,11 @@ $<span class="arithmatex">\(1 \text{ Chime} \approx \left\lceil \frac{\text{VL}}
 <li><strong>Vector</strong>：一条 <code>LV</code> 瞬间产生 <strong>大量并发访存请求</strong>。向量机不怕第一次访问延迟高（哪怕延迟几百个周期，只要靠后面几十个元素流水线式摊平就行），怕的是<strong>吞吐率（带宽）不够</strong>，导致计算 Lane 空闲。</li>
 </ul>
 </li>
-<li><strong>访存模式对 Cache 极不友好</strong></li>
+<li><strong>访存模式对 Cache 极不友好</strong><ul>
 <li>Superscalar 依赖<strong>时间和空间局部性</strong>，Cache Hierarchy 用 Cache Line 能够很好地处理。。</li>
 <li>Vector 常常<strong>流式处理超大数组</strong>，远超 LLC 容量，Cache <strong>命中率极低</strong>；或者做 <strong>Non-unit Stride / Scatter-Gather</strong> 式访存——每次只取 64B Cache Line 里的 8B，<strong>白白浪费 <span class="arithmatex">\(87.5\%\)</span> 的内存总线带宽</strong>，还会把 Cache 里有用的标量数据冲刷掉。</li>
+</ul>
+</li>
 </ol>
 <p>因此，Vector Memory System 必须具备三大特殊支持：</p>
 <ul>
