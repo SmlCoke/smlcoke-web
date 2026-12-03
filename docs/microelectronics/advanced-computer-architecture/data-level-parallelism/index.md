@@ -21,6 +21,7 @@ SIMD Parallelism 类型：
 ### 2.1 Introductions
 
 始于1960年初, 基本思想：将多组数据元素读入“向量寄存器”，对这些寄存器执行运算，将结果**分散**写回内存
+
 - 解决功耗瓶颈：以低复杂度实现高性能
 - **无需检查向量内部的 Dependence，很规整**
 - 多样性：64b x 64 = 32b x 128 = 16b x 256 = 8b x 512——多样的向量切分方式
@@ -304,6 +305,7 @@ Convoy 3: SV
 **工作机制**：每次发射向量指令（如 `LV`, `ADDVV.D`）时，硬件控制逻辑不会默认处理 `MVL` 个元素，而是只处理 `VLR` 个元素（索引 `0` 到 `VL - 1`）。
 
 **对性能模型（Chime）的影响**：在有 $p$ 个 Lane 的处理器上，一个 Chime 的执行时间从固定 $\lceil \text{MVL} / p \rceil$ 变为：
+
 $$1 \text{ Chime} \approx \left\lceil \frac{\text{VL}}{p} \right\rceil \text{ Clock Cycles}$$
 
 `VL` 之后的元素根本不会进入功能单元流水线，这既节省了周期，也避免了无效翻转带来的**动态功耗**。
@@ -368,9 +370,9 @@ SV      Rx, V1      ; 将 V1 存回数组 X
 
 1. `SUBVV.D` 依然按部就班地让所有 $64$ 个元素**流过Pipeline**。
 2. 在流水线的 **Write-Back（写回）或 Commit 阶段**，控制逻辑读取 `VM[i]` 的值，直接将其接到目标向量寄存器（或访存单元）的 **Write-Enable (WE) 写使能端**：
-   * 若 `VM[i] == 1`：正常将计算结果写入 `V1[i]`（或在 `SV` 时写入内存）。
-   * 若 `VM[i] == 0`：**拉低写使能信号**，`V1[i]` 保持原来的旧值 `X[i]` 不变。同时**屏蔽该元素可能触发的异常**
-       * 比如如果代码是 `if (X[i] != 0) Y[i] = 1.0 / X[i]`，当 `X[i]==0` 时虽然算了除零，但因为 `VM[i]==0`，硬件必须抑制 Divide-by-Zero 异常，否则程序会崩溃。
+    * 若 `VM[i] == 1`：正常将计算结果写入 `V1[i]`（或在 `SV` 时写入内存）。
+    * 若 `VM[i] == 0`：**拉低写使能信号**，`V1[i]` 保持原来的旧值 `X[i]` 不变。同时**屏蔽该元素可能触发的异常**
+        * 比如如果代码是 `if (X[i] != 0) Y[i] = 1.0 / X[i]`，当 `X[i]==0` 时虽然算了除零，但因为 `VM[i]==0`，硬件必须抑制 Divide-by-Zero 异常，否则程序会崩溃。
 
 > *补充：从低功耗设计角度，一些现代硬件也会利用 `VM[i]==0` 在进入 ALU 前做 Operand Isolation 或 Clock Gating 来省电，但执行周期通常不变。*
 
@@ -382,7 +384,7 @@ SV      Rx, V1      ; 将 V1 存回数组 X
 
 ### 2.5 Memory System Support
 
-#### 2.5.1 Needs of Memory System  for Vector Processor
+#### 2.5.1 Needs of Memory System for Vector Processor
 
 普通 Superscalar 处理器和 Vector 处理器对 Memory System 的设计哲学截然不同：
 
@@ -390,8 +392,8 @@ SV      Rx, V1      ; 将 V1 存回数组 X
     * **Superscalar**：靠大 Cache 和 ROB/Tomasulo 追求**低延迟**，一次只有少数几条 Load In-flight（受限于 Load Queue 和 MSHR 数量，比如 16~32 个未命中请求）。
     * **Vector**：一条 `LV` 瞬间产生 **大量并发访存请求**。向量机不怕第一次访问延迟高（哪怕延迟几百个周期，只要靠后面几十个元素流水线式摊平就行），怕的是**吞吐率（带宽）不够**，导致计算 Lane 空闲。
 2. **访存模式对 Cache 极不友好**
-   * Superscalar 依赖**时间和空间局部性**，Cache Hierarchy 用 Cache Line 能够很好地处理。。
-   * Vector 常常**流式处理超大数组**，远超 LLC 容量，Cache **命中率极低**；或者做 **Non-unit Stride / Scatter-Gather** 式访存——每次只取 64B Cache Line 里的 8B，**白白浪费 $87.5\%$ 的内存总线带宽**，还会把 Cache 里有用的标量数据冲刷掉。
+    * Superscalar 依赖**时间和空间局部性**，Cache Hierarchy 用 Cache Line 能够很好地处理。。
+    * Vector 常常**流式处理超大数组**，远超 LLC 容量，Cache **命中率极低**；或者做 **Non-unit Stride / Scatter-Gather** 式访存——每次只取 64B Cache Line 里的 8B，**白白浪费 $87.5\%$ 的内存总线带宽**，还会把 Cache 里有用的标量数据冲刷掉。
 
 因此，Vector Memory System 必须具备三大特殊支持：
 
@@ -441,7 +443,7 @@ for (i = 0; i < 100; i=i+1)
 
 !!! Example "Bank Conflict"
     首先定义**两个核心时间参数**：
-    
+        
     1. **Bank Busy Time（存储体忙时间，$B = 6$ cycles）**：一个 Bank 收到一次请求后，在完成内部操作恢复空闲之前，**至少需要间隔 6 个周期**才能接收下一次对**同一个 Bank** 的请求。（类比 DRAM 里的 $t_{RC}$）。
     2. **Total Memory Latency（总内存延迟，$L = 12$ cycles）**：从发出某个元素的请求到该元素数据返回处理器所需的时间。
 
