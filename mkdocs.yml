@@ -401,6 +401,8 @@ nav:
         - Host-Device I/O Fundamentals:
           - self-cultivation/digital-ic/architecture/io-subsystem/host-device/index.md
       - Interconnect:
+        - Fundamentals:
+          - self-cultivation/digital-ic/architecture/interconnect/fundamentals/index.md
         - PCIe:
           - self-cultivation/digital-ic/architecture/interconnect/pcie/index.md
           - PCIe Protocol Behavior:
