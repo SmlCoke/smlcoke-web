@@ -10,27 +10,31 @@
         <meta name="author" content="SmlCoke">
       
       
-        <link rel="canonical" href="https://smlcoke.com/self-cultivation/research/architecture/compute/m2ndp/sessions/introduction/">
+        <link rel="canonical" href="https://smlcoke.com/self-cultivation/digital-ic/architecture/io-subsystem/dma/">
       
       
+        <link rel="prev" href="../fundamentals/">
+      
+      
+        <link rel="next" href="../host-device/">
       
       
         
       
       
-      <link rel="icon" href="../../../../../../../assets/images/favicon.png">
+      <link rel="icon" href="../../../../../assets/images/favicon.png">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.2">
     
     
       
-        <title>Introduction - SmlCoke Home</title>
+        <title>DMA - SmlCoke Home</title>
       
     
     
-      <link rel="stylesheet" href="../../../../../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../../../assets/stylesheets/main.484c7ddc.min.css">
       
         
-        <link rel="stylesheet" href="../../../../../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../../../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
 
@@ -49,11 +53,11 @@
       
     
     
-      <link rel="stylesheet" href="../../../../../../../stylesheets/extra.css?v=20261130-3">
+      <link rel="stylesheet" href="../../../../../stylesheets/extra.css?v=20261130-3">
     
       <link rel="stylesheet" href="https://unpkg.com/katex@0/dist/katex.min.css">
     
-    <script>__md_scope=new URL("../../../../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -63,7 +67,7 @@
   
   
   
-    <link rel="stylesheet" href="../../../../../../../stylesheets/typography-reading.css?v=1">
+    <link rel="stylesheet" href="../../../../../stylesheets/typography-reading.css?v=1">
   
 
   </head>
@@ -85,7 +89,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#1-第一幕cpu-内存不够所以出现-cxl-memory-expander" class="md-skip">
+        <a href="#dma" class="md-skip">
           跳转至
         </a>
       
@@ -101,7 +105,7 @@
 
 <header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="页眉">
-    <a href="../../../../../../.." title="SmlCoke Home" class="md-header__button md-logo" aria-label="SmlCoke Home" data-md-component="logo">
+    <a href="../../../../.." title="SmlCoke Home" class="md-header__button md-logo" aria-label="SmlCoke Home" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -121,7 +125,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Introduction
+              DMA
             
           </span>
         </div>
@@ -218,7 +222,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../../../../../.." class="md-tabs__link">
+        <a href="../../../../.." class="md-tabs__link">
           
   
   
@@ -240,7 +244,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../../../../../../microelectronics/" class="md-tabs__link">
+        <a href="../../../../../microelectronics/" class="md-tabs__link">
           
   
   
@@ -262,7 +266,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../../../../../../machine-learning/" class="md-tabs__link">
+        <a href="../../../../../machine-learning/" class="md-tabs__link">
           
   
   
@@ -284,7 +288,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../../../../../../programming/" class="md-tabs__link">
+        <a href="../../../../../programming/" class="md-tabs__link">
           
   
   
@@ -306,7 +310,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../../../../../../tools/" class="md-tabs__link">
+        <a href="../../../../../tools/" class="md-tabs__link">
           
   
   
@@ -324,11 +328,13 @@
   
   
   
+    
+  
   
     
     
-      <li class="md-tabs__item">
-        <a href="../../../../../../" class="md-tabs__link">
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../../../" class="md-tabs__link">
           
   
   
@@ -350,7 +356,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../../../../../../blog/" class="md-tabs__link">
+        <a href="../../../../../blog/" class="md-tabs__link">
           
   
   
@@ -372,7 +378,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../../../../../../lab/" class="md-tabs__link">
+        <a href="../../../../../lab/" class="md-tabs__link">
           
   
   
@@ -394,7 +400,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../../../../../../comments/" class="md-tabs__link">
+        <a href="../../../../../comments/" class="md-tabs__link">
           
   
   
@@ -436,7 +442,7 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../../../../../../.." title="SmlCoke Home" class="md-nav__button md-logo" aria-label="SmlCoke Home" data-md-component="logo">
+    <a href="../../../../.." title="SmlCoke Home" class="md-nav__button md-logo" aria-label="SmlCoke Home" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -475,7 +481,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../.." class="md-nav__link ">
+            <a href="../../../../.." class="md-nav__link ">
               
   
   
@@ -556,7 +562,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/" class="md-nav__link ">
               
   
   
@@ -625,7 +631,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/signals-systems/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/signals-systems/" class="md-nav__link ">
               
   
   
@@ -696,7 +702,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/signals-systems/differential-equations/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/signals-systems/differential-equations/" class="md-nav__link ">
               
   
   
@@ -761,7 +767,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/signals-systems/differential-equations/homogeneous/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/signals-systems/differential-equations/homogeneous/" class="md-nav__link ">
               
   
   
@@ -829,7 +835,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/signals-systems/differential-equations/particular/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/signals-systems/differential-equations/particular/" class="md-nav__link ">
               
   
   
@@ -897,7 +903,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/signals-systems/differential-equations/impulse-balance/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/signals-systems/differential-equations/impulse-balance/" class="md-nav__link ">
               
   
   
@@ -977,7 +983,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/signals-systems/fourier-transform/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/signals-systems/fourier-transform/" class="md-nav__link ">
               
   
   
@@ -1042,7 +1048,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/signals-systems/fourier-transform/cft-1/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/signals-systems/fourier-transform/cft-1/" class="md-nav__link ">
               
   
   
@@ -1110,7 +1116,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/signals-systems/fourier-transform/cft-2/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/signals-systems/fourier-transform/cft-2/" class="md-nav__link ">
               
   
   
@@ -1200,7 +1206,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/digital-circuits/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/digital-circuits/" class="md-nav__link ">
               
   
   
@@ -1265,7 +1271,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/digital-circuits/glossary/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/digital-circuits/glossary/" class="md-nav__link ">
               
   
   
@@ -1341,7 +1347,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/digital-circuits/course-design/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/digital-circuits/course-design/" class="md-nav__link ">
               
   
   
@@ -1406,7 +1412,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/digital-circuits/course-design/setup/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/digital-circuits/course-design/setup/" class="md-nav__link ">
               
   
   
@@ -1474,7 +1480,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/digital-circuits/course-design/introduction/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/digital-circuits/course-design/introduction/" class="md-nav__link ">
               
   
   
@@ -1542,7 +1548,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/digital-circuits/course-design/specifications/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/digital-circuits/course-design/specifications/" class="md-nav__link ">
               
   
   
@@ -1610,7 +1616,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/digital-circuits/course-design/requantization/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/digital-circuits/course-design/requantization/" class="md-nav__link ">
               
   
   
@@ -1712,7 +1718,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/digital-circuits/vlsi/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/digital-circuits/vlsi/" class="md-nav__link ">
               
   
   
@@ -1777,7 +1783,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/digital-circuits/vlsi/introduction/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/digital-circuits/vlsi/introduction/" class="md-nav__link ">
               
   
   
@@ -1851,7 +1857,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/digital-circuits/vlsi/modulation/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/digital-circuits/vlsi/modulation/" class="md-nav__link ">
               
   
   
@@ -1916,7 +1922,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/digital-circuits/vlsi/modulation/gaussian-noise-explained/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/digital-circuits/vlsi/modulation/gaussian-noise-explained/" class="md-nav__link ">
               
   
   
@@ -1984,7 +1990,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/digital-circuits/vlsi/modulation/matched-filter/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/digital-circuits/vlsi/modulation/matched-filter/" class="md-nav__link ">
               
   
   
@@ -2052,7 +2058,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/digital-circuits/vlsi/modulation/noise/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/digital-circuits/vlsi/modulation/noise/" class="md-nav__link ">
               
   
   
@@ -2132,7 +2138,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/digital-circuits/vlsi/iteration-bound/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/digital-circuits/vlsi/iteration-bound/" class="md-nav__link ">
               
   
   
@@ -2197,7 +2203,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/digital-circuits/vlsi/iteration-bound/iteration-bound-explained/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/digital-circuits/vlsi/iteration-bound/iteration-bound-explained/" class="md-nav__link ">
               
   
   
@@ -2265,7 +2271,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/digital-circuits/vlsi/iteration-bound/sampling-clock-iteration-periods/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/digital-circuits/vlsi/iteration-bound/sampling-clock-iteration-periods/" class="md-nav__link ">
               
   
   
@@ -2341,7 +2347,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/digital-circuits/vlsi/parallel-pipeline/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/digital-circuits/vlsi/parallel-pipeline/" class="md-nav__link ">
               
   
   
@@ -2409,7 +2415,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/digital-circuits/vlsi/retiming/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/digital-circuits/vlsi/retiming/" class="md-nav__link ">
               
   
   
@@ -2477,7 +2483,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/digital-circuits/vlsi/unfolding/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/digital-circuits/vlsi/unfolding/" class="md-nav__link ">
               
   
   
@@ -2545,7 +2551,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/digital-circuits/vlsi/folding/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/digital-circuits/vlsi/folding/" class="md-nav__link ">
               
   
   
@@ -2615,7 +2621,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/digital-circuits/vlsi/systolic-array/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/digital-circuits/vlsi/systolic-array/" class="md-nav__link ">
               
   
   
@@ -2680,7 +2686,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/digital-circuits/vlsi/systolic-array/cnn/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/digital-circuits/vlsi/systolic-array/cnn/" class="md-nav__link ">
               
   
   
@@ -2756,7 +2762,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/digital-circuits/vlsi/fading-channel/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/digital-circuits/vlsi/fading-channel/" class="md-nav__link ">
               
   
   
@@ -2824,7 +2830,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/digital-circuits/vlsi/bandpass-modulation/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/digital-circuits/vlsi/bandpass-modulation/" class="md-nav__link ">
               
   
   
@@ -2894,7 +2900,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/digital-circuits/vlsi/mqam/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/digital-circuits/vlsi/mqam/" class="md-nav__link ">
               
   
   
@@ -2959,7 +2965,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/digital-circuits/vlsi/mqam/mqam/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/digital-circuits/vlsi/mqam/mqam/" class="md-nav__link ">
               
   
   
@@ -3037,7 +3043,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/digital-circuits/vlsi/ofdm/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/digital-circuits/vlsi/ofdm/" class="md-nav__link ">
               
   
   
@@ -3102,7 +3108,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/digital-circuits/vlsi/ofdm/ofdm/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/digital-circuits/vlsi/ofdm/ofdm/" class="md-nav__link ">
               
   
   
@@ -3178,7 +3184,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/digital-circuits/vlsi/channel-coding/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/digital-circuits/vlsi/channel-coding/" class="md-nav__link ">
               
   
   
@@ -3278,7 +3284,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/processors/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/processors/" class="md-nav__link ">
               
   
   
@@ -3343,7 +3349,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/processors/hardware-software-interface/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/processors/hardware-software-interface/" class="md-nav__link ">
               
   
   
@@ -3413,7 +3419,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/processors/isa/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/processors/isa/" class="md-nav__link ">
               
   
   
@@ -3478,7 +3484,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/processors/isa/appendix/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/processors/isa/appendix/" class="md-nav__link ">
               
   
   
@@ -3562,7 +3568,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/processors/arithmetic/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/processors/arithmetic/" class="md-nav__link ">
               
   
   
@@ -3627,7 +3633,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/processors/arithmetic/denormal/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/processors/arithmetic/denormal/" class="md-nav__link ">
               
   
   
@@ -3695,7 +3701,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/processors/arithmetic/grs/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/processors/arithmetic/grs/" class="md-nav__link ">
               
   
   
@@ -3763,7 +3769,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/processors/arithmetic/infinity-nan/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/processors/arithmetic/infinity-nan/" class="md-nav__link ">
               
   
   
@@ -3831,7 +3837,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/processors/arithmetic/restoring-division/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/processors/arithmetic/restoring-division/" class="md-nav__link ">
               
   
   
@@ -3907,7 +3913,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/processors/processor/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/processors/processor/" class="md-nav__link ">
               
   
   
@@ -3975,7 +3981,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/processors/processor-p2/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/processors/processor-p2/" class="md-nav__link ">
               
   
   
@@ -4049,7 +4055,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/processors/memory/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/processors/memory/" class="md-nav__link ">
               
   
   
@@ -4114,7 +4120,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/processors/memory/memory-hierarchy-flow/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/processors/memory/memory-hierarchy-flow/" class="md-nav__link ">
               
   
   
@@ -4182,7 +4188,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/processors/memory/multi-bytes-block/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/processors/memory/multi-bytes-block/" class="md-nav__link ">
               
   
   
@@ -4250,7 +4256,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/processors/memory/multilevel-cache-performance/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/processors/memory/multilevel-cache-performance/" class="md-nav__link ">
               
   
   
@@ -4326,7 +4332,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/processors/parallel/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/processors/parallel/" class="md-nav__link ">
               
   
   
@@ -4398,7 +4404,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/processors/gpgpu/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/processors/gpgpu/" class="md-nav__link ">
               
   
   
@@ -4463,7 +4469,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/processors/gpgpu/overview/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/processors/gpgpu/overview/" class="md-nav__link ">
               
   
   
@@ -4531,7 +4537,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/processors/gpgpu/programming-model/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/processors/gpgpu/programming-model/" class="md-nav__link ">
               
   
   
@@ -4623,7 +4629,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/advanced-computer-architecture/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/advanced-computer-architecture/" class="md-nav__link ">
               
   
   
@@ -4688,7 +4694,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/advanced-computer-architecture/fundamentals/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/advanced-computer-architecture/fundamentals/" class="md-nav__link ">
               
   
   
@@ -4756,7 +4762,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/advanced-computer-architecture/memory-hierarchy/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/advanced-computer-architecture/memory-hierarchy/" class="md-nav__link ">
               
   
   
@@ -4880,7 +4886,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/advanced-computer-architecture/instruction-level-parallelism-1/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/advanced-computer-architecture/instruction-level-parallelism-1/" class="md-nav__link ">
               
   
   
@@ -4948,7 +4954,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/advanced-computer-architecture/instruction-level-parallelism-2/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/advanced-computer-architecture/instruction-level-parallelism-2/" class="md-nav__link ">
               
   
   
@@ -5024,7 +5030,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/advanced-computer-architecture/data-level-parallelism/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/advanced-computer-architecture/data-level-parallelism/" class="md-nav__link ">
               
   
   
@@ -5112,7 +5118,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/soc/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/soc/" class="md-nav__link ">
               
   
   
@@ -5177,7 +5183,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/soc/introduction/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/soc/introduction/" class="md-nav__link ">
               
   
   
@@ -5245,7 +5251,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/soc/processor/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/soc/processor/" class="md-nav__link ">
               
   
   
@@ -5313,7 +5319,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/soc/apb/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/soc/apb/" class="md-nav__link ">
               
   
   
@@ -5381,7 +5387,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/soc/ahb/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/soc/ahb/" class="md-nav__link ">
               
   
   
@@ -5453,7 +5459,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/soc/axi/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/soc/axi/" class="md-nav__link ">
               
   
   
@@ -5518,7 +5524,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/soc/axi/handshake/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/soc/axi/handshake/" class="md-nav__link ">
               
   
   
@@ -5586,7 +5592,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/soc/axi/beyond-handshake/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/soc/axi/beyond-handshake/" class="md-nav__link ">
               
   
   
@@ -5666,7 +5672,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/soc/arithmetic/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/soc/arithmetic/" class="md-nav__link ">
               
   
   
@@ -5731,7 +5737,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/soc/arithmetic/compression/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/soc/arithmetic/compression/" class="md-nav__link ">
               
   
   
@@ -5799,7 +5805,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/soc/arithmetic/cpa/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/soc/arithmetic/cpa/" class="md-nav__link ">
               
   
   
@@ -5885,7 +5891,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/hdl/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/hdl/" class="md-nav__link ">
               
   
   
@@ -5950,7 +5956,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/hdl/verilog/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/hdl/verilog/" class="md-nav__link ">
               
   
   
@@ -6046,7 +6052,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/eda/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/eda/" class="md-nav__link ">
               
   
   
@@ -6111,7 +6117,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/eda/vscode/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/eda/vscode/" class="md-nav__link ">
               
   
   
@@ -6179,7 +6185,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/eda/testbench/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/eda/testbench/" class="md-nav__link ">
               
   
   
@@ -6247,7 +6253,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/eda/mobaxterm/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/eda/mobaxterm/" class="md-nav__link ">
               
   
   
@@ -6315,7 +6321,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/eda/oss-cad-suite/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/eda/oss-cad-suite/" class="md-nav__link ">
               
   
   
@@ -6383,7 +6389,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/eda/tcl/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/eda/tcl/" class="md-nav__link ">
               
   
   
@@ -6451,7 +6457,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/eda/report/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/eda/report/" class="md-nav__link ">
               
   
   
@@ -6519,7 +6525,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/eda/modelsim/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/eda/modelsim/" class="md-nav__link ">
               
   
   
@@ -6587,7 +6593,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/eda/vivado/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/eda/vivado/" class="md-nav__link ">
               
   
   
@@ -6655,7 +6661,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/eda/yosys/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/eda/yosys/" class="md-nav__link ">
               
   
   
@@ -6723,7 +6729,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../microelectronics/eda/symbiyosys/" class="md-nav__link ">
+            <a href="../../../../../microelectronics/eda/symbiyosys/" class="md-nav__link ">
               
   
   
@@ -6810,7 +6816,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../machine-learning/" class="md-nav__link ">
+            <a href="../../../../../machine-learning/" class="md-nav__link ">
               
   
   
@@ -6885,7 +6891,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../machine-learning/fundamentals/" class="md-nav__link ">
+            <a href="../../../../../machine-learning/fundamentals/" class="md-nav__link ">
               
   
   
@@ -6950,7 +6956,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../machine-learning/fundamentals/fully-connected-networks/" class="md-nav__link ">
+            <a href="../../../../../machine-learning/fundamentals/fully-connected-networks/" class="md-nav__link ">
               
   
   
@@ -7018,7 +7024,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../machine-learning/fundamentals/optimization/" class="md-nav__link ">
+            <a href="../../../../../machine-learning/fundamentals/optimization/" class="md-nav__link ">
               
   
   
@@ -7086,7 +7092,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../machine-learning/fundamentals/cnn/" class="md-nav__link ">
+            <a href="../../../../../machine-learning/fundamentals/cnn/" class="md-nav__link ">
               
   
   
@@ -7154,7 +7160,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../machine-learning/fundamentals/self-attention/" class="md-nav__link ">
+            <a href="../../../../../machine-learning/fundamentals/self-attention/" class="md-nav__link ">
               
   
   
@@ -7222,7 +7228,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../machine-learning/fundamentals/transformer/" class="md-nav__link ">
+            <a href="../../../../../machine-learning/fundamentals/transformer/" class="md-nav__link ">
               
   
   
@@ -7318,7 +7324,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../machine-learning/computer-vision/" class="md-nav__link ">
+            <a href="../../../../../machine-learning/computer-vision/" class="md-nav__link ">
               
   
   
@@ -7383,7 +7389,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../machine-learning/computer-vision/resnet/" class="md-nav__link ">
+            <a href="../../../../../machine-learning/computer-vision/resnet/" class="md-nav__link ">
               
   
   
@@ -7451,7 +7457,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../machine-learning/computer-vision/densenet/" class="md-nav__link ">
+            <a href="../../../../../machine-learning/computer-vision/densenet/" class="md-nav__link ">
               
   
   
@@ -7525,7 +7531,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../machine-learning/computer-vision/yolo/" class="md-nav__link ">
+            <a href="../../../../../machine-learning/computer-vision/yolo/" class="md-nav__link ">
               
   
   
@@ -7590,7 +7596,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../machine-learning/computer-vision/yolo/v1/" class="md-nav__link ">
+            <a href="../../../../../machine-learning/computer-vision/yolo/v1/" class="md-nav__link ">
               
   
   
@@ -7658,7 +7664,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../machine-learning/computer-vision/yolo/v2/" class="md-nav__link ">
+            <a href="../../../../../machine-learning/computer-vision/yolo/v2/" class="md-nav__link ">
               
   
   
@@ -7726,7 +7732,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../machine-learning/computer-vision/yolo/v3/" class="md-nav__link ">
+            <a href="../../../../../machine-learning/computer-vision/yolo/v3/" class="md-nav__link ">
               
   
   
@@ -7802,7 +7808,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../machine-learning/computer-vision/vit/" class="md-nav__link ">
+            <a href="../../../../../machine-learning/computer-vision/vit/" class="md-nav__link ">
               
   
   
@@ -7870,7 +7876,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../machine-learning/computer-vision/pfld/" class="md-nav__link ">
+            <a href="../../../../../machine-learning/computer-vision/pfld/" class="md-nav__link ">
               
   
   
@@ -7938,7 +7944,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../machine-learning/computer-vision/mobileone/" class="md-nav__link ">
+            <a href="../../../../../machine-learning/computer-vision/mobileone/" class="md-nav__link ">
               
   
   
@@ -8008,7 +8014,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../machine-learning/computer-vision/mska/" class="md-nav__link ">
+            <a href="../../../../../machine-learning/computer-vision/mska/" class="md-nav__link ">
               
   
   
@@ -8073,7 +8079,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../machine-learning/computer-vision/mska/computing/" class="md-nav__link ">
+            <a href="../../../../../machine-learning/computer-vision/mska/computing/" class="md-nav__link ">
               
   
   
@@ -8149,7 +8155,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../machine-learning/computer-vision/tscm/" class="md-nav__link ">
+            <a href="../../../../../machine-learning/computer-vision/tscm/" class="md-nav__link ">
               
   
   
@@ -8217,7 +8223,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../machine-learning/computer-vision/tsrnet/" class="md-nav__link ">
+            <a href="../../../../../machine-learning/computer-vision/tsrnet/" class="md-nav__link ">
               
   
   
@@ -8293,7 +8299,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../machine-learning/computer-vision/pfld-ghostone/" class="md-nav__link ">
+            <a href="../../../../../machine-learning/computer-vision/pfld-ghostone/" class="md-nav__link ">
               
   
   
@@ -8358,7 +8364,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../machine-learning/computer-vision/pfld-ghostone/code-notes/" class="md-nav__link ">
+            <a href="../../../../../machine-learning/computer-vision/pfld-ghostone/code-notes/" class="md-nav__link ">
               
   
   
@@ -8426,7 +8432,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../machine-learning/computer-vision/pfld-ghostone/loss/" class="md-nav__link ">
+            <a href="../../../../../machine-learning/computer-vision/pfld-ghostone/loss/" class="md-nav__link ">
               
   
   
@@ -8494,7 +8500,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../machine-learning/computer-vision/pfld-ghostone/pytorch-to-onnx/" class="md-nav__link ">
+            <a href="../../../../../machine-learning/computer-vision/pfld-ghostone/pytorch-to-onnx/" class="md-nav__link ">
               
   
   
@@ -8562,7 +8568,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../machine-learning/computer-vision/pfld-ghostone/data-augmentation/" class="md-nav__link ">
+            <a href="../../../../../machine-learning/computer-vision/pfld-ghostone/data-augmentation/" class="md-nav__link ">
               
   
   
@@ -8657,7 +8663,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../programming/" class="md-nav__link ">
+            <a href="../../../../../programming/" class="md-nav__link ">
               
   
   
@@ -8726,7 +8732,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../programming/rust/" class="md-nav__link ">
+            <a href="../../../../../programming/rust/" class="md-nav__link ">
               
   
   
@@ -8791,7 +8797,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../programming/rust/study/" class="md-nav__link ">
+            <a href="../../../../../programming/rust/study/" class="md-nav__link ">
               
   
   
@@ -8859,7 +8865,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../programming/rust/setup/" class="md-nav__link ">
+            <a href="../../../../../programming/rust/setup/" class="md-nav__link ">
               
   
   
@@ -8937,7 +8943,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../programming/python/" class="md-nav__link ">
+            <a href="../../../../../programming/python/" class="md-nav__link ">
               
   
   
@@ -9006,7 +9012,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../programming/python/environments/" class="md-nav__link ">
+            <a href="../../../../../programming/python/environments/" class="md-nav__link ">
               
   
   
@@ -9071,7 +9077,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../programming/python/environments/venv/" class="md-nav__link ">
+            <a href="../../../../../programming/python/environments/venv/" class="md-nav__link ">
               
   
   
@@ -9139,7 +9145,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../programming/python/environments/conda/" class="md-nav__link ">
+            <a href="../../../../../programming/python/environments/conda/" class="md-nav__link ">
               
   
   
@@ -9244,7 +9250,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../tools/" class="md-nav__link ">
+            <a href="../../../../../tools/" class="md-nav__link ">
               
   
   
@@ -9319,7 +9325,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../tools/ai/" class="md-nav__link ">
+            <a href="../../../../../tools/ai/" class="md-nav__link ">
               
   
   
@@ -9384,7 +9390,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../tools/ai/claude-code/" class="md-nav__link ">
+            <a href="../../../../../tools/ai/claude-code/" class="md-nav__link ">
               
   
   
@@ -9452,7 +9458,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../tools/ai/mcp/" class="md-nav__link ">
+            <a href="../../../../../tools/ai/mcp/" class="md-nav__link ">
               
   
   
@@ -9520,7 +9526,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../tools/ai/openrouter/" class="md-nav__link ">
+            <a href="../../../../../tools/ai/openrouter/" class="md-nav__link ">
               
   
   
@@ -9588,7 +9594,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../tools/ai/opencode/" class="md-nav__link ">
+            <a href="../../../../../tools/ai/opencode/" class="md-nav__link ">
               
   
   
@@ -9656,7 +9662,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../tools/ai/aider/" class="md-nav__link ">
+            <a href="../../../../../tools/ai/aider/" class="md-nav__link ">
               
   
   
@@ -9732,7 +9738,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../tools/docker/" class="md-nav__link ">
+            <a href="../../../../../tools/docker/" class="md-nav__link ">
               
   
   
@@ -9800,7 +9806,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../tools/git/" class="md-nav__link ">
+            <a href="../../../../../tools/git/" class="md-nav__link ">
               
   
   
@@ -9870,7 +9876,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../tools/wsl/" class="md-nav__link ">
+            <a href="../../../../../tools/wsl/" class="md-nav__link ">
               
   
   
@@ -9935,7 +9941,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../tools/wsl/proxy/" class="md-nav__link ">
+            <a href="../../../../../tools/wsl/proxy/" class="md-nav__link ">
               
   
   
@@ -10015,7 +10021,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../tools/writing/" class="md-nav__link ">
+            <a href="../../../../../tools/writing/" class="md-nav__link ">
               
   
   
@@ -10080,7 +10086,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../tools/writing/style-guide/" class="md-nav__link ">
+            <a href="../../../../../tools/writing/style-guide/" class="md-nav__link ">
               
   
   
@@ -10148,7 +10154,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../tools/writing/mkdocs/" class="md-nav__link ">
+            <a href="../../../../../tools/writing/mkdocs/" class="md-nav__link ">
               
   
   
@@ -10224,7 +10230,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../tools/chocolatey/" class="md-nav__link ">
+            <a href="../../../../../tools/chocolatey/" class="md-nav__link ">
               
   
   
@@ -10296,7 +10302,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../tools/linux/" class="md-nav__link ">
+            <a href="../../../../../tools/linux/" class="md-nav__link ">
               
   
   
@@ -10361,7 +10367,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../tools/linux/commands/" class="md-nav__link ">
+            <a href="../../../../../tools/linux/commands/" class="md-nav__link ">
               
   
   
@@ -10429,7 +10435,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../tools/linux/filesystem/" class="md-nav__link ">
+            <a href="../../../../../tools/linux/filesystem/" class="md-nav__link ">
               
   
   
@@ -10488,6 +10494,8 @@
       
   
   
+    
+  
   
   
     
@@ -10505,18 +10513,21 @@
     
     
       
+        
+        
+      
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../" class="md-nav__link ">
+            <a href="../../../../" class="md-nav__link ">
               
   
   
@@ -10534,13 +10545,13 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_6">
             <span class="md-nav__icon md-icon"></span>
             
@@ -10557,6 +10568,8 @@
                 
   
   
+    
+  
   
   
     
@@ -10577,15 +10590,15 @@
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" checked>
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../digital-ic/" class="md-nav__link ">
+            <a href="../../../" class="md-nav__link ">
               
   
   
@@ -10609,7 +10622,7 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_6_2">
             <span class="md-nav__icon md-icon"></span>
             
@@ -10626,8 +10639,10 @@
                 
   
   
+    
   
   
+  
     
     
       
@@ -10646,11 +10661,11 @@
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2_2" checked>
         
           
           <label class="md-nav__link" for="__nav_6_2_2" id="__nav_6_2_2_label" tabindex="0">
@@ -10671,7 +10686,7 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_2_2_label" aria-expanded="false">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_2_2_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_6_2_2">
             <span class="md-nav__icon md-icon"></span>
             
@@ -10764,7 +10779,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../digital-ic/architecture/processor/cpu_port/" class="md-nav__link ">
+            <a href="../../processor/cpu_port/" class="md-nav__link ">
               
   
   
@@ -10894,7 +10909,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../digital-ic/architecture/memory-hierarchy/dram_structure/" class="md-nav__link ">
+            <a href="../../memory-hierarchy/dram_structure/" class="md-nav__link ">
               
   
   
@@ -10946,8 +10961,10 @@
                 
   
   
+    
   
   
+  
     
     
       
@@ -10955,6 +10972,8 @@
       
         
       
+        
+      
     
     
     
@@ -10962,11 +10981,11 @@
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2_2_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2_2_3" checked>
         
           
           <label class="md-nav__link" for="__nav_6_2_2_3" id="__nav_6_2_2_3_label" tabindex="0">
@@ -10987,7 +11006,7 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_6_2_2_3_label" aria-expanded="false">
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_6_2_2_3_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_6_2_2_3">
             <span class="md-nav__icon md-icon"></span>
             
@@ -11026,7 +11045,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../digital-ic/architecture/io-subsystem/fundamentals/" class="md-nav__link ">
+            <a href="../fundamentals/" class="md-nav__link ">
               
   
   
@@ -11070,6 +11089,76 @@
                 
   
   
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2_2_3_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="./" class="md-nav__link md-nav__link--active">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DMA
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="5" aria-labelledby="__nav_6_2_2_3_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6_2_2_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    DMA
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
   
   
     
@@ -11090,11 +11179,11 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2_2_3_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2_2_3_3" >
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../digital-ic/architecture/io-subsystem/host-device/" class="md-nav__link ">
+            <a href="../host-device/" class="md-nav__link ">
               
   
   
@@ -11113,8 +11202,8 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="5" aria-labelledby="__nav_6_2_2_3_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_2_2_3_2">
+        <nav class="md-nav" data-md-level="5" aria-labelledby="__nav_6_2_2_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2_2_3_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -11150,6 +11239,8 @@
   
     
     
+      
+        
       
         
       
@@ -11209,14 +11300,6 @@
           
         
       
-        
-      
-        
-      
-        
-      
-        
-      
     
     
     
@@ -11232,14 +11315,14 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../digital-ic/architecture/interconnect/pcie/" class="md-nav__link ">
+            <a href="../../interconnect/fundamentals/" class="md-nav__link ">
               
   
   
   <span class="md-ellipsis">
     
   
-    PCIe
+    Fundamentals
   
 
     
@@ -11248,11 +11331,6 @@
   
 
             </a>
-            
-              
-              <label class="md-nav__link " for="__nav_6_2_2_4_1" id="__nav_6_2_2_4_1_label" tabindex="0">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
             
           </div>
         
@@ -11261,6 +11339,87 @@
             <span class="md-nav__icon md-icon"></span>
             
   
+    Fundamentals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2_2_4_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../interconnect/pcie/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PCIe
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6_2_2_4_2" id="__nav_6_2_2_4_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="5" aria-labelledby="__nav_6_2_2_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2_2_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
     PCIe
   
 
@@ -11293,11 +11452,11 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2_2_4_1_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2_2_4_2_2" >
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../digital-ic/architecture/interconnect/pcie/pcie-protocol/" class="md-nav__link ">
+            <a href="../../interconnect/pcie/pcie-protocol/" class="md-nav__link ">
               
   
   
@@ -11316,8 +11475,8 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="6" aria-labelledby="__nav_6_2_2_4_1_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_2_2_4_1_2">
+        <nav class="md-nav" data-md-level="6" aria-labelledby="__nav_6_2_2_4_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2_2_4_2_2">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -11361,11 +11520,11 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2_2_4_1_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2_2_4_2_3" >
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../digital-ic/architecture/interconnect/pcie/pcie-dma/" class="md-nav__link ">
+            <a href="../../interconnect/pcie/pcie-dma/" class="md-nav__link ">
               
   
   
@@ -11384,8 +11543,8 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="6" aria-labelledby="__nav_6_2_2_4_1_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_2_2_4_1_3">
+        <nav class="md-nav" data-md-level="6" aria-labelledby="__nav_6_2_2_4_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2_2_4_2_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -11429,11 +11588,11 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2_2_4_1_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2_2_4_2_4" >
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../digital-ic/architecture/interconnect/pcie/netfpga-2015/" class="md-nav__link ">
+            <a href="../../interconnect/pcie/netfpga-2015/" class="md-nav__link ">
               
   
   
@@ -11452,8 +11611,8 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="6" aria-labelledby="__nav_6_2_2_4_1_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_2_2_4_1_4">
+        <nav class="md-nav" data-md-level="6" aria-labelledby="__nav_6_2_2_4_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2_2_4_2_4">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -11497,11 +11656,11 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2_2_4_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2_2_4_2_5" >
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../digital-ic/architecture/interconnect/pcie/pcie-dma-x/" class="md-nav__link ">
+            <a href="../../interconnect/pcie/pcie-dma-x/" class="md-nav__link ">
               
   
   
@@ -11520,8 +11679,8 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="6" aria-labelledby="__nav_6_2_2_4_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_2_2_4_1_5">
+        <nav class="md-nav" data-md-level="6" aria-labelledby="__nav_6_2_2_4_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2_2_4_2_5">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -11647,7 +11806,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../digital-ic/fpga/fundamentals/" class="md-nav__link ">
+            <a href="../../../fpga/fundamentals/" class="md-nav__link ">
               
   
   
@@ -11737,7 +11896,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../" class="md-nav__link ">
+            <a href="../../../../research/" class="md-nav__link ">
               
   
   
@@ -11912,7 +12071,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../ai-accelerator/overview/isscc_2020_tutorial/" class="md-nav__link ">
+            <a href="../../../../research/ai-accelerator/overview/isscc_2020_tutorial/" class="md-nav__link ">
               
   
   
@@ -12044,7 +12203,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../ai-accelerator/base/conv_hardware/" class="md-nav__link ">
+            <a href="../../../../research/ai-accelerator/base/conv_hardware/" class="md-nav__link ">
               
   
   
@@ -12109,7 +12268,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../ai-accelerator/base/conv_hardware/gemm_tile/" class="md-nav__link ">
+            <a href="../../../../research/ai-accelerator/base/conv_hardware/gemm_tile/" class="md-nav__link ">
               
   
   
@@ -12311,7 +12470,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../lithography-control/overview/Hans_Butler_2011/" class="md-nav__link ">
+            <a href="../../../../research/lithography-control/overview/Hans_Butler_2011/" class="md-nav__link ">
               
   
   
@@ -12381,7 +12540,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../lithography-control/overview/F_Song_2024/" class="md-nav__link ">
+            <a href="../../../../research/lithography-control/overview/F_Song_2024/" class="md-nav__link ">
               
   
   
@@ -12446,7 +12605,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../lithography-control/overview/F_Song_2024/6-dof-influence/" class="md-nav__link ">
+            <a href="../../../../research/lithography-control/overview/F_Song_2024/6-dof-influence/" class="md-nav__link ">
               
   
   
@@ -12596,7 +12755,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../base/" class="md-nav__link ">
+            <a href="../../../../research/architecture/base/" class="md-nav__link ">
               
   
   
@@ -12718,7 +12877,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../" class="md-nav__link ">
+            <a href="../../../../research/architecture/compute/m2ndp/" class="md-nav__link ">
               
   
   
@@ -12848,7 +13007,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../interconnect/cxl/" class="md-nav__link ">
+            <a href="../../../../research/architecture/interconnect/cxl/" class="md-nav__link ">
               
   
   
@@ -12951,7 +13110,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../blog/" class="md-nav__link ">
+            <a href="../../../../../blog/" class="md-nav__link ">
               
   
   
@@ -13051,7 +13210,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../../../../blog/archive/2026/" class="md-nav__link">
+      <a href="../../../../../blog/archive/2026/" class="md-nav__link">
         
   
   
@@ -13147,7 +13306,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../../../../blog/category/%E5%B7%A5%E4%BD%9C%E8%AE%B0%E5%BD%95/" class="md-nav__link">
+      <a href="../../../../../blog/category/%E5%B7%A5%E4%BD%9C%E8%AE%B0%E5%BD%95/" class="md-nav__link">
         
   
   
@@ -13177,7 +13336,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../../../../blog/category/%E6%97%A5%E8%AE%B0/" class="md-nav__link">
+      <a href="../../../../../blog/category/%E6%97%A5%E8%AE%B0/" class="md-nav__link">
         
   
   
@@ -13207,7 +13366,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../../../../../blog/category/%E9%9A%8F%E7%AC%94/" class="md-nav__link">
+      <a href="../../../../../blog/category/%E9%9A%8F%E7%AC%94/" class="md-nav__link">
         
   
   
@@ -13273,7 +13432,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../lab/" class="md-nav__link ">
+            <a href="../../../../../lab/" class="md-nav__link ">
               
   
   
@@ -13338,7 +13497,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../lab/crypto/" class="md-nav__link ">
+            <a href="../../../../../lab/crypto/" class="md-nav__link ">
               
   
   
@@ -13413,7 +13572,7 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../../../../../../comments/" class="md-nav__link ">
+            <a href="../../../../../comments/" class="md-nav__link ">
               
   
   
@@ -13469,6 +13628,8 @@
   
   
   
+    
+  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
@@ -13477,220 +13638,22 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#1-第一幕cpu-内存不够所以出现-cxl-memory-expander" class="md-nav__link">
+  <a href="#i-dma-engine-concepts" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. 第一幕：CPU 内存不够，所以出现 CXL Memory Expander
+        I. DMA Engine Concepts
       
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#2-那既然-cpu-可以直接-loadstore-cxl-memory问题解决了吗" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2. 那既然 CPU 可以直接 load/store CXL Memory，问题解决了吗？
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#3-fig-1a-其实不用看懂-roofline也能理解" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3. Fig. 1(a) 其实不用看懂 Roofline，也能理解
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#4-fig-1b除了带宽还有-latency-问题" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4. Fig. 1(b)：除了带宽，还有 latency 问题
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#5-作者于是提出最自然的想法那我为什么非要把数据搬回-cpu-算" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5. 作者于是提出最自然的想法：那我为什么非要把数据搬回 CPU 算？
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#6-可是作者说现有-ndp-方案也不好" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6. 可是作者说：现有 NDP 方案也不好
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#7-问题-a在-cxl-memory-里面到底放什么计算硬件" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7. 问题 A：在 CXL Memory 里面到底放什么计算硬件？
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#8-那直接放-cpu-不就好了" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        8. 那直接放 CPU 不就好了？
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#9-那-gpu-呢" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        9. 那 GPU 呢？
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#10-fpga-行不行" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        10. FPGA 行不行？
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#11-所以作者第一个设计目标出来了" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        11. 所以作者第一个设计目标出来了
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#m²-μthread" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        M² μthread
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#12-第二个问题反而更容易被忽略cpu-怎么告诉-ndp-开始算" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        12. 第二个问题反而更容易被忽略：CPU 怎么告诉 NDP “开始算”？
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#13-传统-cxlio-pcie-offload-为什么很慢" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        13. 传统 CXL.io / PCIe offload 为什么很慢？
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#14-那为什么不用-cxlmem-发命令" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        14. 那为什么不用 CXL.mem 发命令？
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#memory-mapped-function" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Memory-Mapped Function
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#m²-func" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        M² func
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#15-m²-func-的核心思想现在只需要理解到这个程度" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        15. M² func 的核心思想，现在只需要理解到这个程度
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#16-到这里论文题目已经能看懂一半了" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        16. 到这里论文题目已经能看懂一半了
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="16. 到这里论文题目已经能看懂一半了">
+    <nav class="md-nav" aria-label="I. DMA Engine Concepts">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#near-data-processing" class="md-nav__link">
+  <a href="#11-总线上的定位" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Near-Data Processing
+        1.1 总线上的定位
       
     </span>
   </a>
@@ -13698,10 +13661,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#general-purpose" class="md-nav__link">
+  <a href="#12-接口信号" class="md-nav__link">
     <span class="md-ellipsis">
       
-        General-purpose
+        1.2 接口信号
       
     </span>
   </a>
@@ -13709,10 +13672,32 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#low-overhead" class="md-nav__link">
+  <a href="#13-功能结构与工作原理" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Low-overhead
+        1.3 功能结构与工作原理
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-channel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 Channel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-dma-传输形式" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 DMA 传输形式
       
     </span>
   </a>
@@ -13721,72 +13706,6 @@
         
       </ul>
     </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#17-m²-μthread-到底是什么introduction-只给了预告" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        17. M² μthread 到底是什么？Introduction 只给了预告
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#18-为什么还叫-memory-mapped-µthread" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        18. 为什么还叫 “Memory-Mapped µthread”？
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#19-为什么他们最终采用-modified-risc-v-vector" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        19. 为什么他们最终采用 modified RISC-V + Vector？
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#20-introduction-最后一段-contributions-其实就是复述上面的故事" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        20. Introduction 最后一段 Contributions 其实就是复述上面的故事
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#21-现在用一句完整的话概括-introduction" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        21. 现在用一句完整的话概括 Introduction
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#22-最后把整篇-introduction-压成一条因果链" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        22. 最后，把整篇 Introduction 压成一条因果链
-      
-    </span>
-  </a>
   
 </li>
       
@@ -13807,835 +13726,126 @@
 
 
 
-<p>可以。先不要逐句硬啃 Introduction。对你现在这个阶段，更有效的方法是先把它还原成作者在讲的一个“工程故事”。你读懂这个故事以后，再回去看原文，每句话就会有位置。</p>
-<p>这篇论文的 Introduction 实际上只在回答 4 个问题：</p>
-<blockquote>
-<ol>
-<li>为什么要有 CXL Memory？  </li>
-<li>CXL Memory 有什么性能问题？  </li>
-<li>为什么想到在 CXL Memory 旁边放计算单元，也就是 NDP？  </li>
-<li>现有 NDP 又有什么问题，所以作者提出 M²NDP？</li>
-</ol>
-</blockquote>
-<p>下面我完全围绕论文 Introduction 来拆。</p>
-<hr />
-<h2 id="1-第一幕cpu-内存不够所以出现-cxl-memory-expander">1. 第一幕：CPU 内存不够，所以出现 CXL Memory Expander<a class="headerlink" href="#1-第一幕cpu-内存不够所以出现-cxl-memory-expander" title="Permanent link">&para;</a></h2>
-<p>先想一个服务器：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>CPU
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a> |
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>DDR5 Controller
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a> |
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>Local DRAM
-</span></code></pre></div>
-<p>CPU 自己可能只能挂有限数量的 DDR 通道和 DIMM，内存容量有限。</p>
-<p>但现在很多应用非常吃容量，比如：</p>
+<h1 id="dma">DMA<a class="headerlink" href="#dma" title="Permanent link">&para;</a></h1>
+<h2 id="i-dma-engine-concepts">I. DMA Engine Concepts<a class="headerlink" href="#i-dma-engine-concepts" title="Permanent link">&para;</a></h2>
+<h3 id="11-总线上的定位">1.1 总线上的定位<a class="headerlink" href="#11-总线上的定位" title="Permanent link">&para;</a></h3>
+<p>在 SoC 中，总线型 DMA 的端口在逻辑上分为<strong>控制面</strong>和<strong>数据面</strong>，分别挂在不同的总线上：</p>
 <ul>
-<li>KVStore</li>
-<li>LLM</li>
-<li>Recommendation Model</li>
-<li>Graph Analytics</li>
-<li>OLAP</li>
+<li><strong>控制面（作为 Slave / Subordinate 从设备）</strong>：挂载在低速外设总线 <strong>APB4</strong> 或 <strong>AHB-Lite</strong>（或 AXI4-Lite）上。CPU 通过这个接口读写 DMA 内部的寄存器（配置源地址、目的地址、传输长度、启动开关等）。</li>
+<li><strong>数据面（作为 Master / Manager 主设备）</strong>：挂载在高速系统互联总线（<strong>AXI3 / AXI4 Crossbar</strong> 或 <strong>NoC</strong>）上。DMA 自己充当总线的主动发起者，直接向 DDR 控制器、片上 SRAM、Flash 或其他挂载在总线上的外设发起读和写事务。<ul>
+<li><em>注：很多高性能 DMA（例如 <code>DW_axi_dmac</code> 可配双 Master）会有 </em><em>2 个 Master 接口</em><em>，一个专门负责读（或接某层总线），一个专门负责写（或接另一层总线），从而实现读写并发或跨总线域搬运。</em></li>
 </ul>
-<p>于是希望：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>             Local DRAM
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>                 |
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>CPU -------------+
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a> |
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>CXL
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a> |
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>CXL Memory Expander
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a> |
-</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>大量额外 DRAM
-</span></code></pre></div>
-<p>这块挂在 CXL 后面的内存，就是论文一直说的：</p>
-<blockquote>
-<p>CXL memory</p>
-</blockquote>
-<p>或者：</p>
-<blockquote>
-<p>CXL memory expander</p>
-</blockquote>
-<p>这里最重要的是：</p>
-<p><strong>它不是“PCIe FPGA 上的一块 buffer”。</strong></p>
-<p>CPU 可以通过 CXL.mem，用普通 load/store 的方式访问这块内存。论文 Introduction 明确说，CXL.mem 提供 memory semantics，CPU 可以直接用 load/store 访问远端 CXL memory，而且它的协议延迟显著低于传统 PCIe，并接近跨 Socket NUMA memory 的量级。Low-Overhead_General-Purpose_Ne…</p>
-<p>你可以暂时把它想成：</p>
-<div class="language-c highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">array</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
-</span></code></pre></div>
-<p>CPU 程序还是普通 load。</p>
-<p>区别只在于这个地址对应的数据可能实际在：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Local DRAM
-</span></code></pre></div>
-<p>也可能在：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>CXL Memory Expander 里的 DRAM
-</span></code></pre></div>
-<p>这就是它所谓的“memory expansion”。</p>
-<hr />
-<h1 id="2-那既然-cpu-可以直接-loadstore-cxl-memory问题解决了吗">2. 那既然 CPU 可以直接 load/store CXL Memory，问题解决了吗？<a class="headerlink" href="#2-那既然-cpu-可以直接-loadstore-cxl-memory问题解决了吗" title="Permanent link">&para;</a></h1>
-<p>没有。</p>
-<p>这就是 Introduction 的核心矛盾。</p>
-<p>假设：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>CPU
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a> |
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a> | CXL Link
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a> |
-</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>CXL Memory
-</span></code></pre></div>
-<p>CXL Memory 后面的 DRAM 本身带宽可能非常高。</p>
-<p>但是 CPU 真正访问它时，中间必须经过 CXL Link。</p>
-<p>于是出现：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>CXL Memory内部DRAM
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>       ↓
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>   很高带宽
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
-</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>但是
-</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>
-</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>CPU ←→ CXL Memory
-</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>       ↓
-</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>   CXL Link带宽有限
-</span></code></pre></div>
-<p>这就像：</p>
-<blockquote>
-<p>一个仓库内部有 32 条高速流水线，但是仓库和工厂之间只有一条公路。</p>
-</blockquote>
-<p>仓库内部再快没用，你每次都要把数据拉回 CPU。</p>
-<p>论文指出，CXL link 的带宽明显低于 CXL memory 内部 DRAM bandwidth，所以对于 bandwidth-intensive workload，CXL link 会成为瓶颈。把这类程序的数据放到 CXL memory 中，性能甚至可能下降到最多约 9.9×。Low-Overhead_General-Purpose_Ne…</p>
-<p>这就是 Fig. 1(a) 想告诉你的事情。</p>
-<hr />
-<h1 id="3-fig-1a-其实不用看懂-roofline也能理解">3. Fig. 1(a) 其实不用看懂 Roofline，也能理解<a class="headerlink" href="#3-fig-1a-其实不用看懂-roofline也能理解" title="Permanent link">&para;</a></h1>
-<p>第一页右上角那个图你现在不用管 Roofline Model 的所有理论。</p>
-<p>只需要知道横轴：</p>
-<blockquote>
-<p>Operational Intensity</p>
-</blockquote>
-<p>大概可以理解成：</p>
-<blockquote>
-<p>每搬一个 Byte 数据，能做多少计算。</p>
-</blockquote>
-<p>比如：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>A[i] = B[i] + C[i]
-</span></code></pre></div>
-<p>读很多数据，只做一个加法。</p>
-<p>这种：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>计算少
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>访存多
-</span></code></pre></div>
-<p>Operational Intensity 很低。</p>
-<p>这种程序称：</p>
-<blockquote>
-<p>memory-bound</p>
-</blockquote>
-<p>而论文研究的恰恰主要就是这种 workload。</p>
-<p>比如：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>扫描数据库
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>访问 KVStore
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>稀疏矩阵
-</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>Graph
-</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>Embedding lookup
-</span></code></pre></div>
-<p>它们经常：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>读一大堆数据
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>↓
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>做一点计算
-</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>↓
-</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>继续读数据
-</span></code></pre></div>
-<p>如果数据都在 CXL memory：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>CPU
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a> ↑
-</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a> │ 大量数据
-</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a> │
-</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>CXL Link
-</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a> ↑
-</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a> │
-</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>CXL Memory
-</span></code></pre></div>
-<p>那么瓶颈自然就在 CXL Link。</p>
-<p>所以第一页 Fig. 1(a) 本质上就是：</p>
-<blockquote>
-<p>对 memory-bound 程序，把数据从 Local Memory 搬到 CXL Memory 后，会因为 CXL 链路限制而明显变慢。</p>
-</blockquote>
-<p>论文特别强调的就是 latency-sensitive 和 bandwidth-intensive 两类 memory-bound 应用都会受到影响。Low-Overhead_General-Purpose_Ne…</p>
-<hr />
-<h1 id="4-fig-1b除了带宽还有-latency-问题">4. Fig. 1(b)：除了带宽，还有 latency 问题<a class="headerlink" href="#4-fig-1b除了带宽还有-latency-问题" title="Permanent link">&para;</a></h1>
-<p>还有另一类程序不是连续扫 100 GB 数组，而是：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>读一个地址
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>↓
-</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>根据结果决定下一个地址
-</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>↓
-</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>再读
-</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>↓
-</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>再决定
-</span></code></pre></div>
-<p>比如 KVStore 的 pointer chasing。</p>
-<p>这种程序的问题可能不是：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>GB/s 不够
-</span></code></pre></div>
-<p>而是：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>每次 load 要等多久？
-</span></code></pre></div>
-<p>这就是 latency-sensitive。</p>
-<p>论文给出的典型 CXL memory load-to-use latency 可以低到约 150–175 ns，但具体实现中也可能更高；而更长的 CXL memory latency 会明显恶化 KVStore 的 P95 tail latency。Low-Overhead_General-Purpose_Ne…</p>
-<p>所以作者此时已经建立了第一个问题：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>CXL Memory
-</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>优点：
-</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>容量大、便宜、CPU可以load/store
-</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>
-</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>但是：
-</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>① CXL link BW 是瓶颈
-</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>② CXL access latency 比 local memory 高
-</span></code></pre></div>
-<hr />
-<h1 id="5-作者于是提出最自然的想法那我为什么非要把数据搬回-cpu-算">5. 作者于是提出最自然的想法：那我为什么非要把数据搬回 CPU 算？<a class="headerlink" href="#5-作者于是提出最自然的想法那我为什么非要把数据搬回-cpu-算" title="Permanent link">&para;</a></h1>
-<p>这就是：</p>
-<blockquote>
-<p>NDP — Near-Data Processing</p>
-</blockquote>
-<p>你可以把它理解成一句话：</p>
-<blockquote>
-<p><strong>数据在哪，就尽量在哪附近算。</strong></p>
-</blockquote>
-<p>传统做法：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>CXL Memory
-</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>    |
-</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>    | 100 GB data
-</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>    ↓
-</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a> CXL Link
-</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>    |
-</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a>    ↓
-</span><span id="__span-16-8"><a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>   CPU
-</span><span id="__span-16-9"><a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a>    |
-</span><span id="__span-16-10"><a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a> computation
-</span></code></pre></div>
-<p>NDP：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>        CXL Memory
-</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>        +--------+
-</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>        | DRAM   |
-</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>        |        |
-</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>        | NDP    | ← 小计算单元
-</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>        +--------+
-</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a>             |
-</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a>             | 只有命令、少量结果
-</span><span id="__span-17-9"><a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a>             ↓
-</span><span id="__span-17-10"><a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a>            CPU
-</span></code></pre></div>
-<p>假设有 10 GB 数据：</p>
-<div class="language-c highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="n">sum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="k">for</span><span class="p">(</span><span class="n">i</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span><span class="n">i</span><span class="o">&lt;</span><span class="n">N</span><span class="p">;</span><span class="n">i</span><span class="o">++</span><span class="p">)</span>
-</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="w">    </span><span class="n">sum</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">A</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
-</span></code></pre></div>
-<p>传统 CPU：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>10 GB A[]
-</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>CXL Memory
-</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>     ↓
-</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>   CXL link
-</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>     ↓
-</span><span id="__span-19-6"><a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>    CPU
-</span></code></pre></div>
-<p>要把大量数据跨 CXL 搬过去。</p>
-<p>NDP：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>CXL Memory内部：
-</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>A[]
-</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a> ↓
-</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>NDP计算sum
-</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a> ↓
-</span><span id="__span-20-6"><a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>只返回8 Byte结果
-</span></code></pre></div>
-<p>这就是 Near-Data Processing 的根本价值：</p>
-<blockquote>
-<p><strong>减少跨 CXL link 的 data movement。</strong></p>
-</blockquote>
-<p>所以论文说，已有很多工作都提出在 CXL memory 中通过 NDP 加速 memory-bound workload。Low-Overhead_General-Purpose_Ne…</p>
-<p>到这里，Introduction 前半部分其实非常顺：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>需要大内存
-</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a> ↓
-</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>CXL Memory
-</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a> ↓
-</span><span id="__span-21-5"><a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a>但是访问 CXL Memory 慢
-</span><span id="__span-21-6"><a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a> ↓
-</span><span id="__span-21-7"><a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a>原因：数据必须跨 CXL Link
-</span><span id="__span-21-8"><a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a> ↓
-</span><span id="__span-21-9"><a id="__codelineno-21-9" name="__codelineno-21-9" href="#__codelineno-21-9"></a>那就在 Memory 旁边计算
-</span><span id="__span-21-10"><a id="__codelineno-21-10" name="__codelineno-21-10" href="#__codelineno-21-10"></a> ↓
-</span><span id="__span-21-11"><a id="__codelineno-21-11" name="__codelineno-21-11" href="#__codelineno-21-11"></a>NDP
-</span></code></pre></div>
-<hr />
-<h1 id="6-可是作者说现有-ndp-方案也不好">6. 可是作者说：现有 NDP 方案也不好<a class="headerlink" href="#6-可是作者说现有-ndp-方案也不好" title="Permanent link">&para;</a></h1>
-<p>这里 Introduction 开始进入论文真正的创新 Motivation。</p>
-<p>作者认为已有方案主要有两个大问题。</p>
-<p>你可以把它们分成：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>问题 A：
-</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>NDP里面“放什么计算硬件”？
-</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>
-</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>问题 B：
-</span><span id="__span-22-5"><a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a>CPU怎么“叫这个NDP开始工作”？
-</span></code></pre></div>
-<p>这两个问题最后分别对应：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>M² μthread
-</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>M² func
-</span></code></pre></div>
-<p>这是整篇论文最重要的结构。</p>
-<hr />
-<h1 id="7-问题-a在-cxl-memory-里面到底放什么计算硬件">7. 问题 A：在 CXL Memory 里面到底放什么计算硬件？<a class="headerlink" href="#7-问题-a在-cxl-memory-里面到底放什么计算硬件" title="Permanent link">&para;</a></h1>
-<p>最简单的想法：</p>
-<blockquote>
-<p>每一种应用放一个专用加速器。</p>
-</blockquote>
-<p>比如：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>CXL Memory
-</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a> ├─ Graph accelerator
-</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a> ├─ DLRM accelerator
-</span><span id="__span-24-4"><a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a> ├─ KVStore accelerator
-</span><span id="__span-24-5"><a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a> ├─ Sparse Matrix accelerator
-</span><span id="__span-24-6"><a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a> └─ LLM accelerator
-</span></code></pre></div>
-<p>这样当然可以快。</p>
-<p>但是现实中：</p>
-<blockquote>
-<p>CXL Memory 是一个通用内存产品。</p>
-</blockquote>
-<p>它未来可能被：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>Database
-</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>LLM
-</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a>Graph
-</span><span id="__span-25-4"><a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a>Recommendation
-</span><span id="__span-25-5"><a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a>Scientific computing
-</span><span id="__span-25-6"><a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a>...
-</span></code></pre></div>
-<p>各种程序使用。</p>
-<p>如果每个 workload 都塞一个专用 ASIC：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>面积 ↑
-</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>功耗 ↑
-</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>设计复杂度 ↑
-</span><span id="__span-26-4"><a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a>NRE ↑
-</span></code></pre></div>
-<p>而且新 workload 出现还得重新设计。</p>
-<p>论文明确批评已有 CXL NDP 工作通常使用 domain-specific hardware，目标 workload 很有限，而把很多种专用硬件同时塞进 CXL memory 也会带来高面积和 NRE 成本。Low-Overhead_General-Purpose_Ne… Low-Overhead_General-Purpose_Ne…</p>
-<p>所以作者想要：</p>
-<blockquote>
-<p>General-purpose NDP</p>
-</blockquote>
-<p>也就是：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>不是只会Graph
-</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>不是只会DLRM
-</span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a>不是只会某一种算法
-</span><span id="__span-27-4"><a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a>
-</span><span id="__span-27-5"><a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a>而是一种可编程的小处理器
-</span></code></pre></div>
-<hr />
-<h1 id="8-那直接放-cpu-不就好了">8. 那直接放 CPU 不就好了？<a class="headerlink" href="#8-那直接放-cpu-不就好了" title="Permanent link">&para;</a></h1>
-<p>这是你很自然会问的问题。</p>
-<p>例如：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>CXL Memory
-</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a> |
-</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a> +--- RISC-V CPU cores
-</span></code></pre></div>
-<p>作者说：</p>
-<blockquote>
-<p>可以，但是不划算。</p>
-</blockquote>
-<p>为什么？</p>
-<p>因为 CPU 是为了通用程序设计的。</p>
-<p>现代 CPU 里有大量东西：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>OoO execution
-</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a>复杂 branch prediction
-</span><span id="__span-29-3"><a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a>大 Cache
-</span><span id="__span-29-4"><a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a>复杂 scheduler
-</span><span id="__span-29-5"><a id="__codelineno-29-5" name="__codelineno-29-5" href="#__codelineno-29-5"></a>大 Register File
-</span><span id="__span-29-6"><a id="__codelineno-29-6" name="__codelineno-29-6" href="#__codelineno-29-6"></a>复杂 control logic
-</span></code></pre></div>
-<p>这些硬件是为了：</p>
-<blockquote>
-<p>高性能执行各种复杂程序。</p>
-</blockquote>
-<p>但是作者研究的 NDP workload 是：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>memory-bound
-</span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a>arithmetic intensity低
-</span><span id="__span-30-3"><a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a>data reuse少
-</span></code></pre></div>
-<p>也就是说：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>load
-</span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a>load
-</span><span id="__span-31-3"><a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a>load
-</span><span id="__span-31-4"><a id="__codelineno-31-4" name="__codelineno-31-4" href="#__codelineno-31-4"></a>简单算一点
-</span><span id="__span-31-5"><a id="__codelineno-31-5" name="__codelineno-31-5" href="#__codelineno-31-5"></a>load
-</span><span id="__span-31-6"><a id="__codelineno-31-6" name="__codelineno-31-6" href="#__codelineno-31-6"></a>load
-</span></code></pre></div>
-<p>计算根本不复杂。</p>
-<p>你花大量面积造一个复杂 OoO CPU：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a>面积：100
-</span></code></pre></div>
-<p>最后：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a>ALU大部分时间在等memory
-</span></code></pre></div>
-<p>显然不经济。</p>
-<p>论文 Introduction 明确说，现有 CPU/GPU core 用作 NDP 时 performance-per-cost 不够好，因为它们并不是针对这种 memory-bound workload 优化的。Low-Overhead_General-Purpose_Ne…</p>
-<hr />
-<h1 id="9-那-gpu-呢">9. 那 GPU 呢？<a class="headerlink" href="#9-那-gpu-呢" title="Permanent link">&para;</a></h1>
-<p>GPU 看起来比 CPU 合理很多：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>大量线程
-</span><span id="__span-34-2"><a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a>高并行
-</span><span id="__span-34-3"><a id="__codelineno-34-3" name="__codelineno-34-3" href="#__codelineno-34-3"></a>高 Memory Level Parallelism
-</span></code></pre></div>
-<p>所以确实有人拿 GPU-like core 做 NDP。</p>
-<p>但作者仍然觉得 GPU 太重。</p>
-<p>原因 Introduction 暂时只点到为止，后面 Section III 才详细展开。</p>
-<p>当前只需要知道作者的观点：</p>
-<blockquote>
-<p>NDP 最重要的工作不是堆 FLOPS，而是用较低成本产生很多并发 memory accesses，把 DRAM bandwidth 吃满。</p>
-</blockquote>
-<p>因此它需要：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a>便宜
-</span><span id="__span-35-2"><a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a>大量并发
-</span><span id="__span-35-3"><a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a>可编程
-</span><span id="__span-35-4"><a id="__codelineno-35-4" name="__codelineno-35-4" href="#__codelineno-35-4"></a>适合 memory-bound
-</span></code></pre></div>
-<p>而不是：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a>超强计算
-</span><span id="__span-36-2"><a id="__codelineno-36-2" name="__codelineno-36-2" href="#__codelineno-36-2"></a>大量 Tensor Core
-</span><span id="__span-36-3"><a id="__codelineno-36-3" name="__codelineno-36-3" href="#__codelineno-36-3"></a>复杂 GPU SM
-</span></code></pre></div>
-<p>这就是为什么作者没有简单说：</p>
-<blockquote>
-<p>我在 CXL Memory 里塞几个 GPU SM。</p>
-</blockquote>
-<hr />
-<h1 id="10-fpga-行不行">10. FPGA 行不行？<a class="headerlink" href="#10-fpga-行不行" title="Permanent link">&para;</a></h1>
-<p>论文也提到了。</p>
-<p>FPGA 的优势：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a>programmable
-</span><span id="__span-37-2"><a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a>可以适应不同 workload
-</span></code></pre></div>
-<p>问题：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a>programmability 很差
-</span></code></pre></div>
-<p>也就是说：</p>
-<blockquote>
-<p>硬件能变，但不是普通软件工程师拿 C/CUDA/RISC-V 程序就能直接跑。</p>
-</blockquote>
-<p>作者希望的是：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-39-1"><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a>general-purpose programmable processor-like NDP
-</span></code></pre></div>
-<p>而不是每个 workload 都：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-40-1"><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a>RTL
-</span><span id="__span-40-2"><a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a>HLS
-</span><span id="__span-40-3"><a id="__codelineno-40-3" name="__codelineno-40-3" href="#__codelineno-40-3"></a>place &amp; route
-</span><span id="__span-40-4"><a id="__codelineno-40-4" name="__codelineno-40-4" href="#__codelineno-40-4"></a>bitstream
-</span></code></pre></div>
-<p>论文对此也直接指出 FPGA 虽然具有 workload adaptability，但存在显著的 programmability challenge。Low-Overhead_General-Purpose_Ne…</p>
-<hr />
-<h1 id="11-所以作者第一个设计目标出来了">11. 所以作者第一个设计目标出来了<a class="headerlink" href="#11-所以作者第一个设计目标出来了" title="Permanent link">&para;</a></h1>
-<p>他们希望 CXL Memory 里面的计算单元：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-41-1"><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a>不是 ASIC：
-</span><span id="__span-41-2"><a id="__codelineno-41-2" name="__codelineno-41-2" href="#__codelineno-41-2"></a>太专用
-</span><span id="__span-41-3"><a id="__codelineno-41-3" name="__codelineno-41-3" href="#__codelineno-41-3"></a>
-</span><span id="__span-41-4"><a id="__codelineno-41-4" name="__codelineno-41-4" href="#__codelineno-41-4"></a>不是 CPU：
-</span><span id="__span-41-5"><a id="__codelineno-41-5" name="__codelineno-41-5" href="#__codelineno-41-5"></a>太复杂、面积/功耗贵
-</span><span id="__span-41-6"><a id="__codelineno-41-6" name="__codelineno-41-6" href="#__codelineno-41-6"></a>
-</span><span id="__span-41-7"><a id="__codelineno-41-7" name="__codelineno-41-7" href="#__codelineno-41-7"></a>不是 GPU：
-</span><span id="__span-41-8"><a id="__codelineno-41-8" name="__codelineno-41-8" href="#__codelineno-41-8"></a>针对 memory-bound 不够 cost-efficient
-</span><span id="__span-41-9"><a id="__codelineno-41-9" name="__codelineno-41-9" href="#__codelineno-41-9"></a>
-</span><span id="__span-41-10"><a id="__codelineno-41-10" name="__codelineno-41-10" href="#__codelineno-41-10"></a>不是 FPGA：
-</span><span id="__span-41-11"><a id="__codelineno-41-11" name="__codelineno-41-11" href="#__codelineno-41-11"></a>不好编程
-</span></code></pre></div>
-<p>而是：</p>
-<blockquote>
-<p>一个很轻量、通用、能够产生大量 memory-level parallelism 的 NDP processor。</p>
-</blockquote>
-<p>这就是后面的：</p>
-<h1 id="m²-μthread">M² μthread<a class="headerlink" href="#m²-μthread" title="Permanent link">&para;</a></h1>
-<p>但 Introduction 这里先不要管它内部如何实现。</p>
-<p>你暂时只记：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-42-1"><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a>M² μthread
-</span><span id="__span-42-2"><a id="__codelineno-42-2" name="__codelineno-42-2" href="#__codelineno-42-2"></a>=
-</span><span id="__span-42-3"><a id="__codelineno-42-3" name="__codelineno-42-3" href="#__codelineno-42-3"></a>解决“NDP计算核心应该长什么样”
-</span></code></pre></div>
-<hr />
-<h1 id="12-第二个问题反而更容易被忽略cpu-怎么告诉-ndp-开始算">12. 第二个问题反而更容易被忽略：CPU 怎么告诉 NDP “开始算”？<a class="headerlink" href="#12-第二个问题反而更容易被忽略cpu-怎么告诉-ndp-开始算" title="Permanent link">&para;</a></h1>
-<p>假设 CXL Memory 里面已经有 NDP：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-43-1"><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a>CPU
-</span><span id="__span-43-2"><a id="__codelineno-43-2" name="__codelineno-43-2" href="#__codelineno-43-2"></a>
-</span><span id="__span-43-3"><a id="__codelineno-43-3" name="__codelineno-43-3" href="#__codelineno-43-3"></a> ↓
-</span><span id="__span-43-4"><a id="__codelineno-43-4" name="__codelineno-43-4" href="#__codelineno-43-4"></a>
-</span><span id="__span-43-5"><a id="__codelineno-43-5" name="__codelineno-43-5" href="#__codelineno-43-5"></a>CXL Memory
-</span><span id="__span-43-6"><a id="__codelineno-43-6" name="__codelineno-43-6" href="#__codelineno-43-6"></a>┌──────────────┐
-</span><span id="__span-43-7"><a id="__codelineno-43-7" name="__codelineno-43-7" href="#__codelineno-43-7"></a>│ DRAM         │
-</span><span id="__span-43-8"><a id="__codelineno-43-8" name="__codelineno-43-8" href="#__codelineno-43-8"></a>│ NDP Processor│
-</span><span id="__span-43-9"><a id="__codelineno-43-9" name="__codelineno-43-9" href="#__codelineno-43-9"></a>└──────────────┘
-</span></code></pre></div>
-<p>现在 CPU 想说：</p>
-<blockquote>
-<p>“帮我执行 VectorAdd kernel。”</p>
-</blockquote>
-<p>这件事情叫：</p>
-<blockquote>
-<p>NDP offloading</p>
-</blockquote>
-<p>和 GPU 很像。</p>
-<p>CPU 调 GPU：</p>
-<div class="language-c highlight"><pre><span></span><code><span id="__span-44-1"><a id="__codelineno-44-1" name="__codelineno-44-1" href="#__codelineno-44-1"></a><span class="n">kernel</span><span class="o">&lt;&lt;&lt;</span><span class="p">...</span><span class="o">&gt;&gt;&gt;</span><span class="p">(...);</span>
-</span></code></pre></div>
-<p>表面一行代码。</p>
-<p>底下实际上要：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-45-1"><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a>CPU
-</span><span id="__span-45-2"><a id="__codelineno-45-2" name="__codelineno-45-2" href="#__codelineno-45-2"></a> ↓
-</span><span id="__span-45-3"><a id="__codelineno-45-3" name="__codelineno-45-3" href="#__codelineno-45-3"></a>runtime
-</span><span id="__span-45-4"><a id="__codelineno-45-4" name="__codelineno-45-4" href="#__codelineno-45-4"></a> ↓
-</span><span id="__span-45-5"><a id="__codelineno-45-5" name="__codelineno-45-5" href="#__codelineno-45-5"></a>driver
-</span><span id="__span-45-6"><a id="__codelineno-45-6" name="__codelineno-45-6" href="#__codelineno-45-6"></a> ↓
-</span><span id="__span-45-7"><a id="__codelineno-45-7" name="__codelineno-45-7" href="#__codelineno-45-7"></a>command queue / ring buffer
-</span><span id="__span-45-8"><a id="__codelineno-45-8" name="__codelineno-45-8" href="#__codelineno-45-8"></a> ↓
-</span><span id="__span-45-9"><a id="__codelineno-45-9" name="__codelineno-45-9" href="#__codelineno-45-9"></a>PCIe
-</span><span id="__span-45-10"><a id="__codelineno-45-10" name="__codelineno-45-10" href="#__codelineno-45-10"></a> ↓
-</span><span id="__span-45-11"><a id="__codelineno-45-11" name="__codelineno-45-11" href="#__codelineno-45-11"></a>GPU
-</span><span id="__span-45-12"><a id="__codelineno-45-12" name="__codelineno-45-12" href="#__codelineno-45-12"></a> ↓
-</span><span id="__span-45-13"><a id="__codelineno-45-13" name="__codelineno-45-13" href="#__codelineno-45-13"></a>launch kernel
-</span></code></pre></div>
-<p>NDP 也一样。</p>
-<p>所以：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-46-1"><a id="__codelineno-46-1" name="__codelineno-46-1" href="#__codelineno-46-1"></a>NDP计算本身
-</span></code></pre></div>
-<p>很快还不够。</p>
-<p>还有：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-47-1"><a id="__codelineno-47-1" name="__codelineno-47-1" href="#__codelineno-47-1"></a>CPU → NDP
-</span><span id="__span-47-2"><a id="__codelineno-47-2" name="__codelineno-47-2" href="#__codelineno-47-2"></a>发命令
-</span><span id="__span-47-3"><a id="__codelineno-47-3" name="__codelineno-47-3" href="#__codelineno-47-3"></a>
-</span><span id="__span-47-4"><a id="__codelineno-47-4" name="__codelineno-47-4" href="#__codelineno-47-4"></a>NDP → CPU
-</span><span id="__span-47-5"><a id="__codelineno-47-5" name="__codelineno-47-5" href="#__codelineno-47-5"></a>返回状态
-</span></code></pre></div>
-<p>的 communication overhead。</p>
-<hr />
-<h1 id="13-传统-cxlio-pcie-offload-为什么很慢">13. 传统 CXL.io / PCIe offload 为什么很慢？<a class="headerlink" href="#13-传统-cxlio-pcie-offload-为什么很慢" title="Permanent link">&para;</a></h1>
-<p>这里是论文 Introduction 非常重要的一句话：</p>
-<blockquote>
-<p>existing CXL.io/PCIe-based mechanisms incur μs-scale latency</p>
-</blockquote>
-<p>也就是：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-48-1"><a id="__codelineno-48-1" name="__codelineno-48-1" href="#__codelineno-48-1"></a>微秒级
-</span></code></pre></div>
-<p>而 CXL.mem：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-49-1"><a id="__codelineno-49-1" name="__codelineno-49-1" href="#__codelineno-49-1"></a>约百ns量级
-</span></code></pre></div>
-<p>差一个数量级左右。</p>
-<p>论文指出，传统 ring buffer 和 MMIO-based NDP offloading 基于 CXL.io/PCIe，会受到复杂软件/协议路径以及 host kernel-mode switching 等开销影响，因此对于 fine-grained NDP 来说太慢。Low-Overhead_General-Purpose_Ne…</p>
-<p>为什么 fine-grained 特别怕？</p>
-<p>举个极端例子：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-50-1"><a id="__codelineno-50-1" name="__codelineno-50-1" href="#__codelineno-50-1"></a>NDP kernel 本身运行：
-</span><span id="__span-50-2"><a id="__codelineno-50-2" name="__codelineno-50-2" href="#__codelineno-50-2"></a>2 µs
-</span><span id="__span-50-3"><a id="__codelineno-50-3" name="__codelineno-50-3" href="#__codelineno-50-3"></a>
-</span><span id="__span-50-4"><a id="__codelineno-50-4" name="__codelineno-50-4" href="#__codelineno-50-4"></a>launch overhead：
-</span><span id="__span-50-5"><a id="__codelineno-50-5" name="__codelineno-50-5" href="#__codelineno-50-5"></a>4 µs
-</span></code></pre></div>
-<p>那么你：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-51-1"><a id="__codelineno-51-1" name="__codelineno-51-1" href="#__codelineno-51-1"></a>为了计算2 µs
-</span><span id="__span-51-2"><a id="__codelineno-51-2" name="__codelineno-51-2" href="#__codelineno-51-2"></a>先花4 µs告诉它开始算
-</span></code></pre></div>
-<p>完全不值。</p>
-<p>就像：</p>
-<blockquote>
-<p>你为了让旁边的人帮你算一道 10 秒的算术题，先花了一分钟填审批单。</p>
-</blockquote>
-<hr />
-<h1 id="14-那为什么不用-cxlmem-发命令">14. 那为什么不用 CXL.mem 发命令？<a class="headerlink" href="#14-那为什么不用-cxlmem-发命令" title="Permanent link">&para;</a></h1>
-<p>这就是作者最关键的灵感。</p>
-<p>CXL.mem 很快：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-52-1"><a id="__codelineno-52-1" name="__codelineno-52-1" href="#__codelineno-52-1"></a>CPU
-</span><span id="__span-52-2"><a id="__codelineno-52-2" name="__codelineno-52-2" href="#__codelineno-52-2"></a> ↓
-</span><span id="__span-52-3"><a id="__codelineno-52-3" name="__codelineno-52-3" href="#__codelineno-52-3"></a>load/store
-</span><span id="__span-52-4"><a id="__codelineno-52-4" name="__codelineno-52-4" href="#__codelineno-52-4"></a> ↓
-</span><span id="__span-52-5"><a id="__codelineno-52-5" name="__codelineno-52-5" href="#__codelineno-52-5"></a>CXL Memory
-</span></code></pre></div>
-<p>但是标准 CXL.mem 原本只负责：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-53-1"><a id="__codelineno-53-1" name="__codelineno-53-1" href="#__codelineno-53-1"></a>Read Memory
-</span><span id="__span-53-2"><a id="__codelineno-53-2" name="__codelineno-53-2" href="#__codelineno-53-2"></a>Write Memory
-</span></code></pre></div>
-<p>它并没有定义：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-54-1"><a id="__codelineno-54-1" name="__codelineno-54-1" href="#__codelineno-54-1"></a>LaunchKernel
-</span><span id="__span-54-2"><a id="__codelineno-54-2" name="__codelineno-54-2" href="#__codelineno-54-2"></a>RegisterKernel
-</span><span id="__span-54-3"><a id="__codelineno-54-3" name="__codelineno-54-3" href="#__codelineno-54-3"></a>PollKernelStatus
-</span></code></pre></div>
-<p>这种 command。</p>
-<p>所以出现一个非常有意思的问题：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-55-1"><a id="__codelineno-55-1" name="__codelineno-55-1" href="#__codelineno-55-1"></a>CXL.io:
-</span><span id="__span-55-2"><a id="__codelineno-55-2" name="__codelineno-55-2" href="#__codelineno-55-2"></a>什么命令都能搞
-</span><span id="__span-55-3"><a id="__codelineno-55-3" name="__codelineno-55-3" href="#__codelineno-55-3"></a>但是慢
-</span><span id="__span-55-4"><a id="__codelineno-55-4" name="__codelineno-55-4" href="#__codelineno-55-4"></a>
-</span><span id="__span-55-5"><a id="__codelineno-55-5" name="__codelineno-55-5" href="#__codelineno-55-5"></a>CXL.mem:
-</span><span id="__span-55-6"><a id="__codelineno-55-6" name="__codelineno-55-6" href="#__codelineno-55-6"></a>快
-</span><span id="__span-55-7"><a id="__codelineno-55-7" name="__codelineno-55-7" href="#__codelineno-55-7"></a>但是本来只会读写内存
-</span></code></pre></div>
-<p>作者就想：</p>
-<blockquote>
-<p>能不能“伪装成普通 memory access”，实际上是在调用 NDP function？</p>
-</blockquote>
-<p>这就是：</p>
-<h1 id="memory-mapped-function">Memory-Mapped Function<a class="headerlink" href="#memory-mapped-function" title="Permanent link">&para;</a></h1>
-<h1 id="m²-func">M² func<a class="headerlink" href="#m²-func" title="Permanent link">&para;</a></h1>
-<hr />
-<h1 id="15-m²-func-的核心思想现在只需要理解到这个程度">15. M² func 的核心思想，现在只需要理解到这个程度<a class="headerlink" href="#15-m²-func-的核心思想现在只需要理解到这个程度" title="Permanent link">&para;</a></h1>
-<p>假设作者预留：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-56-1"><a id="__codelineno-56-1" name="__codelineno-56-1" href="#__codelineno-56-1"></a>0x10000 → Register Kernel
-</span><span id="__span-56-2"><a id="__codelineno-56-2" name="__codelineno-56-2" href="#__codelineno-56-2"></a>0x10020 → Unregister Kernel
-</span><span id="__span-56-3"><a id="__codelineno-56-3" name="__codelineno-56-3" href="#__codelineno-56-3"></a>0x10040 → Launch Kernel
-</span><span id="__span-56-4"><a id="__codelineno-56-4" name="__codelineno-56-4" href="#__codelineno-56-4"></a>0x10060 → Poll Status
-</span></code></pre></div>
-<p>那么 CPU：</p>
-<div class="language-c highlight"><pre><span></span><code><span id="__span-57-1"><a id="__codelineno-57-1" name="__codelineno-57-1" href="#__codelineno-57-1"></a><span class="n">store</span><span class="w">  </span><span class="n">arguments</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="mh">0x10040</span>
-</span></code></pre></div>
-<p>表面：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-58-1"><a id="__codelineno-58-1" name="__codelineno-58-1" href="#__codelineno-58-1"></a>CXL.mem write
-</span></code></pre></div>
-<p>但 CXL Memory Controller 看到：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-59-1"><a id="__codelineno-59-1" name="__codelineno-59-1" href="#__codelineno-59-1"></a>Address == 0x10040
-</span></code></pre></div>
-<p>就不真的把数据写进 DRAM。</p>
-<p>而是解释成：</p>
-<blockquote>
-<p>Launch NDP kernel.</p>
-</blockquote>
-<p>也就是：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-60-1"><a id="__codelineno-60-1" name="__codelineno-60-1" href="#__codelineno-60-1"></a>memory access
-</span><span id="__span-60-2"><a id="__codelineno-60-2" name="__codelineno-60-2" href="#__codelineno-60-2"></a>      ↓
-</span><span id="__span-60-3"><a id="__codelineno-60-3" name="__codelineno-60-3" href="#__codelineno-60-3"></a> function call
-</span></code></pre></div>
-<p>所以叫：</p>
-<blockquote>
-<p>Memory-Mapped Function</p>
-</blockquote>
-<p>论文 Introduction 对它的概括就是：把 NDP management command/function call 封装在对预先指定地址的 CXL.mem request 中，通过 packet filter 检查地址并触发对应 NDP function，从而避免传统 CXL.io/PCIe offload 的高开销。Low-Overhead_General-Purpose_Ne…</p>
-<p>这和你学过的：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-61-1"><a id="__codelineno-61-1" name="__codelineno-61-1" href="#__codelineno-61-1"></a>MMIO
-</span></code></pre></div>
-<p>思想非常像。</p>
-<hr />
-<h1 id="16-到这里论文题目已经能看懂一半了">16. 到这里论文题目已经能看懂一半了<a class="headerlink" href="#16-到这里论文题目已经能看懂一半了" title="Permanent link">&para;</a></h1>
-<p>论文叫：</p>
-<blockquote>
-<p>Low-overhead General-purpose Near-Data Processing in CXL Memory Expanders</p>
-</blockquote>
-<p>拆开：</p>
-<h3 id="near-data-processing">Near-Data Processing<a class="headerlink" href="#near-data-processing" title="Permanent link">&para;</a></h3>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-62-1"><a id="__codelineno-62-1" name="__codelineno-62-1" href="#__codelineno-62-1"></a>在 CXL Memory 附近计算
-</span><span id="__span-62-2"><a id="__codelineno-62-2" name="__codelineno-62-2" href="#__codelineno-62-2"></a>减少数据跨 CXL 搬运
-</span></code></pre></div>
-<h3 id="general-purpose">General-purpose<a class="headerlink" href="#general-purpose" title="Permanent link">&para;</a></h3>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-63-1"><a id="__codelineno-63-1" name="__codelineno-63-1" href="#__codelineno-63-1"></a>不要为每个 workload 做专用 ASIC
-</span><span id="__span-63-2"><a id="__codelineno-63-2" name="__codelineno-63-2" href="#__codelineno-63-2"></a>让一个可编程 NDP unit 跑各种 kernel
-</span></code></pre></div>
-<p>主要靠：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-64-1"><a id="__codelineno-64-1" name="__codelineno-64-1" href="#__codelineno-64-1"></a>M² μthread
-</span></code></pre></div>
-<h3 id="low-overhead">Low-overhead<a class="headerlink" href="#low-overhead" title="Permanent link">&para;</a></h3>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-65-1"><a id="__codelineno-65-1" name="__codelineno-65-1" href="#__codelineno-65-1"></a>CPU启动NDP kernel时不要走慢吞吞的CXL.io/PCIe路径
-</span></code></pre></div>
-<p>主要靠：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-66-1"><a id="__codelineno-66-1" name="__codelineno-66-1" href="#__codelineno-66-1"></a>M² func
-</span></code></pre></div>
-<p>所以整篇论文的核心结构其实就是：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-67-1"><a id="__codelineno-67-1" name="__codelineno-67-1" href="#__codelineno-67-1"></a>              M² NDP
-</span><span id="__span-67-2"><a id="__codelineno-67-2" name="__codelineno-67-2" href="#__codelineno-67-2"></a>                 |
-</span><span id="__span-67-3"><a id="__codelineno-67-3" name="__codelineno-67-3" href="#__codelineno-67-3"></a>        +--------+---------+
-</span><span id="__span-67-4"><a id="__codelineno-67-4" name="__codelineno-67-4" href="#__codelineno-67-4"></a>        |                  |
-</span><span id="__span-67-5"><a id="__codelineno-67-5" name="__codelineno-67-5" href="#__codelineno-67-5"></a>     M² func            M² μthread
-</span><span id="__span-67-6"><a id="__codelineno-67-6" name="__codelineno-67-6" href="#__codelineno-67-6"></a>        |                  |
-</span><span id="__span-67-7"><a id="__codelineno-67-7" name="__codelineno-67-7" href="#__codelineno-67-7"></a>解决Host-NDP           解决NDP内部
-</span><span id="__span-67-8"><a id="__codelineno-67-8" name="__codelineno-67-8" href="#__codelineno-67-8"></a>通信开销               计算架构
-</span><span id="__span-67-9"><a id="__codelineno-67-9" name="__codelineno-67-9" href="#__codelineno-67-9"></a>        |                  |
-</span><span id="__span-67-10"><a id="__codelineno-67-10" name="__codelineno-67-10" href="#__codelineno-67-10"></a>Low-overhead        General-purpose
-</span></code></pre></div>
-<p>这张图你最好牢牢记住。</p>
-<hr />
-<h1 id="17-m²-μthread-到底是什么introduction-只给了预告">17. M² μthread 到底是什么？Introduction 只给了预告<a class="headerlink" href="#17-m²-μthread-到底是什么introduction-只给了预告" title="Permanent link">&para;</a></h1>
-<p>作者观察到：</p>
-<blockquote>
-<p>memory-bound workload 通常不需要很多寄存器。</p>
-</blockquote>
-<p>这是很合理的。</p>
-<p>例如：</p>
-<div class="language-c highlight"><pre><span></span><code><span id="__span-68-1"><a id="__codelineno-68-1" name="__codelineno-68-1" href="#__codelineno-68-1"></a><span class="k">for</span><span class="p">(</span><span class="n">i</span><span class="p">...)</span>
-</span><span id="__span-68-2"><a id="__codelineno-68-2" name="__codelineno-68-2" href="#__codelineno-68-2"></a><span class="w">    </span><span class="n">C</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">A</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">B</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
-</span></code></pre></div>
-<p>一个线程可能只需要：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-69-1"><a id="__codelineno-69-1" name="__codelineno-69-1" href="#__codelineno-69-1"></a>addr A
-</span><span id="__span-69-2"><a id="__codelineno-69-2" name="__codelineno-69-2" href="#__codelineno-69-2"></a>addr B
-</span><span id="__span-69-3"><a id="__codelineno-69-3" name="__codelineno-69-3" href="#__codelineno-69-3"></a>addr C
-</span><span id="__span-69-4"><a id="__codelineno-69-4" name="__codelineno-69-4" href="#__codelineno-69-4"></a>少数临时变量
-</span></code></pre></div>
-<p>不像复杂 compute kernel：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-70-1"><a id="__codelineno-70-1" name="__codelineno-70-1" href="#__codelineno-70-1"></a>大量中间变量
-</span><span id="__span-70-2"><a id="__codelineno-70-2" name="__codelineno-70-2" href="#__codelineno-70-2"></a>大量累加器
-</span><span id="__span-70-3"><a id="__codelineno-70-3" name="__codelineno-70-3" href="#__codelineno-70-3"></a>大量寄存器
-</span></code></pre></div>
-<p>所以作者提出：</p>
-<blockquote>
-<p>不要给每个 thread 一整套很重的 architectural context。</p>
-</blockquote>
-<p>而是：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-71-1"><a id="__codelineno-71-1" name="__codelineno-71-1" href="#__codelineno-71-1"></a>µthread
-</span><span id="__span-71-2"><a id="__codelineno-71-2" name="__codelineno-71-2" href="#__codelineno-71-2"></a>=
-</span><span id="__span-71-3"><a id="__codelineno-71-3" name="__codelineno-71-3" href="#__codelineno-71-3"></a>lightweight thread
-</span></code></pre></div>
-<p>只分配这个 kernel 真正需要的一小部分 registers。</p>
-<p>这样相同面积里可以保存更多 thread context：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-72-1"><a id="__codelineno-72-1" name="__codelineno-72-1" href="#__codelineno-72-1"></a>Thread0
-</span><span id="__span-72-2"><a id="__codelineno-72-2" name="__codelineno-72-2" href="#__codelineno-72-2"></a>Thread1
-</span><span id="__span-72-3"><a id="__codelineno-72-3" name="__codelineno-72-3" href="#__codelineno-72-3"></a>Thread2
-</span><span id="__span-72-4"><a id="__codelineno-72-4" name="__codelineno-72-4" href="#__codelineno-72-4"></a>...
-</span><span id="__span-72-5"><a id="__codelineno-72-5" name="__codelineno-72-5" href="#__codelineno-72-5"></a>Thread63
-</span></code></pre></div>
-<p>当 Thread0 等 DRAM：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-73-1"><a id="__codelineno-73-1" name="__codelineno-73-1" href="#__codelineno-73-1"></a>Thread0: load → 等待
-</span><span id="__span-73-2"><a id="__codelineno-73-2" name="__codelineno-73-2" href="#__codelineno-73-2"></a>Thread1: execute
-</span><span id="__span-73-3"><a id="__codelineno-73-3" name="__codelineno-73-3" href="#__codelineno-73-3"></a>Thread2: execute
-</span><span id="__span-73-4"><a id="__codelineno-73-4" name="__codelineno-73-4" href="#__codelineno-73-4"></a>Thread3: execute
-</span></code></pre></div>
-<p>靠很多线程隐藏 memory latency。</p>
-<p>论文 Introduction 描述的正是这个思想：µthread 使用较少 architectural registers，因此可以低成本地运行很多并发 µthreads，并通过 Fine-Grained Multithreading 隐藏 DRAM latency。Low-Overhead_General-Purpose_Ne…</p>
-<p>这个和 GPU 的：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-74-1"><a id="__codelineno-74-1" name="__codelineno-74-1" href="#__codelineno-74-1"></a>warp A等memory
-</span><span id="__span-74-2"><a id="__codelineno-74-2" name="__codelineno-74-2" href="#__codelineno-74-2"></a>→ 执行warp B
-</span></code></pre></div>
-<p>精神非常相似。</p>
-<p>只是作者后面会解释为什么它认为自己的 µthread 比 GPU thread 更适合这个场景。</p>
-<hr />
-<h1 id="18-为什么还叫-memory-mapped-µthread">18. 为什么还叫 “Memory-Mapped µthread”？<a class="headerlink" href="#18-为什么还叫-memory-mapped-µthread" title="Permanent link">&para;</a></h1>
-<p>这一点 Introduction 也简单提到了。</p>
-<p>GPU 线程通常：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-75-1"><a id="__codelineno-75-1" name="__codelineno-75-1" href="#__codelineno-75-1"></a>threadIdx
-</span><span id="__span-75-2"><a id="__codelineno-75-2" name="__codelineno-75-2" href="#__codelineno-75-2"></a>blockIdx
-</span></code></pre></div>
-<p>然后程序自己算：</p>
-<div class="language-c highlight"><pre><span></span><code><span id="__span-76-1"><a id="__codelineno-76-1" name="__codelineno-76-1" href="#__codelineno-76-1"></a><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">blockIdx</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">blockDim</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">threadIdx</span><span class="p">.</span><span class="n">x</span><span class="p">;</span>
-</span><span id="__span-76-2"><a id="__codelineno-76-2" name="__codelineno-76-2" href="#__codelineno-76-2"></a>
-</span><span id="__span-76-3"><a id="__codelineno-76-3" name="__codelineno-76-3" href="#__codelineno-76-3"></a><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">A</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
-</span></code></pre></div>
-<p>作者的想法则更直接：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-77-1"><a id="__codelineno-77-1" name="__codelineno-77-1" href="#__codelineno-77-1"></a>µthread ↔ memory location
-</span></code></pre></div>
-<p>比如：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-78-1"><a id="__codelineno-78-1" name="__codelineno-78-1" href="#__codelineno-78-1"></a>µthread 0 → 0xA000
-</span><span id="__span-78-2"><a id="__codelineno-78-2" name="__codelineno-78-2" href="#__codelineno-78-2"></a>µthread 1 → 0xA020
-</span><span id="__span-78-3"><a id="__codelineno-78-3" name="__codelineno-78-3" href="#__codelineno-78-3"></a>µthread 2 → 0xA040
-</span><span id="__span-78-4"><a id="__codelineno-78-4" name="__codelineno-78-4" href="#__codelineno-78-4"></a>...
-</span></code></pre></div>
-<p>thread 天生就和某段 data address 对应。</p>
-<p>于是地址计算可以减少。</p>
-<p>论文说，每个 µthread 与特定 memory location 直接关联，因而能够减少传统 GPU/SIMT 环境里的地址计算代码。Low-Overhead_General-Purpose_Ne…</p>
-<p>这一部分你现在知道目的即可，Section III.D 我们之后再拆。</p>
-<hr />
-<h1 id="19-为什么他们最终采用-modified-risc-v-vector">19. 为什么他们最终采用 modified RISC-V + Vector？<a class="headerlink" href="#19-为什么他们最终采用-modified-risc-v-vector" title="Permanent link">&para;</a></h1>
-<p>这里和你的背景已经很接近了。</p>
-<p>他们需要：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-79-1"><a id="__codelineno-79-1" name="__codelineno-79-1" href="#__codelineno-79-1"></a>General-purpose
-</span></code></pre></div>
-<p>所以自然希望：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-80-1"><a id="__codelineno-80-1" name="__codelineno-80-1" href="#__codelineno-80-1"></a>有ISA
-</span><span id="__span-80-2"><a id="__codelineno-80-2" name="__codelineno-80-2" href="#__codelineno-80-2"></a>可编程
-</span><span id="__span-80-3"><a id="__codelineno-80-3" name="__codelineno-80-3" href="#__codelineno-80-3"></a>编译器能支持
-</span></code></pre></div>
-<p>采用 RISC-V。</p>
-<p>又因为 memory workload 中经常存在：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-81-1"><a id="__codelineno-81-1" name="__codelineno-81-1" href="#__codelineno-81-1"></a>数组
-</span><span id="__span-81-2"><a id="__codelineno-81-2" name="__codelineno-81-2" href="#__codelineno-81-2"></a>向量
-</span><span id="__span-81-3"><a id="__codelineno-81-3" name="__codelineno-81-3" href="#__codelineno-81-3"></a>批量处理
-</span></code></pre></div>
-<p>所以加入：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-82-1"><a id="__codelineno-82-1" name="__codelineno-82-1" href="#__codelineno-82-1"></a>RVV
-</span><span id="__span-82-2"><a id="__codelineno-82-2" name="__codelineno-82-2" href="#__codelineno-82-2"></a>RISC-V Vector Extension
-</span></code></pre></div>
-<p>利用 SIMD。</p>
-<p>论文 Introduction 说，它的 NDP unit 使用 modified RISC-V ISA with vector extension，以较低成本使用 SIMD 并尽可能吃满 CXL memory 内部 DRAM bandwidth。Low-Overhead_General-Purpose_Ne…</p>
-<p>所以以后看到：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-83-1"><a id="__codelineno-83-1" name="__codelineno-83-1" href="#__codelineno-83-1"></a>RISC-V
-</span><span id="__span-83-2"><a id="__codelineno-83-2" name="__codelineno-83-2" href="#__codelineno-83-2"></a>RVV
-</span><span id="__span-83-3"><a id="__codelineno-83-3" name="__codelineno-83-3" href="#__codelineno-83-3"></a>SIMD
-</span><span id="__span-83-4"><a id="__codelineno-83-4" name="__codelineno-83-4" href="#__codelineno-83-4"></a>FGMT
-</span><span id="__span-83-5"><a id="__codelineno-83-5" name="__codelineno-83-5" href="#__codelineno-83-5"></a>µthread
-</span></code></pre></div>
-<p>不要认为作者突然开始设计 CPU 了。</p>
-<p>它们都服务于一个目标：</p>
-<blockquote>
-<p><strong>花尽可能小的面积，制造足够多的 outstanding memory requests，把 CXL Memory 内部 DRAM bandwidth 吃满。</strong></p>
-</blockquote>
-<p>这才是这个 NDP core 的设计哲学。</p>
-<hr />
-<h1 id="20-introduction-最后一段-contributions-其实就是复述上面的故事">20. Introduction 最后一段 Contributions 其实就是复述上面的故事<a class="headerlink" href="#20-introduction-最后一段-contributions-其实就是复述上面的故事" title="Permanent link">&para;</a></h1>
-<p>作者最后总结贡献：</p>
-<p>第一：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-84-1"><a id="__codelineno-84-1" name="__codelineno-84-1" href="#__codelineno-84-1"></a>提出 M²NDP
-</span><span id="__span-84-2"><a id="__codelineno-84-2" name="__codelineno-84-2" href="#__codelineno-84-2"></a>=
-</span><span id="__span-84-3"><a id="__codelineno-84-3" name="__codelineno-84-3" href="#__codelineno-84-3"></a>M²func + M²µthread
-</span></code></pre></div>
-<p>而且不修改标准 CXL.mem，也不要求修改 host processor hardware。Low-Overhead_General-Purpose_Ne…</p>
-<p>第二：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-85-1"><a id="__codelineno-85-1" name="__codelineno-85-1" href="#__codelineno-85-1"></a>M²func
-</span></code></pre></div>
-<p>降低 host → NDP 的 offloading / management latency，尤其解决 fine-grained NDP 的问题。Low-Overhead_General-Purpose_Ne…</p>
-<p>第三：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-86-1"><a id="__codelineno-86-1" name="__codelineno-86-1" href="#__codelineno-86-1"></a>M²µthread
-</span></code></pre></div>
-<p>用轻量线程 + FGMT + modified RISC-V vector architecture，做一个比直接塞 CPU/GPU 更 cost-efficient 的通用 NDP core。Low-Overhead_General-Purpose_Ne…</p>
-<p>最后实验结果是：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-87-1"><a id="__codelineno-87-1" name="__codelineno-87-1" href="#__codelineno-87-1"></a>最高 128× speedup
-</span><span id="__span-87-2"><a id="__codelineno-87-2" name="__codelineno-87-2" href="#__codelineno-87-2"></a>总体 geometric mean 14.5×
-</span><span id="__span-87-3"><a id="__codelineno-87-3" name="__codelineno-87-3" href="#__codelineno-87-3"></a>最高降低 87.9% energy
-</span></code></pre></div>
-<p>相对于使用 passive CXL memory 的 baseline host system。Low-Overhead_General-Purpose_Ne…</p>
-<p>这些数字现在完全不用记。</p>
-<hr />
-<h1 id="21-现在用一句完整的话概括-introduction">21. 现在用一句完整的话概括 Introduction<a class="headerlink" href="#21-现在用一句完整的话概括-introduction" title="Permanent link">&para;</a></h1>
-<p>如果明天导师突然问你：</p>
-<blockquote>
-<p>这篇论文到底是干什么的？</p>
-</blockquote>
-<p>你现在可以这样回答：</p>
-<blockquote>
-<p>CXL Memory Expander 可以低成本扩展 CPU 的内存容量，但 memory-bound 应用如果由 CPU 频繁访问 CXL Memory，会受到 CXL 链路带宽和访问延迟限制。因此可以在 CXL Memory 侧增加 NDP 单元，让计算靠近数据执行，减少数据跨 CXL 传输。但已有 NDP 一方面往往采用 workload-specific accelerator，通用性不足，而直接使用 CPU/GPU 又不够 cost-efficient；另一方面，CPU 通过传统 CXL.io/PCIe 启动细粒度 NDP kernel 时存在微秒级通信开销。作者因此提出 M²NDP：用 M²func 把 NDP 管理操作编码成 CXL.mem 的 memory access，降低 Host-NDP 通信开销；用 M²µthread 构建一个轻量、可编程、高并发的 RISC-V Vector NDP processor，用于高效执行 memory-bound kernel。</p>
-</blockquote>
-<p>如果这段你能真正理解，而不是背下来，Introduction 就已经理解了大约 80%。</p>
-<hr />
-<h1 id="22-最后把整篇-introduction-压成一条因果链">22. 最后，把整篇 Introduction 压成一条因果链<a class="headerlink" href="#22-最后把整篇-introduction-压成一条因果链" title="Permanent link">&para;</a></h1>
-<p>这个最适合你后面继续阅读时放在脑子里：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-88-1"><a id="__codelineno-88-1" name="__codelineno-88-1" href="#__codelineno-88-1"></a>应用需要越来越大的内存
-</span><span id="__span-88-2"><a id="__codelineno-88-2" name="__codelineno-88-2" href="#__codelineno-88-2"></a>        ↓
-</span><span id="__span-88-3"><a id="__codelineno-88-3" name="__codelineno-88-3" href="#__codelineno-88-3"></a>Local DRAM容量不够 / 成本高
-</span><span id="__span-88-4"><a id="__codelineno-88-4" name="__codelineno-88-4" href="#__codelineno-88-4"></a>        ↓
-</span><span id="__span-88-5"><a id="__codelineno-88-5" name="__codelineno-88-5" href="#__codelineno-88-5"></a>使用CXL Memory Expander
-</span><span id="__span-88-6"><a id="__codelineno-88-6" name="__codelineno-88-6" href="#__codelineno-88-6"></a>        ↓
-</span><span id="__span-88-7"><a id="__codelineno-88-7" name="__codelineno-88-7" href="#__codelineno-88-7"></a>CPU可以用load/store访问CXL Memory
-</span><span id="__span-88-8"><a id="__codelineno-88-8" name="__codelineno-88-8" href="#__codelineno-88-8"></a>        ↓
-</span><span id="__span-88-9"><a id="__codelineno-88-9" name="__codelineno-88-9" href="#__codelineno-88-9"></a>但CPU频繁访问远端CXL Memory
-</span><span id="__span-88-10"><a id="__codelineno-88-10" name="__codelineno-88-10" href="#__codelineno-88-10"></a>        ↓
-</span><span id="__span-88-11"><a id="__codelineno-88-11" name="__codelineno-88-11" href="#__codelineno-88-11"></a>CXL link出现
-</span><span id="__span-88-12"><a id="__codelineno-88-12" name="__codelineno-88-12" href="#__codelineno-88-12"></a>带宽瓶颈 + latency问题
-</span><span id="__span-88-13"><a id="__codelineno-88-13" name="__codelineno-88-13" href="#__codelineno-88-13"></a>        ↓
-</span><span id="__span-88-14"><a id="__codelineno-88-14" name="__codelineno-88-14" href="#__codelineno-88-14"></a>尤其伤害memory-bound workload
-</span><span id="__span-88-15"><a id="__codelineno-88-15" name="__codelineno-88-15" href="#__codelineno-88-15"></a>        ↓
-</span><span id="__span-88-16"><a id="__codelineno-88-16" name="__codelineno-88-16" href="#__codelineno-88-16"></a>把计算搬到数据旁边
-</span><span id="__span-88-17"><a id="__codelineno-88-17" name="__codelineno-88-17" href="#__codelineno-88-17"></a>        ↓
-</span><span id="__span-88-18"><a id="__codelineno-88-18" name="__codelineno-88-18" href="#__codelineno-88-18"></a>NDP
-</span><span id="__span-88-19"><a id="__codelineno-88-19" name="__codelineno-88-19" href="#__codelineno-88-19"></a>        ↓
-</span><span id="__span-88-20"><a id="__codelineno-88-20" name="__codelineno-88-20" href="#__codelineno-88-20"></a>但现有NDP有两个问题
-</span><span id="__span-88-21"><a id="__codelineno-88-21" name="__codelineno-88-21" href="#__codelineno-88-21"></a>        ↓
-</span><span id="__span-88-22"><a id="__codelineno-88-22" name="__codelineno-88-22" href="#__codelineno-88-22"></a> ┌──────────────┴──────────────┐
-</span><span id="__span-88-23"><a id="__codelineno-88-23" name="__codelineno-88-23" href="#__codelineno-88-23"></a> │                             │
-</span><span id="__span-88-24"><a id="__codelineno-88-24" name="__codelineno-88-24" href="#__codelineno-88-24"></a>NDP计算硬件怎么设计？       Host怎么调用NDP？
-</span><span id="__span-88-25"><a id="__codelineno-88-25" name="__codelineno-88-25" href="#__codelineno-88-25"></a> │                             │
-</span><span id="__span-88-26"><a id="__codelineno-88-26" name="__codelineno-88-26" href="#__codelineno-88-26"></a>ASIC太专用                 CXL.io/PCIe太慢
-</span><span id="__span-88-27"><a id="__codelineno-88-27" name="__codelineno-88-27" href="#__codelineno-88-27"></a>CPU/GPU太贵                fine-grained offload
-</span><span id="__span-88-28"><a id="__codelineno-88-28" name="__codelineno-88-28" href="#__codelineno-88-28"></a>FPGA难编程                 开销可能比kernel还大
-</span><span id="__span-88-29"><a id="__codelineno-88-29" name="__codelineno-88-29" href="#__codelineno-88-29"></a> │                             │
-</span><span id="__span-88-30"><a id="__codelineno-88-30" name="__codelineno-88-30" href="#__codelineno-88-30"></a> ↓                             ↓
-</span><span id="__span-88-31"><a id="__codelineno-88-31" name="__codelineno-88-31" href="#__codelineno-88-31"></a>M² μthread                  M² func
-</span><span id="__span-88-32"><a id="__codelineno-88-32" name="__codelineno-88-32" href="#__codelineno-88-32"></a> │                             │
-</span><span id="__span-88-33"><a id="__codelineno-88-33" name="__codelineno-88-33" href="#__codelineno-88-33"></a>轻量可编程RISC-V            用CXL.mem memory access
-</span><span id="__span-88-34"><a id="__codelineno-88-34" name="__codelineno-88-34" href="#__codelineno-88-34"></a>大量并发线程                表示function call
-</span><span id="__span-88-35"><a id="__codelineno-88-35" name="__codelineno-88-35" href="#__codelineno-88-35"></a>隐藏DRAM latency            减少offload overhead
-</span><span id="__span-88-36"><a id="__codelineno-88-36" name="__codelineno-88-36" href="#__codelineno-88-36"></a> │                             │
-</span><span id="__span-88-37"><a id="__codelineno-88-37" name="__codelineno-88-37" href="#__codelineno-88-37"></a> └──────────────┬──────────────┘
-</span><span id="__span-88-38"><a id="__codelineno-88-38" name="__codelineno-88-38" href="#__codelineno-88-38"></a>                ↓
-</span><span id="__span-88-39"><a id="__codelineno-88-39" name="__codelineno-88-39" href="#__codelineno-88-39"></a>              M²NDP
-</span></code></pre></div>
-<p>下一步最合适的是继续拆 <strong>II-A “Considerations in Architecting NDP in CXL Memory”</strong>。这一节其实就是 Introduction 中“为什么不用 GPU/CPU，NDP 硬件到底应该长什么样”的正式论证；它里面的 Table I 非常关键，而且比 II-B、II-C 更容易先讲清楚。</p>
+</li>
+</ul>
+<h3 id="12-接口信号">1.2 接口信号<a class="headerlink" href="#12-接口信号" title="Permanent link">&para;</a></h3>
+<p>如果打开这种 DMA 顶层模块的 Verilog/SystemVerilog 代码，它的接口通常由以下 <strong>5 组信号</strong>组成：</p>
+<ol>
+<li><strong>时钟与复位（Clock &amp; Reset）</strong><ul>
+<li><code>aclk</code>, <code>aresetn</code>（AXI 数据主接口时钟/复位）</li>
+<li><code>pclk</code>, <code>presetn</code>（APB 寄存器从接口时钟/复位，有些 IP 支持异步跨时钟域）</li>
+<li><code>core_clk</code>（核心逻辑时钟，有时与 <code>aclk</code> 合并）</li>
+</ul>
+</li>
+<li><strong>寄存器配置从接口（Slave Interface，假设为 APB4）</strong><ul>
+<li><code>paddr[31:0]</code>, <code>psel</code>, <code>penable</code>, <code>pwrite</code>, <code>pwdata[31:0]</code>, <code>pstrb[3:0]</code>（输入）</li>
+<li><code>prdata[31:0]</code>, <code>pready</code>, <code>pslverr</code>（输出）</li>
+<li><em>位宽通常是固定的 32-bit（或 64-bit），因为只配寄存器，不需要高带宽。</em></li>
+</ul>
+</li>
+<li><strong>数据搬运主接口（Master Interface，假设为 128-bit AXI4）</strong><ul>
+<li><strong>读地址通道 (AR)</strong>：<code>arid[ID_W-1:0]</code>, <code>araddr[ADDR_W-1:0]</code>, <code>arlen[7:0]</code>, <code>arsize[2:0]</code>, <code>arburst[1:0]</code>, <code>arcache</code>, <code>arprot</code>, <code>arvalid</code>, <code>arready</code></li>
+<li><strong>读数据通道 (R)</strong>：<code>rid[ID_W-1:0]</code>, <code>rdata[127:0]</code>, <code>rresp[1:0]</code>, <code>rlast</code>, <code>rvalid</code>, <code>rready</code></li>
+<li><strong>写地址通道 (AW)</strong>：<code>awid[ID_W-1:0]</code>, <code>awaddr[ADDR_W-1:0]</code>, <code>awlen[7:0]</code>, <code>awsize[2:0]</code>, <code>awburst[1:0]</code>, <code>awcache</code>, <code>awprot</code>, <code>awvalid</code>, <code>awready</code></li>
+<li><strong>写数据通道 (W)</strong>：<code>wdata[127:0]</code>, <code>wstrb[15:0]</code>, <code>wlast</code>, <code>wvalid</code>, <code>wready</code>（注意：128bit 等于 16 字节，所以字节掩码 <code>wstrb</code> 是 16bit）</li>
+<li><strong>写响应通道 (B)</strong>：<code>bid[ID_W-1:0]</code>, <code>bresp[1:0]</code>, <code>bvalid</code>, <code>bready</code></li>
+</ul>
+</li>
+<li><strong>外设硬件握手接口</strong> <em>(注：如果是纯内存到内存的 <code>SYS_UDMA</code>，此接口会被裁剪掉；如果是支持外设搬运的 DMA 则必有)</em><ul>
+<li><code>dma_req[M-1:0]</code>（外设 -&gt; DMA）：例如 UART 接收 FIFO 满了，拉高请求信号通知 DMA 来取数据。</li>
+<li><code>dma_ack[M-1:0]</code>（DMA -&gt; 外设）：DMA 读完/写完本次请求的数据后，回发应答脉冲清除请求。</li>
+<li><code>dma_last</code> / <code>dma_single</code>（可选，指示最后一次传输或单字节请求）。</li>
+</ul>
+</li>
+<li><strong>中断信号</strong><ul>
+<li><code>intr</code>（或者分通道输出的 <code>ch_intr[7:0]</code>）：接往 CPU 的中断控制器（如 PLIC/GIC），在搬运完成或总线出错时通知 CPU。</li>
+</ul>
+</li>
+</ol>
+<h3 id="13-功能结构与工作原理">1.3 功能结构与工作原理<a class="headerlink" href="#13-功能结构与工作原理" title="Permanent link">&para;</a></h3>
+<p><span class="diagram-pair"><img alt="dma work structure" src="../../../../../assets/diagrams/f8c3dee81a5c4478b843111c.light.svg" class="diagram-light" loading="lazy" decoding="async" width="409" height="320"><img alt="dma work structure" src="../../../../../assets/diagrams/526e0f84822b185444152597.dark.svg" class="diagram-dark" loading="lazy" decoding="async" width="409" height="320"></span></p>
+<ul>
+<li><strong>工作流程</strong>：<ol>
+<li><strong>配置</strong>：CPU 通过 APB 接口把 Ch0 的源地址（SAR）、目的地址（DAR）、总字节数（BLOCK_TS）、突发大小（Burst Size）写入 Ch0 寄存器，并将 Ch0 使能置 <code>1</code>。</li>
+<li><strong>读数据</strong>：Ch0 的状态机向仲裁器申请使用 AXI Master 读通道，在总线上发出 <code>AR</code> 请求（比如 <code>araddr=0x8000_0000</code>, <code>arsize=4</code> 即 16 字节/拍，<code>arlen=15</code> 即连续读 16 拍），从源端把数据读回并暂存进 <strong>Ch0 专属的内部 FIFO</strong>。</li>
+<li><strong>位宽对齐与打包（关键步骤）</strong>：由于源和目的地址可能非对齐，或者源是 32-bit 外设而目的是 128-bit DDR，数据会在 FIFO 内部经过<strong>移位器（Shifter）和拼包逻辑</strong>重新对齐打包。</li>
+<li><strong>写数据</strong>：当 Ch0 FIFO 攒够了一定水位（Watermark），状态机申请 AXI Master 写通道，发出 <code>AW</code> 和 <code>W</code> 事务将数据写入目的地址，并等待 <code>B</code> 响应确认。</li>
+<li><strong>结束与中断</strong>：计数器归零后，Ch0 产生中断通知 CPU（如果开启了<strong>链表 Scatter-Gather 模式</strong>，则会自己通过 AXI 读通道去内存抓取下一段链表描述符，继续自动搬运）。</li>
+</ol>
+</li>
+</ul>
+<div class="admonition example">
+<p class="admonition-title">实例分析：<code>128bit DW SYS_UDMA(8ch)</code></p>
+<p>“128bit DW”是什么意思？为什么只写一个数字而不指明是 S2MM 还是 MM2S？</p>
+<ul>
+<li><strong>缩写含义</strong>：在这里，<strong><code>DW</code></strong> 通常是 <strong>Data Width</strong> 的缩写。</li>
+<li><strong>为什么只有一个 128bit，不分输入输出或 S2MM/MM2S？</strong><ol>
+<li>在 Xilinx FPGA 的 <strong>AXI DMA（流式 DMA）</strong> 里，DMA 像一座桥，一头连 DDR（<code>M_AXI_MM2S</code> / <code>M_AXI_S2MM</code>），另一头连加速器的数据流接口（<code>M_AXIS</code> / <code>S_AXIS</code>）。因为两侧协议不同、方向固定，必须分别标出两边的位宽（比如 Memory 侧 128bit，Stream 侧 64bit）。</li>
+<li>而在 SoC 的 <strong>总线型 DMA</strong>（如 <code>SYS_UDMA</code>、<code>DW_axi_dmac</code>）中，<strong>根本没有独立分开的 S2MM 和 MM2S 数据端口</strong>！它的“输入”和“输出”走的都是标准的总线读写通道（AXI 的 <code>RDATA</code> 和 <code>WDATA</code>，或者独立的 Read Master / Write Master）。<ul>
+<li>在 AXI 总线协议中，读数据线（<code>RDATA</code>）和写数据线（<code>WDATA</code>）是对称的，位宽都必须与所挂载的系统总线（Crossbar）匹配——在这里就是 <strong>128-bit</strong>。所以规格书只需要写一个 <code>128bit DW</code>，就代表<strong>该 DMA 单拍总线读写的数据位宽是 128 位（16 Bytes/cycle）</strong>，配合时钟频率就能算出它的理论峰值搬运带宽（<code>16 Bytes × Freq</code>）。</li>
+</ul>
+</li>
+</ol>
+</li>
+</ul>
+</div>
+<h3 id="14-channel">1.4 Channel<a class="headerlink" href="#14-channel" title="Permanent link">&para;</a></h3>
+<p>上面的“8ch”是什么意思？每个 Channel 都有独立接口吗？能同时完成 8 组并行传输吗？</p>
+<p><strong>8ch（8 Channels）的意思</strong>：表示这个 DMA 引擎内部有 <strong>8 套独立的控制上下文（寄存器组）和状态机</strong>（通常还有各自独立的或按配额划分的 Channel FIFO）。在软件驱动眼里，它就像 8 个互不干扰的虚拟 DMA。</p>
+<ul>
+<li><strong>每个 Channel 都有独立的总线接口吗？——不是：</strong><ul>
+<li>如果 8 个通道每个都拉出一套 128-bit 的 AXI Master 端口，系统总线就需要多出 8 个高频宽的主节点，芯片面积、功耗和布线拥塞会完全失控。</li>
+<li>因此，集中式 DMA 内部采用 <strong>多通道复用</strong> 架构：<strong>8 个 Channel 在 DMA 内部共享顶层的 1 套（或读写分离的 2 套）128-bit AXI Master 物理接口</strong>，由内部的<strong>通道仲裁器</strong>按优先级或轮询（Round-Robin）调度谁上总线。</li>
+<li><em>(例外)</em>：如果是带外设请求功能的 DMA，每个通道可以引出极轻量的 1-bit <code>dma_req</code>/<code>dma_ack</code> 握手线接给外设，但<strong>数据通路本身依然走共享的 AXI Master 总线</strong>。</li>
+</ul>
+</li>
+<li><strong>能“同时”完成 8 组并行独立的传输吗？——逻辑上可以，物理总线上是“并发交织”而非“8倍带宽物理并行”</strong><ul>
+<li><strong>逻辑/软件层面（绝对独立）</strong>：软件可以同时启动 Ch0 ~ Ch7 执行 8 个毫无关系的任务。哪怕 Ch0 因为等待某个慢速条件而暂时停滞，Ch1 ~ Ch7 依然会正常运行，互不阻塞。</li>
+<li><strong>物理总线层面（分时复用 + 流水线交叠）</strong>：同一拍时钟内，一条 128-bit 的写通道（<code>WDATA</code>）只能传输某一个通道的 128-bit 数据。因此，<strong>8 个通道的总带宽上限受限于总线本身的 128-bit 物理带宽</strong>（不可能变成 <code>8 × 128bit</code>）。</li>
+<li><strong>但为什么多通道依然能大幅提速？</strong> 这要归功于 AXI 总线的 <strong>Outstanding</strong> 和 <strong>不同 ID 乱序/交织（Out-of-order / Interleaving）</strong> 机制。比如 Ch0 发出读 DDR 的 <code>AR</code> 请求后，DDR 需要几十个周期才返回数据；在等待期间，DMA 不必傻等，仲裁器立刻让 Ch1、Ch2 也通过 <code>AR</code> 通道把读请求发出去。只要 8 个通道分配不同的 AXI ID，它们就能在流水线上高度并行交叠，把 128-bit 总线的有效带宽彻底吃满。</li>
+</ul>
+</li>
+</ul>
+<h3 id="15-dma-传输形式">1.5 DMA 传输形式<a class="headerlink" href="#15-dma-传输形式" title="Permanent link">&para;</a></h3>
+<p><strong>MM2S</strong> 和 <strong>S2MM</strong> 只是<strong>流式 DMA（AXI &lt;-&gt; AXI-Stream）</strong>中的概念。而在完整的 SoC 芯片世界中，DMA 的传输形式要丰富得多，主要从 <strong>“端到端类型”</strong> 和 <strong>“调度模式”</strong> 两个维度来划分：</p>
+<h4 id="维度-a按源端与目的端类型划分">维度 A：按源端与目的端类型划分<a class="headerlink" href="#维度-a按源端与目的端类型划分" title="Permanent link">&para;</a></h4>
+<ol>
+<li><strong>M2M（Memory-to-Memory，内存到内存）</strong><ul>
+<li>例如：DDR &lt;-&gt; 片上 SRAM，或者某核的本地存储 &lt;-&gt; 系统共享 SRAM。</li>
+<li>特点：源和目的都“随时就绪”，不需要任何握手信号，DMA 直接开足马力用最大 Burst 突发搬运。</li>
+</ul>
+</li>
+<li><strong>P2M（Peripheral-to-Memory，外设到内存）</strong><ul>
+<li>例如：ADC 采样结果、UART 接收缓冲区、SPI 接收 FIFO -&gt; 搬入 SRAM。</li>
+<li><strong>它就是总线世界里的 S2MM</strong>！区别在于它不用独立拉一根 Stream 数据线，而是外设通过 <code>dma_req</code> 喊一声“我有数据了”，DMA 就通过 AXI/AHB 总线去读取外设映射在地址空间里的 FIFO 数据寄存器（<strong>固定地址读</strong>），再写入内存（<strong>递增地址写</strong>）。</li>
+</ul>
+</li>
+<li><strong>M2P（Memory-to-Peripheral，内存到外设）</strong><ul>
+<li>例如：把内存里的音频数据搬给 I2S/DAC，或者把数据包搬给以太网/SPI 发送口。</li>
+<li><strong>它就是总线世界里的 MM2S</strong>！外设发送 FIFO 空了发 <code>dma_req</code>，DMA 从内存递增读出数据，通过总线写入外设的 TX 数据寄存器（<strong>固定地址写</strong>）。</li>
+</ul>
+</li>
+<li><strong>P2P（Peripheral-to-Peripheral，外设到外设）</strong><ul>
+<li>例如：传感器 SPI 接口收到的原始数据，不经内存暂存，直接搬给硬件加密/滤波加速器，或者直接送给 DAC 输出。源端和目的端都受硬件握手信号流控（Flow Control）。</li>
+</ul>
+</li>
+</ol>
+<h4 id="维度-b按高级寻址与调度模式划分">维度 B：按高级寻址与调度模式划分<a class="headerlink" href="#维度-b按高级寻址与调度模式划分" title="Permanent link">&para;</a></h4>
+<p>除了单次连续块的搬运，现代 DMA 的每个通道通常还支持以下高阶形式：</p>
+<ul>
+<li><strong>Scatter-Gather / Linked-List（链表传输）</strong>：操作系统分配的内存物理地址往往是不连续的碎片。软件只需在内存里建好一个 Descriptor 链表，DMA 搬完第一块后，<strong>自己通过总线去内存读下一个链表节点</strong>，自动配置下一段搬运，全程无需 CPU 介入中断。</li>
+<li><strong>2D / Stride</strong>：极其常见于图像处理和 AI NPU。比如从一张 <code>1920×1080</code> 的大图里扣出一个 <code>128×128</code> 的小方框，每次搬完一行 128 像素后，地址自动跳过一个固定的步长（Stride）直接跳到下一行的起始位置。</li>
+<li><strong>Circular / Auto-Reload（环形/自动重载传输）</strong>：常用于音频播放或传感器持续采集，搬完指定长度后硬件自动把地址指针和计数器复位回起点，配合半满/全满中断实现无感循环。</li>
+</ul>
 
 
 
@@ -14695,20 +13905,20 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../../../../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.top", "navigation.instant", "navigation.instant.progress", "navigation.tracking", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "header.autohide", "content.code.annotate", "content.tabs.link"], "search": "../../../../../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.top", "navigation.instant", "navigation.instant.progress", "navigation.tracking", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "header.autohide", "content.code.annotate", "content.tabs.link"], "search": "../../../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
-      <script src="../../../../../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../../../assets/javascripts/bundle.79ae519e.min.js"></script>
       
-        <script src="../../../../../../../javascripts/extra.js?v=20261020-2"></script>
+        <script src="../../../../../javascripts/extra.js?v=20261020-2"></script>
       
-        <script src="../../../../../../../javascripts/crypto.js?v=20260917-1"></script>
+        <script src="../../../../../javascripts/crypto.js?v=20260917-1"></script>
       
         <script src="https://unpkg.com/katex@0/dist/katex.min.js"></script>
       
         <script src="https://unpkg.com/katex@0/dist/contrib/auto-render.min.js"></script>
       
-        <script src="../../../../../../../javascripts/katex.js"></script>
+        <script src="../../../../../javascripts/katex.js"></script>
       
     
   </body>
