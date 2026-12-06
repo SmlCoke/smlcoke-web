@@ -398,6 +398,8 @@ nav:
       - I/O Subsystem:
         - Fundamentals:
           - self-cultivation/digital-ic/architecture/io-subsystem/fundamentals/index.md
+        - DMA:
+          - self-cultivation/digital-ic/architecture/io-subsystem/dma/index.md
         - Host-Device I/O Fundamentals:
           - self-cultivation/digital-ic/architecture/io-subsystem/host-device/index.md
       - Interconnect:

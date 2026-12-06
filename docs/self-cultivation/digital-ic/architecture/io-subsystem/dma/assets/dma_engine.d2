@@ -1,0 +1,105 @@
+direction: down
+
+classes: {
+  chip: {style: {fill: "#F0F3F7"; stroke: "#697B94"; stroke-width: 2; border-radius: 14; font-size: 34; bold: true}}
+  block: {style: {fill: "#FFFFFF"; stroke: "#77879D"; stroke-width: 2; border-radius: 10; font-size: 28}}
+  io: {style: {fill: "#E4EEFF"; stroke: "#3974C6"; stroke-width: 2; border-radius: 10; font-size: 28}}
+  control: {style: {fill: "#FFF1D8"; stroke: "#B57B21"; stroke-width: 2; border-radius: 10; font-size: 28}}
+  data: {style: {fill: "#E0F1E9"; stroke: "#28825D"; stroke-width: 2; border-radius: 10; font-size: 28}}
+  memory: {style: {fill: "#EFE8F9"; stroke: "#8260A7"; stroke-width: 2; border-radius: 10; font-size: 28}}
+  physical: {style: {stroke: "#3974C6"; stroke-width: 4; font-color: "#255A9E"; font-size: 24; bold: true}}
+  bus: {style: {stroke: "#55728F"; stroke-width: 2; font-color: "#334C68"; font-size: 22}}
+  payload: {style: {stroke: "#28825D"; stroke-width: 3; font-color: "#1A6849"; font-size: 22}}
+  event: {style: {stroke: "#B57B21"; stroke-width: 2; stroke-dash: 4; font-color: "#8B5C14"; font-size: 22}}
+}
+
+dma: "DMA Engine" {
+  class: chip
+  direction: down
+
+  apb: "APB Slave\n32-bit" {
+    class: io
+  }
+
+  regfile: "RegFile & Descriptor Fetcher" {
+    class: block
+    grid-columns: 4
+    grid-gap: 20
+
+    ch0: "Ch0 Cfg" {
+      class: memory
+    }
+    ch1: "Ch1 Cfg" {
+      class: memory
+    }
+    more: "..." {
+      class: memory
+      style.opacity: 0.5
+    }
+    ch7: "Ch7 Cfg" {
+      class: memory
+    }
+  }
+
+  fifos: "Channel FIFOs\nByte Alignment / Width Conversion" {
+    class: block
+    grid-columns: 4
+    grid-gap: 20
+
+    ch0: "Ch0 FIFO" {
+      class: data
+    }
+    ch1: "Ch1 FIFO" {
+      class: data
+    }
+    more: "..." {
+      class: data
+      style.opacity: 0.5
+    }
+    ch7: "Ch7 FIFO" {
+      class: data
+    }
+  }
+
+  arbiter: "Channel Arbiter\nRound-Robin / Priority" {
+    class: control
+  }
+
+  axi_fsm: "AXI4 Master FSM / ID Generator" {
+    class: control
+  }
+
+  axi: "AXI4 Master\n128-bit Data Width\nAR / R / AW / W / B" {
+    class: io
+  }
+
+  # Configuration interface
+  apb -> regfile: {
+    class: bus
+  }
+
+  # Per-channel configuration and control
+  regfile.ch0 -> fifos.ch0: {
+    class: event
+  }
+  regfile.ch1 -> fifos.ch1: {
+    class: event
+  }
+  regfile.ch7 -> fifos.ch7: {
+    class: event
+  }
+
+  # Channel arbitration
+  fifos -> arbiter: {
+    class: payload
+  }
+
+  # AXI transaction generation
+  arbiter -> axi_fsm: {
+    class: bus
+  }
+
+  axi_fsm -> axi: {
+    class: physical
+  }
+}
