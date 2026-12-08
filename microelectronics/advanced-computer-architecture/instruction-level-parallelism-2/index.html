@@ -16,7 +16,7 @@
         <link rel="prev" href="../instruction-level-parallelism-1/">
       
       
-        <link rel="next" href="../data-level-parallelism/">
+        <link rel="next" href="process-vs-thread/">
       
       
         
@@ -4824,6 +4824,8 @@
       
         
       
+        
+      
     
     
     
@@ -4990,6 +4992,74 @@
             
   
     Part 2
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5_4_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="process-vs-thread/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Process vs Thread
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_5_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Process vs Thread
   
 
           </label>
@@ -13783,17 +13853,6 @@
   <a href="#vii-multi-threading" class="md-nav__link">
     <span class="md-ellipsis">
       
-        VII. Multi-Threading
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#vii-multi-threading_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
         VII. Multi-threading
       
     </span>
@@ -13848,6 +13907,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#appendix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appendix
+      
+    </span>
+  </a>
   
 </li>
       
@@ -15021,8 +15091,7 @@
 </ul>
 <p><strong>设计启示</strong>：在一些功耗受限的设备（如移动端 SoC 或边缘计算芯片）上，硬件甚至可以根据当前运行的应用程序类型，<strong>动态关闭</strong>高度激进的推测机制，从而省下巨额的无效翻转功耗。</p>
 </div>
-<h2 id="vii-multi-threading">VII. Multi-Threading<a class="headerlink" href="#vii-multi-threading" title="Permanent link">&para;</a></h2>
-<h2 id="vii-multi-threading_1">VII. Multi-threading<a class="headerlink" href="#vii-multi-threading_1" title="Permanent link">&para;</a></h2>
+<h2 id="vii-multi-threading">VII. Multi-threading<a class="headerlink" href="#vii-multi-threading" title="Permanent link">&para;</a></h2>
 <h3 id="71-motivation-for-multi-threading">7.1 Motivation for Multi-threading<a class="headerlink" href="#71-motivation-for-multi-threading" title="Permanent link">&para;</a></h3>
 <p>已经具备宽此前介绍的的 <strong>Software Scheduling、Dynamic Scheduling、Multiple Issue</strong> 等技术的 Superscalar CPU，仍可能存在大量 Idle Issue Slots。</p>
 <ul>
@@ -15110,6 +15179,15 @@
 <li><strong>Cache / TLB Contention</strong>：不同线程竞争共享 Cache、TLB 等资源，可能<strong>增加 Miss 或冲突</strong>，甚至导致个别线程性能下降。</li>
 </ul>
 <p><strong>Summary</strong>：ILP 主要挖掘<strong>单个线程内部</strong>的独立指令，而硬件多线程利用<strong>不同线程之间</strong>的独立性。特别是 SMT，将 ILP 与 TLP 结合，主要改善单核的<strong>执行资源利用率和整体吞吐率</strong>，但并不保证每个线程的执行延迟都降低。</p>
+<h2 id="appendix">Appendix<a class="headerlink" href="#appendix" title="Permanent link">&para;</a></h2>
+<div class="card-grid">
+
+<a class="note-card blue" href="./process-vs-thread/">
+  <span class="card-icon" aria-hidden="true">🗂️</span>
+  <div class="card-title">Process vs Thread</div>
+  <p class="card-desc">进程、线程与同时多线程</p>
+</a>
+</div>
 
 
 
