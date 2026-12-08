@@ -957,8 +957,6 @@ Multiple Issue 的逻辑复杂度是 $O(~N^2)$，其中 $N$ 是发射宽度。�
     
     **设计启示**：在一些功耗受限的设备（如移动端 SoC 或边缘计算芯片）上，硬件甚至可以根据当前运行的应用程序类型，**动态关闭**高度激进的推测机制，从而省下巨额的无效翻转功耗。
 
-## VII. Multi-Threading
-
 ## VII. Multi-threading
 
 ### 7.1 Motivation for Multi-threading
@@ -1041,3 +1039,15 @@ SMT 并非没有代价，课件 P140 主要指出：
 - **Cache / TLB Contention**：不同线程竞争共享 Cache、TLB 等资源，可能**增加 Miss 或冲突**，甚至导致个别线程性能下降。
 
 **Summary**：ILP 主要挖掘**单个线程内部**的独立指令，而硬件多线程利用**不同线程之间**的独立性。特别是 SMT，将 ILP 与 TLP 结合，主要改善单核的**执行资源利用率和整体吞吐率**，但并不保证每个线程的执行延迟都降低。
+
+
+## Appendix
+
+<div class="card-grid">
+
+<a class="note-card blue" href="./process-vs-thread/">
+  <span class="card-icon" aria-hidden="true">🗂️</span>
+  <div class="card-title">Process vs Thread</div>
+  <p class="card-desc">进程、线程与同时多线程</p>
+</a>
+</div>
