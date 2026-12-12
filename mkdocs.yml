@@ -105,7 +105,7 @@ use_directory_urls: true
 nav:
 - 首页:
   - index.md
-- 微电子:
+- Microelectronics:
   - microelectronics/index.md
   - 信号与系统:
     - microelectronics/signals-systems/index.md

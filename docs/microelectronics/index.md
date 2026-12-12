@@ -5,7 +5,7 @@ hide:
 ---
 
 <div class="section-hero me-hero">
-  <h1>🌊 微电子科学与工程</h1>
+  <h1>🌊 Microelectronics</h1>
   <p>从信号分析到数字芯片，连接原理、架构与设计实践。</p>
   <div class="section-stats">
     <span class="stat-item">专业课程</span>
