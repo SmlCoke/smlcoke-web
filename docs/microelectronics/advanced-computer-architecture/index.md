@@ -45,4 +45,10 @@ hide:
     <div class="card-title">Data-Level Parallelism</div>
     <p class="card-desc">Vector Architectures and SIMD Extensions</p>
   </a>
+
+  <a class="note-card sky" href="../gpgpu/">
+    <span class="card-icon" aria-hidden="true">🎛️</span>
+    <div class="card-title">GPGPU</div>
+    <p class="card-desc">General Purpose GPU 的硬件架构与编程模型</p>
+  </a>
 </div>

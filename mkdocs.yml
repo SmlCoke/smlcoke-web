@@ -181,7 +181,7 @@ nav:
           - microelectronics/digital-circuits/vlsi/ofdm/ofdm/index.md
       - Ch12. Channel code and decode:
         - microelectronics/digital-circuits/vlsi/channel-coding/index.md
-  - CPU/GPU 架构与系统:
+  - 计算机体系结构:
     - microelectronics/processors/index.md
     - Ch1. Introduction:
       - microelectronics/processors/hardware-software-interface/index.md
@@ -213,27 +213,27 @@ nav:
         - microelectronics/processors/memory/multilevel-cache-performance/index.md
     - Ch6. Parallel Processing:
       - microelectronics/processors/parallel/index.md
-    - GPGPU:
-      - microelectronics/processors/gpgpu/index.md
-      - GPGPU Architecture Overview:
-        - microelectronics/processors/gpgpu/overview/index.md
-      - GPGPU Programming Model:
-        - microelectronics/processors/gpgpu/programming-model/index.md
   - 高等计算机系统结构:
     - microelectronics/advanced-computer-architecture/index.md
     - Ch1. Fundamentals:
       - microelectronics/advanced-computer-architecture/fundamentals/index.md
     - Ch2. Memory Hierarchy:
       - microelectronics/advanced-computer-architecture/memory-hierarchy/index.md
-    - Ch3. Instruction-Level Parallelism:
+    - Ch3. ILP:
       - Part 1: 
         - microelectronics/advanced-computer-architecture/instruction-level-parallelism-1/index.md
       - Part 2: 
         - microelectronics/advanced-computer-architecture/instruction-level-parallelism-2/index.md
       - Process vs Thread:
         - microelectronics/advanced-computer-architecture/instruction-level-parallelism-2/process-vs-thread/index.md
-    - Ch4. Data-Level Parallelism:
+    - Ch4. DLP:
       - microelectronics/advanced-computer-architecture/data-level-parallelism/index.md
+  - GPGPU 系统结构:
+    - microelectronics/gpgpu/index.md
+    - Overview:
+      - microelectronics/gpgpu/overview/index.md
+    - Programming Model:
+      - microelectronics/gpgpu/programming-model/index.md
   - SoC:
     - microelectronics/soc/index.md
     - Introduction:

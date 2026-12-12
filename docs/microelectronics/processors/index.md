@@ -59,10 +59,10 @@ hide:
   <p class="card-desc">Parallel Processing</p>
 </a>
 
-<a class="note-card sky" href="gpgpu/">
+<a class="note-card sky" href="../gpgpu/">
   <span class="card-icon" aria-hidden="true">🎛️</span>
   <div class="card-title">GPGPU</div>
-  <p class="card-desc">通用 GPU 的硬件架构与编程模型。</p>
+  <p class="card-desc">General Purpose GPU 的硬件架构与编程模型</p>
 </a>
 
 </div>
