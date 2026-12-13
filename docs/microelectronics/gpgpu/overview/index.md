@@ -47,12 +47,12 @@ TSMC 7nm
 Streaming Multiprocessor (SM) = Four sub-partition
 每一个 partition:
 
-1. CUDA Core: 16 FP32 cores, 16 INT32 cores, 8 FP64 cores
-2. Tensor Core
-3. LD/ST: 8 个 Load/Store 单元
-4. SFU: Speical Function Unit, 超越函数计算单元
-5. Register File: 16,384 x 32-bit
-6. L0 Instruction Cache
+1. **CUDA Core**: 16 FP32 cores, 16 INT32 cores, 8 FP64 cores
+2. **Tensor Core**
+3. **LD/ST**: 8 个 Load/Store 单元
+4. **SFU**: Speical Function Unit, 超越函数计算单元
+5. **Register File**: 16,384 x 32-bit
+6. **L0 I-Cache**
 
 每四个 partition （即一个 SM）有一个 192 KB L1 Data Cache/Shared Memory 和 L1 Instruction Cache
 

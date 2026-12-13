@@ -24,7 +24,7 @@ hide:
 </a>
 
 <a class="note-card purple" href="programming-model/">
-  <span class="card-icon" aria-hidden="true">📚️</span>
+  <span class="card-icon" aria-hidden="true">🎲</span>
   <div class="card-title">Programming Model</div>
   <p class="card-desc">CUDA: Programming Languages ​​for Controlling GPUs</p>
 </a>
