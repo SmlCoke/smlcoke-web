@@ -234,6 +234,8 @@ nav:
       - microelectronics/gpgpu/overview/index.md
     - Programming Model:
       - microelectronics/gpgpu/programming-model/index.md
+    - Control Architecture:
+      - microelectronics/gpgpu/control-architecture/index.md
   - SoC:
     - microelectronics/soc/index.md
     - Introduction:

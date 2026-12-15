@@ -20,13 +20,19 @@ hide:
 <a class="note-card blue" href="overview/">
   <span class="card-icon" aria-hidden="true">📚️</span>
   <div class="card-title">Architecture Overview</div>
-  <p class="card-desc">Overview of GPGPU Architecture</p>
+  <p class="card-desc">GPU 架构概览</p>
 </a>
 
 <a class="note-card purple" href="programming-model/">
   <span class="card-icon" aria-hidden="true">🎲</span>
   <div class="card-title">Programming Model</div>
-  <p class="card-desc">CUDA: Programming Languages ​​for Controlling GPUs</p>
+  <p class="card-desc">GPU 编程模型</p>
+</a>
+
+<a class="note-card purple" href="control-architecture/">
+  <span class="card-icon" aria-hidden="true">🔨</span>
+  <div class="card-title">Control Architecture</div>
+  <p class="card-desc">GPU 控制核心架构</p>
 </a>
 
 </div>
