@@ -236,6 +236,10 @@ nav:
       - microelectronics/gpgpu/programming-model/index.md
     - Control Architecture:
       - microelectronics/gpgpu/control-architecture/index.md
+    - Memory Hierarchy:
+      - microelectronics/gpgpu/memory-hierarchy/index.md
+    - Computing Pipeline:
+      - microelectronics/gpgpu/compute-pipe/index.md
   - SoC:
     - microelectronics/soc/index.md
     - Introduction:

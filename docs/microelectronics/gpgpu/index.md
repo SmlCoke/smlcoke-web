@@ -29,10 +29,22 @@ hide:
   <p class="card-desc">GPU 编程模型</p>
 </a>
 
-<a class="note-card purple" href="control-architecture/">
+<a class="note-card slate" href="control-architecture/">
   <span class="card-icon" aria-hidden="true">🔨</span>
   <div class="card-title">Control Architecture</div>
   <p class="card-desc">GPU 控制核心架构</p>
+</a>
+
+<a class="note-card stone" href="memory-hierarchy/">
+  <span class="card-icon" aria-hidden="true">🔩</span>
+  <div class="card-title">Memory Hierarchy</div>
+  <p class="card-desc">GPU 存储层次架构</p>
+</a>
+
+<a class="note-card brown" href="compute-pipe/">
+  <span class="card-icon" aria-hidden="true">🚤</span>
+  <div class="card-title">Computing Pipeline</div>
+  <p class="card-desc">GPU 运算单元架构</p>
 </a>
 
 </div>
