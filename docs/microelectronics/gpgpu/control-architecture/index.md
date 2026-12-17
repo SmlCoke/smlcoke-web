@@ -272,3 +272,191 @@ Intra-warp Locality 的来源是 Warp 中的 Thread 往往是连续分配的，�
 ![polling-block-example](assets/polling-block-example.webp)
 
 显然 $W0$ 的访存操作几乎不可能在 16 个周期内完成，而此时也**没有更多可供调度的 Warp 来隐藏访存延迟**，这**导致流水线陷入了一段较长时间的空闲**，这说明基本的轮询调度策略对长延迟访存操作的处理能力是非常有限的。
+
+我们假设 $I_{k}$ 的访存周期是 $N$、$I_{0}\ldots I_{k-1}$ 每条指令只需要 1 个周期，那么轮询调度就会造成流水线停滞，停滞周期为：$N-16$
+
+##### 两级轮询调度
+
+我们将所有 Warps 分为固定大小的组，组间**基于优先级顺序的策略进行调度**，本质上还是轮询：
+
+1. 在初始条件下，第 0 组优先级最高、第 1 组次之...
+2. 第 0 组优先得到调度，当该组中所有 Warp **依次执行到访存指令时，将该组的优先级降至最低**，同时赋予第 1 组最高优先级，组内每个每个 Warp 依旧按照轮询策略调度。
+
+调度器通过修改各组的优先级，切换到下一个优先级最高的组并执行，达到了隐藏延迟、缩短流水线空闲时间的目的。
+
+如下图的实例。
+
+依旧采用上面案例的配置。这一次将 $W0, W1, \ldots W15$ 分为 2 组，每组 8 个 Warp。第 0 组初始拥有最高优先级。
+
+1. 第 0 组组内按照**轮询策略**依次执行各个 Warp 的指令 $I_0$, $I_1$, $$\ldots, I_{k-1}$，此时流水线没有阻塞。
+2. 直到第 0 组的**所有 Warp** 执行到访存指令 $I_k$ 时，**第 0 组的优先级被降至最低**，第 1 组的优先级被提升至最高。此时，组 0 的所有 Warp 的访存请求均已发出。
+3. 与此同时，组 1 开始调度，此时组 1 内部各 Warp 的指令 $I_{0}, I_{1}, \ldots, I_{k-1}$ **均还未执行，可供调度**，从而可以更好地隐藏第 0 组访存操作带来的长延迟。
+
+因此两级轮询调度在这种案例下总用时更短，原因就是**在第 0 组的所有 Warp 都阻塞等待访存时，调度器可以切换到第 1 组执行其计算指令，从而隐藏访存延迟**。
+
+
+## V. Thread Block Scheduling
+
+与 Warp 调度类似，Thread Block 由 **GigaThread Engine** 调度。GigaThread Engine 会将 Thread Block 分配到各个 SM 上执行，进而 SM 内部的 Warp Scheduler 会调度该 Block 内的各个 Warp。
+
+一个 SM 内部可以驻留 Thread Block 的数量是有限的，取决于 SM 内部的资源限制，例如：
+
+- 一个 SM 能够驻留的最大 Thread 数量
+- 一个 SM 能够驻留的最大 Thread Block 数量
+- 一个 SM 内部的 RF 大小
+- 一个 SM 内部的 Shared Memory 大小
+
+与 Warp Scheduling 类似，Thread Block 的调度也有**轮询和 GTO** 两种策略。参加下图：
+
+![thread-block-scheduling](assets/thread-block-scheduling.webp)
+
+这里的调度策略是：
+
+1. 第一项表示 **Thread Block 的调度策略**，例如 Polling 或 GTO。
+2. 第二项表示 **Thread Block 内部的 Warp 调度策略**，例如 Polling 或 GTO。
+
+1. **对于情况 (a)**
+    - **TB GTO，Warp 也 GTO**。我们假设**存在 4 个 TB**，并且都属于同一个 Kernel。
+    - 这样，TB0 执行到访存指令时，切换 TB1；TB1 执行到访存指令时，切换 TB2......
+    - 可以发现，如果 TB2 执行到访存指令时，TB0 的访存请求已经完成了，**此时 TB0 可以继续执行**。也就是说，在这种情况下，SM 能够为 3 个 TB 提供很好的调度访存延迟隐藏。
+    - 但整个过程中，TB4 并没有参与调度。
+2. **对于情况 (b)**
+    - **TB Polling，Warp GTO**。
+    - 第一拍 TB0 执行，第二拍 TB1 执行，第三拍 TB2 执行，第四拍 TB3 执行...
+    - 所有 TB 的所有 Warp 的计算指令都执行完毕时，各个 TB 就会依次进入访存状态。
+    - 这其中有一个**问题**，我们观察上图 TB3 的访存，他在发起访存时，如果 L1 Data Cache 空间不够了，可能**随机替换掉 TB0 已经取来的部分数据**；下一拍换其他 TB 继续执行时，也会遇到类似的问题——Cache 中的数据被反复替换，访存请求反复发起，从而对性能产生影响。
+
+> 上述案例分析仅作示例，这里不讨论 GPU 中的真正调度策略以及硬件实现。
+
+## VI. Thread Divergence
+
+**Thread Divergence（线程发散）** 指的是 Kernel 中存在 `if...else` 等分支语句导致的不同线程需要执行的指令路径可能存在不一致的情况。理想情况来说，我们希望同一个 Warp 中的所有线程同时执行同一指令，“整齐划一”地向前推进，这样可以充分利用 SIMD 的并行计算能力。然而，实际情况中，由于**不同线程的条件判断结果不同**，可能会导致同一个 Warp 内部的线程需要执行不同的指令路径，**在某些分支 Block 的执行周期，某些线程可以执行，但某些线程不能执行，这就会带来性能损失**。
+
+### 6.1 Problem
+
+我们观看如下示例了解 Thread Divergence 会造成什么影响。
+
+![thread-divergence-example](assets/thread-divergence-example.webp)
+
+由于分支指令存在，指令序列被划分为：A, B, C, D, E, F 几个 Basic Block。它们的执行关系是：
+
+```d2 layout="tala" width="60%"
+direction: down
+A -> B: cond1
+A -> F: cond1
+B -> C: cond2
+B -> D: cond2
+C -> E
+D -> E
+E -> G
+F -> G
+G -> A
+```
+
+### 6.2 Solution 1: Predication
+
+解决方式之一是**谓词执行**。
+
+方法就是：在每个指令前添加一个谓词，**只有当谓词为真时，该指令才会被执行**。
+
+1. **优点**：
+    - 将 control flow 转化为 data flow
+    - **消除分支**
+2. **缺点**：
+    - **只适合分支指令较少的情况**。如果嵌套分支较多，则谓词执行会带来大量的指令冗余，**增加了指令数量和取指开销**，从而降低了性能。
+    - 控制复杂
+
+
+### 6.3 Solution 2: SIMT Stack
+
+> 这里只进行策略分析，不探讨微架构和硬件实现
+> 不保证 NVIDIA 真实 GPU 架构中的策略与此一致
+
+首先明确一个概念——**活跃掩码**：
+
+- 每个 Warp 都有**活跃掩码**，其每一位用于指示**某个线程是否处于活跃状态**。
+- 当某个线程不满足条件分支时，它的活跃掩码位**被置为 0**，表示**该线程不参与当前指令的执行**。
+- 当某个线程满足条件分支时，它的活跃掩码位**被置为 1**，表示**该线程参与当前指令的执行**。
+
+如下图所示，`A~G` 是不同的 Basic Block，我们假设只有 4 个线程在执行，Basic Block 编号后面的数字就是**活跃掩码**。
+
+> 例如 `A: 1111` 表示 4 个线程都处于活跃状态，都要执行 Basic Block A；而 `B: 1100` 表示只有前两个线程处于活跃状态，后两个线程不参与 Basic Block B 的执行。
+
+![instruction-execution-flow](assets/instruction-execution-flow.webp)
+
+示例：所有线程都会执行 `A`，此时产生**分叉**，前三个线程需要执行 `B/1110`，而最后一个线程需要执行 `F/0001`，直到 `G/1111` 才会重新汇聚——这称之为**分叉线程的重聚点（reconvergent point）**。如果存在嵌套分支的代码，会使得已分叉的线程进一步分叉，如 `B/1110` 处需要再次分叉，形成 `C/1000` 和 `D/0110`，直到 `E/1110` 才会重新汇聚。
+
+落实到执行周期上，就会呈现这样的情况：
+
+![execution-flow-diagram](assets/execution-flow-diagram.webp)
+
+可见，在分叉的 Basic Block 内，**只有部分线程处于活跃状态**，整个执行过程中**有大量周期是低效率的**，**并不是每一个线程都在干活**。
+
+随着周期的推进和不同 Warp 指令的调度和执行，**活跃掩码也需要随之不断地更新**。而识别线程的**分叉点**和**重聚点**是管理活跃掩码的关键。**SIMT Stack** 就是为了解决这个问题而设计的，基本思想是：当线程发生分叉时，我们记下**重聚点**和各个线程的下一个 Basic Block，然后进入分叉；当同一个分叉点的所有分叉 Basic Block 执行完毕后，才可以执行重聚点 Basic Block。
+
+SIMT Stack 的基本结构如下：
+
+![simt-stack](assets/simt-stack.webp)
+
+这里有几个重要字段：
+
+- **RPC**: Reconvergent PC，表示**重聚点的 PC**，即所有分叉线程执行完毕后需要跳转到的 Basic Block 的 PC。
+- **NPC**: Next PC，表示下一个 Basic Block 的 PC，即**当前分叉线程需要执行的 Basic Block 的 PC**。
+- **Active Mask**：表示当前 Warp 的活跃掩码。
+
+SIMT Stack 的行为是：
+
+1. 当 Warp 执行到分叉点时，**先将重聚点 Block 压入，然后所有可能分支 Block 压入 Stack**，分支的压栈顺序没有固定要求。
+2. 弹栈，执行对应分叉线程的 Basic Block，直到该分叉线程执行完毕，然后继续弹栈；
+3. 所有分叉线程执行完毕后，弹出重聚点，执行。
+
+中途如果遇到嵌套分支，按照上述流程执行即可。
+
+### 6.4 Optimization
+
+关于 SIMT Stack，有两种优化策略：
+
+1. 寻找 **Frontier Reconvergent Point**，即更靠前的重聚点，尽早回到 SIMT 的状态。
+2. 重组 Divergent Threads，以寻求更高的利用率
+
+关于重聚点 Reconvergent Point，这里首先要提到 **IPDOM (Intermediate Post-Dominator)** 的概念：
+
+- **Post-Dominator**: 在控制流图中，如果一个节点 `A` 开始达到终点 `EXIT` 的所有可能路径都必须经过节点 `B`，那么我们称节点 B 是节点 A 的 Post-Dominator，或者：“`B` **后支配** `A`”。
+- **Intermediate Post-Dominator**: 在所有后支配 `A` 的节点中，**距离 `A` 最近的那个节点（非 `A` 本身）** 就是 `A` 的 Intermediate Post-Dominator，简称 **IPDOM**。
+
+之前我们介绍的案例就是按照 **IPDOM** 的观念进行调度的，但是 IPDOM 并不一定是解决 Thread Divergence 的最优重聚点，看如下示例。
+
+#### ① Thread frontier
+
+![thread-frontier-example](assets/thread-frontier-example.webp)
+
+在这一指令流中，总共有 7 种可能存在的不同路径，假设每一个 Basic Block 需要一拍的执行时间，那么**该指令流的最短执行时间为所有分支线程的最长执行时间**，即 `T3` 的 7 拍。
+
+如果严格保证所有线程分支在 **IPDOM** 处汇聚，则会出现下左图所示的情况，**总共需要 12 拍才能完成执行**。
+
+![frontier-reconvergent-point](assets/frontier-reconvergent-point.webp)
+
+但是很容易从这张图种挖掘一些可优化的空间：
+
+- 例如 `T4~T6` 的 `B3` 可以前移至第 4 拍，与 `T0~T3` 一同执行。
+- 进而，`T4~T6` 的 `B4`, `B5` 以及 `退出` 可以依次迁移
+- `T3` 的 `B5` 也可以前移至上一拍。
+
+这样，我们依旧保证了：**同一拍同一 Warp 的不同 Thread 执行的始终是同一指令**。
+
+为什么能做到这种优化呢？因为我们**提前完成了部分线程在局部重聚点的重聚**，进而提前执行了部分后续指令。
+
+对于这一指令流，无论是哪一个 Block，其 IPDOM 都是 `退出`。如果我们严格按照 **IPDOM** 的规则进行调度，则会像作图一样；但是如果我们允许部分线程在**局部重聚点**提前重聚，例如 `B3` 完成了 `T1-T6` 的重聚、`B4` 完成了 `T1, T3, T4, T6` 的重聚...，这样就有可能**节省部分执行周期**。
+
+> 当然，这在硬件实现和编译器实现上也是需要做更多改变的，这里不再展开。
+
+#### ② Reorginize Threads
+
+如下图，这一次，我们不再在同一个 Warp 内部寻找可优化的空间。因为同一个 Thread Block 的不同 Warp 往往也是执行的相同的指令序列，因此我们在更多的 Warp、**也就是更大数量的线程范围内**，内寻找**可以同时执行的活跃线程**。例如下图中的：
+
+- W0 的线程 `T0, T1` 和 W1 的线程 `T6, T7` **同步执行 True 分支**；
+- W0 的线程 `T2, T3` 和 W1 的线程 `T4, T5` **同步执行 False 分支**。
+
+![inter-warp-reorginization](assets/inter-warp-reorginization.webp)
+
+当然，这种策略违反了我们之前建立的：“**同一周期、同一个 Sub-Core 只有一个 Warp 执行**”的观念，因此这在硬件设计和控制复杂度上会带来更大的挑战，这里不再展开。
