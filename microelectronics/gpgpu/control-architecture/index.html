@@ -16,7 +16,7 @@
         <link rel="prev" href="../programming-model/">
       
       
-        <link rel="next" href="../../soc/">
+        <link rel="next" href="../memory-hierarchy/">
       
       
         
@@ -4961,6 +4961,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -5204,6 +5208,142 @@
             
   
     Control Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../memory-hierarchy/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Memory Hierarchy
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_6_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Memory Hierarchy
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../compute-pipe/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Computing Pipeline
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_6_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Computing Pipeline
   
 
           </label>
@@ -13934,6 +14074,78 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#v-thread-block-scheduling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        V. Thread Block Scheduling
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vi-thread-divergence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VI. Thread Divergence
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="VI. Thread Divergence">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-problem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Problem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-solution-1-predication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Solution 1: Predication
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-solution-2-simt-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Solution 2: SIMT Stack
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-optimization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 Optimization
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -14215,6 +14427,154 @@
 </ol>
 <p><img alt="polling-block-example" src="assets/polling-block-example.webp" /></p>
 <p>显然 <span class="arithmatex">\(W0\)</span> 的访存操作几乎不可能在 16 个周期内完成，而此时也<strong>没有更多可供调度的 Warp 来隐藏访存延迟</strong>，这<strong>导致流水线陷入了一段较长时间的空闲</strong>，这说明基本的轮询调度策略对长延迟访存操作的处理能力是非常有限的。</p>
+<p>我们假设 <span class="arithmatex">\(I_{k}\)</span> 的访存周期是 <span class="arithmatex">\(N\)</span>、<span class="arithmatex">\(I_{0}\ldots I_{k-1}\)</span> 每条指令只需要 1 个周期，那么轮询调度就会造成流水线停滞，停滞周期为：<span class="arithmatex">\(N-16\)</span></p>
+<h5 id="两级轮询调度">两级轮询调度<a class="headerlink" href="#两级轮询调度" title="Permanent link">&para;</a></h5>
+<p>我们将所有 Warps 分为固定大小的组，组间<strong>基于优先级顺序的策略进行调度</strong>，本质上还是轮询：</p>
+<ol>
+<li>在初始条件下，第 0 组优先级最高、第 1 组次之...</li>
+<li>第 0 组优先得到调度，当该组中所有 Warp <strong>依次执行到访存指令时，将该组的优先级降至最低</strong>，同时赋予第 1 组最高优先级，组内每个每个 Warp 依旧按照轮询策略调度。</li>
+</ol>
+<p>调度器通过修改各组的优先级，切换到下一个优先级最高的组并执行，达到了隐藏延迟、缩短流水线空闲时间的目的。</p>
+<p>如下图的实例。</p>
+<p>依旧采用上面案例的配置。这一次将 <span class="arithmatex">\(W0, W1, \ldots W15\)</span> 分为 2 组，每组 8 个 Warp。第 0 组初始拥有最高优先级。</p>
+<ol>
+<li>第 0 组组内按照<strong>轮询策略</strong>依次执行各个 Warp 的指令 <span class="arithmatex">\(I_0\)</span>, <span class="arithmatex">\(I_1\)</span>, $<span class="arithmatex">\(\ldots, I_{k-1}\)</span>，此时流水线没有阻塞。</li>
+<li>直到第 0 组的<strong>所有 Warp</strong> 执行到访存指令 <span class="arithmatex">\(I_k\)</span> 时，<strong>第 0 组的优先级被降至最低</strong>，第 1 组的优先级被提升至最高。此时，组 0 的所有 Warp 的访存请求均已发出。</li>
+<li>与此同时，组 1 开始调度，此时组 1 内部各 Warp 的指令 <span class="arithmatex">\(I_{0}, I_{1}, \ldots, I_{k-1}\)</span> <strong>均还未执行，可供调度</strong>，从而可以更好地隐藏第 0 组访存操作带来的长延迟。</li>
+</ol>
+<p>因此两级轮询调度在这种案例下总用时更短，原因就是<strong>在第 0 组的所有 Warp 都阻塞等待访存时，调度器可以切换到第 1 组执行其计算指令，从而隐藏访存延迟</strong>。</p>
+<h2 id="v-thread-block-scheduling">V. Thread Block Scheduling<a class="headerlink" href="#v-thread-block-scheduling" title="Permanent link">&para;</a></h2>
+<p>与 Warp 调度类似，Thread Block 由 <strong>GigaThread Engine</strong> 调度。GigaThread Engine 会将 Thread Block 分配到各个 SM 上执行，进而 SM 内部的 Warp Scheduler 会调度该 Block 内的各个 Warp。</p>
+<p>一个 SM 内部可以驻留 Thread Block 的数量是有限的，取决于 SM 内部的资源限制，例如：</p>
+<ul>
+<li>一个 SM 能够驻留的最大 Thread 数量</li>
+<li>一个 SM 能够驻留的最大 Thread Block 数量</li>
+<li>一个 SM 内部的 RF 大小</li>
+<li>一个 SM 内部的 Shared Memory 大小</li>
+</ul>
+<p>与 Warp Scheduling 类似，Thread Block 的调度也有<strong>轮询和 GTO</strong> 两种策略。参加下图：</p>
+<p><img alt="thread-block-scheduling" src="assets/thread-block-scheduling.webp" /></p>
+<p>这里的调度策略是：</p>
+<ol>
+<li>第一项表示 <strong>Thread Block 的调度策略</strong>，例如 Polling 或 GTO。</li>
+<li>
+<p>第二项表示 <strong>Thread Block 内部的 Warp 调度策略</strong>，例如 Polling 或 GTO。</p>
+</li>
+<li>
+<p><strong>对于情况 (a)</strong></p>
+<ul>
+<li><strong>TB GTO，Warp 也 GTO</strong>。我们假设<strong>存在 4 个 TB</strong>，并且都属于同一个 Kernel。</li>
+<li>这样，TB0 执行到访存指令时，切换 TB1；TB1 执行到访存指令时，切换 TB2......</li>
+<li>可以发现，如果 TB2 执行到访存指令时，TB0 的访存请求已经完成了，<strong>此时 TB0 可以继续执行</strong>。也就是说，在这种情况下，SM 能够为 3 个 TB 提供很好的调度访存延迟隐藏。</li>
+<li>但整个过程中，TB4 并没有参与调度。</li>
+</ul>
+</li>
+<li><strong>对于情况 (b)</strong><ul>
+<li><strong>TB Polling，Warp GTO</strong>。</li>
+<li>第一拍 TB0 执行，第二拍 TB1 执行，第三拍 TB2 执行，第四拍 TB3 执行...</li>
+<li>所有 TB 的所有 Warp 的计算指令都执行完毕时，各个 TB 就会依次进入访存状态。</li>
+<li>这其中有一个<strong>问题</strong>，我们观察上图 TB3 的访存，他在发起访存时，如果 L1 Data Cache 空间不够了，可能<strong>随机替换掉 TB0 已经取来的部分数据</strong>；下一拍换其他 TB 继续执行时，也会遇到类似的问题——Cache 中的数据被反复替换，访存请求反复发起，从而对性能产生影响。</li>
+</ul>
+</li>
+</ol>
+<blockquote>
+<p>上述案例分析仅作示例，这里不讨论 GPU 中的真正调度策略以及硬件实现。</p>
+</blockquote>
+<h2 id="vi-thread-divergence">VI. Thread Divergence<a class="headerlink" href="#vi-thread-divergence" title="Permanent link">&para;</a></h2>
+<p><strong>Thread Divergence（线程发散）</strong> 指的是 Kernel 中存在 <code>if...else</code> 等分支语句导致的不同线程需要执行的指令路径可能存在不一致的情况。理想情况来说，我们希望同一个 Warp 中的所有线程同时执行同一指令，“整齐划一”地向前推进，这样可以充分利用 SIMD 的并行计算能力。然而，实际情况中，由于<strong>不同线程的条件判断结果不同</strong>，可能会导致同一个 Warp 内部的线程需要执行不同的指令路径，<strong>在某些分支 Block 的执行周期，某些线程可以执行，但某些线程不能执行，这就会带来性能损失</strong>。</p>
+<h3 id="61-problem">6.1 Problem<a class="headerlink" href="#61-problem" title="Permanent link">&para;</a></h3>
+<p>我们观看如下示例了解 Thread Divergence 会造成什么影响。</p>
+<p><img alt="thread-divergence-example" src="assets/thread-divergence-example.webp" /></p>
+<p>由于分支指令存在，指令序列被划分为：A, B, C, D, E, F 几个 Basic Block。它们的执行关系是：</p>
+<p><span class="diagram-pair"><img alt="d2 diagram" src="../../../assets/diagrams/966effbd36f7d8df6a04c078.light.svg" class="diagram-light" loading="lazy" decoding="async" style="width:60%" width="317" height="372"><img alt="d2 diagram" src="../../../assets/diagrams/526fffa235e263d131a18410.dark.svg" class="diagram-dark" loading="lazy" decoding="async" style="width:60%" width="317" height="372"></span></p>
+<h3 id="62-solution-1-predication">6.2 Solution 1: Predication<a class="headerlink" href="#62-solution-1-predication" title="Permanent link">&para;</a></h3>
+<p>解决方式之一是<strong>谓词执行</strong>。</p>
+<p>方法就是：在每个指令前添加一个谓词，<strong>只有当谓词为真时，该指令才会被执行</strong>。</p>
+<ol>
+<li><strong>优点</strong>：<ul>
+<li>将 control flow 转化为 data flow</li>
+<li><strong>消除分支</strong></li>
+</ul>
+</li>
+<li><strong>缺点</strong>：<ul>
+<li><strong>只适合分支指令较少的情况</strong>。如果嵌套分支较多，则谓词执行会带来大量的指令冗余，<strong>增加了指令数量和取指开销</strong>，从而降低了性能。</li>
+<li>控制复杂</li>
+</ul>
+</li>
+</ol>
+<h3 id="63-solution-2-simt-stack">6.3 Solution 2: SIMT Stack<a class="headerlink" href="#63-solution-2-simt-stack" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>这里只进行策略分析，不探讨微架构和硬件实现<br />
+不保证 NVIDIA 真实 GPU 架构中的策略与此一致</p>
+</blockquote>
+<p>首先明确一个概念——<strong>活跃掩码</strong>：</p>
+<ul>
+<li>每个 Warp 都有<strong>活跃掩码</strong>，其每一位用于指示<strong>某个线程是否处于活跃状态</strong>。</li>
+<li>当某个线程不满足条件分支时，它的活跃掩码位<strong>被置为 0</strong>，表示<strong>该线程不参与当前指令的执行</strong>。</li>
+<li>当某个线程满足条件分支时，它的活跃掩码位<strong>被置为 1</strong>，表示<strong>该线程参与当前指令的执行</strong>。</li>
+</ul>
+<p>如下图所示，<code>A~G</code> 是不同的 Basic Block，我们假设只有 4 个线程在执行，Basic Block 编号后面的数字就是<strong>活跃掩码</strong>。</p>
+<blockquote>
+<p>例如 <code>A: 1111</code> 表示 4 个线程都处于活跃状态，都要执行 Basic Block A；而 <code>B: 1100</code> 表示只有前两个线程处于活跃状态，后两个线程不参与 Basic Block B 的执行。</p>
+</blockquote>
+<p><img alt="instruction-execution-flow" src="assets/instruction-execution-flow.webp" /></p>
+<p>示例：所有线程都会执行 <code>A</code>，此时产生<strong>分叉</strong>，前三个线程需要执行 <code>B/1110</code>，而最后一个线程需要执行 <code>F/0001</code>，直到 <code>G/1111</code> 才会重新汇聚——这称之为<strong>分叉线程的重聚点（reconvergent point）</strong>。如果存在嵌套分支的代码，会使得已分叉的线程进一步分叉，如 <code>B/1110</code> 处需要再次分叉，形成 <code>C/1000</code> 和 <code>D/0110</code>，直到 <code>E/1110</code> 才会重新汇聚。</p>
+<p>落实到执行周期上，就会呈现这样的情况：</p>
+<p><img alt="execution-flow-diagram" src="assets/execution-flow-diagram.webp" /></p>
+<p>可见，在分叉的 Basic Block 内，<strong>只有部分线程处于活跃状态</strong>，整个执行过程中<strong>有大量周期是低效率的</strong>，<strong>并不是每一个线程都在干活</strong>。</p>
+<p>随着周期的推进和不同 Warp 指令的调度和执行，<strong>活跃掩码也需要随之不断地更新</strong>。而识别线程的<strong>分叉点</strong>和<strong>重聚点</strong>是管理活跃掩码的关键。<strong>SIMT Stack</strong> 就是为了解决这个问题而设计的，基本思想是：当线程发生分叉时，我们记下<strong>重聚点</strong>和各个线程的下一个 Basic Block，然后进入分叉；当同一个分叉点的所有分叉 Basic Block 执行完毕后，才可以执行重聚点 Basic Block。</p>
+<p>SIMT Stack 的基本结构如下：</p>
+<p><img alt="simt-stack" src="assets/simt-stack.webp" /></p>
+<p>这里有几个重要字段：</p>
+<ul>
+<li><strong>RPC</strong>: Reconvergent PC，表示<strong>重聚点的 PC</strong>，即所有分叉线程执行完毕后需要跳转到的 Basic Block 的 PC。</li>
+<li><strong>NPC</strong>: Next PC，表示下一个 Basic Block 的 PC，即<strong>当前分叉线程需要执行的 Basic Block 的 PC</strong>。</li>
+<li><strong>Active Mask</strong>：表示当前 Warp 的活跃掩码。</li>
+</ul>
+<p>SIMT Stack 的行为是：</p>
+<ol>
+<li>当 Warp 执行到分叉点时，<strong>先将重聚点 Block 压入，然后所有可能分支 Block 压入 Stack</strong>，分支的压栈顺序没有固定要求。</li>
+<li>弹栈，执行对应分叉线程的 Basic Block，直到该分叉线程执行完毕，然后继续弹栈；</li>
+<li>所有分叉线程执行完毕后，弹出重聚点，执行。</li>
+</ol>
+<p>中途如果遇到嵌套分支，按照上述流程执行即可。</p>
+<h3 id="64-optimization">6.4 Optimization<a class="headerlink" href="#64-optimization" title="Permanent link">&para;</a></h3>
+<p>关于 SIMT Stack，有两种优化策略：</p>
+<ol>
+<li>寻找 <strong>Frontier Reconvergent Point</strong>，即更靠前的重聚点，尽早回到 SIMT 的状态。</li>
+<li>重组 Divergent Threads，以寻求更高的利用率</li>
+</ol>
+<p>关于重聚点 Reconvergent Point，这里首先要提到 <strong>IPDOM (Intermediate Post-Dominator)</strong> 的概念：</p>
+<ul>
+<li><strong>Post-Dominator</strong>: 在控制流图中，如果一个节点 <code>A</code> 开始达到终点 <code>EXIT</code> 的所有可能路径都必须经过节点 <code>B</code>，那么我们称节点 B 是节点 A 的 Post-Dominator，或者：“<code>B</code> <strong>后支配</strong> <code>A</code>”。</li>
+<li><strong>Intermediate Post-Dominator</strong>: 在所有后支配 <code>A</code> 的节点中，<strong>距离 <code>A</code> 最近的那个节点（非 <code>A</code> 本身）</strong> 就是 <code>A</code> 的 Intermediate Post-Dominator，简称 <strong>IPDOM</strong>。</li>
+</ul>
+<p>之前我们介绍的案例就是按照 <strong>IPDOM</strong> 的观念进行调度的，但是 IPDOM 并不一定是解决 Thread Divergence 的最优重聚点，看如下示例。</p>
+<h4 id="①-thread-frontier">① Thread frontier<a class="headerlink" href="#①-thread-frontier" title="Permanent link">&para;</a></h4>
+<p><img alt="thread-frontier-example" src="assets/thread-frontier-example.webp" /></p>
+<p>在这一指令流中，总共有 7 种可能存在的不同路径，假设每一个 Basic Block 需要一拍的执行时间，那么<strong>该指令流的最短执行时间为所有分支线程的最长执行时间</strong>，即 <code>T3</code> 的 7 拍。</p>
+<p>如果严格保证所有线程分支在 <strong>IPDOM</strong> 处汇聚，则会出现下左图所示的情况，<strong>总共需要 12 拍才能完成执行</strong>。</p>
+<p><img alt="frontier-reconvergent-point" src="assets/frontier-reconvergent-point.webp" /></p>
+<p>但是很容易从这张图种挖掘一些可优化的空间：</p>
+<ul>
+<li>例如 <code>T4~T6</code> 的 <code>B3</code> 可以前移至第 4 拍，与 <code>T0~T3</code> 一同执行。</li>
+<li>进而，<code>T4~T6</code> 的 <code>B4</code>, <code>B5</code> 以及 <code>退出</code> 可以依次迁移</li>
+<li><code>T3</code> 的 <code>B5</code> 也可以前移至上一拍。</li>
+</ul>
+<p>这样，我们依旧保证了：<strong>同一拍同一 Warp 的不同 Thread 执行的始终是同一指令</strong>。</p>
+<p>为什么能做到这种优化呢？因为我们<strong>提前完成了部分线程在局部重聚点的重聚</strong>，进而提前执行了部分后续指令。</p>
+<p>对于这一指令流，无论是哪一个 Block，其 IPDOM 都是 <code>退出</code>。如果我们严格按照 <strong>IPDOM</strong> 的规则进行调度，则会像作图一样；但是如果我们允许部分线程在<strong>局部重聚点</strong>提前重聚，例如 <code>B3</code> 完成了 <code>T1-T6</code> 的重聚、<code>B4</code> 完成了 <code>T1, T3, T4, T6</code> 的重聚...，这样就有可能<strong>节省部分执行周期</strong>。</p>
+<blockquote>
+<p>当然，这在硬件实现和编译器实现上也是需要做更多改变的，这里不再展开。</p>
+</blockquote>
+<h4 id="②-reorginize-threads">② Reorginize Threads<a class="headerlink" href="#②-reorginize-threads" title="Permanent link">&para;</a></h4>
+<p>如下图，这一次，我们不再在同一个 Warp 内部寻找可优化的空间。因为同一个 Thread Block 的不同 Warp 往往也是执行的相同的指令序列，因此我们在更多的 Warp、<strong>也就是更大数量的线程范围内</strong>，内寻找<strong>可以同时执行的活跃线程</strong>。例如下图中的：</p>
+<ul>
+<li>W0 的线程 <code>T0, T1</code> 和 W1 的线程 <code>T6, T7</code> <strong>同步执行 True 分支</strong>；</li>
+<li>W0 的线程 <code>T2, T3</code> 和 W1 的线程 <code>T4, T5</code> <strong>同步执行 False 分支</strong>。</li>
+</ul>
+<p><img alt="inter-warp-reorginization" src="assets/inter-warp-reorginization.webp" /></p>
+<p>当然，这种策略违反了我们之前建立的：“<strong>同一周期、同一个 Sub-Core 只有一个 Warp 执行</strong>”的观念，因此这在硬件设计和控制复杂度上会带来更大的挑战，这里不再展开。</p>
 
 
 
