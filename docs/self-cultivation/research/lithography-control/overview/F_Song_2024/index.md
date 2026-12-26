@@ -265,7 +265,7 @@ Beyond those abovementioned contents, **nonideal mechatronic**, **disturbance**,
 
 定义：**n 阶 trajectory**
 
-$n$ = **从位置曲线开始，能够求多少次导数，知道曲线不再可求导（通常表现为不连续，而非严格意义的不可导）**。
+$n$ = **从位置曲线开始，能够求多少次导数，直到曲线不再可求导（通常表现为不连续，而非严格意义的不可导）**。
 
 更准确来说，$n$ 代表着**位置函数本身是分段 $n$ 次多项式**。
 
@@ -343,7 +343,7 @@ M_{n-1}, & 前半程（即前 2^{n-1}-1 段 \\
 
 更低阶的导数以及原函数（例如位置曲线、速度曲线）可通过对**最高阶导数进行连续积分得到**。假设在某一段：
 
-$$t\in [t_l, t_{k+1})$$
+$$t\in [t_k, t_{k+1})$$
 
 中，有：
 
@@ -632,6 +632,7 @@ $$\sum_{i=1}^{N}A_i\delta(t-\tau_i)$$
 先定义符号：
 
 - 二阶系统：
+
 $$G(s)=\frac{\omega_o^2}{s^2+2\xi\omega_o s+\omega_o^2}$$
 
 - 极点：$s_{1,2}=-\xi\omega_o\pm\omega_o\sqrt{\xi^2-1}$, $\sigma=-\xi\omega_o,$ $\omega_d=\omega_o\sqrt{1-\xi^2}$
@@ -809,7 +810,7 @@ $$\text{2 taps}\rightarrow3\text{ taps}\rightarrow4\text{ taps}$$
 
 ## V. Multi-DOF Motion Control
 
-晶圆上每个**裸片的扫描均沿$y$方向进行**，其运动轨迹由第四节中详述的一系列运动规划来实现。当一个裸片曝光完成后，晶圆台在x和y两个方向上同步加速，以将位置调整至下一个裸片。**通过$x-y$平面内的运动，可完成整片晶圆的曝光**。而在$z$轴以及 $\theta_x, \theta_y, \theta_z$ 方向上的运动，则**用于保持晶圆表面始终处于物镜的焦平面内**。
+晶圆上每个**裸片的扫描均沿$y$方向进行**，其运动轨迹由第四节中详述的一系列运动规划来实现。当一个裸片曝光完成后，晶圆台在x和y两个方向上同步加速，以将位置调整至下一个裸片。**通过$x-y$平面内的运动，可完成整片晶圆的曝光**。而在$z$轴以及 $\theta_x, \theta_y$ 方向上的运动，则**用于保持晶圆表面始终处于物镜的焦平面内**。
 
 掩模台和晶圆台的六自由度运动均由长行程模块（LSM）、短行程模块（SSM）乃至平衡质量（BM）协同实现，相关内容已在第二节A中讨论。本节特别指出，鉴于其典型性，**多自由度运动控制的研究重点主要聚焦于六自由度 SSM**。
 
@@ -825,8 +826,11 @@ The former always encounters a **cumbersome(笨重的，繁琐的) MIMO system i
 
 下文中：
 
-- $[x_l, y_l, z_l]$: 表示测量系统给出的，SCOG-CS 坐标系原点相对于 L-CS 坐标系的平移
-- $[\theta_{xl}, \theta_{yl}, \theta_{zl}]$ 表示 SCOG-CS 绕 L-CS 坐标系各轴的旋转角
+- $[x_l, y_l, z_l]$: **表示测量系统给出的，SCOG-CS 坐标系原点相对于 L-CS 坐标系的平移**
+- $[\theta_{xl}, \theta_{yl}, \theta_{zl}]$ **表示 SCOG-CS 绕 L-CS 坐标系各轴的旋转角**
+
+> **我们关心的都是 SCOG-CS 原点，而不是待曝光点 $P$。P 点应该处于哪里，这一曝光要求已经在生成 stage reference 时被考虑进去了**。
+> 例如，P 位于 COG 左侧 100 mm 的位置。如果希望 P 位于 lens center 下方，**那么 trajectory planner 就需要规划 COG 到相应的位置，而不是直接规划 $P$ 的位置！**。
 
 光刻机中的分散式控制系统示意图（图 16.）:
 
@@ -919,7 +923,7 @@ $$\boxed{\begin{bmatrix} x_s \\ y_s \end{bmatrix} = \begin{bmatrix} \cos(\theta_
 
 那么这里就可能会存在一些疑惑：
 
-1. **为什么在实际的光刻机 step + scan 过程中，我们还需要不断去调整 WS 的 $\theta_{zl}$ 呢？**按理说不应该是**一次固定**后，我们后面就只需要修改 WS 的 $x$ 和 $y$ 坐标即可进行水平移动就行？因为固定好 $\theta_{zl}$ 后，**die grid 的方向就是 Lens 想要的方向了**。在这种情况下，为什么还会有**一系列复杂的 \theta_{zl} setpoints** 需要 trajectory planning, input shaping，按理说这些不同的 setpoints 应该是**同一个数值**才对啊？ 
+1. **为什么在实际的光刻机 step + scan 过程中，我们还需要不断去调整 WS 的 $\theta_{zl}$ 呢？**按理说不应该是**一次固定**后，我们后面就只需要修改 WS 的 $x$ 和 $y$ 坐标即可进行水平移动就行？因为固定好 $\theta_{zl}$ 后，**die grid 的方向就是 Lens 想要的方向了**。在这种情况下，为什么还会有**一系列复杂的 $\theta_{zl}$ setpoints** 需要 trajectory planning, input shaping，按理说这些不同的 setpoints 应该是**同一个数值**才对啊？ 
 2. 同理，$\theta_{xl}$ 和 $\theta_{yl}$ 是用来**描述 SCOG-CS 相对于 L-CS 的 roll/pitch** 的吧，需要这两个自由度上的运动，是为了**确保晶圆表面始终位于 Lens 的焦平面上**。那只需要**一次确定好**后，后面就不需要动了才对啊？为什么还需要**不断的进行 setpoints generation, control, measurement 呢**？
 
 这里只做简短回答，详细的说明和完整回答可以参见文档：[6-DOF 的运动控制的实际样貌说明](6-dof-influence/index.md)。
@@ -929,12 +933,12 @@ $$\boxed{\begin{bmatrix} x_s \\ y_s \end{bmatrix} = \begin{bmatrix} \cos(\theta_
 1. **6 DOF 控制 ≠ 6 DOF 都有复杂的时变 trajectory**
 2. **setpoint generator 决定“你想去哪”，而不保证 WS 的运动轨迹一定时刻符合 setpoint。feedback controller 负责“确保你真的在那里”**，即**纠正错误**。
 3. 关于 6 DOF 的 setpoint generation：
-  - 水平方向($x, y, \theta_z$) 的 setpoints 通常来自**多项式运动轨迹规划**，
-  - 垂直方向($z, \theta_x, \theta_y$) 的 setpoints 来自于**预先测绘好的晶圆 3D 形貌 map**。
+    - 水平方向($x, y, \theta_z$) 的 setpoints 通常来自**多项式运动轨迹规划**，
+    - 垂直方向($z, \theta_x, \theta_y$) 的 setpoints 来自于**预先测绘好的晶圆 3D 形貌 map**。
 
 接下来正式回答问题：
 
-> 对于 $\theta_{zl}$，**按理说不应该是**一次固定**后，我们后面就只需要修改 WS 的 $x$ 和 $y$ 坐标即可进行水平移动就行？因为固定好 $\theta_{zl}$ 后，**die grid 的方向就是 Lens 想要的方向了**？
+> 对于 $\theta_{zl}$，按理说不应该是**一次固定**后，我们后面就只需要修改 WS 的 $x$ 和 $y$ 坐标即可进行水平移动就行？因为固定好 $\theta_{zl}$ 后，**die grid 的方向就是 Lens 想要的方向了**？
 
 事实上，**曝光时 yaw 确实应尽量保持不变**，Butler 在 2011 年的论文中明确提到：
 
@@ -1063,7 +1067,7 @@ $$\boxed{\theta_{zl} \approx 0, 且近乎维持不变}$$
 
 这一**关键事实**。
 
-将该关系式乘以 Stage 质量 $m$ 以及 $\theta_{z}方向的$转动惯量 $J_z$，得到：
+将该关系式乘以 Stage 质量 $m$ 以及 $\theta_{z}$ 方向的转动惯量 $J_z$，得到：
 
 $$\left\{\begin{array}{l}
 \left(x, y, \theta_{z}\right) \text { Directions: } \\
@@ -1083,6 +1087,64 @@ F_{z s}=\theta_{y l} F_{x l}+F_{z l}+\frac{m}{J_{y}} x_{l} T_{y l}+2 m \dot{x}_{
 \end{array}\right.$$
 
 其中 $H_{ls}$ 表示 SCOG-CS 原点（即 Wafer Stage 质心）相对于晶圆表面的距离。
+
+!!! Attention "几个力含义的解释"
+    $F_{xl}, F_{yl}, F_{zl}, F_{xs}, F_{ys}, F_{zs}$ 比较容易理解，它们分别表示：
+
+    - $F_{xl}, F_{yl}, F_{zl}$：上游控制器**输出的逻辑力指令，分别用于控制 stage 在 $x, y, z$ 方向的运动**。
+    - $F_{xs}, F_{ys}, F_{zs}$：**执行器系统需要实现的力**，分别用于控制 stage 在 SCOG-CS 坐标系下的 $x, y, z$ 方向的运动。
+
+    ---
+
+    重要的是**对力矩 $T$ 的理解**。
+
+    $T_{xl},T_{yl},T_{zl}$：上游控制器**输出的逻辑力矩**。
+
+    - $T_{xl}$：L-CS 下负责控制 stage roll 角的 SISO controller 输出的逻辑力矩指令
+    - $T_{yl}$：L-CS 下负责控制 stage pitch 角的 SISO controller 输出的逻辑力矩指令
+    - $T_{zl}$：L-CS 下负责控制 stage yaw 角的 SISO controller 输出的逻辑力矩指令
+    
+    例如，yaw controller 的任务就是：$\theta_{zl}[k]\longrightarrow r_{\theta_z}[k]$，这个数值的单位为 N·m。
+
+    它根据 yaw reference、实际测量值及运动状态计算出 \(T_{zl}[k]\)。
+
+    $T_{xs},T_{ys},T_{zs}$：**执行器系统需要实现的力矩**
+
+    - $T_{xs}$：要求**实际执行器共同产生的、绕 SCOG-CS 的 $x$ 轴的合力矩**
+    - $T_{ys}$：要求**实际执行器共同产生的、绕 SCOG-CS 的 $y$ 轴的合力矩**
+    - $T_{zs}$：要求**实际执行器共同产生的、绕 SCOG-CS 的 $z$ 轴的合力矩**
+    
+    这三个坐标轴都经过 Stage COG。
+
+    这三种力矩的**旋转轴都是分别相同**：
+
+    - $T_{xl}/T_{xs}$：绕 SCOG-CS 的 $x$ 轴旋转
+    - $T_{yl}/T_{ys}$：绕 SCOG-CS 的 $y$ 轴旋转
+    - $T_{zl}/T_{zs}$：绕 SCOG-CS 的 $z$ 轴旋转
+
+    也就是说，理论上有：
+
+    $T_{xl}=T_{xs}$, $T_{yl}=T_{ys}$, $T_{zl}=T_{zs}$
+
+    也就是说，三个力矩数值在经过 GS 时直接传递。
+    
+    但 GS 还会**根据这些力矩计算额外的平移力补偿**。为什么旋转时还需要平移力？我们只看一个非常具体的曝光场景：
+
+    1. 假设当前 WS 已经将 **待曝光点 $P$ 移动到了 Lens 的正下方**，但是晶圆的方向稍微有一点不正确，需要进行 yaw correction。
+    2. 那么控制系统希望完成两件事情：
+        - 晶圆**转动一个微小的角度**；
+        - P **点仍然保持在 Lens 下方**。
+    3. 如果**只让 WS 围绕自己的中心旋转，P 点就会偏离 Lens**。
+    
+    示意图：
+
+    ![rotation2translation_influence](assets/rotation2translation.png)
+
+    或者：
+
+    ![rotation2translation_influence](assets/rotation2translation2.png)
+
+
 
 将上述两式联立，即可得到将 **L-CS** 中的力：
 
@@ -1146,6 +1208,15 @@ T_{yl}
 
 1. 在式(21)中引入测量值**会形成一个反馈回路**，这可能会危及系统的稳定性，因此，在 GS 矩阵 $C_{\rm GS}$ 以及 Coriolis Forces $f_{\rm cor}$ 项中，实际使用的是 reference 值：$[r_x, r_y, r_{\theta_z}, r_z, r_{\theta_x}, r_{\theta_y}]^T$ 而非测量值：$[x_{l}, y_{l}, \theta_{z_l}, z_{l}, \theta_{x_l}, \theta_{y_l}]^T$
 2. 如式(21)所示，GS 矩阵 $C_{\rm GS}$ 与位置相关，且与**平台的几何布局完全无关**。这是其与后文讨论的 GB 矩阵 $C_{\rm GB}$ 的主要区别之一。
+3. 如何理解这里的力的含义，**这些力的目的是使得 WS 怎样运动呢**？
+    - 首先明确：公式 (21) 中的 $(x_l,y_l,z_l,\theta_{xl},\theta_{yl},\theta_{zl})$ 描述的是 stage 相对于 L-CS 的**当前实际位姿**；$(r_x,r_y,r_z,r_{\theta_x},r_{\theta_y},r_{\theta_z})$ 描述的是 stage 相对于 L-CS 的**当前期望位姿**。
+    - $\mathbf f_l$ 是上游 feedback/feedforward controller **已经计算好的逻辑控制力和力矩**，其**目的是让 stage 跟踪期望轨迹**。
+    - **GS 本身不负责决定 stage 应该运动到哪里**，也不负责根据位置误差计算控制力。 它负责将已经计算好的 L-CS **逻辑控制力转换为适合 SCOG-CS 动力学模型的控制力**，并补偿相关耦合项。
+    - 真正决定 stage 应该运动到哪里、以及虚拟力 $\mathbf f_l$ 大小的，的是**上游的 Feedfoward 和 Feedback Controller**。
+
+整个过程的数据流向可以简化为：
+
+![control flow](assets/control-data-flow.svg)
 
 ---
 
@@ -1399,7 +1470,7 @@ $$F(z)=-0.05+0.03z^{-1}-0.01z^{-2}$$
     
     这两种现象都会导致 coupling dynamics 变得非常复杂，甚至在某些频率下，coupling 可能会突然增强或减弱。
 
-Dynamic decoupler 希望设计：$$F_{ij}(z)$$
+Dynamic decoupler 希望设计：$F_{ij}(z)$
 
 来“反着塑形”，让**最终 cross-channel path 尽量变小**。
 
