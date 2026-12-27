@@ -78,7 +78,11 @@ markdown_extensions:
   - pymdownx.keys # 按键提示样式
   - pymdownx.inlinehilite # 行内代码高亮
   - pymdownx.mark # 允许使用 ==高亮文字==
-  - pymdownx.superfences # 高级代码块
+  - pymdownx.superfences: # 高级代码块
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
   - pymdownx.tabbed:
       alternate_style: true
   - pymdownx.tasklist:
@@ -228,6 +232,8 @@ nav:
         - microelectronics/advanced-computer-architecture/instruction-level-parallelism-2/process-vs-thread/index.md
     - Ch4. DLP:
       - microelectronics/advanced-computer-architecture/data-level-parallelism/index.md
+    - Ch5. Multiprocessor:
+      - microelectronics/advanced-computer-architecture/multiprocessor/index.md
   - GPGPU 系统结构:
     - microelectronics/gpgpu/index.md
     - Overview:

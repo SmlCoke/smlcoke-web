@@ -3,13 +3,6 @@
 > 本文研究的是：**怎样在 CXL Memory Expander 中加入低成本、可编程的计算能力，并降低 Host 调用这些计算单元的开销。**
 > Date: 2026-10-13
 
-| 对应部分 | 整理素材 |
-| --- | --- |
-| I. Introduction | [Introduction 拆解](./sessions/introduction.md) |
-| II. Background and Motivation | [II-A～C 拆解](./sessions/background.md) |
-| III-A～D | [章节拆解](./sessions/m2ndp_1.md)、[硬件与执行过程问答](./sessions/m2ndp_1_qa.md) |
-| III-E～H | [微架构、存储、编程模型与虚拟内存拆解](./sessions/m2ndp_2.md) |
-
 !!! Note "阅读这篇论文时先区分两个问题"
     **Host → NDP**：怎样**注册、启动、查询**一个计算任务？对应 **M² func**。
 

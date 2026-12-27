@@ -1,0 +1,226 @@
+direction: down
+
+classes: {
+  chip: {style: {fill: "#F0F3F7"; stroke: "#697B94"; stroke-width: 2; border-radius: 14; font-size: 34; bold: true}}
+  block: {style: {fill: "#FFFFFF"; stroke: "#77879D"; stroke-width: 2; border-radius: 10; font-size: 28}}
+  io: {style: {fill: "#E4EEFF"; stroke: "#3974C6"; stroke-width: 2; border-radius: 10; font-size: 28}}
+  control: {style: {fill: "#FFF1D8"; stroke: "#B57B21"; stroke-width: 2; border-radius: 10; font-size: 28}}
+  data: {style: {fill: "#E0F1E9"; stroke: "#28825D"; stroke-width: 2; border-radius: 10; font-size: 28}}
+  memory: {style: {fill: "#EFE8F9"; stroke: "#8260A7"; stroke-width: 2; border-radius: 10; font-size: 28}}
+  physical: {style: {stroke: "#3974C6"; stroke-width: 4; font-color: "#255A9E"; font-size: 24; bold: true}}
+  bus: {style: {stroke: "#55728F"; stroke-width: 2; font-color: "#334C68"; font-size: 22}}
+  payload: {style: {stroke: "#28825D"; stroke-width: 3; font-color: "#1A6849"; font-size: 22}}
+  event: {style: {stroke: "#B57B21"; stroke-width: 2; stroke-dash: 4; font-color: "#8B5C14"; font-size: 22}}
+}
+
+node0: "Node 0" {
+    class: block
+
+    core0: "Core 0" {
+        class: chip
+    }
+
+    core1: "Core 1" {
+        class: chip
+    }
+
+    cache: "Cache Hierarchy" {
+        class: memory
+    }
+
+    ha: "Home Agent\n/Interconnect" {
+        class: control
+    }
+
+    mc: "Memory Controller" {
+        class: control
+    }
+
+    memory: "DRAM 0" {
+        class: memory
+    }
+
+    core0 <-> cache {
+        class: data
+    }
+
+    core1 <-> cache {
+        class: data
+    }
+
+    cache <-> ha {
+        class: bus
+    }
+
+    ha <-> mc {
+        class: bus
+    }
+
+    mc <-> memory {
+        class: bus
+    }
+}
+
+node1: "Node 1" {
+    class: block
+
+    core0: "Core 0" {
+        class: chip
+    }
+
+    core1: "Core 1" {
+        class: chip
+    }
+
+    cache: "Cache Hierarchy" {
+        class: memory
+    }
+
+    ha: "Home Agent\n/Interconnect" {
+        class: control
+    }
+
+    mc: "Memory Controller" {
+        class: control
+    }
+
+    memory: "DRAM 1" {
+        class: memory
+    }
+
+    core0 <-> cache {
+        class: data
+    }
+
+    core1 <-> cache {
+        class: data
+    }
+
+    cache <-> ha {
+        class: bus
+    }
+
+    ha <-> mc {
+        class: bus
+    }
+
+    mc <-> memory {
+        class: bus
+    }
+}
+
+node2: "Node 2" {
+    class: block
+
+    core0: "Core 0" {
+        class: chip
+    }
+
+    core1: "Core 1" {
+        class: chip
+    }
+
+    cache: "Cache Hierarchy" {
+        class: memory
+    }
+
+    ha: "Home Agent\n/Interconnect" {
+        class: control
+    }
+
+    mc: "Memory Controller" {
+        class: control
+    }
+
+    memory: "DRAM 2" {
+        class: memory
+    }
+
+    core0 <-> cache {
+        class: data
+    }
+
+    core1 <-> cache {
+        class: data
+    }
+
+    cache <-> ha {
+        class: bus
+    }
+
+    ha <-> mc {
+        class: bus
+    }
+
+    mc <-> memory {
+        class: bus
+    }
+}
+
+node3: "Node 3" {
+    class: block
+
+    core0: "Core 0" {
+        class: chip
+    }
+
+    core1: "Core 1" {
+        class: chip
+    }
+
+    cache: "Cache Hierarchy" {
+        class: memory
+    }
+
+    ha: "Home Agent\n/Interconnect" {
+        class: control
+    }
+
+    mc: "Memory Controller" {
+        class: control
+    }
+
+    memory: "DRAM 3" {
+        class: memory
+    }
+
+    core0 <-> cache {
+        class: data
+    }
+
+    core1 <-> cache {
+        class: data
+    }
+
+    cache <-> ha {
+        class: bus
+    }
+
+    ha <-> mc {
+        class: bus
+    }
+
+    mc <-> memory {
+        class: bus
+    }
+}
+
+interconnect: "Interconnect Network" {
+    class: bus
+}
+
+node0.ha <-> interconnect {
+    class: bus
+}
+
+node1.ha <-> interconnect {
+    class: bus
+}
+
+node2.ha <-> interconnect {
+    class: bus
+}
+
+node3.ha <-> interconnect {
+    class: bus
+}

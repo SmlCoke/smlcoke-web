@@ -1,0 +1,91 @@
+direction: down
+
+classes: {
+  chip: {style: {fill: "#F0F3F7"; stroke: "#697B94"; stroke-width: 2; border-radius: 14; font-size: 34; bold: true}}
+  block: {style: {fill: "#FFFFFF"; stroke: "#77879D"; stroke-width: 2; border-radius: 10; font-size: 28}}
+  io: {style: {fill: "#E4EEFF"; stroke: "#3974C6"; stroke-width: 2; border-radius: 10; font-size: 28}}
+  control: {style: {fill: "#FFF1D8"; stroke: "#B57B21"; stroke-width: 2; border-radius: 10; font-size: 28}}
+  data: {style: {fill: "#E0F1E9"; stroke: "#28825D"; stroke-width: 2; border-radius: 10; font-size: 28}}
+  memory: {style: {fill: "#EFE8F9"; stroke: "#8260A7"; stroke-width: 2; border-radius: 10; font-size: 28}}
+  physical: {style: {stroke: "#3974C6"; stroke-width: 4; font-color: "#255A9E"; font-size: 24; bold: true}}
+  bus: {style: {stroke: "#55728F"; stroke-width: 2; font-color: "#334C68"; font-size: 22}}
+  payload: {style: {stroke: "#28825D"; stroke-width: 3; font-color: "#1A6849"; font-size: 22}}
+  event: {style: {stroke: "#B57B21"; stroke-width: 2; stroke-dash: 4; font-color: "#8B5C14"; font-size: 22}}
+}
+
+processor0: "Processor 0" {
+  class: block
+  direction: down
+
+  cache: "Private Cache 0" {
+    class: memory
+  }
+
+}
+
+processor1: "Processor 1" {
+  class: block
+  direction: down
+  
+  cache: "Private Cache 1" {
+    class: memory
+  }
+
+}
+
+processor2: "Processor 2" {
+  class: block
+  direction: down
+  
+  cache: "Private Cache 2" {
+    class: memory
+  }
+
+}
+
+processor3: "Processor 3" {
+  class: block
+  direction: down
+  
+  cache: "Private Cache 3" {
+    class: memory
+  }
+
+}
+
+shared_cache: "Shared Cache" {
+  class: memory
+}
+
+memory: "Main Memory" {
+  class: memory
+}
+
+io_system: "I/O System" {
+  class: io
+}
+
+processor0 <-> shared_cache {
+  class: data
+}
+
+processor1 <-> shared_cache {
+  class: data
+}
+
+processor2 <-> shared_cache {
+  class: data
+}
+
+processor3 <-> shared_cache {
+  class: data
+}
+
+shared_cache <-> memory {
+  class: bus
+}
+
+memory <-> io_system {
+  class: bus
+}
+

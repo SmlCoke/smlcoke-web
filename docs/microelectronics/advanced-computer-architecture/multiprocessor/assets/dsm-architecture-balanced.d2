@@ -1,0 +1,345 @@
+vars: {
+  d2-config: {
+    # 布局由 grid 固定，TALA 只负责正交走线
+    layout-engine: tala
+  }
+}
+
+classes: {
+  chip: {style: {fill: "#F0F3F7"; stroke: "#697B94"; stroke-width: 2; border-radius: 14; font-size: 34; bold: true}}
+  block: {style: {fill: "#FFFFFF"; stroke: "#77879D"; stroke-width: 2; border-radius: 10; font-size: 28}}
+  io: {style: {fill: "#E4EEFF"; stroke: "#3974C6"; stroke-width: 2; border-radius: 10; font-size: 28}}
+  control: {style: {fill: "#FFF1D8"; stroke: "#B57B21"; stroke-width: 2; border-radius: 10; font-size: 28}}
+  data: {style: {fill: "#E0F1E9"; stroke: "#28825D"; stroke-width: 2; border-radius: 10; font-size: 28}}
+  memory: {style: {fill: "#EFE8F9"; stroke: "#8260A7"; stroke-width: 2; border-radius: 10; font-size: 28}}
+  physical: {style: {stroke: "#3974C6"; stroke-width: 4; font-color: "#255A9E"; font-size: 24; bold: true}}
+  bus: {style: {stroke: "#55728F"; stroke-width: 2; font-color: "#334C68"; font-size: 22}}
+  payload: {style: {stroke: "#28825D"; stroke-width: 3; font-color: "#1A6849"; font-size: 22}}
+  event: {style: {stroke: "#B57B21"; stroke-width: 2; stroke-dash: 4; font-color: "#8B5C14"; font-size: 22}}
+
+  # 仅用于排版的透明分组框
+  frame: {label: ""; style: {fill: transparent; stroke: transparent}}
+  # 统一模块尺寸，保证四个节点完全对称
+  core: {width: 150; height: 76}
+  wide: {width: 330; height: 76}
+  side: {width: 300; height: 76}
+}
+
+# 整体布局（3 行）：
+#   第 1 行：Node 0 | Node 1
+#   第 2 行：Interconnect Network（自动拉伸为整行宽度）
+#   第 3 行：Node 2 | Node 3（上下镜像，Home Agent 朝向 Interconnect）
+grid-rows: 3
+vertical-gap: 90
+
+upper: {
+  class: frame
+  grid-columns: 2
+  horizontal-gap: 90
+
+  node0: "Node 0" {
+    class: block
+    grid-rows: 2
+    vertical-gap: 50
+
+    # 只设置 grid-columns 时按列填充：左列 Cores / Cache，右列 DRAM / MC
+    body: {
+      class: frame
+      grid-columns: 2
+      horizontal-gap: 50
+      vertical-gap: 50
+
+      cores: {
+        class: frame
+        grid-columns: 2
+        horizontal-gap: 30
+
+        core0: "Core 0" {
+          class: [chip; core]
+        }
+
+        core1: "Core 1" {
+          class: [chip; core]
+        }
+      }
+
+      cache: "Cache Hierarchy" {
+        class: [memory; wide]
+      }
+
+      # DRAM 外包一层 frame，与 cores 分组等高，使两列各行对齐
+      dram: {
+        class: frame
+
+        memory: "DRAM 0" {
+          class: [memory; side]
+        }
+      }
+
+      mc: "Memory Controller" {
+        class: [control; side]
+      }
+    }
+
+    ha: "Home Agent / Interconnect" {
+      class: control
+      height: 76
+    }
+
+    body.cores.core0 <-> body.cache {
+      class: data
+    }
+
+    body.cores.core1 <-> body.cache {
+      class: data
+    }
+
+    body.cache <-> ha {
+      class: bus
+    }
+
+    body.dram.memory <-> body.mc {
+      class: bus
+    }
+
+    body.mc <-> ha {
+      class: bus
+    }
+  }
+
+  node1: "Node 1" {
+    class: block
+    grid-rows: 2
+    vertical-gap: 50
+
+    body: {
+      class: frame
+      grid-columns: 2
+      horizontal-gap: 50
+      vertical-gap: 50
+
+      cores: {
+        class: frame
+        grid-columns: 2
+        horizontal-gap: 30
+
+        core0: "Core 0" {
+          class: [chip; core]
+        }
+
+        core1: "Core 1" {
+          class: [chip; core]
+        }
+      }
+
+      cache: "Cache Hierarchy" {
+        class: [memory; wide]
+      }
+
+      dram: {
+        class: frame
+
+        memory: "DRAM 1" {
+          class: [memory; side]
+        }
+      }
+
+      mc: "Memory Controller" {
+        class: [control; side]
+      }
+    }
+
+    ha: "Home Agent / Interconnect" {
+      class: control
+      height: 76
+    }
+
+    body.cores.core0 <-> body.cache {
+      class: data
+    }
+
+    body.cores.core1 <-> body.cache {
+      class: data
+    }
+
+    body.cache <-> ha {
+      class: bus
+    }
+
+    body.dram.memory <-> body.mc {
+      class: bus
+    }
+
+    body.mc <-> ha {
+      class: bus
+    }
+  }
+}
+
+interconnect: "Interconnect Network" {
+  class: io
+  height: 76
+}
+
+lower: {
+  class: frame
+  grid-columns: 2
+  horizontal-gap: 90
+
+  # 下排节点上下镜像：Home Agent 在上，节点标题放到底部
+  node2: "Node 2" {
+    class: block
+    label.near: bottom-center
+    grid-rows: 2
+    vertical-gap: 50
+
+    ha: "Home Agent / Interconnect" {
+      class: control
+      height: 76
+    }
+
+    # 按列填充：左列 Cache / Cores，右列 MC / DRAM
+    body: {
+      class: frame
+      grid-columns: 2
+      horizontal-gap: 50
+      vertical-gap: 50
+
+      cache: "Cache Hierarchy" {
+        class: [memory; wide]
+      }
+
+      cores: {
+        class: frame
+        grid-columns: 2
+        horizontal-gap: 30
+
+        core0: "Core 0" {
+          class: [chip; core]
+        }
+
+        core1: "Core 1" {
+          class: [chip; core]
+        }
+      }
+
+      mc: "Memory Controller" {
+        class: [control; side]
+      }
+
+      dram: {
+        class: frame
+
+        memory: "DRAM 2" {
+          class: [memory; side]
+        }
+      }
+    }
+
+    ha <-> body.cache {
+      class: bus
+    }
+
+    ha <-> body.mc {
+      class: bus
+    }
+
+    body.cache <-> body.cores.core0 {
+      class: data
+    }
+
+    body.cache <-> body.cores.core1 {
+      class: data
+    }
+
+    body.mc <-> body.dram.memory {
+      class: bus
+    }
+  }
+
+  node3: "Node 3" {
+    class: block
+    label.near: bottom-center
+    grid-rows: 2
+    vertical-gap: 50
+
+    ha: "Home Agent / Interconnect" {
+      class: control
+      height: 76
+    }
+
+    body: {
+      class: frame
+      grid-columns: 2
+      horizontal-gap: 50
+      vertical-gap: 50
+
+      cache: "Cache Hierarchy" {
+        class: [memory; wide]
+      }
+
+      cores: {
+        class: frame
+        grid-columns: 2
+        horizontal-gap: 30
+
+        core0: "Core 0" {
+          class: [chip; core]
+        }
+
+        core1: "Core 1" {
+          class: [chip; core]
+        }
+      }
+
+      mc: "Memory Controller" {
+        class: [control; side]
+      }
+
+      dram: {
+        class: frame
+
+        memory: "DRAM 3" {
+          class: [memory; side]
+        }
+      }
+    }
+
+    ha <-> body.cache {
+      class: bus
+    }
+
+    ha <-> body.mc {
+      class: bus
+    }
+
+    body.cache <-> body.cores.core0 {
+      class: data
+    }
+
+    body.cache <-> body.cores.core1 {
+      class: data
+    }
+
+    body.mc <-> body.dram.memory {
+      class: bus
+    }
+  }
+}
+
+# 上排连线从节点指向 Interconnect，下排从 Interconnect 指向节点，保证 TALA 垂直直连
+upper.node0.ha <-> interconnect {
+  class: bus
+}
+
+upper.node1.ha <-> interconnect {
+  class: bus
+}
+
+interconnect <-> lower.node2.ha {
+  class: bus
+}
+
+interconnect <-> lower.node3.ha {
+  class: bus
+}

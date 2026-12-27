@@ -51,4 +51,10 @@ hide:
     <div class="card-title">GPGPU</div>
     <p class="card-desc">General Purpose GPU 的硬件架构与编程模型</p>
   </a>
+
+  <a class="note-card lime" href="./multiprocessor/">
+    <span class="card-icon" aria-hidden="true">🍻</span>
+    <div class="card-title">Multiprocessor</div>
+    <p class="card-desc">Multiprocessor Systems and TLP Architectures</p>
+  </a>
 </div>
