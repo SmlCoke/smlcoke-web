@@ -4401,6 +4401,8 @@
       
         
       
+        
+      
     
     
     
@@ -4912,6 +4914,74 @@
             
   
     Ch4. DLP
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../../microelectronics/advanced-computer-architecture/multiprocessor/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch5. Multiprocessor
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_5_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Ch5. Multiprocessor
   
 
           </label>
@@ -14311,7 +14381,7 @@ LSM: 行程范围：毫米量级，控制精度：微米量级</p>
 <p><strong>梯形速度曲线</strong>“允许的加速度（对应执行器负载）将台面加速至曝光所需的速度，随后减速至零”会在加速度发生突变时产生无限大的<strong>跃变冲击</strong>，从而引发<strong>超调</strong>、<strong>机械共振</strong>，甚至<strong>冲击振动</strong>。为解决这一问题，<strong>轨迹规划</strong>（<strong>trajectory planning</strong>）与<strong>输入整形</strong>（<strong>input-shaping</strong>）技术已被视为有效的解决方案。</p>
 <h3 id="41-trajectory-planning">4.1 Trajectory Planning<a class="headerlink" href="#41-trajectory-planning" title="Permanent link">&para;</a></h3>
 <p>定义：<strong>n 阶 trajectory</strong></p>
-<p><span class="arithmatex">\(n\)</span> = <strong>从位置曲线开始，能够求多少次导数，知道曲线不再可求导（通常表现为不连续，而非严格意义的不可导）</strong>。</p>
+<p><span class="arithmatex">\(n\)</span> = <strong>从位置曲线开始，能够求多少次导数，直到曲线不再可求导（通常表现为不连续，而非严格意义的不可导）</strong>。</p>
 <p>更准确来说，<span class="arithmatex">\(n\)</span> 代表着<strong>位置函数本身是分段 <span class="arithmatex">\(n\)</span> 次多项式</strong>。</p>
 <blockquote>
 <p>注：各阶导数分别成为：position, velocity, acceleration(加速度), jerk(跃度), snap(急动度), crackle(振荡度), pop(冲击度), ...</p>
@@ -14362,7 +14432,7 @@ M_{n-1}, &amp; 前半程（即前 2^{n-1}-1 段 \\
 <p><img alt="alt text" src="assets/image-4.webp" /></p>
 <p>无论如何，<strong>最高阶导数都是分段常数的形式</strong>。</p>
 <p>更低阶的导数以及原函数（例如位置曲线、速度曲线）可通过对<strong>最高阶导数进行连续积分得到</strong>。假设在某一段：</p>
-<div class="arithmatex">\[t\in [t_l, t_{k+1})\]</div>
+<div class="arithmatex">\[t\in [t_k, t_{k+1})\]</div>
 <p>中，有：</p>
 <div class="arithmatex">\[p^{(n)}(t)=c_{k}\]</div>
 <p>那么积分一次：</p>
@@ -14390,14 +14460,13 @@ M_{n-1}, &amp; 前半程（即前 2^{n-1}-1 段 \\
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>先建立如下工程链路脑图：<br />
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>flowchart TD
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    A[目标位置] --&gt; B[Trajectory Planning]
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    B --&gt; C[Input Shaping]
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    C --&gt; D[离散 Setpoints]
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    D --&gt; E[FF+FB Controller]
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    E --&gt; F[Actuator]
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    F --&gt; G[WS/RS]
-</span></code></pre></div></p>
+<pre class="mermaid"><code>flowchart TD
+    A[目标位置] --&gt; B[Trajectory Planning]
+    B --&gt; C[Input Shaping]
+    C --&gt; D[离散 Setpoints]
+    D --&gt; E[FF+FB Controller]
+    E --&gt; F[Actuator]
+    F --&gt; G[WS/RS]</code></pre></p>
 <p>trajectory planning 解决的是：“我希望平台在每一个时刻处于哪里、速度多大、加速度多大，同时<strong>不违反 <span class="arithmatex">\(v_{\max},a_{\max},j_{\max}\)</span> 等运动学限制</strong>。</p>
 <p>input shaping 解决的是另一个问题：“即使这条轨迹在运动学上合法，它<strong>会不会刚好激励机械结构的共振，使 WS/RS 抖起来？</strong>”</p>
 <p>Trajectory 告诉控制系统：<strong>我希望 WS/RS 在时刻 <span class="arithmatex">\(t\)</span> 应该处于什么状态</strong><br />
@@ -14625,13 +14694,11 @@ Input <span class="arithmatex">\(r(t)\)</span> 是准备<strong>发给 motion sy
 <p>中的：<span class="arithmatex">\(A_i\)</span> 和 <span class="arithmatex">\(\tau_i\)</span></p>
 <p>先定义符号：</p>
 <ul>
-<li>
-<p>二阶系统：<br />
-$<span class="arithmatex">\(G(s)=\frac{\omega_o^2}{s^2+2\xi\omega_o s+\omega_o^2}\)</span>$</p>
-</li>
-<li>
-<p>极点：<span class="arithmatex">\(s_{1,2}=-\xi\omega_o\pm\omega_o\sqrt{\xi^2-1}\)</span>, <span class="arithmatex">\(\sigma=-\xi\omega_o,\)</span> <span class="arithmatex">\(\omega_d=\omega_o\sqrt{1-\xi^2}\)</span></p>
-</li>
+<li>二阶系统：</li>
+</ul>
+<div class="arithmatex">\[G(s)=\frac{\omega_o^2}{s^2+2\xi\omega_o s+\omega_o^2}\]</div>
+<ul>
+<li>极点：<span class="arithmatex">\(s_{1,2}=-\xi\omega_o\pm\omega_o\sqrt{\xi^2-1}\)</span>, <span class="arithmatex">\(\sigma=-\xi\omega_o,\)</span> <span class="arithmatex">\(\omega_d=\omega_o\sqrt{1-\xi^2}\)</span></li>
 <li><span class="arithmatex">\(\omega_o\)</span> 是自然频率，<span class="arithmatex">\(\xi\)</span> 是<strong>阻尼比（damp ratio）</strong>，本文中 <span class="arithmatex">\(\xi &lt; 1\)</span>。</li>
 </ul>
 <p>二阶系统输入：</p>
@@ -14835,7 +14902,7 @@ V\left(w_{o}, \xi\right)=0 \\
 <p>Input Shaping 环节的理论公式大部分是在设计 Input Shaper 参数；真正每一个 servo sample 必须执行的核心，本质上只是：<strong>读取历史 setpoint + 常数乘法 + 累加</strong></p>
 </div>
 <h2 id="v-multi-dof-motion-control">V. Multi-DOF Motion Control<a class="headerlink" href="#v-multi-dof-motion-control" title="Permanent link">&para;</a></h2>
-<p>晶圆上每个<strong>裸片的扫描均沿<span class="arithmatex">\(y\)</span>方向进行</strong>，其运动轨迹由第四节中详述的一系列运动规划来实现。当一个裸片曝光完成后，晶圆台在x和y两个方向上同步加速，以将位置调整至下一个裸片。<strong>通过<span class="arithmatex">\(x-y\)</span>平面内的运动，可完成整片晶圆的曝光</strong>。而在<span class="arithmatex">\(z\)</span>轴以及 <span class="arithmatex">\(\theta_x, \theta_y, \theta_z\)</span> 方向上的运动，则<strong>用于保持晶圆表面始终处于物镜的焦平面内</strong>。</p>
+<p>晶圆上每个<strong>裸片的扫描均沿<span class="arithmatex">\(y\)</span>方向进行</strong>，其运动轨迹由第四节中详述的一系列运动规划来实现。当一个裸片曝光完成后，晶圆台在x和y两个方向上同步加速，以将位置调整至下一个裸片。<strong>通过<span class="arithmatex">\(x-y\)</span>平面内的运动，可完成整片晶圆的曝光</strong>。而在<span class="arithmatex">\(z\)</span>轴以及 <span class="arithmatex">\(\theta_x, \theta_y\)</span> 方向上的运动，则<strong>用于保持晶圆表面始终处于物镜的焦平面内</strong>。</p>
 <p>掩模台和晶圆台的六自由度运动均由长行程模块（LSM）、短行程模块（SSM）乃至平衡质量（BM）协同实现，相关内容已在第二节A中讨论。本节特别指出，鉴于其典型性，<strong>多自由度运动控制的研究重点主要聚焦于六自由度 SSM</strong>。</p>
 <h3 id="a-multivariable-control-and-decentralized-control">A. Multivariable Control and Decentralized Control<a class="headerlink" href="#a-multivariable-control-and-decentralized-control" title="Permanent link">&para;</a></h3>
 <p>针对MIMO系统的运动控制方法可分为两类：Multivariable Control(多变量控制)和 Decentralized Control(分散式控制)。</p>
@@ -14844,9 +14911,13 @@ V\left(w_{o}, \xi\right)=0 \\
 <p>分散控制的核心步骤是确定<strong>输入与输出之间的变换关系，该变换常被称为耦合矩阵</strong>，以使变换后的输入与输出之间的关系尽可能呈<strong>对角化形式</strong>，随后基于解耦系统中的对角元<strong>素设计多个独立的 SISO 控制器</strong> </p>
 <p>下文中：</p>
 <ul>
-<li><span class="arithmatex">\([x_l, y_l, z_l]\)</span>: 表示测量系统给出的，SCOG-CS 坐标系原点相对于 L-CS 坐标系的平移</li>
-<li><span class="arithmatex">\([\theta_{xl}, \theta_{yl}, \theta_{zl}]\)</span> 表示 SCOG-CS 绕 L-CS 坐标系各轴的旋转角</li>
+<li><span class="arithmatex">\([x_l, y_l, z_l]\)</span>: <strong>表示测量系统给出的，SCOG-CS 坐标系原点相对于 L-CS 坐标系的平移</strong></li>
+<li><span class="arithmatex">\([\theta_{xl}, \theta_{yl}, \theta_{zl}]\)</span> <strong>表示 SCOG-CS 绕 L-CS 坐标系各轴的旋转角</strong></li>
 </ul>
+<blockquote>
+<p><strong>我们关心的都是 SCOG-CS 原点，而不是待曝光点 <span class="arithmatex">\(P\)</span>。P 点应该处于哪里，这一曝光要求已经在生成 stage reference 时被考虑进去了</strong>。<br />
+例如，P 位于 COG 左侧 100 mm 的位置。如果希望 P 位于 lens center 下方，<strong>那么 trajectory planner 就需要规划 COG 到相应的位置，而不是直接规划 <span class="arithmatex">\(P\)</span> 的位置！</strong>。</p>
+</blockquote>
 <p>光刻机中的分散式控制系统示意图（图 16.）:</p>
 <p><img alt="alt text" src="assets/image-10.webp" /></p>
 <h3 id="b-static-decoupling-control">B. Static Decoupling Control<a class="headerlink" href="#b-static-decoupling-control" title="Permanent link">&para;</a></h3>
@@ -14911,7 +14982,7 @@ L-CS 中的“纯 x motion”，在 SCOG-CS 中已经不是纯 x motion。</p>
 </ul>
 <p>那么这里就可能会存在一些疑惑：</p>
 <ol>
-<li><strong>为什么在实际的光刻机 step + scan 过程中，我们还需要不断去调整 WS 的 <span class="arithmatex">\(\theta_{zl}\)</span> 呢？</strong>按理说不应该是<strong>一次固定</strong>后，我们后面就只需要修改 WS 的 <span class="arithmatex">\(x\)</span> 和 <span class="arithmatex">\(y\)</span> 坐标即可进行水平移动就行？因为固定好 <span class="arithmatex">\(\theta_{zl}\)</span> 后，<strong>die grid 的方向就是 Lens 想要的方向了</strong>。在这种情况下，为什么还会有<strong>一系列复杂的 \theta_{zl} setpoints</strong> 需要 trajectory planning, input shaping，按理说这些不同的 setpoints 应该是<strong>同一个数值</strong>才对啊？ </li>
+<li><strong>为什么在实际的光刻机 step + scan 过程中，我们还需要不断去调整 WS 的 <span class="arithmatex">\(\theta_{zl}\)</span> 呢？</strong>按理说不应该是<strong>一次固定</strong>后，我们后面就只需要修改 WS 的 <span class="arithmatex">\(x\)</span> 和 <span class="arithmatex">\(y\)</span> 坐标即可进行水平移动就行？因为固定好 <span class="arithmatex">\(\theta_{zl}\)</span> 后，<strong>die grid 的方向就是 Lens 想要的方向了</strong>。在这种情况下，为什么还会有<strong>一系列复杂的 <span class="arithmatex">\(\theta_{zl}\)</span> setpoints</strong> 需要 trajectory planning, input shaping，按理说这些不同的 setpoints 应该是<strong>同一个数值</strong>才对啊？ </li>
 <li>同理，<span class="arithmatex">\(\theta_{xl}\)</span> 和 <span class="arithmatex">\(\theta_{yl}\)</span> 是用来<strong>描述 SCOG-CS 相对于 L-CS 的 roll/pitch</strong> 的吧，需要这两个自由度上的运动，是为了<strong>确保晶圆表面始终位于 Lens 的焦平面上</strong>。那只需要<strong>一次确定好</strong>后，后面就不需要动了才对啊？为什么还需要<strong>不断的进行 setpoints generation, control, measurement 呢</strong>？</li>
 </ol>
 <p>这里只做简短回答，详细的说明和完整回答可以参见文档：<a href="6-dof-influence/">6-DOF 的运动控制的实际样貌说明</a>。</p>
@@ -14919,13 +14990,15 @@ L-CS 中的“纯 x motion”，在 SCOG-CS 中已经不是纯 x motion。</p>
 <ol>
 <li><strong>6 DOF 控制 ≠ 6 DOF 都有复杂的时变 trajectory</strong></li>
 <li><strong>setpoint generator 决定“你想去哪”，而不保证 WS 的运动轨迹一定时刻符合 setpoint。feedback controller 负责“确保你真的在那里”</strong>，即<strong>纠正错误</strong>。</li>
-<li>关于 6 DOF 的 setpoint generation：</li>
+<li>关于 6 DOF 的 setpoint generation：<ul>
 <li>水平方向(<span class="arithmatex">\(x, y, \theta_z\)</span>) 的 setpoints 通常来自<strong>多项式运动轨迹规划</strong>，</li>
 <li>垂直方向(<span class="arithmatex">\(z, \theta_x, \theta_y\)</span>) 的 setpoints 来自于<strong>预先测绘好的晶圆 3D 形貌 map</strong>。</li>
+</ul>
+</li>
 </ol>
 <p>接下来正式回答问题：</p>
 <blockquote>
-<p>对于 <span class="arithmatex">\(\theta_{zl}\)</span>，<strong>按理说不应该是</strong>一次固定<strong>后，我们后面就只需要修改 WS 的 <span class="arithmatex">\(x\)</span> 和 <span class="arithmatex">\(y\)</span> 坐标即可进行水平移动就行？因为固定好 <span class="arithmatex">\(\theta_{zl}\)</span> 后，</strong>die grid 的方向就是 Lens 想要的方向了**？</p>
+<p>对于 <span class="arithmatex">\(\theta_{zl}\)</span>，按理说不应该是<strong>一次固定</strong>后，我们后面就只需要修改 WS 的 <span class="arithmatex">\(x\)</span> 和 <span class="arithmatex">\(y\)</span> 坐标即可进行水平移动就行？因为固定好 <span class="arithmatex">\(\theta_{zl}\)</span> 后，<strong>die grid 的方向就是 Lens 想要的方向了</strong>？</p>
 </blockquote>
 <p>事实上，<strong>曝光时 yaw 确实应尽量保持不变</strong>，Butler 在 2011 年的论文中明确提到：</p>
 <blockquote>
@@ -15020,7 +15093,7 @@ z=h(x,y),
 <p>这些假设，无一例外，都是基于着：</p>
 <div class="arithmatex">\[\boxed{\theta_{zl} \approx 0, 且近乎维持不变}\]</div>
 <p>这一<strong>关键事实</strong>。</p>
-<p>将该关系式乘以 Stage 质量 <span class="arithmatex">\(m\)</span> 以及 <span class="arithmatex">\(\theta_{z}方向的\)</span>转动惯量 <span class="arithmatex">\(J_z\)</span>，得到：</p>
+<p>将该关系式乘以 Stage 质量 <span class="arithmatex">\(m\)</span> 以及 <span class="arithmatex">\(\theta_{z}\)</span> 方向的转动惯量 <span class="arithmatex">\(J_z\)</span>，得到：</p>
 <div class="arithmatex">\[\left\{\begin{array}{l}
 \left(x, y, \theta_{z}\right) \text { Directions: } \\
 F_{x s}=F_{x l}+\theta_{z l} F_{y l}+\frac{m}{J_{z}} y_{l} T_{z l}+2 m \dot{y}_{l} \dot{\theta}_{z l} \\
@@ -15036,6 +15109,54 @@ F_{x s}=F_{x l}-\theta_{y l} F_{z l}-\frac{m}{J_{y}}\left(z_{l}-H_{\mathrm{ls}}\
 F_{z s}=\theta_{y l} F_{x l}+F_{z l}+\frac{m}{J_{y}} x_{l} T_{y l}+2 m \dot{x}_{l} \dot{\theta}_{y l}
 \end{array}\right.\]</div>
 <p>其中 <span class="arithmatex">\(H_{ls}\)</span> 表示 SCOG-CS 原点（即 Wafer Stage 质心）相对于晶圆表面的距离。</p>
+<div class="admonition attention">
+<p class="admonition-title">几个力含义的解释</p>
+<p><span class="arithmatex">\(F_{xl}, F_{yl}, F_{zl}, F_{xs}, F_{ys}, F_{zs}\)</span> 比较容易理解，它们分别表示：</p>
+<ul>
+<li><span class="arithmatex">\(F_{xl}, F_{yl}, F_{zl}\)</span>：上游控制器<strong>输出的逻辑力指令，分别用于控制 stage 在 <span class="arithmatex">\(x, y, z\)</span> 方向的运动</strong>。</li>
+<li><span class="arithmatex">\(F_{xs}, F_{ys}, F_{zs}\)</span>：<strong>执行器系统需要实现的力</strong>，分别用于控制 stage 在 SCOG-CS 坐标系下的 <span class="arithmatex">\(x, y, z\)</span> 方向的运动。</li>
+</ul>
+<hr />
+<p>重要的是<strong>对力矩 <span class="arithmatex">\(T\)</span> 的理解</strong>。</p>
+<p><span class="arithmatex">\(T_{xl},T_{yl},T_{zl}\)</span>：上游控制器<strong>输出的逻辑力矩</strong>。</p>
+<ul>
+<li><span class="arithmatex">\(T_{xl}\)</span>：L-CS 下负责控制 stage roll 角的 SISO controller 输出的逻辑力矩指令</li>
+<li><span class="arithmatex">\(T_{yl}\)</span>：L-CS 下负责控制 stage pitch 角的 SISO controller 输出的逻辑力矩指令</li>
+<li><span class="arithmatex">\(T_{zl}\)</span>：L-CS 下负责控制 stage yaw 角的 SISO controller 输出的逻辑力矩指令</li>
+</ul>
+<p>例如，yaw controller 的任务就是：<span class="arithmatex">\(\theta_{zl}[k]\longrightarrow r_{\theta_z}[k]\)</span>，这个数值的单位为 N·m。</p>
+<p>它根据 yaw reference、实际测量值及运动状态计算出 <span class="arithmatex">\(T_{zl}[k]\)</span>。</p>
+<p><span class="arithmatex">\(T_{xs},T_{ys},T_{zs}\)</span>：<strong>执行器系统需要实现的力矩</strong></p>
+<ul>
+<li><span class="arithmatex">\(T_{xs}\)</span>：要求<strong>实际执行器共同产生的、绕 SCOG-CS 的 <span class="arithmatex">\(x\)</span> 轴的合力矩</strong></li>
+<li><span class="arithmatex">\(T_{ys}\)</span>：要求<strong>实际执行器共同产生的、绕 SCOG-CS 的 <span class="arithmatex">\(y\)</span> 轴的合力矩</strong></li>
+<li><span class="arithmatex">\(T_{zs}\)</span>：要求<strong>实际执行器共同产生的、绕 SCOG-CS 的 <span class="arithmatex">\(z\)</span> 轴的合力矩</strong></li>
+</ul>
+<p>这三个坐标轴都经过 Stage COG。</p>
+<p>这三种力矩的<strong>旋转轴都是分别相同</strong>：</p>
+<ul>
+<li><span class="arithmatex">\(T_{xl}/T_{xs}\)</span>：绕 SCOG-CS 的 <span class="arithmatex">\(x\)</span> 轴旋转</li>
+<li><span class="arithmatex">\(T_{yl}/T_{ys}\)</span>：绕 SCOG-CS 的 <span class="arithmatex">\(y\)</span> 轴旋转</li>
+<li><span class="arithmatex">\(T_{zl}/T_{zs}\)</span>：绕 SCOG-CS 的 <span class="arithmatex">\(z\)</span> 轴旋转</li>
+</ul>
+<p>也就是说，理论上有：</p>
+<p><span class="arithmatex">\(T_{xl}=T_{xs}\)</span>, <span class="arithmatex">\(T_{yl}=T_{ys}\)</span>, <span class="arithmatex">\(T_{zl}=T_{zs}\)</span></p>
+<p>也就是说，三个力矩数值在经过 GS 时直接传递。</p>
+<p>但 GS 还会<strong>根据这些力矩计算额外的平移力补偿</strong>。为什么旋转时还需要平移力？我们只看一个非常具体的曝光场景：</p>
+<ol>
+<li>假设当前 WS 已经将 <strong>待曝光点 <span class="arithmatex">\(P\)</span> 移动到了 Lens 的正下方</strong>，但是晶圆的方向稍微有一点不正确，需要进行 yaw correction。</li>
+<li>那么控制系统希望完成两件事情：<ul>
+<li>晶圆<strong>转动一个微小的角度</strong>；</li>
+<li>P <strong>点仍然保持在 Lens 下方</strong>。</li>
+</ul>
+</li>
+<li>如果<strong>只让 WS 围绕自己的中心旋转，P 点就会偏离 Lens</strong>。</li>
+</ol>
+<p>示意图：</p>
+<p><img alt="rotation2translation_influence" src="assets/rotation2translation.png" /></p>
+<p>或者：</p>
+<p><img alt="rotation2translation_influence" src="assets/rotation2translation2.png" /></p>
+</div>
 <p>将上述两式联立，即可得到将 <strong>L-CS</strong> 中的力：</p>
 <div class="arithmatex">\[\mathbf{f_l}=[F_{xl}, F_{yl}, T_{zl}, F_{zl}, T_{xl}, T_{yl}]^T\]</div>
 <p>转化为 SCOG-CS 中的力</p>
@@ -15091,7 +15212,16 @@ T_{yl}
 <ol>
 <li>在式(21)中引入测量值<strong>会形成一个反馈回路</strong>，这可能会危及系统的稳定性，因此，在 GS 矩阵 <span class="arithmatex">\(C_{\rm GS}\)</span> 以及 Coriolis Forces <span class="arithmatex">\(f_{\rm cor}\)</span> 项中，实际使用的是 reference 值：<span class="arithmatex">\([r_x, r_y, r_{\theta_z}, r_z, r_{\theta_x}, r_{\theta_y}]^T\)</span> 而非测量值：<span class="arithmatex">\([x_{l}, y_{l}, \theta_{z_l}, z_{l}, \theta_{x_l}, \theta_{y_l}]^T\)</span></li>
 <li>如式(21)所示，GS 矩阵 <span class="arithmatex">\(C_{\rm GS}\)</span> 与位置相关，且与<strong>平台的几何布局完全无关</strong>。这是其与后文讨论的 GB 矩阵 <span class="arithmatex">\(C_{\rm GB}\)</span> 的主要区别之一。</li>
+<li>如何理解这里的力的含义，<strong>这些力的目的是使得 WS 怎样运动呢</strong>？<ul>
+<li>首先明确：公式 (21) 中的 <span class="arithmatex">\((x_l,y_l,z_l,\theta_{xl},\theta_{yl},\theta_{zl})\)</span> 描述的是 stage 相对于 L-CS 的<strong>当前实际位姿</strong>；<span class="arithmatex">\((r_x,r_y,r_z,r_{\theta_x},r_{\theta_y},r_{\theta_z})\)</span> 描述的是 stage 相对于 L-CS 的<strong>当前期望位姿</strong>。</li>
+<li><span class="arithmatex">\(\mathbf f_l\)</span> 是上游 feedback/feedforward controller <strong>已经计算好的逻辑控制力和力矩</strong>，其<strong>目的是让 stage 跟踪期望轨迹</strong>。</li>
+<li><strong>GS 本身不负责决定 stage 应该运动到哪里</strong>，也不负责根据位置误差计算控制力。 它负责将已经计算好的 L-CS <strong>逻辑控制力转换为适合 SCOG-CS 动力学模型的控制力</strong>，并补偿相关耦合项。</li>
+<li>真正决定 stage 应该运动到哪里、以及虚拟力 <span class="arithmatex">\(\mathbf f_l\)</span> 大小的，的是<strong>上游的 Feedfoward 和 Feedback Controller</strong>。</li>
+</ul>
+</li>
 </ol>
+<p>整个过程的数据流向可以简化为：</p>
+<p><img alt="control flow" src="assets/control-data-flow.svg" /></p>
 <hr />
 <h4 id="gain-balancing">Gain Balancing<a class="headerlink" href="#gain-balancing" title="Permanent link">&para;</a></h4>
 <p>工作台的运动由<strong>多个 actuator（motor）物理驱动</strong>，而这些 actuator 的<strong>施力点并不与工作台的重心重合</strong>，因此需要将<strong>作用于工作台重心的虚拟力</strong>:</p>
@@ -15277,7 +15407,7 @@ y\to x,\dots\]</div>
 <p>在 MIMO stage 中，cross-channel transfer function <span class="arithmatex">\(G_{ij}(z)\)</span> 也会有这些峰谷</p>
 <p>这两种现象都会导致 coupling dynamics 变得非常复杂，甚至在某些频率下，coupling 可能会突然增强或减弱。</p>
 </div>
-<p>Dynamic decoupler 希望设计：$<span class="arithmatex">\(F_{ij}(z)\)</span>$</p>
+<p>Dynamic decoupler 希望设计：<span class="arithmatex">\(F_{ij}(z)\)</span></p>
 <p>来“反着塑形”，让<strong>最终 cross-channel path 尽量变小</strong>。</p>
 <hr />
 <p>但只是 FIR 滤波器通常不够，只有 zeros，没有一般意义上的非零 dynamic poles。所以它很适合做某些 notch / cancellation。但真实 high-frequency coupling 很复杂，可能需要既有 zeros 又需要有 poles 才能逼近。因此论文说：<strong>FIR cannot counteract high-frequency coupling</strong></p>

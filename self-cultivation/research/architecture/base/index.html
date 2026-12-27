@@ -4401,6 +4401,8 @@
       
         
       
+        
+      
     
     
     
@@ -4912,6 +4914,74 @@
             
   
     Ch4. DLP
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../microelectronics/advanced-computer-architecture/multiprocessor/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch5. Multiprocessor
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_5_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Ch5. Multiprocessor
   
 
           </label>
@@ -14219,22 +14289,21 @@
 <li>为什么多 Socket 会自然产生 NUMA？</li>
 </ol>
 <p>从一次 Cache miss 开始，假设某个 Core 执行 <code>x = A[i];</code> 时，假设虚拟地址已经通过 TLB/Page Table 拿到了物理地址 <code>PA=0x1234_5678</code>，但是之后：<strong>L1 miss → L2 miss → LLC miss</strong>，这时才真正需要访问主存。</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>flowchart LR
-</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>    Core[&quot;Core&quot;]
-</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>    Cache[&quot;Cache Hierarchy&quot;]
-</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>    MC[&quot;Memory Controller&quot;]
-</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>
-</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>    Core --&gt;|&quot;Load PA=0x12345678&quot;| Cache
-</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>    Cache --&gt;|&quot;LLC miss&quot;| MC
-</span></code></pre></div>
+<pre class="mermaid"><code>flowchart LR
+    Core["Core"]
+    Cache["Cache Hierarchy"]
+    MC["Memory Controller"]
+
+    Core --&gt;|"Load PA=0x12345678"| Cache
+    Cache --&gt;|"LLC miss"| MC</code></pre>
 <p>Memory Controller 收到的核心信息可以抽象成：<strong>Read Physical Address</strong> <code>PA=0x1234_5678</code>，但是 DRAM 无法直接理解：<code>0x12345678</code>，DRAM 实际是层次化组织的，<strong>Memory Controller 必须把物理地址“解码”为类似</strong>:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>Channel
-</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>Rank
-</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>Bank Group
-</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>Bank
-</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>Row
-</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>Column
-</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>Byte Offset
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>Channel
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>Rank
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>Bank Group
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>Bank
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>Row
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>Column
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>Byte Offset
 </span></code></pre></div>
 <p>等字段含义，这里会涉及到 DRAM 的层次化结构组织，参见：<a href="../../../digital-ic/architecture/memory-hierarchy/dram_structure/">DRAM 层次化结构组织</a>。</p>
 

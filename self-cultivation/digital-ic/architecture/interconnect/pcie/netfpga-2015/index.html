@@ -4401,6 +4401,8 @@
       
         
       
+        
+      
     
     
     
@@ -4912,6 +4914,74 @@
             
   
     Ch4. DLP
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../../../microelectronics/advanced-computer-architecture/multiprocessor/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch5. Multiprocessor
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_5_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Ch5. Multiprocessor
   
 
           </label>
@@ -14337,15 +14407,14 @@
 <h3 id="14-pcie-root-complex">1.4 PCIe Root Complex<a class="headerlink" href="#14-pcie-root-complex" title="Permanent link">&para;</a></h3>
 <p>PCIe Root Complex，简称 RC，表示 PCIe 层次结构根部、连接<strong>主机处理器／内存系统与 PCIe 设备的一组功能</strong>。它没有唯一固定的 RTL 结构，也不一定是独立芯片。</p>
 <p>对一个内存控制器集成在 CPU 内的平台，更适合理解的功能结构是：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>flowchart TB
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    C[&quot;CPU 核与缓存&quot;] &lt;--&gt; F[&quot;片上互连&lt;br/&gt;路由、仲裁、缓冲&quot;]
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    F &lt;--&gt; M[&quot;内存控制器&quot;]
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    M &lt;--&gt;|&quot;DDR 接口&quot;| D[&quot;DRAM&quot;]
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    F &lt;--&gt; A[&quot;PCIe 主机事务适配逻辑&quot;]
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    A &lt;--&gt; P[&quot;PCIe 协议控制逻辑与 PHY&quot;]
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    P &lt;--&gt;|&quot;PCIe Link&quot;| E[&quot;FPGA / 网卡 Endpoint&quot;]
-</span></code></pre></div>
+<pre class="mermaid"><code>flowchart TB
+    C["CPU 核与缓存"] &lt;--&gt; F["片上互连&lt;br/&gt;路由、仲裁、缓冲"]
+    F &lt;--&gt; M["内存控制器"]
+    M &lt;--&gt;|"DDR 接口"| D["DRAM"]
+
+    F &lt;--&gt; A["PCIe 主机事务适配逻辑"]
+    A &lt;--&gt; P["PCIe 协议控制逻辑与 PHY"]
+    P &lt;--&gt;|"PCIe Link"| E["FPGA / 网卡 Endpoint"]</code></pre>
 <p>某些资料还会把<strong>更多主机侧功能一起括进广义 Root Complex</strong>，因此不同资料的 RC 边界不一定一致。Intel 的历史 <strong>MCH 本身就可以同时包含内存控制功能和 PCIe 根部功能</strong>。<a href="https://www.intel.com.tw/content/dam/doc/datasheet/3000-3010-chipset-memory-controller-hub-datasheet.pdf">Intel 3000/3010 MCH 数据手册</a></p>
 <p>两种访问走不同分支：</p>
 <ul>
@@ -14439,10 +14508,10 @@
 <p><em>0xA0000100 </em><em>位于网卡分支的 Memory 窗口</em><em>内 → 选择通往网卡的下游端口 → 放入</em><em>该端口的发送队列</em><em> → 经该端口的 PCIe Link 发送</em></p>
 </blockquote>
 <p>其核心电路可能包含地址比较器。示意逻辑是：</p>
-<div class="language-verilog highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">hit_nic</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">memory_request</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">       </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">memory_space_enabled</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">       </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">(</span><span class="n">address</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">nic_window_base</span><span class="p">)</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">       </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">(</span><span class="n">address</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">nic_window_limit</span><span class="p">);</span>
+<div class="language-verilog highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">hit_nic</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">memory_request</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">       </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">memory_space_enabled</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">       </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">(</span><span class="n">address</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">nic_window_base</span><span class="p">)</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">       </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">(</span><span class="n">address</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">nic_window_limit</span><span class="p">);</span>
 </span></code></pre></div>
 <p>它<strong>不需要 CPU 收到每个数据包以后，运行一次软件来决定端口</strong>。 软件提前配置，硬件在传输过程中执行比较和选择。</p>
 <p>到网卡以后，还要再判断“<strong>地址是否落在网卡 BAR 窗口内？</strong>”</p>
@@ -14576,9 +14645,9 @@
 </table>
 <p>每段内部连续，但 A、B、C 彼此不相邻。</p>
 <p>"<strong>Scatterlist of array pointers and lengths</strong>" 的意思是：给设备一份列表，每项说明“某段数据在哪里、有多长”。例如可以如下理解：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Entry 0 = {地址 A，长度 64}
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>Entry 1 = {地址 B，长度 128}
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>Entry 2 = {地址 C，长度 64}
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Entry 0 = {地址 A，长度 64}
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>Entry 1 = {地址 B，长度 128}
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>Entry 2 = {地址 C，长度 64}
 </span></code></pre></div>
 <p>这里的“指针”<strong>不是指应用程序虚拟指针</strong>。Linux DMA API 明确提供<strong>映射后的 DMA 地址和长度</strong>，驱动再将它们组织成设备支持的描述符格式。<a href="https://www.kernel.org/doc/html/latest/core-api/dma-api.html">Linux Scatter-Gather DMA API</a></p>
 <p>硬件结构方面，相比简单 DMA，SG DMA 增加的主要硬件是：<strong>列表指针／索引寄存器</strong>，其功能：</p>
@@ -14727,26 +14796,26 @@
 <h3 id="4-s2cc2s-engine-in-dma-logic">(4) S2C/C2S Engine in DMA Logic<a class="headerlink" href="#4-s2cc2s-engine-in-dma-logic" title="Permanent link">&para;</a></h3>
 <p>下半页的 S2C/C2S Engine 是<strong>真正执行 DMA 的控制和数据通路</strong>。</p>
 <p>以 C2S 为例，图中画了：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>描述符表：
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    Descriptor 1：Address、Size
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    Descriptor 2：Address、Size
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    ...
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    Descriptor N：Address、Size
-</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>
-</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>控制状态：
-</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>    Current
-</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>    Last active
-</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>
-</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>数据缓冲：
-</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>    Data FIFO
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>描述符表：
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    Descriptor 1：Address、Size
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    Descriptor 2：Address、Size
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    ...
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    Descriptor N：Address、Size
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>控制状态：
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    Current
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    Last active
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>数据缓冲：
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    Data FIFO
 </span></code></pre></div>
 <p>这里至少有三类实际硬件。</p>
 <ol>
 <li>第一类是<strong>描述符存储和选择电路</strong>。描述符可以<strong>由寄存器阵列或 BRAM</strong> 等实现，<strong>保存主机缓冲区的 DMA 地址和长度</strong>。</li>
 <li>
 <p>第二类是<strong>状态机、计数器和地址计算电路</strong>。例如描述符指定：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Address = 0x20000000
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>Size    = 512
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Address = 0x20000000
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>Size    = 512
 </span></code></pre></div>
 <p>状态机会维护“<strong>已经处理多少字节、还剩多少字节、下一次 PCIe 请求使用什么地址</strong>”。<br />
 3. 第三类是<strong>数据 FIFO</strong>。它<strong>缓冲用户逻辑和 PCIe 接口之间速率暂时不匹配的数据</strong>，不需要一次装下整个大缓冲区。</p>

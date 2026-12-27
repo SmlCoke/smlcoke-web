@@ -4401,6 +4401,8 @@
       
         
       
+        
+      
     
     
     
@@ -4912,6 +4914,74 @@
             
   
     Ch4. DLP
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../microelectronics/advanced-computer-architecture/multiprocessor/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch5. Multiprocessor
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_5_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Ch5. Multiprocessor
   
 
           </label>
@@ -14121,29 +14191,27 @@
 <strong><code>???+</code> 语法基于 MkDocs 生态</strong>，适合在个人网站中写这种语法。</p>
 <h2 id="3-mermaid-画图推荐">3. Mermaid 画图（推荐）<a class="headerlink" href="#3-mermaid-画图推荐" title="Permanent link">&para;</a></h2>
 <h3 id="流程图">流程图<a class="headerlink" href="#流程图" title="Permanent link">&para;</a></h3>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>graph TD
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>A[Input] --&gt; B[Conv]
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>B --&gt; C[ReLU]
-</span></code></pre></div>
+<pre class="mermaid"><code>graph TD
+A[Input] --&gt; B[Conv]
+B --&gt; C[ReLU]</code></pre>
 <h3 id="状态机">状态机<a class="headerlink" href="#状态机" title="Permanent link">&para;</a></h3>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>stateDiagram-v2
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>Idle --&gt; Busy
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>Busy --&gt; Done
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>Done --&gt; Idle
-</span></code></pre></div>
+<pre class="mermaid"><code>stateDiagram-v2
+Idle --&gt; Busy
+Busy --&gt; Done
+Done --&gt; Idle</code></pre>
 <p>✔ 不需要额外安装<br />
 ✔ 适合画架构 / FSM / 数据流  </p>
 <h2 id="4-任务列表">4. 任务列表<a class="headerlink" href="#4-任务列表" title="Permanent link">&para;</a></h2>
-<div class="language-markdown highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">- [ ]</span> 写 AXI
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="k">- [x]</span> 完成 FSM
+<div class="language-markdown highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">- [ ]</span> 写 AXI
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="k">- [x]</span> 完成 FSM
 </span></code></pre></div>
 <h2 id="5-目录自动生成">5. 目录自动生成<a class="headerlink" href="#5-目录自动生成" title="Permanent link">&para;</a></h2>
-<div class="language-markdown highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>[TOC]
+<div class="language-markdown highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>[TOC]
 </span></code></pre></div>
 <h2 id="9-plantuml两种方式">9. PlantUML（两种方式）<a class="headerlink" href="#9-plantuml两种方式" title="Permanent link">&para;</a></h2>
 <h3 id="推荐在线服务器">推荐：在线服务器<a class="headerlink" href="#推荐在线服务器" title="Permanent link">&para;</a></h3>
 <p><code>setting.json</code> 设置</p>
-<div class="language-json highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nt">&quot;markdown-preview-enhanced.plantumlServer&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;https://kroki.io/plantuml/svg/&quot;</span>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nt">&quot;markdown-preview-enhanced.plantumlServer&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;https://kroki.io/plantuml/svg/&quot;</span>
 </span></code></pre></div>
 <p>然后：</p>
 <p><img alt="alt text" src="assets/image.png" /></p>

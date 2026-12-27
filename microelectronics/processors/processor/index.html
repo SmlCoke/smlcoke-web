@@ -4410,6 +4410,8 @@
       
         
       
+        
+      
     
     
     
@@ -4921,6 +4923,74 @@
             
   
     Ch4. DLP
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../advanced-computer-architecture/multiprocessor/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ch5. Multiprocessor
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_5_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Ch5. Multiprocessor
   
 
           </label>
@@ -14865,26 +14935,25 @@ BHT 本质上就是一个状态机，有四个状态：</p>
 <li>Strongly Not Taken (N)</li>
 </ol>
 <p>状态转移图为：</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>stateDiagram-v2
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>direction LR
-</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>
-</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>state &quot;Strongly Taken (T)&quot; as ST
-</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>state &quot;Weakly Taken (t)&quot; as WT
-</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>state &quot;Weakly Not Taken (n)&quot; as WN
-</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>state &quot;Strongly Not Taken (N)&quot; as SN
-</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>
-</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>ST --&gt; ST: Taken
-</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a>ST --&gt; WT: Not taken
-</span><span id="__span-11-11"><a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a>
-</span><span id="__span-11-12"><a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a>WT --&gt; ST: Taken
-</span><span id="__span-11-13"><a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a>WT --&gt; WN: Not taken
-</span><span id="__span-11-14"><a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a>
-</span><span id="__span-11-15"><a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a>WN --&gt; WT: Taken
-</span><span id="__span-11-16"><a id="__codelineno-11-16" name="__codelineno-11-16" href="#__codelineno-11-16"></a>WN --&gt; SN: Not taken
-</span><span id="__span-11-17"><a id="__codelineno-11-17" name="__codelineno-11-17" href="#__codelineno-11-17"></a>
-</span><span id="__span-11-18"><a id="__codelineno-11-18" name="__codelineno-11-18" href="#__codelineno-11-18"></a>SN --&gt; WN: Taken
-</span><span id="__span-11-19"><a id="__codelineno-11-19" name="__codelineno-11-19" href="#__codelineno-11-19"></a>SN --&gt; SN: Not taken
-</span></code></pre></div>
+<pre class="mermaid"><code>stateDiagram-v2
+direction LR
+
+state "Strongly Taken (T)" as ST
+state "Weakly Taken (t)" as WT
+state "Weakly Not Taken (n)" as WN
+state "Strongly Not Taken (N)" as SN
+
+ST --&gt; ST: Taken
+ST --&gt; WT: Not taken
+
+WT --&gt; ST: Taken
+WT --&gt; WN: Not taken
+
+WN --&gt; WT: Taken
+WN --&gt; SN: Not taken
+
+SN --&gt; WN: Taken
+SN --&gt; SN: Not taken</code></pre>
 <blockquote>
 <p>预测输出可按“高位决定方向”理解：<code>ST/WT</code> 预测 Taken，<code>WN/SN</code> 预测 Not taken。</p>
 </blockquote>
