@@ -1297,6 +1297,10 @@ body.reader-sidebar-resizing .reader-sidebar-resizer {
   background: linear-gradient(45deg, #00f5d4, #00bbf9, #9b5de5);
 }
 
+.section-hero.sc-sci-hero {
+  background: radial-gradient(circle at center, #15fa34, #16f1f9 40%, #1c81c9 80%);
+}
+
 .section-hero.orange {
   background: linear-gradient(135deg, #2a1806, #9a3412 56%, #f59e0b);
 }

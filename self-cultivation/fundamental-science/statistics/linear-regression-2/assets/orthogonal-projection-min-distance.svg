@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="440" viewBox="0 0 720 440" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">正交投影距离最小几何示意</title>
+  <desc id="svg-desc">三维几何示意图：n 维空间 V 中的向量 y 向低维线性子空间 C(X) 做正交投影得到 ŷ。与子空间内任意其他向量 z 构成直角三角形，垂线段 ‖y − ŷ‖ 为直角边，斜线段 ‖y − z‖ 为斜边，因此正交投影距离最小。</desc>
+  <defs>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F8FAFC"/>
+    </linearGradient>
+    <linearGradient id="plane-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F0F8FF" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#DDEEFF" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="tri-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FB7185" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.06"/>
+    </linearGradient>
+    <filter id="plane-shadow" x="-8%" y="-8%" width="116%" height="124%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#0F172A" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr-navy" markerWidth="10" markerHeight="10" refX="7.5" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1,1.5 L9,5 L1,8.5 L2.8,5 Z" fill="#0F172A"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="10" markerHeight="10" refX="7.5" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1,1.5 L9,5 L1,8.5 L2.8,5 Z" fill="#0284C7"/>
+    </marker>
+    <marker id="arr-slate" markerWidth="9" markerHeight="9" refX="6.8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1,1.5 L8.2,4.5 L1,7.5 L2.5,4.5 Z" fill="#64748B"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0.5" y="0.5" width="719" height="439" rx="14" fill="url(#bg-grad)" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Ambient space label -->
+  <text x="34" y="40" font-family="'Inter', 'IBM Plex Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="500" fill="#64748B">
+    <tspan font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-style="italic" font-weight="700" font-size="15.5" fill="#475569">n</tspan>
+    <tspan> 维空间 </tspan>
+    <tspan font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-style="italic" font-weight="700" font-size="16" fill="#334155">V</tspan>
+  </text>
+
+  <!-- Subspace plane C(X) -->
+  <g filter="url(#plane-shadow)">
+    <polygon points="67.88,328.86 491.38,362.74 626.12,249.55 202.62,215.67" fill="url(#plane-grad)" stroke="#93C5FD" stroke-width="1.4" stroke-linejoin="round"/>
+  </g>
+  <!-- Subtle 3D thickness rim -->
+  <polygon points="67.88,328.86 491.38,362.74 491.38,367.24 67.88,333.36" fill="#BFDBFE" opacity="0.65"/>
+  <polygon points="491.38,362.74 626.12,249.55 626.12,254.05 491.38,367.24" fill="#93C5FD" opacity="0.55"/>
+
+  <!-- Subtle perspective grid -->
+  <g stroke="#93C5FD" stroke-width="0.8" opacity="0.38">
+    <line x1="144.88" y1="335.01" x2="279.62" y2="221.82"/><line x1="227.38" y1="341.62" x2="362.12" y2="228.43"/><line x1="309.88" y1="348.21" x2="444.62" y2="235.03"/><line x1="392.38" y1="354.81" x2="527.12" y2="241.62"/><line x1="98.13" y1="303.44" x2="521.62" y2="337.32"/><line x1="132.5" y1="274.57" x2="556.0" y2="308.45"/><line x1="166.88" y1="245.69" x2="590.38" y2="279.57"/>
+  </g>
+
+  <!-- Subspace label inside front-left corner -->
+  <text x="96.5" y="323.6" font-family="'Inter', 'IBM Plex Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="500" fill="#0369A1">
+    <tspan>低维子空间 </tspan>
+    <tspan font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-style="italic" font-weight="700" font-size="15.5">C</tspan><tspan font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="15">(</tspan><tspan font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-weight="700" font-size="15">X</tspan><tspan font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="15">)</tspan>
+  </text>
+
+  <!-- Right triangle Y-P-Z translucent highlight -->
+  <polygon points="359.38,80.36 359.38,283.87 458.38,329.74" fill="url(#tri-grad)"/>
+
+  <!-- In-plane base leg P to Z -->
+  <line x1="359.38" y1="283.87" x2="458.38" y2="329.74" stroke="#64748B" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round"/>
+
+  <!-- Perspective right-angle marker at P inside triangle Y-P-Z -->
+  <polygon points="359.38,283.87 371.76,289.6 371.76,269.25 359.38,263.51" fill="#FFE4E6" fill-opacity="0.72" stroke="none"/>
+  <polyline points="371.76,289.6 371.76,269.25 359.38,263.51" fill="none" stroke="#E11D48" stroke-width="1.6" stroke-linejoin="round"/>
+
+  <!-- Slanted distance (hypotenuse) Z to Y -->
+  <line x1="458.38" y1="329.74" x2="359.38" y2="80.36" stroke="#D97706" stroke-width="2.1" stroke-dasharray="6 4.5" stroke-linecap="round"/>
+
+  <!-- Orthogonal distance (vertical leg) P to Y -->
+  <line x1="359.38" y1="283.87" x2="359.38" y2="80.36" stroke="#E11D48" stroke-width="2.6" stroke-linecap="round"/>
+
+  <!-- Vectors from origin O -->
+  <!-- Arbitrary vector z in C(X) -->
+  <line x1="204.0" y1="298.0" x2="452.43" y2="329.0" stroke="#64748B" stroke-width="2.1" stroke-linecap="round" marker-end="url(#arr-slate)"/>
+  <!-- Orthogonal projection vector y_hat in C(X) -->
+  <line x1="204.0" y1="298.0" x2="353.4" y2="284.41" stroke="#0284C7" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arr-blue)"/>
+  <!-- Observed vector y in V -->
+  <line x1="204.0" y1="298.0" x2="355.89" y2="85.24" stroke="#0F172A" stroke-width="2.7" stroke-linecap="round" marker-end="url(#arr-navy)"/>
+
+  <!-- Key geometric points -->
+  <circle cx="204.0" cy="298.0" r="3.8" fill="#FFFFFF" stroke="#334155" stroke-width="1.8"/>
+  <circle cx="359.38" cy="283.87" r="3.6" fill="#0284C7" stroke="#FFFFFF" stroke-width="1.4"/>
+  <circle cx="458.38" cy="329.74" r="3.4" fill="#64748B" stroke="#FFFFFF" stroke-width="1.4"/>
+  <circle cx="359.38" cy="80.36" r="3.6" fill="#0F172A" stroke="#FFFFFF" stroke-width="1.4"/>
+
+  <!-- Vector & point labels -->
+  <!-- Origin 0 (cleanly positioned upper-left of O, away from subspace label) -->
+  <text x="193.0" y="294.0" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="14.5" font-weight="700" fill="#475569" text-anchor="end">0</text>
+
+  <!-- Vector y label -->
+  <text x="263.7" y="183.2" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="20" font-weight="700" fill="#0F172A" text-anchor="end">y</text>
+
+  <!-- Vector y_hat label -->
+  <g fill="#0284C7"><text x="259.69" y="281.94" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="18.5" font-weight="700" text-anchor="middle">y</text><path d="M 255.81 271.57 L 259.69 268.89 L 263.57 271.57" fill="none" stroke="#0284C7" stroke-width="1.37" stroke-linecap="round" stroke-linejoin="round"/></g>
+
+  <!-- Vector z label -->
+  <text x="325.2" y="335.9" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="18.5" font-weight="700" fill="#475569" text-anchor="middle">z</text>
+
+  <!-- Orthogonal distance label (cleanly right-aligned left of vertical leg P-Y) -->
+  <g>
+    <text x="326.9" y="244.9" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="16" fill="#E11D48" text-anchor="end">
+      <tspan>‖</tspan><tspan font-weight="700">y</tspan><tspan> − </tspan>
+    </text>
+    <g fill="#E11D48"><text x="332.88" y="244.87" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="16.0" font-weight="700" text-anchor="middle">y</text><path d="M 329.52 235.91 L 332.88 233.59 L 336.24 235.91" fill="none" stroke="#E11D48" stroke-width="1.18" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <text x="337.9" y="244.9" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="16" fill="#E11D48" text-anchor="start">‖</text>
+    <text x="347.4" y="262.9" font-family="'Inter', 'IBM Plex Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="600" fill="#BE123C" text-anchor="end">直角边（最短）</text>
+  </g>
+
+  <!-- Oblique distance label (right of hypotenuse Z-Y) -->
+  <g>
+    <text x="430.9" y="201.1" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="16" fill="#B45309" text-anchor="start">
+      <tspan>‖</tspan><tspan font-weight="700">y</tspan><tspan> − </tspan><tspan font-weight="700">z</tspan><tspan>‖</tspan>
+    </text>
+    <text x="430.9" y="220.1" font-family="'Inter', 'IBM Plex Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="500" fill="#B45309" text-anchor="start">
+      <tspan>斜边（任意 </tspan><tspan font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-weight="700" font-size="12.5">z</tspan><tspan> ≠ </tspan>
+    </text>
+    <g fill="#B45309"><text x="519.38" y="220.05" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="12.5" font-weight="700" text-anchor="middle">y</text><path d="M 516.75 213.05 L 519.38 211.24 L 522.00 213.05" fill="none" stroke="#B45309" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <text x="523.1" y="220.1" font-family="'Inter', 'IBM Plex Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="500" fill="#B45309" text-anchor="start">）</text>
+  </g>
+
+  <!-- Minimal bottom geometric summary (horizontally centered inside pill) -->
+  <g transform="translate(360, 412)">
+    <rect x="-146" y="-16" width="292" height="30" rx="15" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+    <g transform="translate(-1, 0)">
+      <text x="-122" y="4" font-family="'Inter', 'IBM Plex Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="600" fill="#334155">正交投影距离最小：</text>
+      <text x="-3" y="4.5" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="15" fill="#E11D48">
+        <tspan>‖</tspan><tspan font-weight="700">y</tspan><tspan> − </tspan>
+      </text>
+      <g fill="#E11D48"><text x="37.50" y="4.50" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="15.0" font-weight="700" text-anchor="middle">y</text><path d="M 34.35 -3.90 L 37.50 -6.08 L 40.65 -3.90" fill="none" stroke="#E11D48" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <text x="42.5" y="4.5" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="15" fill="#E11D48">‖<tspan dy="3" font-size="10.5">2</tspan></text>
+      <text x="61" y="4.5" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="15.5" font-weight="700" fill="#475569">&lt;</text>
+      <text x="76" y="4.5" font-family="'STIX Two Text', 'Cambria Math', 'Times New Roman', Georgia, serif" font-size="15" fill="#B45309">
+        <tspan>‖</tspan><tspan font-weight="700">y</tspan><tspan> − </tspan><tspan font-weight="700">z</tspan><tspan>‖</tspan><tspan dy="3" font-size="10.5">2</tspan>
+      </text>
+    </g>
+  </g>
+</svg>
