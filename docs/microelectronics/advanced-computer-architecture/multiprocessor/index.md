@@ -232,7 +232,7 @@ Message Passing 是与 Shared Memory **相对的另一种通信范式**：通常
 
 典型结构示意图如下：
 
-![Symmetric Multiprocessor](./assets/smp-architecture.d2)
+![Symmetric Multiprocessor](./assets/smp-architecture.d2){width="100%"}
 
 经典 SMP 模型中：
 
@@ -263,7 +263,7 @@ SMP 架构的优势是**硬件设计简单**，缺点是因为如下等因素导
 
 下图是一个 DSM 架构，一个由**多个 Multicore MP** 构成的系统，每个节点连接**自己的 Memory 和 I/O**，各个节点通过 **Interconnection Network** 相连
 
-![dsm-architecture](assets/dsm-architecture-balanced.d2){layout="tala"}
+![dsm-architecture](assets/dsm-architecture-balanced.d2){layout="tala", width="100%"}
 
 每个节点都拥有：
 
@@ -1045,7 +1045,7 @@ MESI 在 MSI 的基础上增加了一个状态，其余状态与 MSI 模型含�
 
 ---
 
-这 9 条状态转换事务落到 RTL 硬件规范上，其实极其规整：
+这 9 条状态转换事务落到 RTL 硬件规范上，其实很规整：
 
 1. **总线命令其实只有 4 种**：`Read miss (BusRd)`、`Write miss (BusRdX)`、`Invalidate (BusUpgr)`、以及冲突替换脏块时的 `Write-Back`。
 2. **Y2/Y3/Y4 是一组（发 `Read miss`）**，**Y7/Y8/Y9 是一组（发 `Write miss`）**——每组三条的唯一区别，只是发总线请求前需不需要**先处理冲突槽位**里的旧块 $Y$（`I` 直接用、`S` 直接覆盖、`M` 先 `Write-Back`）。
